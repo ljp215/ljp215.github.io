@@ -4,14 +4,14 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta http-equiv="Content-Security-Policy" content="upgrade-insecure-requests; block-all-mixed-content">
-    <title>AI 行业简报 2026-11-22</title>
-    <meta name="description" content="今天筛出 17 个事件：大厂动态 11 条，技术进展 4 条，行业观点 2 条；另读 Hugging Face Papers 5 篇。">
-    <link rel="canonical" href="https://luojinping.com/ai-daily/2026-11-22">
+    <title>AI 日报 · 2026-11-22｜Google 首次公开受控“镜像维度”网络</title>
+    <meta name="description" content="Google 首次公开受控“镜像维度”网络；METR 更新 AI 任务时长评测图；OpenAI 公布对抗性蒸馏防护措施：GPT‑6.2 Astra… · 今天筛出 17 个事件：大厂动态 11 条，技术进展 4 条，行业观点 2 条；另读 Hugging Face Papers 5 篇。">
+    <link rel="canonical" href="https://127.0.0.1:4321/ai-daily/2026-11-22">
     <meta property="og:type" content="article">
     <meta property="og:site_name" content="AI 聚合日报">
-    <meta property="og:title" content="AI 行业简报 2026-11-22">
-    <meta property="og:description" content="今天筛出 17 个事件：大厂动态 11 条，技术进展 4 条，行业观点 2 条；另读 Hugging Face Papers 5 篇。">
-    <meta property="og:url" content="https://luojinping.com/ai-daily/2026-11-22">
+    <meta property="og:title" content="AI 日报 · 2026-11-22｜Google 首次公开受控“镜像维度”网络">
+    <meta property="og:description" content="Google 首次公开受控“镜像维度”网络；METR 更新 AI 任务时长评测图；OpenAI 公布对抗性蒸馏防护措施：GPT‑6.2 Astra… · 今天筛出 17 个事件：大厂动态 11 条，技术进展 4 条，行业观点 2 条；另读 Hugging Face Papers 5 篇。">
+    <meta property="og:url" content="https://127.0.0.1:4321/ai-daily/2026-11-22">
     <meta property="og:image" content="https://luojinping.com/ai-daily/og-image.png">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
@@ -20,8 +20,8 @@
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:image" content="https://luojinping.com/ai-daily/og-image.png">
     <meta name="twitter:image:alt" content="AI 聚合日报">
-    <meta name="twitter:title" content="AI 行业简报 2026-11-22">
-    <meta name="twitter:description" content="今天筛出 17 个事件：大厂动态 11 条，技术进展 4 条，行业观点 2 条；另读 Hugging Face Papers 5 篇。">
+    <meta name="twitter:title" content="AI 日报 · 2026-11-22｜Google 首次公开受控“镜像维度”网络">
+    <meta name="twitter:description" content="Google 首次公开受控“镜像维度”网络；METR 更新 AI 任务时长评测图；OpenAI 公布对抗性蒸馏防护措施：GPT‑6.2 Astra… · 今天筛出 17 个事件：大厂动态 11 条，技术进展 4 条，行业观点 2 条；另读 Hugging Face Papers 5 篇。">
     
     <script>(function(){try{var d=document.documentElement;var t=localStorage.getItem("ai_daily_theme");if(t==="paper"||t==="sepia"||t==="night")d.dataset.theme=t;var f=localStorage.getItem("ai_daily_font_size");if(f==="sm"||f==="md"||f==="lg")d.dataset.fontSize=f;var e=localStorage.getItem("ai_daily_emphasis");if(e==="off")d.dataset.emphasis="off";}catch(err){}})();</script>
     <link rel="icon" href="/ai-daily/icon.svg" type="image/svg+xml">
@@ -55,7 +55,9 @@
           <button type="button" class="drawer-close" data-close-shortcuts aria-label="关闭快捷键说明">×</button>
         </header>
         <dl class="shortcuts-grid">
+          <div><dt><kbd>⌘K</kbd></dt><dd>打开全局命令与跨期速搜面板</dd></div>
           <div><dt><kbd>J</kbd> / <kbd>K</kbd></dt><dd>下一条 / 上一条新闻</dd></div>
+          <div><dt><kbd>Z</kbd></dt><dd>开启 / 退出专注阅读模式</dd></div>
           <div><dt><kbd>0</kbd> <kbd>1</kbd> <kbd>2</kbd> <kbd>3</kbd></dt><dd>切换 全部 / A / B / C 版块</dd></div>
           <div><dt><kbd>/</kbd></dt><dd>聚焦本期即时筛选框</dd></div>
           <div><dt><kbd>O</kbd></dt><dd>打开当前条目原文链接</dd></div>
@@ -64,6 +66,40 @@
           <div><dt><kbd>T</kbd></dt><dd>切换 纸白 / 护眼 / 夜间 主题</dd></div>
           <div><dt><kbd>Esc</kbd></dt><dd>关闭弹窗或清空筛选</dd></div>
         </dl>
+      </section>
+    </div>
+    <div class="reader-modal-backdrop" data-cmdk-backdrop hidden>
+      <section class="cmdk-dialog" role="dialog" aria-modal="true" aria-label="全局命令与检索面板">
+        <div class="cmdk-input-row">
+          <span class="cmdk-icon" aria-hidden="true">⌘K</span>
+          <input type="search" class="cmdk-input" data-cmdk-input placeholder="输入新闻关键词、公司实体、论文或动作（如 夜间、专注、OpenAI）…" autocomplete="off">
+          <button type="button" class="drawer-close" data-close-cmdk aria-label="关闭命令面板">×</button>
+        </div>
+        <div class="cmdk-results" data-cmdk-results></div>
+      </section>
+    </div>
+    <div class="reader-drawer-backdrop" data-dossier-backdrop hidden>
+      <section class="reader-drawer reader-drawer--wide" role="dialog" aria-modal="true" aria-labelledby="dossier-drawer-title">
+        <header class="reader-drawer-header">
+          <div>
+            <span class="drawer-eyebrow" data-dossier-kicker>KNOWLEDGE DOSSIER</span>
+            <h2 id="dossier-drawer-title" data-dossier-title>实体与专题档案</h2>
+          </div>
+          <button type="button" class="drawer-close" data-close-dossier aria-label="关闭档案">×</button>
+        </header>
+        <div class="reader-drawer-body" data-dossier-body></div>
+      </section>
+    </div>
+    <div class="reader-drawer-backdrop" data-mobile-nav-backdrop hidden>
+      <section class="reader-drawer reader-drawer--left" role="dialog" aria-modal="true" aria-label="期号归档与本期目录">
+        <header class="reader-drawer-header">
+          <div>
+            <span class="drawer-eyebrow">NAVIGATION</span>
+            <h2>期号与目录</h2>
+          </div>
+          <button type="button" class="drawer-close" data-close-mobile-nav aria-label="关闭导航">×</button>
+        </header>
+        <div class="reader-drawer-body" data-mobile-nav-body></div>
       </section>
     </div>
     <div class="lightbox-backdrop" data-lightbox-backdrop hidden>
@@ -706,6 +742,10 @@
       </details>
     </nav>
     <div class="report-nav-entry">
+      <a href="/ai-daily/topics/" class="">
+        <span>KNOWLEDGE RADAR</span>
+        <strong>实体与专题知识图谱 →</strong>
+      </a>
       <a href="/ai-daily/archive/" class="">
         <span>ALL ISSUES</span>
         <strong>浏览全部 182 期归档 →</strong>
@@ -719,6 +759,10 @@
             <span>AI DAILY BRIEF · ISSUE 2026.11.22</span>
           </div>
           <div class="reader-toolbar" role="toolbar" aria-label="阅读设置与工具">
+    <div class="toolbar-group toolbar-actions">
+      <button type="button" class="tool-btn tool-btn--mobile-nav" data-open-mobile-nav title="展开期号与目录">目录</button>
+      <button type="button" class="tool-btn tool-btn--cmdk" data-open-cmdk title="全局速搜与快捷跳转 (⌘K / Ctrl+K)">⌘K 速搜</button>
+    </div>
     <div class="toolbar-group" role="group" aria-label="配色主题">
       <button type="button" class="tool-btn" data-theme-set="paper" aria-pressed="true" title="纸白主题">纸白</button>
       <button type="button" class="tool-btn" data-theme-set="sepia" aria-pressed="false" title="护眼米纸">护眼</button>
@@ -732,6 +776,7 @@
     <div class="toolbar-group" role="group" aria-label="阅读模式">
       <button type="button" class="tool-btn" data-density-set="full" aria-pressed="true" title="完整展示摘要与解读">精读</button>
       <button type="button" class="tool-btn" data-density-set="compact" aria-pressed="false" title="仅浏览标题与要点">速览</button>
+      <button type="button" class="tool-btn" data-toggle-zen aria-pressed="false" title="专注沉浸阅读 (按 Z)">专注</button>
     </div>
     <div class="toolbar-group toolbar-actions">
       <button type="button" class="tool-btn tool-btn--bookmark" data-open-bookmarks title="查看已收藏条目">
@@ -744,8 +789,9 @@
         </div>
         <header class="report-hero">
           <div class="report-hero-main">
-            <p class="eyebrow">DAILY INTELLIGENCE BRIEFING</p>
+            <p class="eyebrow">DAILY INTELLIGENCE BRIEFING · 星期日</p>
             <h1>AI 行业简报 2026-11-22</h1>
+            <nav class="hero-lede" aria-label="今日三条重点快速直达"><span class="hero-lede-label">今日看点</span><div class="hero-lede-pills"><a class="hero-lede-pill" data-report-target="event-bde282a835ddd3" href="?event=event-bde282a835ddd3#technical-progress"><em>01</em><span>Google 首次公开受控“镜像维度”网络</span></a><a class="hero-lede-pill" data-report-target="event-b4311c1943bb94" href="?event=event-b4311c1943bb94#technical-progress"><em>02</em><span>METR 更新 AI 任务时长评测图</span></a><a class="hero-lede-pill" data-report-target="event-6902356920e0ba" href="?event=event-6902356920e0ba#company-updates"><em>03</em><span>OpenAI 公布对抗性蒸馏防护措施：GPT‑6.2 Astra…</span></a></div></nav>
             <p class="report-hero-summary">今天筛出 17 个事件：大厂动态 11 条，技术进展 4 条，行业观点 2 条；另读 Hugging Face Papers 5 篇。</p>
             <div class="edition-telemetry" aria-label="本期概览指标">
     <div class="telemetry-stats">
@@ -760,6 +806,19 @@
       <a class="stepper-link" href="/ai-daily/2026-11-21" title="上一期：2026-11-21">← 上一期 <span>11-21</span></a>
       <a class="stepper-link" href="/ai-daily/2026-11-23" title="下一期：2026-11-23"><span>11-23</span> 下一期 →</a>
     </nav>
+  </div>
+            <div class="signal-mix" aria-label="今日议题结构与筛选分布">
+    <div class="signal-mix-head">
+      <span class="signal-mix-label">TODAY SIGNAL MIX · 今日议题</span>
+      <a class="signal-radar-link" href="/ai-daily/topics/">知识图谱 →</a>
+    </div>
+    <div class="signal-mix-bar" role="presentation">
+      <span class="signal-mix-seg seg-0" style="flex:1 1 0%" title="基础模型与技术 1 条"></span><span class="signal-mix-seg seg-1" style="flex:2 1 0%" title="行业 / 商业动态 2 条"></span><span class="signal-mix-seg seg-2" style="flex:1 1 0%" title="AI 产品与工具 1 条"></span><span class="signal-mix-seg seg-3" style="flex:2 1 0%" title="Agent 技术 2 条"></span><span class="signal-mix-seg seg-4" style="flex:2 1 0%" title="工程实践 2 条"></span><span class="signal-mix-seg seg-5" style="flex:2 1 0%" title="AI + 行业赋能 2 条"></span><span class="signal-mix-seg seg-0" style="flex:6 1 0%" title="政策、安全与社会影响 6 条"></span>
+    </div>
+    <div class="signal-mix-legend">
+      <button type="button" class="signal-legend-item" data-filter-topic="foundation_models" title="按「基础模型与技术」筛选"><i class="seg-0" aria-hidden="true"></i><span>基础模型与技术</span><b>1</b></button><button type="button" class="signal-legend-item" data-filter-topic="business" title="按「行业 / 商业动态」筛选"><i class="seg-1" aria-hidden="true"></i><span>行业 / 商业动态</span><b>2</b></button><button type="button" class="signal-legend-item" data-filter-topic="products" title="按「AI 产品与工具」筛选"><i class="seg-2" aria-hidden="true"></i><span>AI 产品与工具</span><b>1</b></button><button type="button" class="signal-legend-item" data-filter-topic="agents" title="按「Agent 技术」筛选"><i class="seg-3" aria-hidden="true"></i><span>Agent 技术</span><b>2</b></button><button type="button" class="signal-legend-item" data-filter-topic="engineering" title="按「工程实践」筛选"><i class="seg-4" aria-hidden="true"></i><span>工程实践</span><b>2</b></button><button type="button" class="signal-legend-item" data-filter-topic="applied_ai" title="按「AI + 行业赋能」筛选"><i class="seg-5" aria-hidden="true"></i><span>AI + 行业赋能</span><b>2</b></button><button type="button" class="signal-legend-item" data-filter-topic="policy_safety" title="按「政策、安全与社会影响」筛选"><i class="seg-0" aria-hidden="true"></i><span>政策、安全与社会影响</span><b>6</b></button>
+    </div>
+    
   </div>
             <p class="publication-notice" data-publication-status="partial" role="note">本期先发布已核实内容。1个事件因归属异常已暂缓收录，另有20条重要线索未完成核实，将继续核实并追补。</p>
           </div>
@@ -778,11 +837,11 @@
         <span class="focus-number">01</span>
       </div>
       <h3><a data-field="focus-title" data-report-target="event-bde282a835ddd3" href="?event=event-bde282a835ddd3#technical-progress">Google 首次公开受控“镜像维度”网络，用于测试 Chrome 浏览型 AI Agent。</a></h3>
-      <p class="focus-excerpt">Google 公开了为浏览型 Agent 设计的受控仿互联网测试环境，对 Agent 安全评测和工程实践有参考价值。</p>
+      <p class="focus-excerpt"><span class="focus-why">为何重要</span>Google 公开了为浏览型 Agent 设计的受控仿互联网测试环境，对 Agent 安全评测和工程实践有参考价值。</p>
       <figure class="reader-figure" data-image-event-id="bde282a835ddd3" data-image-sha256="715c4f4dcee6948b2c27eb5c596ac0ccbfa745d4a6697025c12bb7bfd69e97fb" data-headline-image><img src="https://luojinping.com/ai-daily/reading-images/715c4f4dcee6948b2c27eb5c596ac0ccbfa745d4a6697025c12bb7bfd69e97fb.jpg" alt="Google 首次公开受控“镜像维度”网络，用于测试 Chrome 浏览型 AI Agent。" width="1200" height="660" loading="eager"></figure>
       <div class="focus-card-footer">
         <div class="focus-card-meta">
-          <span class="focus-entity">Google</span>
+          <button type="button" class="focus-entity" data-open-dossier data-dossier-type="entity" data-dossier-name="Google" title="查看 Google 跨期档案">Google</button>
           <span class="focus-source">WIRED</span>
           <span class="focus-date">11-19</span>
         </div>
@@ -794,11 +853,11 @@
         <span class="focus-number">02</span>
       </div>
       <h3><a data-field="focus-title" data-report-target="event-b4311c1943bb94" href="?event=event-b4311c1943bb94#technical-progress">METR 更新 AI 任务时长评测图，新增开放式任务后模型设计的评测无一被其员工认为可用。</a></h3>
-      <p class="focus-excerpt">METR 的任务时长图是被广泛引用又常被误读的能力指标，这次新增开放式任务并给出模型在评测设计上无一可用的证据，对依赖该指标判断自动化研发进度的人有直接参考价值。</p>
+      <p class="focus-excerpt"><span class="focus-why">为何重要</span>METR 的任务时长图是被广泛引用又常被误读的能力指标，这次新增开放式任务并给出模型在评测设计上无一可用的证据，对依赖该指标判断自动化研发进度的人有直接参考价值。</p>
       
       <div class="focus-card-footer">
         <div class="focus-card-meta">
-          <span class="focus-entity">METR</span>
+          <button type="button" class="focus-entity" data-open-dossier data-dossier-type="entity" data-dossier-name="METR" title="查看 METR 跨期档案">METR</button>
           <span class="focus-source">mit-techreview</span>
           <span class="focus-date">11-20</span>
         </div>
@@ -810,36 +869,27 @@
         <span class="focus-number">03</span>
       </div>
       <h3><a data-field="focus-title" data-report-target="event-6902356920e0ba" href="?event=event-6902356920e0ba#company-updates">OpenAI 公布对抗性蒸馏防护措施：GPT‑6.2 Astra 的推理链提取攻击成功率由 54.0% 降至 0.2%。</a></h3>
-      <p class="focus-excerpt">OpenAI 公开了可对照的内部红队基线和请求级、活动级两层推理链防提取机制，并改变了 API 侧推理复用规则，直接影响做多轮 Agent 与跨模型调用的开发者和安全团队。</p>
+      <p class="focus-excerpt"><span class="focus-why">为何重要</span>OpenAI 公开了可对照的内部红队基线和请求级、活动级两层推理链防提取机制，并改变了 API 侧推理复用规则，直接影响做多轮 Agent 与跨模型调用的开发者和安全团队。</p>
       
       <div class="focus-card-footer">
         <div class="focus-card-meta">
-          <span class="focus-entity">OpenAI</span>
+          <button type="button" class="focus-entity" data-open-dossier data-dossier-type="entity" data-dossier-name="OpenAI" title="查看 OpenAI 跨期档案">OpenAI</button>
           
           <span class="focus-date">11-20</span>
         </div>
         <a class="focus-more" data-report-target="event-6902356920e0ba" href="?event=event-6902356920e0ba#company-updates">阅读全文 →</a>
       </div>
     </article></div>
-    <details class="topic-directory-toggle"><summary>按主题查阅 <span>17 个事件</span></summary><div class="topic-directory"><details class="topic-group"><summary><span>基础模型与技术</span><b>1</b></summary>
-        <ul><li><a data-report-target="event-9790173788ee71" href="?event=event-9790173788ee71#technical-progress">两个组织称已独立验证数学家 Levent Alpöge 关于 Claude 协助证明黎曼猜想的说法。</a></li></ul>
-      </details><details class="topic-group"><summary><span>行业 / 商业动态</span><b>2</b></summary>
-        <ul><li><a data-report-target="event-08ba4d7ef1f489" href="?event=event-08ba4d7ef1f489#company-updates">纳斯达克100单周跌10.4%进入熊市区间，英伟达因SEC审查其会计的报道单日跌14%。</a></li><li><a data-report-target="event-1334294ccb6b77" href="?event=event-1334294ccb6b77#company-updates">AI繁荣疑虑引发抛售：亚洲股市创疫情暴发以来最差单周，软银录得两年多最差交易日。</a></li></ul>
-      </details><details class="topic-group"><summary><span>AI 产品与工具</span><b>1</b></summary>
-        <ul><li><a data-report-target="event-c7a0355caf3b62" href="?event=event-c7a0355caf3b62#company-updates">AWS Quick 新增 Meta 广告 AI 连接器，支持用自然语言创建、管理并分析广告系列。</a></li></ul>
-      </details><details class="topic-group"><summary><span>Agent 技术</span><b>2</b></summary>
-        <ul><li><a data-report-target="event-820a9f016e966e" href="?event=event-820a9f016e966e#company-updates">据报道，OpenAI 第二份内部研究加速报告披露 AI 智能体在新模型开发中的嵌入程度，内部编码智能体的理论 token 成本已超过研究员基本工资。</a></li><li><a data-report-target="event-bde282a835ddd3" href="?event=event-bde282a835ddd3#technical-progress">Google 首次公开受控“镜像维度”网络，用于测试 Chrome 浏览型 AI Agent。</a></li></ul>
-      </details><details class="topic-group"><summary><span>工程实践</span><b>2</b></summary>
-        <ul><li><a data-report-target="event-b4311c1943bb94" href="?event=event-b4311c1943bb94#technical-progress">METR 更新 AI 任务时长评测图，新增开放式任务后模型设计的评测无一被其员工认为可用。</a></li><li><a data-report-target="event-e69159d00db39a" href="?event=event-e69159d00db39a#technical-progress">Hugging Face 研究者 Daniel van Strien 测试八款 OCR 模型，百万页 GPU 租用成本约 65–130 美元。</a></li></ul>
-      </details><details class="topic-group"><summary><span>AI + 行业赋能</span><b>2</b></summary>
-        <ul><li><a data-report-target="event-ad5c58b9fb4617" href="?event=event-ad5c58b9fb4617#company-updates">微短剧公司Shortical以演员Aki Avni授权肖像制作全AI剧集《Inevitable》，官网同步开放人脸授权征集但尚无签约合同。</a></li><li><a data-report-target="event-7f73bdf96274b2" href="?event=event-7f73bdf96274b2#industry-views">《卫报》长文聚焦机器人灵巧手瓶颈：Shadow Robot灵巧手单只2万英镑起（不含软件），靠遥操作采集训练数据。</a></li></ul>
-      </details><details class="topic-group"><summary><span>算力硬件与基础设施</span><b>0</b></summary>
-        <p>本期暂无达到入选标准的新内容</p>
-      </details><details class="topic-group"><summary><span>政策、安全与社会影响</span><b>6</b></summary>
-        <ul><li><a data-report-target="event-6902356920e0ba" href="?event=event-6902356920e0ba#company-updates">OpenAI 公布对抗性蒸馏防护措施：GPT‑6.2 Astra 的推理链提取攻击成功率由 54.0% 降至 0.2%。</a></li><li><a data-report-target="event-5eb901145b5d4f" href="?event=event-5eb901145b5d4f#company-updates">联合国自主武器谈判未能确立具法律约束力的谈判授权，协商一致规则下会议改采更弱方案。</a></li><li><a data-report-target="event-9b2d1672628997" href="?event=event-9b2d1672628997#company-updates">Signal 在 Android 与 iOS 上限制截图，试图阻止系统级 AI 代理读取用户屏幕内容。</a></li><li><a data-report-target="event-5638940d79893b" href="?event=event-5638940d79893b#company-updates">美参议院62比33通过BAAJA许可改革法案，放宽能源审批或影响AI数据中心供电。</a></li><li><a data-report-target="event-1949379450c046" href="?event=event-1949379450c046#company-updates">Anthropic IPO 引发华盛顿审查升温，美参议院两党四人组提出上市公司 AI 披露法案。</a></li><li><a data-report-target="event-bc29e4afcf6dca" href="?event=event-bc29e4afcf6dca#company-updates">在日内瓦开会的联合国外交官未就“杀手机器人”规则达成一致，仅同意“开始讨论选项”。</a></li></ul>
-      </details><details class="topic-group"><summary><span>人才与组织</span><b>0</b></summary>
-        <p>本期暂无达到入选标准的新内容</p>
-      </details></div></details>
+  </section>
+        <section id="issue-brief" class="issue-brief" aria-label="本期全部条目速览">
+    <div class="overview-heading">
+      <div><span class="overview-kicker">60-SECOND BRIEF</span><h2>一分钟速览 · 全部 22 条</h2></div>
+      <div class="brief-heading-actions">
+        <span>只看标题也能掌握今天发生了什么；点击跳到正文</span>
+        <button type="button" class="brief-copy-btn" data-copy-digest>复制 Markdown 简报</button>
+      </div>
+    </div>
+    <div class="issue-brief-grid"><div class="brief-group"><h3>大厂动态 <small>11</small></h3><ol><li class="is-focus"><span class="brief-num">01</span><a data-report-target="event-6902356920e0ba" href="?event=event-6902356920e0ba#company-updates">OpenAI 公布对抗性蒸馏防护措施：GPT‑6.2 Astra 的推理链提取攻击成功率由 54.0% 降至 0.2%</a><em>OpenAI</em><b class="brief-flag">重点</b></li><li><span class="brief-num">02</span><a data-report-target="event-5eb901145b5d4f" href="?event=event-5eb901145b5d4f#company-updates">联合国自主武器谈判未能确立具法律约束力的谈判授权，协商一致规则下会议改采更弱方案</a><em>联合国《特定常规武器公约》（CCW）会议</em></li><li><span class="brief-num">03</span><a data-report-target="event-9b2d1672628997" href="?event=event-9b2d1672628997#company-updates">Signal 在 Android 与 iOS 上限制截图，试图阻止系统级 AI 代理读取用户屏幕内容</a><em>Signal</em></li><li><span class="brief-num">04</span><a data-report-target="event-08ba4d7ef1f489" href="?event=event-08ba4d7ef1f489#company-updates">纳斯达克100单周跌10.4%进入熊市区间，英伟达因SEC审查其会计的报道单日跌14%</a><em>纳斯达克100指数</em></li><li><span class="brief-num">05</span><a data-report-target="event-ad5c58b9fb4617" href="?event=event-ad5c58b9fb4617#company-updates">微短剧公司Shortical以演员Aki Avni授权肖像制作全AI剧集《Inevitable》，官网同步开放人脸授权征集但尚无签约合同</a><em>Shortical</em></li><li><span class="brief-num">06</span><a data-report-target="event-c7a0355caf3b62" href="?event=event-c7a0355caf3b62#company-updates">AWS Quick 新增 Meta 广告 AI 连接器，支持用自然语言创建、管理并分析广告系列</a><em>AWS Quick</em></li><li><span class="brief-num">07</span><a data-report-target="event-5638940d79893b" href="?event=event-5638940d79893b#company-updates">美参议院62比33通过BAAJA许可改革法案，放宽能源审批或影响AI数据中心供电</a><em>美国参议院</em></li><li><span class="brief-num">08</span><a data-report-target="event-820a9f016e966e" href="?event=event-820a9f016e966e#company-updates">据报道，OpenAI 第二份内部研究加速报告披露 AI 智能体在新模型开发中的嵌入程度，内部编码智能体的理论 token 成本已超过研究员基本工资</a><em>OpenAI</em></li><li><span class="brief-num">09</span><a data-report-target="event-1949379450c046" href="?event=event-1949379450c046#company-updates">Anthropic IPO 引发华盛顿审查升温，美参议院两党四人组提出上市公司 AI 披露法案</a><em>Anthropic</em></li><li><span class="brief-num">10</span><a data-report-target="event-bc29e4afcf6dca" href="?event=event-bc29e4afcf6dca#company-updates">在日内瓦开会的联合国外交官未就“杀手机器人”规则达成一致，仅同意“开始讨论选项”</a><em>联合国（日内瓦会议上的外交官）</em></li><li><span class="brief-num">11</span><a data-report-target="event-1334294ccb6b77" href="?event=event-1334294ccb6b77#company-updates">AI繁荣疑虑引发抛售：亚洲股市创疫情暴发以来最差单周，软银录得两年多最差交易日</a></li></ol></div><div class="brief-group"><h3>技术进展 <small>4</small></h3><ol><li class="is-focus"><span class="brief-num">12</span><a data-report-target="event-bde282a835ddd3" href="?event=event-bde282a835ddd3#technical-progress">Google 首次公开受控“镜像维度”网络，用于测试 Chrome 浏览型 AI Agent</a><em>Google</em><b class="brief-flag">重点</b></li><li class="is-focus"><span class="brief-num">13</span><a data-report-target="event-b4311c1943bb94" href="?event=event-b4311c1943bb94#technical-progress">METR 更新 AI 任务时长评测图，新增开放式任务后模型设计的评测无一被其员工认为可用</a><em>METR</em><b class="brief-flag">重点</b></li><li><span class="brief-num">14</span><a data-report-target="event-9790173788ee71" href="?event=event-9790173788ee71#technical-progress">两个组织称已独立验证数学家 Levent Alpöge 关于 Claude 协助证明黎曼猜想的说法</a><em>Levent Alpöge</em></li><li><span class="brief-num">15</span><a data-report-target="event-e69159d00db39a" href="?event=event-e69159d00db39a#technical-progress">Hugging Face 研究者 Daniel van Strien 测试八款 OCR 模型，百万页 GPU 租用成本约 65–130 美元</a><em>Daniel van Strien</em></li></ol></div><div class="brief-group"><h3>行业观点 <small>2</small></h3><ol><li><span class="brief-num">16</span><a data-report-target="event-7f73bdf96274b2" href="?event=event-7f73bdf96274b2#industry-views">《卫报》长文聚焦机器人灵巧手瓶颈：Shadow Robot灵巧手单只2万英镑起（不含软件），靠遥操作采集训练数据</a><em>Shadow Robot</em></li><li><span class="brief-num">17</span><a data-report-target="event-50e42c09493147" href="?event=event-50e42c09493147#industry-views">UCL学者在《卫报》撰文提出：AI正对低收入劳动者征收“隐性认知税”，主张以全民基本服务应对</a><em>Henrietta Moore（UCL Institute for Global Prosperity）</em></li></ol></div><div class="brief-group"><h3>论文速读 <small>5</small></h3><ol><li><span class="brief-num">18</span><a data-report-target="paper-1" href="?event=paper-1#technical-progress">WeVisForensics：自进化多智能体 AI 生成视频检测框架</a><em>多智能体</em></li><li><span class="brief-num">19</span><a data-report-target="paper-2" href="?event=paper-2#technical-progress">Mind2Act World：机器人操作中具身心智、物理动作与心智-动作组合的诊断基准</a><em>具身智能</em></li><li><span class="brief-num">20</span><a data-report-target="paper-3" href="?event=paper-3#technical-progress">WeMM-Video：开源全模态视频理解</a><em>全模态</em></li><li><span class="brief-num">21</span><a data-report-target="paper-4" href="?event=paper-4#technical-progress">视觉语言模型中的选择性访问与全局工作空间</a><em>视觉语言模型</em></li><li><span class="brief-num">22</span><a data-report-target="paper-5" href="?event=paper-5#technical-progress">后验匹配蒸馏（PMD）</a><em>扩散蒸馏</em></li></ol></div></div>
   </section>
         <div class="report-controls-dock">
           <nav class="report-tabs" aria-label="日报版块" role="tablist">
@@ -902,20 +952,24 @@
         <div class="report-item-body">
           <div class="report-item-meta">
             <span class="meta-badge meta-badge--focus">重点 #3</span>
-            <strong>OpenAI</strong>
+            <button type="button" class="meta-entity-btn" data-open-dossier data-dossier-type="entity" data-dossier-name="OpenAI" title="查看 OpenAI 历史档案"><strong>OpenAI</strong></button>
             <em>监管/安全/隐私</em>
             <em>政策、安全与社会影响</em>
             <span class="meta-badge meta-badge--primary" title="已核验一手官方或原始研究来源">一手源</span>
             <span class="meta-badge meta-badge--catchup">补录 · 2026-11-20</span>
             <span class="meta-sources"><a class="source-link" href="https://openai.com/index/combatting-adversarial-distillation/" target="_blank" rel="noopener noreferrer"><b>OpenAI</b></a></span>
           </div>
-          <h3 data-field="title"><a href="https://openai.com/index/combatting-adversarial-distillation/" target="_blank" rel="noreferrer">OpenAI 公布对抗性蒸馏防护措施：GPT‑6.2 Astra 的推理链提取攻击成功率由 54.0% 降至 0.2%。</a></h3>
+          <h3 data-field="title"><a href="https://openai.com/index/combatting-adversarial-distillation/" target="_blank" rel="noreferrer">OpenAI 公布对抗性蒸馏防护措施：GPT‑6.2 Astra 的推理链提取攻击成功率由 54.0% 降至 0.2%</a></h3>
           <div class="ai-summary"><span class="reader-label">事实摘要</span><div class="reader-field" data-field="summary"><p>OpenAI 于 2026 年 11 月 20 日发文说明其检测和阻断<b data-highlight style=color:#275f45>“对抗性蒸馏”</b>的做法，并为 GPT‑6.2 <b data-highlight style=color:#245b78>Astra</b> 与 GPT‑6.2 Sol 加强了针对“受保护推理”（思维链）的防提取措施。 </p><p>其内部自适应黑盒红队评测显示，从先前请求中提取受保护推理的平均攻击成功率从 GPT‑6 Astra 原防护的 54.0% 降至 GPT‑6.2 Astra 更新防护的 0.2%；</p><p>当前请求的对应数值为 22.9 和 0.9，表列数值为跨六个攻击模型的聚合结果。 内部网络安全能力迁移研究中，以教师模型精确推理轨迹训练的学生在监督微调后总体优于仅用推理摘要的学生；</p><p>经轻量强化学习后，前者在所测最大推理预算下两个基准上得分仍更高，后者在较低预算下更高。 防护分为请求级（对抗训练、输入与输出分类器、API 控制）和活动级（识别协同提取并每周执法，单次涉及数千至数万账号）两层。</p></div></div>
           
           <div class="memory-note">
     <span class="reader-label">编辑解读</span><div class="reader-field" data-field="analysis"><p>对 API 使用者而言，受保护推理与产生它的对话历史绑定，改写早前消息后 API 会丢弃其后的推理，且旧模型家族不能读取 GPT‑6.2 Astra 与 Sol 的推理，因此多轮与跨模型流水线可能需要重新测试。 </p><p>54.0% 降至 0.2% 等数字来自 OpenAI 自述的内部自适应黑盒红队评测，且跨六个攻击模型聚合，只能作为该评测的基线参考，<b data-highlight style=color:#80511f>不能直接外推为所有外部攻击者的实际成功率</b>。</p></div>
   </div>
-          <div class="reading-questions"><span class="reader-label">延伸追踪</span><ul><li>精确推理轨迹相对推理摘要的能力迁移差异，在不同学生模型和蒸馏配方下是否稳定？</li><li>API 侧推理与对话历史绑定后，多轮 Agent 与跨模型流水线该如何改造？</li></ul></div><div class="subject-tags" aria-label="关联技术脉络"><a class="subject-tag" href="/ai-daily/search/?q=OpenAI"># OpenAI</a><a class="subject-tag" href="/ai-daily/search/?q=RL%20%2F%20Preference%20Optimization"># RL / Preference Optimization</a><a class="subject-tag" href="/ai-daily/search/?q=AI%20Coding"># AI Coding</a><a class="subject-tag" href="/ai-daily/search/?q=Evaluation%20%2F%20Benchmark"># Evaluation / Benchmark</a></div>
+          <details class="analyst-lens"><summary><span class="reader-label">编辑审视</span><em>存疑与边界 · 3 个后续观察点</em></summary>
+      <p class="lens-skeptic"><b>存疑与边界</b>54.0%→0.2%、22.9%→0.9% 均为 OpenAI 自述的内部自适应黑盒红队结果，缺少第三方复现，不能等同于真实外部攻击的成功率；文中涉及 DeepSeek 的国家安全段落被截断，不应据此外推结论。</p>
+      <div class="lens-watch"><b>后续观察</b><ul><li>OpenAI 称正在把部分防护改进应用到 GPT‑6 Astra，实际效果与上线时间待观察。</li><li>每周执法规模（数千至数万账号）与蒸馏滥用率是否有后续可核对的公开数据。</li><li>推理与对话历史绑定、改写消息即丢弃推理的规则，对重放/编辑类 Agent 工作流的具体影响。</li></ul></div>
+      <p class="lens-note">审稿专家的判断与追踪清单，不属于逐句核验的事实摘要。</p>
+    </details><div class="reading-questions"><span class="reader-label">延伸追踪</span><ul><li>精确推理轨迹相对推理摘要的能力迁移差异，在不同学生模型和蒸馏配方下是否稳定？</li><li>API 侧推理与对话历史绑定后，多轮 Agent 与跨模型流水线该如何改造？</li></ul></div><div class="entity-timeline"><div class="entity-timeline-head"><span class="reader-label">OpenAI · 往期脉络</span><button type="button" class="dossier-inline-btn" data-open-dossier data-dossier-type="entity" data-dossier-name="OpenAI">完整档案 →</button></div><ul><li><a href="/ai-daily/2026-11-21/?event=event-117b3d193327a1#technical-progress"><time datetime="2026-11-21">11.21</time>OpenAI 公布 Codex 驱动的 Performance Factory，称三个多月追踪逾 1,700 次性能调查并根因定位逾 600 例</a></li><li><a href="/ai-daily/2026-11-21/?event=event-1fc92128702d8f#technical-progress"><time datetime="2026-11-21">11.21</time>OpenAI 更新研究加速报告：编码 Agent 已自主完成近半数 2–4 小时研究任务，任务类型间成功率差异明显</a></li><li><a href="/ai-daily/2026-11-21/?event=event-758555b4367127#technical-progress"><time datetime="2026-11-21">11.21</time>OpenAI 发布 MedChemBench，用 99 道药物化学题评测模型的结构还原、化合物选择与性质预测能力</a></li></ul></div><div class="subject-tags" aria-label="关联技术脉络"><a class="subject-tag" data-open-dossier data-dossier-type="topic" data-dossier-key="openai" data-dossier-name="OpenAI" href="/ai-daily/search/?q=OpenAI"># OpenAI</a><a class="subject-tag" data-open-dossier data-dossier-type="topic" data-dossier-key="rl-preference-optimization" data-dossier-name="RL / Preference Optimization" href="/ai-daily/search/?q=RL%20%2F%20Preference%20Optimization"># RL / Preference Optimization</a><a class="subject-tag" data-open-dossier data-dossier-type="topic" data-dossier-key="ai-coding" data-dossier-name="AI Coding" href="/ai-daily/search/?q=AI%20Coding"># AI Coding</a><a class="subject-tag" data-open-dossier data-dossier-type="topic" data-dossier-key="evaluation-benchmark" data-dossier-name="Evaluation / Benchmark" href="/ai-daily/search/?q=Evaluation%20%2F%20Benchmark"># Evaluation / Benchmark</a></div>
           
           <div class="report-actions">
             <span class="reading-time">预计阅读 2 分钟</span>
@@ -934,20 +988,24 @@
         <div class="report-item-body">
           <div class="report-item-meta">
             
-            <strong>联合国《特定常规武器公约》（CCW）会议</strong>
+            <button type="button" class="meta-entity-btn" data-open-dossier data-dossier-type="entity" data-dossier-name="联合国《特定常规武器公约》（CCW）会议" title="查看 联合国《特定常规武器公约》（CCW）会议 历史档案"><strong>联合国《特定常规武器公约》（CCW）会议</strong></button>
             <em>监管/安全/隐私</em>
             <em>政策、安全与社会影响</em>
             
             <span class="meta-date">11-21 发布</span>
             <span class="meta-sources"><a class="source-link" href="https://www.theguardian.com/technology/2026/nov/21/international-talks-control-ai-autonomous-weapons-collapse" target="_blank" rel="noopener noreferrer"><b>The Guardian</b></a></span>
           </div>
-          <h3 data-field="title"><a href="https://www.theguardian.com/technology/2026/nov/21/international-talks-control-ai-autonomous-weapons-collapse" target="_blank" rel="noreferrer">联合国自主武器谈判未能确立具法律约束力的谈判授权，协商一致规则下会议改采更弱方案。</a></h3>
+          <h3 data-field="title"><a href="https://www.theguardian.com/technology/2026/nov/21/international-talks-control-ai-autonomous-weapons-collapse" target="_blank" rel="noreferrer">联合国自主武器谈判未能确立具法律约束力的谈判授权，协商一致规则下会议改采更弱方案</a></h3>
           <div class="ai-summary"><span class="reader-label">事实摘要</span><div class="reader-field" data-field="summary"><p>据《卫报》报道，在日内瓦举行的联合国《特定常规武器公约》会议为期一周的谈判于凌晨5点前破裂，未能就管制自主武器确立具法律约束力的谈判授权，原因是整夜磋商未能克服俄罗斯的反对。 </p><p>报道称，尽管绝大多数国家支持这一授权，协商一致的要求仍迫使会议改采仅要求各国“以协商一致方式<b data-highlight style=color:#80511f>拟定”的弱化方案，该文书可能不具任何法律义务</b>；</p><p>美国等投资AI战争能力的军事大国也不愿承诺具约束力的议定书，韩国、日本、土耳其、英国、法国和德国同样主张无约束力协议。 </p><p>《特定常规武器公约》以协商一致方式运作，<b data-highlight style=color:#245b78>128个缔约方须一致同意，</b>过去30年未能通过任何新的武器管制法律，而此前有100多个国家一直推动制定新法。</p></div></div>
           <figure class="reader-figure" data-image-event-id="5eb901145b5d4f" data-image-sha256="582964a2c9fd4e45751e74cf9af4983468ab39fab987da540e8b50e79a61be65" data-company-priority-image><img src="https://luojinping.com/ai-daily/reading-images/582964a2c9fd4e45751e74cf9af4983468ab39fab987da540e8b50e79a61be65.jpg" alt="Delegates sit in UN conference centre in Geneva for talks. Sign on one desk reads: &quot;Control arms&quot;." width="1240" height="992" loading="lazy"></figure>
           <div class="memory-note">
     <span class="reader-label">编辑解读</span><div class="reader-field" data-field="analysis"><p>协商一致规则等于给了少数军事AI大国事实上的否决权，只要它们不愿被约束，这一论坛就很难产出带法律义务的文本。 对从业者来说，军用自主系统的现实约束短期更多来自各国国内法与出口管制，而不是国际条约。</p></div>
   </div>
-          <div class="reading-questions"><span class="reader-label">延伸追踪</span><ul><li>不具约束力的授权之后，公约框架内还有可能产出实质条约文本吗？</li><li>军用AI的规则真空会由哪些替代机制填补？</li></ul></div>
+          <details class="analyst-lens"><summary><span class="reader-label">编辑审视</span><em>存疑与边界 · 3 个后续观察点</em></summary>
+      <p class="lens-skeptic"><b>存疑与边界</b>报道对俄罗斯“故意拖延”的定性来自外交官引述，各方立场与最终授权文本的具体措辞仍需以会议官方文件核实。</p>
+      <div class="lens-watch"><b>后续观察</b><ul><li>会议最终通过的授权文本措辞及其是否产生任何法律义务</li><li>奥地利、比利时、巴西、爱尔兰、墨西哥、新西兰、巴拿马等推动方是否转向公约以外的条约路径</li><li>美国、韩国、日本、英国、法国、德国后续是否推动替代性的不具约束力安排</li></ul></div>
+      <p class="lens-note">审稿专家的判断与追踪清单，不属于逐句核验的事实摘要。</p>
+    </details><div class="reading-questions"><span class="reader-label">延伸追踪</span><ul><li>不具约束力的授权之后，公约框架内还有可能产出实质条约文本吗？</li><li>军用AI的规则真空会由哪些替代机制填补？</li></ul></div>
           
           <div class="report-actions">
             <span class="reading-time">预计阅读 2 分钟</span>
@@ -966,20 +1024,24 @@
         <div class="report-item-body">
           <div class="report-item-meta">
             
-            <strong>Signal</strong>
+            <button type="button" class="meta-entity-btn" data-open-dossier data-dossier-type="entity" data-dossier-name="Signal" title="查看 Signal 历史档案"><strong>Signal</strong></button>
             <em>监管/安全/隐私</em>
             <em>政策、安全与社会影响</em>
             
             <span class="meta-badge meta-badge--catchup">补录 · 2026-11-20</span>
             <span class="meta-sources"><a class="source-link" href="https://www.theverge.com/ai-artificial-intelligence/1038390/signal-blocking-ai-agent-screenshots-mobile-app" target="_blank" rel="noopener noreferrer"><b>theverge</b></a></span>
           </div>
-          <h3 data-field="title"><a href="https://www.theverge.com/ai-artificial-intelligence/1038390/signal-blocking-ai-agent-screenshots-mobile-app" target="_blank" rel="noreferrer">Signal 在 Android 与 iOS 上限制截图，试图阻止系统级 AI 代理读取用户屏幕内容。</a></h3>
+          <h3 data-field="title"><a href="https://www.theverge.com/ai-artificial-intelligence/1038390/signal-blocking-ai-agent-screenshots-mobile-app" target="_blank" rel="noreferrer">Signal 在 Android 与 iOS 上限制截图，试图阻止系统级 AI 代理读取用户屏幕内容</a></h3>
           <div class="ai-summary"><span class="reader-label">事实摘要</span><div class="reader-field" data-field="summary"><p>Signal 正在限制 <b data-highlight style=color:#245b78>Android</b> 和 iOS 设备上的截图能力，目的是防止 AI 代理读取用户消息及其他数据。 </p><p>Signal 总裁 Meredith Whittaker 在博客文章中称，操作系统内置、通过分析屏幕信息来了解用户的代理式 AI 能力，正在削弱 Signal 独立保证隐私的能力。 她同时呼吁操作系统提供商让应用开发者更容易控制代理可以访问哪些数据。</p></div></div>
           <figure class="reader-figure" data-image-event-id="9b2d1672628997" data-image-sha256="4ae178e5fc6d4553672d8cd6d28df218e149aa4b237bf55a9b66c1825adaf202" data-company-priority-image><img src="https://luojinping.com/ai-daily/reading-images/4ae178e5fc6d4553672d8cd6d28df218e149aa4b237bf55a9b66c1825adaf202.jpg" alt="Signal’s app security settings on Android devices will display this message for the screenshot-blocking feature." width="1560" height="884" loading="lazy"></figure>
           <div class="memory-note">
     <span class="reader-label">编辑解读</span><div class="reader-field" data-field="analysis"><p>这暴露了移动 OS 代理与隐私应用的结构性冲突：系统级 AI 读取屏幕会削弱应用独立保证隐私的能力，<b data-highlight style=color:#80511f>应用因此更可能限制截屏或要求更细的授权边界</b>。</p></div>
   </div>
-          <div class="reading-questions"><span class="reader-label">延伸追踪</span><ul><li>系统级 AI 代理读取屏幕时，应用层隐私保护还能覆盖哪些数据？</li><li>操作系统应把屏幕内容访问权限细化到什么粒度，才能兼顾代理能力与隐私？</li></ul></div><div class="subject-tags" aria-label="关联技术脉络"><a class="subject-tag" href="/ai-daily/search/?q=Google%20DeepMind"># Google DeepMind</a><a class="subject-tag" href="/ai-daily/search/?q=Agent%20Systems"># Agent Systems</a><a class="subject-tag" href="/ai-daily/search/?q=AI%20Safety%20%2F%20Policy"># AI Safety / Policy</a></div>
+          <details class="analyst-lens"><summary><span class="reader-label">编辑审视</span><em>存疑与边界 · 3 个后续观察点</em></summary>
+      <p class="lens-skeptic"><b>存疑与边界</b>现有证据未说明截图限制的具体技术实现、覆盖版本，以及它能否真正阻止系统级 AI 读取屏幕，实际效果仍需验证。</p>
+      <div class="lens-watch"><b>后续观察</b><ul><li>Signal 是否公布限制截图的具体平台版本、覆盖范围和用户可配置选项。</li><li>Google 与 Apple 是否回应，以及 OS 是否提供应用级屏幕数据访问控制。</li><li>其他隐私通信应用是否跟进类似限制。</li></ul></div>
+      <p class="lens-note">审稿专家的判断与追踪清单，不属于逐句核验的事实摘要。</p>
+    </details><div class="reading-questions"><span class="reader-label">延伸追踪</span><ul><li>系统级 AI 代理读取屏幕时，应用层隐私保护还能覆盖哪些数据？</li><li>操作系统应把屏幕内容访问权限细化到什么粒度，才能兼顾代理能力与隐私？</li></ul></div><div class="subject-tags" aria-label="关联技术脉络"><a class="subject-tag" data-open-dossier data-dossier-type="topic" data-dossier-key="google-deepmind" data-dossier-name="Google DeepMind" href="/ai-daily/search/?q=Google%20DeepMind"># Google DeepMind</a><a class="subject-tag" data-open-dossier data-dossier-type="topic" data-dossier-key="agent-systems" data-dossier-name="Agent Systems" href="/ai-daily/search/?q=Agent%20Systems"># Agent Systems</a><a class="subject-tag" data-open-dossier data-dossier-type="topic" data-dossier-key="ai-safety-policy" data-dossier-name="AI Safety / Policy" href="/ai-daily/search/?q=AI%20Safety%20%2F%20Policy"># AI Safety / Policy</a></div>
           
           <div class="report-actions">
             <span class="reading-time">预计阅读 55 秒</span>
@@ -998,20 +1060,24 @@
         <div class="report-item-body">
           <div class="report-item-meta">
             
-            <strong>纳斯达克100指数</strong>
-            <em>公司/行业动态</em>
+            <button type="button" class="meta-entity-btn" data-open-dossier data-dossier-type="entity" data-dossier-name="纳斯达克100指数" title="查看 纳斯达克100指数 历史档案"><strong>纳斯达克100指数</strong></button>
+            
             <em>行业 / 商业动态</em>
             
             <span class="meta-date">11-21 发布</span>
             <span class="meta-sources"><a class="source-link" href="https://the-decoder.com/us-technology-stocks-suffer-their-worst-weekly-loss-since-the-pandemic-as-ai-doubts-pile-up/" target="_blank" rel="noopener noreferrer"><b>The Decoder</b></a></span>
           </div>
-          <h3 data-field="title"><a href="https://the-decoder.com/us-technology-stocks-suffer-their-worst-weekly-loss-since-the-pandemic-as-ai-doubts-pile-up/" target="_blank" rel="noreferrer">纳斯达克100单周跌10.4%进入熊市区间，英伟达因SEC审查其会计的报道单日跌14%。</a></h3>
+          <h3 data-field="title"><a href="https://the-decoder.com/us-technology-stocks-suffer-their-worst-weekly-loss-since-the-pandemic-as-ai-doubts-pile-up/" target="_blank" rel="noreferrer">纳斯达克100单周跌10.4%进入熊市区间，英伟达因SEC审查其会计的报道单日跌14%</a></h3>
           <div class="ai-summary"><span class="reader-label">事实摘要</span><div class="reader-field" data-field="summary"><p>据《金融时报》报道，<b data-highlight style=color:#245b78>纳斯达克100指数单日跌5.6%、全周跌10.4%，</b>为疫情以来最差单周表现，<b data-highlight style=color:#245b78>并较其峰值低20%、进入熊市区间</b>。 </p><p>报道称，抛售由对数十亿美元级AI基建投入的疑虑、英伟达争议与中国业务问题、中期选举后的政治阻力，以及高油价推高通胀并维持高利率共同推动；投资者还在争论，考虑到周期性，芯片与存储股的高估值是否仍合理。 英伟达跌14%，此前有报道称SEC正审查其会计；</p><p>美国半导体指数跌10.7%，Sandisk、Micron、Broadcom等存储与芯片股下跌；Anthropic在上市后次日跌9.1%。</p></div></div>
           
           <div class="memory-note">
     <span class="reader-label">编辑解读</span><div class="reader-field" data-field="analysis"><p>这更像是估值、政策与个案争议叠加的短期重定价，<b data-highlight style=color:#80511f>AI需求本身尚未被证伪</b>；但英伟达会计审查目前只是“有报道称”，官方结论出来前不宜据此推断基本面。</p></div>
   </div>
-          <div class="reading-questions"><span class="reader-label">延伸追踪</span><ul><li>这轮下跌是估值回调，还是AI需求预期开始转向？</li><li>芯片与存储股的周期性因素在AI叙事中被低估了多少？</li></ul></div><div class="subject-tags" aria-label="关联技术脉络"><a class="subject-tag" href="/ai-daily/search/?q=NVIDIA"># NVIDIA</a><a class="subject-tag" href="/ai-daily/search/?q=AI%20Coding"># AI Coding</a></div>
+          <details class="analyst-lens"><summary><span class="reader-label">编辑审视</span><em>存疑与边界 · 3 个后续观察点</em></summary>
+      <p class="lens-skeptic"><b>存疑与边界</b>整篇数据与跌幅统计转引自《金融时报》，“英伟达争议”与SEC会计审查均为媒体表述，缺少监管机构一手确认。</p>
+      <div class="lens-watch"><b>后续观察</b><ul><li>SEC是否就英伟达会计问题发布正式声明或立案</li><li>Anthropic上市后首个财报与股价走势</li><li>下一轮财报季AI资本开支指引是否下调</li></ul></div>
+      <p class="lens-note">审稿专家的判断与追踪清单，不属于逐句核验的事实摘要。</p>
+    </details><div class="reading-questions"><span class="reader-label">延伸追踪</span><ul><li>这轮下跌是估值回调，还是AI需求预期开始转向？</li><li>芯片与存储股的周期性因素在AI叙事中被低估了多少？</li></ul></div><div class="subject-tags" aria-label="关联技术脉络"><a class="subject-tag" data-open-dossier data-dossier-type="topic" data-dossier-key="nvidia" data-dossier-name="NVIDIA" href="/ai-daily/search/?q=NVIDIA"># NVIDIA</a><a class="subject-tag" data-open-dossier data-dossier-type="topic" data-dossier-key="ai-coding" data-dossier-name="AI Coding" href="/ai-daily/search/?q=AI%20Coding"># AI Coding</a></div>
           
           <div class="report-actions">
             <span class="reading-time">预计阅读 75 秒</span>
@@ -1030,20 +1096,24 @@
         <div class="report-item-body">
           <div class="report-item-meta">
             
-            <strong>Shortical</strong>
-            <em>公司/行业动态</em>
+            <button type="button" class="meta-entity-btn" data-open-dossier data-dossier-type="entity" data-dossier-name="Shortical" title="查看 Shortical 历史档案"><strong>Shortical</strong></button>
+            
             <em>AI + 行业赋能</em>
             
             <span class="meta-date">11-21 发布</span>
             <span class="meta-sources"><a class="source-link" href="https://techcrunch.com/2026/11/21/is-selling-an-ai-version-of-your-face-to-this-microdrama-startup-the-future-of-hollywood/" target="_blank" rel="noopener noreferrer"><b>TechCrunch</b></a></span>
           </div>
-          <h3 data-field="title"><a href="https://techcrunch.com/2026/11/21/is-selling-an-ai-version-of-your-face-to-this-microdrama-startup-the-future-of-hollywood/" target="_blank" rel="noreferrer">微短剧公司Shortical以演员Aki Avni授权肖像制作全AI剧集《Inevitable》，官网同步开放人脸授权征集但尚无签约合同。</a></h3>
+          <h3 data-field="title"><a href="https://techcrunch.com/2026/11/21/is-selling-an-ai-version-of-your-face-to-this-microdrama-startup-the-future-of-hollywood/" target="_blank" rel="noreferrer">微短剧公司Shortical以演员Aki Avni授权肖像制作全AI剧集《Inevitable》，官网同步开放人脸授权征集但尚无签约合同</a></h3>
           <div class="ai-summary"><span class="reader-label">事实摘要</span><div class="reader-field" data-field="summary"><p>微短剧初创公司Shortical主要以订阅收费，通常前7-10集免费，之后按月付费解锁全站内容。 其全AI剧集《<b data-highlight style=color:#245b78>Inevitable</b>》近期在洛杉矶首映，用演员Aki Avni的脸生成数字形象；Avni以直接协议授权肖像，为该公司首次使用真人肖像。 </p><p>Shortical官网公开征集“授权你的脸”，但公司代表称该平台化授权仍处早期、尚未签下任何合同，Avni的报酬按可比非AI表演角色的行业标准，具体金额未披露。 </p><p>报道称中国微短剧行业已有肖像授权趋势，据Rest of World报道相关公司支付15至700美元获取肖像授权；行业顾问Jennifer Cooper则质疑AI内容的实际受众需求。</p></div></div>
           
           <div class="memory-note">
     <span class="reader-label">编辑解读</span><div class="reader-field" data-field="analysis"><p>肖像授权能否从个案合同变成可规模化的供给，决定这类AI内容的上限；平台化授权上线却零签约、报价也不公开，说明定价与<b data-highlight style=color:#275f45>需求两端都未成型</b>。 对做AI影视生产的团队，<b data-highlight style=color:#80511f>肖像确权与同意链路可能比生成质量更早成为瓶颈</b>。</p></div>
   </div>
-          <div class="reading-questions"><span class="reader-label">延伸追踪</span><ul><li>若按可比非AI角色的片酬一次性授权肖像，演员的长期收益与后续形象控制权如何保障？</li><li>制作成本下降后，AI微短剧的受众需求是否真实存在，而不只是被推送出来的？</li></ul></div>
+          <details class="analyst-lens"><summary><span class="reader-label">编辑审视</span><em>存疑与边界 · 3 个后续观察点</em></summary>
+      <p class="lens-skeptic"><b>存疑与边界</b>公司代表承认平台化人脸授权尚无签约合同、Avni报酬金额未披露，站内AI剧“数百万播放”的观察也未经第三方核验。</p>
+      <div class="lens-watch"><b>后续观察</b><ul><li>Shortical的平台化人脸授权是否出现首批签约，报酬采用买断还是分成结构。</li><li>《Inevitable》上线后的播放与订阅转化，能否支撑“AI制作成本更低、受众更大”的说法。</li><li>美国市场对AI肖像授权的监管动向与演员工会态度是否跟进。</li></ul></div>
+      <p class="lens-note">审稿专家的判断与追踪清单，不属于逐句核验的事实摘要。</p>
+    </details><div class="reading-questions"><span class="reader-label">延伸追踪</span><ul><li>若按可比非AI角色的片酬一次性授权肖像，演员的长期收益与后续形象控制权如何保障？</li><li>制作成本下降后，AI微短剧的受众需求是否真实存在，而不只是被推送出来的？</li></ul></div>
           
           <div class="report-actions">
             <span class="reading-time">预计阅读 2 分钟</span>
@@ -1062,20 +1132,24 @@
         <div class="report-item-body">
           <div class="report-item-meta">
             
-            <strong>AWS Quick</strong>
+            <button type="button" class="meta-entity-btn" data-open-dossier data-dossier-type="entity" data-dossier-name="AWS Quick" title="查看 AWS Quick 历史档案"><strong>AWS Quick</strong></button>
             <em>模型/产品发布</em>
             <em>AI 产品与工具</em>
             <span class="meta-badge meta-badge--primary" title="已核验一手官方或原始研究来源">一手源</span>
             <span class="meta-date">11-22 发布</span>
             <span class="meta-sources"><a class="source-link" href="https://aws.amazon.com/blogs/machine-learning/meta-ads-is-now-available-in-aws-quick/" target="_blank" rel="noopener noreferrer"><b>aws</b></a></span>
           </div>
-          <h3 data-field="title"><a href="https://aws.amazon.com/blogs/machine-learning/meta-ads-is-now-available-in-aws-quick/" target="_blank" rel="noreferrer">AWS Quick 新增 Meta 广告 AI 连接器，支持用自然语言创建、管理并分析广告系列。</a></h3>
+          <h3 data-field="title"><a href="https://aws.amazon.com/blogs/machine-learning/meta-ads-is-now-available-in-aws-quick/" target="_blank" rel="noreferrer">AWS Quick 新增 Meta 广告 AI 连接器，支持用自然语言创建、管理并分析广告系列</a></h3>
           <div class="ai-summary"><span class="reader-label">事实摘要</span><div class="reader-field" data-field="summary"><p><b data-highlight style=color:#275f45>AWS Quick 新增 Meta 广告 AI 连接器，</b>使 Quick 可访问 Meta 广告的 MCP 服务器操作并连接广告管理网络。 </p><p>Meta 广告客户可在 Quick 内用自然语言创建、管理和分析广告系列，例如获取投放洞察、创建商品目录以及编辑或新建广告系列。 Quick 还可把 Meta 广告数据与一方及第三方数据源结合，生成仪表盘、文档、幻灯片和自动化工作流；</p><p>连接器在执行创建广告系列或变更预算等写操作前会请求用户授权。</p></div></div>
           
           <div class="memory-note">
     <span class="reader-label">编辑解读</span><div class="reader-field" data-field="analysis"><p>这类 MCP 连接器把广告投放从手工跨工具操作推进到<b data-highlight style=color:#275f45>可审计的自然语言工作流</b>；实际价值取决于权限审批、数据接入和写入控制能否落实。</p></div>
   </div>
-          <div class="reading-questions"><span class="reader-label">延伸追踪</span><ul><li>这套连接器能否把广告分析和执行的闭环真正留在企业现有数据与审批体系中？</li><li>自然语言生成广告方案后，人工复核和权限控制如何避免误操作？</li></ul></div><div class="subject-tags" aria-label="关联技术脉络"><a class="subject-tag" href="/ai-daily/search/?q=Meta"># Meta</a><a class="subject-tag" href="/ai-daily/search/?q=Enterprise%20AI%20Workflow"># Enterprise AI Workflow</a></div>
+          <details class="analyst-lens"><summary><span class="reader-label">编辑审视</span><em>存疑与边界 · 3 个后续观察点</em></summary>
+      <p class="lens-skeptic"><b>存疑与边界</b>官方博客展示了连接器能力、示例提示词和演示，但未给出独立采用数据或效果指标，写入操作的实际审批粒度仍需核验。</p>
+      <div class="lens-watch"><b>后续观察</b><ul><li>AWS Quick 与 Meta 广告连接器是否公布更多企业客户案例与采用数据。</li><li>写操作审批、广告账户权限和审计日志的实际配置粒度。</li><li>是否支持更多广告平台或扩展 MCP 连接器生态。</li></ul></div>
+      <p class="lens-note">审稿专家的判断与追踪清单，不属于逐句核验的事实摘要。</p>
+    </details><div class="reading-questions"><span class="reader-label">延伸追踪</span><ul><li>这套连接器能否把广告分析和执行的闭环真正留在企业现有数据与审批体系中？</li><li>自然语言生成广告方案后，人工复核和权限控制如何避免误操作？</li></ul></div><div class="subject-tags" aria-label="关联技术脉络"><a class="subject-tag" data-open-dossier data-dossier-type="topic" data-dossier-key="meta" data-dossier-name="Meta" href="/ai-daily/search/?q=Meta"># Meta</a><a class="subject-tag" data-open-dossier data-dossier-type="topic" data-dossier-key="enterprise-ai-workflow" data-dossier-name="Enterprise AI Workflow" href="/ai-daily/search/?q=Enterprise%20AI%20Workflow"># Enterprise AI Workflow</a></div>
           
           <div class="report-actions">
             <span class="reading-time">预计阅读 65 秒</span>
@@ -1094,20 +1168,24 @@
         <div class="report-item-body">
           <div class="report-item-meta">
             
-            <strong>美国参议院</strong>
+            <button type="button" class="meta-entity-btn" data-open-dossier data-dossier-type="entity" data-dossier-name="美国参议院" title="查看 美国参议院 历史档案"><strong>美国参议院</strong></button>
             <em>监管/安全/隐私</em>
             <em>政策、安全与社会影响</em>
             
             <span class="meta-badge meta-badge--catchup">补录 · 2026-11-20</span>
             <span class="meta-sources"><a class="source-link" href="https://www.cnbc.com/2026/11/20/baaja-bill-senate-passes-permitting-reform.html" target="_blank" rel="noopener noreferrer"><b>CNBC</b></a></span>
           </div>
-          <h3 data-field="title"><a href="https://www.cnbc.com/2026/11/20/baaja-bill-senate-passes-permitting-reform.html" target="_blank" rel="noreferrer">美参议院62比33通过BAAJA许可改革法案，放宽能源审批或影响AI数据中心供电。</a></h3>
+          <h3 data-field="title"><a href="https://www.cnbc.com/2026/11/20/baaja-bill-senate-passes-permitting-reform.html" target="_blank" rel="noreferrer">美参议院62比33通过BAAJA许可改革法案，放宽能源审批或影响AI数据中心供电</a></h3>
           <div class="ai-summary"><span class="reader-label">事实摘要</span><div class="reader-field" data-field="summary"><p>美国参议院以62票赞成、33票反对通过《2026年两党美国可负担性与就业法案》（<b data-highlight style=color:#245b78>BAAJA</b>），拟放宽环境许可、改革输电监管以加快能源和技术产业建设。 <b data-highlight style=color:#80511f>法案仍需众议院通过并送交总统特朗普</b>；</p><p>预计降低消费者能源成本，但反对者警告会削弱环保法律，并可能让支撑AI的数据中心获得过大许可权限。 报道称AI与科技行业也有望受益，但要求超大规模云厂商为电网升级付费；Rhodium Group估计到2040年可新增17至249吉瓦清洁能源。</p></div></div>
           
           <div class="memory-note">
     <span class="reader-label">编辑解读</span><div class="reader-field" data-field="analysis"><p>这项法案涉及AI数据中心的用电与电网成本分摊，<b data-highlight style=color:#80511f>但尚未完成立法，</b>对算力供给的直接影响仍待观察。</p></div>
   </div>
-          <div class="reading-questions"><span class="reader-label">延伸追踪</span><ul><li>如果法案最终落地，超大规模云厂商为电网升级付费会如何改变AI数据中心的选址与用电成本？</li><li>参议院通过是否足以判断美国AI基础设施的能源瓶颈会缓解？</li></ul></div><div class="subject-tags" aria-label="关联技术脉络"><a class="subject-tag" href="/ai-daily/search/?q=AI%20Safety%20%2F%20Policy"># AI Safety / Policy</a></div>
+          <details class="analyst-lens"><summary><span class="reader-label">编辑审视</span><em>存疑与边界 · 3 个后续观察点</em></summary>
+      <p class="lens-skeptic"><b>存疑与边界</b>法案尚未成为法律，AI受益程度和超大规模云厂商的电网成本分摊取决于众议院表决及最终文本。</p>
+      <div class="lens-watch"><b>后续观察</b><ul><li>众议院是否通过BAAJA以及表决时间。</li><li>最终文本对数据中心用地、并网和电网升级成本分摊的调整。</li><li>法案生效后对清洁能源、输电扩容和AI数据中心选址的实际影响。</li></ul></div>
+      <p class="lens-note">审稿专家的判断与追踪清单，不属于逐句核验的事实摘要。</p>
+    </details><div class="reading-questions"><span class="reader-label">延伸追踪</span><ul><li>如果法案最终落地，超大规模云厂商为电网升级付费会如何改变AI数据中心的选址与用电成本？</li><li>参议院通过是否足以判断美国AI基础设施的能源瓶颈会缓解？</li></ul></div><div class="subject-tags" aria-label="关联技术脉络"><a class="subject-tag" data-open-dossier data-dossier-type="topic" data-dossier-key="ai-safety-policy" data-dossier-name="AI Safety / Policy" href="/ai-daily/search/?q=AI%20Safety%20%2F%20Policy"># AI Safety / Policy</a></div>
           
           <div class="report-actions">
             <span class="reading-time">预计阅读 60 秒</span>
@@ -1126,20 +1204,24 @@
         <div class="report-item-body">
           <div class="report-item-meta">
             
-            <strong>OpenAI</strong>
+            <button type="button" class="meta-entity-btn" data-open-dossier data-dossier-type="entity" data-dossier-name="OpenAI" title="查看 OpenAI 历史档案"><strong>OpenAI</strong></button>
             <em>公司/行业动态</em>
             <em>Agent 技术</em>
             
             <span class="meta-badge meta-badge--catchup">补录 · 2026-11-19</span>
             <span class="meta-sources"><a class="source-link" href="https://the-decoder.com/openais-own-researchers-now-say-they-value-their-ai-tools-more-than-nearly-half-their-colleagues/" target="_blank" rel="noopener noreferrer"><b>The Decoder</b></a></span>
           </div>
-          <h3 data-field="title"><a href="https://the-decoder.com/openais-own-researchers-now-say-they-value-their-ai-tools-more-than-nearly-half-their-colleagues/" target="_blank" rel="noreferrer">据报道，OpenAI 第二份内部研究加速报告披露 AI 智能体在新模型开发中的嵌入程度，内部编码智能体的理论 token 成本已超过研究员基本工资。</a></h3>
+          <h3 data-field="title"><a href="https://the-decoder.com/openais-own-researchers-now-say-they-value-their-ai-tools-more-than-nearly-half-their-colleagues/" target="_blank" rel="noreferrer">据报道，OpenAI 第二份内部研究加速报告披露 AI 智能体在新模型开发中的嵌入程度，内部编码智能体的理论 token 成本已超过研究员基本工资</a></h3>
           <div class="ai-summary"><span class="reader-label">事实摘要</span><div class="reader-field" data-field="summary"><p>据这篇报道，<b data-highlight style=color:#275f45>OpenAI 发布了第二份关于内部研究加速的报告，</b>用自有数据说明 AI 智能体在新模型开发中的嵌入程度。 </p><p>报道还称，OpenAI 内部编码智能体的使用增长很快，按理论计算的 token 成本已超过研究员基本工资，<b data-highlight style=color:#80511f>团队不愿在没有这些工具的情况下工作</b>。 这些模型在例行任务之外仍会产生大量“AI slop”。 </p><p>OpenAI 表示，该报告意在记录所谓递归自我改进（RSI）的指标，即 AI 系统加速未来世代模型开发的迹象。</p></div></div>
           
           <div class="memory-note">
     <span class="reader-label">编辑解读</span><div class="reader-field" data-field="analysis"><p>这条报道把编码智能体内部使用与 RSI 指标放在一起，但证据仅来自媒体转述，尚不足以证明 OpenAI 的模型已形成可验证的递归自我改进。</p></div>
   </div>
-          <div class="reading-questions"><span class="reader-label">延伸追踪</span><ul><li>“理论 token 成本超过研究员基本工资”的计算口径和统计范围是什么？</li><li>RSI 指标能否被外部独立验证，还是仍属公司内部自评？</li></ul></div><div class="subject-tags" aria-label="关联技术脉络"><a class="subject-tag" href="/ai-daily/search/?q=OpenAI"># OpenAI</a><a class="subject-tag" href="/ai-daily/search/?q=Agent%20Systems"># Agent Systems</a><a class="subject-tag" href="/ai-daily/search/?q=AI%20Coding"># AI Coding</a><a class="subject-tag" href="/ai-daily/search/?q=Evaluation%20%2F%20Benchmark"># Evaluation / Benchmark</a></div>
+          <details class="analyst-lens"><summary><span class="reader-label">编辑审视</span><em>存疑与边界 · 3 个后续观察点</em></summary>
+      <p class="lens-skeptic"><b>存疑与边界</b>报道正文受付费墙限制，未给出 OpenAI 报告原文、具体使用率、成本口径或 RSI 指标定义，相关说法仍需原始报告核验。</p>
+      <div class="lens-watch"><b>后续观察</b><ul><li>OpenAI 是否公开内部研究加速报告全文及 RSI 指标的计算口径。</li><li>编码智能体使用是否带来可验证的研发周期缩短或模型质量提升。</li><li>非例行任务中的 AI slop 如何影响研究产出与人工校验成本。</li></ul></div>
+      <p class="lens-note">审稿专家的判断与追踪清单，不属于逐句核验的事实摘要。</p>
+    </details><div class="reading-questions"><span class="reader-label">延伸追踪</span><ul><li>“理论 token 成本超过研究员基本工资”的计算口径和统计范围是什么？</li><li>RSI 指标能否被外部独立验证，还是仍属公司内部自评？</li></ul></div><div class="entity-timeline"><div class="entity-timeline-head"><span class="reader-label">OpenAI · 往期脉络</span><button type="button" class="dossier-inline-btn" data-open-dossier data-dossier-type="entity" data-dossier-name="OpenAI">完整档案 →</button></div><ul><li><a href="/ai-daily/2026-11-21/?event=event-117b3d193327a1#technical-progress"><time datetime="2026-11-21">11.21</time>OpenAI 公布 Codex 驱动的 Performance Factory，称三个多月追踪逾 1,700 次性能调查并根因定位逾 600 例</a></li><li><a href="/ai-daily/2026-11-21/?event=event-1fc92128702d8f#technical-progress"><time datetime="2026-11-21">11.21</time>OpenAI 更新研究加速报告：编码 Agent 已自主完成近半数 2–4 小时研究任务，任务类型间成功率差异明显</a></li><li><a href="/ai-daily/2026-11-21/?event=event-758555b4367127#technical-progress"><time datetime="2026-11-21">11.21</time>OpenAI 发布 MedChemBench，用 99 道药物化学题评测模型的结构还原、化合物选择与性质预测能力</a></li></ul></div><div class="subject-tags" aria-label="关联技术脉络"><a class="subject-tag" data-open-dossier data-dossier-type="topic" data-dossier-key="openai" data-dossier-name="OpenAI" href="/ai-daily/search/?q=OpenAI"># OpenAI</a><a class="subject-tag" data-open-dossier data-dossier-type="topic" data-dossier-key="agent-systems" data-dossier-name="Agent Systems" href="/ai-daily/search/?q=Agent%20Systems"># Agent Systems</a><a class="subject-tag" data-open-dossier data-dossier-type="topic" data-dossier-key="ai-coding" data-dossier-name="AI Coding" href="/ai-daily/search/?q=AI%20Coding"># AI Coding</a><a class="subject-tag" data-open-dossier data-dossier-type="topic" data-dossier-key="evaluation-benchmark" data-dossier-name="Evaluation / Benchmark" href="/ai-daily/search/?q=Evaluation%20%2F%20Benchmark"># Evaluation / Benchmark</a></div>
           
           <div class="report-actions">
             <span class="reading-time">预计阅读 70 秒</span>
@@ -1158,20 +1240,24 @@
         <div class="report-item-body">
           <div class="report-item-meta">
             
-            <strong>Anthropic</strong>
+            <button type="button" class="meta-entity-btn" data-open-dossier data-dossier-type="entity" data-dossier-name="Anthropic" title="查看 Anthropic 历史档案"><strong>Anthropic</strong></button>
             <em>监管/安全/隐私</em>
             <em>政策、安全与社会影响</em>
             
             <span class="meta-badge meta-badge--catchup">补录 · 2026-11-19</span>
             <span class="meta-sources"><a class="source-link" href="https://www.semafor.com/article/11/19/2026/anthropic-ipo-heightens-washingtons-tech-scrutiny" target="_blank" rel="noopener noreferrer"><b>Semafor</b></a></span>
           </div>
-          <h3 data-field="title"><a href="https://www.semafor.com/article/11/19/2026/anthropic-ipo-heightens-washingtons-tech-scrutiny" target="_blank" rel="noreferrer">Anthropic IPO 引发华盛顿审查升温，美参议院两党四人组提出上市公司 AI 披露法案。</a></h3>
+          <h3 data-field="title"><a href="https://www.semafor.com/article/11/19/2026/anthropic-ipo-heightens-washingtons-tech-scrutiny" target="_blank" rel="noreferrer">Anthropic IPO 引发华盛顿审查升温，美参议院两党四人组提出上市公司 AI 披露法案</a></h3>
           <div class="ai-summary"><span class="reader-label">事实摘要</span><div class="reader-field" data-field="summary"><p>报道称，Anthropic 的大规模 IPO 正加剧华盛顿对科技行业的审查，民主党准备掌控国会并准备调查一批 AI 企业负责人。 参议院两党四人组提出立法，要求上市公司披露更多 AI 信息。 </p><p>众议员 Pramila Jayapal 以“定时炸弹”比喻高风险公司，<b data-highlight style=color:#80511f>称华尔街不应从中获利</b>；参议院银行委员会首席民主党议员 Elizabeth Warren 呼吁国会迅速就先进 AI 开发保障措施行动，外部组织也借 IPO 推动更严格管控。</p></div></div>
           
           <div class="memory-note">
     <span class="reader-label">编辑解读</span><div class="reader-field" data-field="analysis"><p>后续应核对法案是否进入委员会审议、通过及生效，当前报道只说明其被提出。</p></div>
   </div>
-          <div class="reading-questions"><span class="reader-label">延伸追踪</span><ul><li>若该披露法案通过，适用对象是全部上市公司还是仅涉及 AI 业务的公司，披露颗粒度到什么程度？</li><li>Anthropic 的 IPO 当前具体处于提交注册、定价还是挂牌阶段，哪些风险已在招股书中披露？</li></ul></div><div class="subject-tags" aria-label="关联技术脉络"><a class="subject-tag" href="/ai-daily/search/?q=Anthropic"># Anthropic</a></div>
+          <details class="analyst-lens"><summary><span class="reader-label">编辑审视</span><em>存疑与边界 · 3 个后续观察点</em></summary>
+      <p class="lens-skeptic"><b>存疑与边界</b>报道未提供法案文本、生效时间或通过前景，也未说明 Anthropic IPO 当前处于提交、定价还是挂牌阶段，需以正式公告核验。</p>
+      <div class="lens-watch"><b>后续观察</b><ul><li>该 AI 披露法案是否进入参议院委员会审议并获得两党支持。</li><li>美国国会与监管机构是否把 AI 公司 IPO 的金融稳定风险纳入正式听证或规则制定。</li><li>Anthropic IPO 后续招股书与挂牌披露是否补充 AI 治理、安全与财务风险信息。</li></ul></div>
+      <p class="lens-note">审稿专家的判断与追踪清单，不属于逐句核验的事实摘要。</p>
+    </details><div class="reading-questions"><span class="reader-label">延伸追踪</span><ul><li>若该披露法案通过，适用对象是全部上市公司还是仅涉及 AI 业务的公司，披露颗粒度到什么程度？</li><li>Anthropic 的 IPO 当前具体处于提交注册、定价还是挂牌阶段，哪些风险已在招股书中披露？</li></ul></div><div class="entity-timeline"><div class="entity-timeline-head"><span class="reader-label">Anthropic · 往期脉络</span><button type="button" class="dossier-inline-btn" data-open-dossier data-dossier-type="entity" data-dossier-name="Anthropic">完整档案 →</button></div><ul><li><a href="/ai-daily/2026-11-21/?event=event-1b7bc768f8549e#company-updates"><time datetime="2026-11-21">11.21</time>Anthropic 将IPO定价为每股83美元，高于发行区间并募资813亿美元</a></li><li><a href="/ai-daily/2026-11-21/?event=event-5d235c1f7f80e8#company-updates"><time datetime="2026-11-21">11.21</time>Anthropic 首个交易日收报逾 97 美元，较 83 美元发行价上涨约 17%，总市值接近 1.3 万亿美元</a></li><li><a href="/ai-daily/2026-11-20/?event=event-d4c1329c533344#company-updates"><time datetime="2026-11-20">11.20</time>Anthropic 完成 IPO 并在纳斯达克开始交易，开盘报 111.50 美元、较 83 美元发行价高 33%</a></li></ul></div><div class="subject-tags" aria-label="关联技术脉络"><a class="subject-tag" data-open-dossier data-dossier-type="topic" data-dossier-key="anthropic" data-dossier-name="Anthropic" href="/ai-daily/search/?q=Anthropic"># Anthropic</a></div>
           
           <div class="report-actions">
             <span class="reading-time">预计阅读 60 秒</span>
@@ -1190,18 +1276,22 @@
         <div class="report-item-body">
           <div class="report-item-meta">
             
-            <strong>联合国（日内瓦会议上的外交官）</strong>
+            <button type="button" class="meta-entity-btn" data-open-dossier data-dossier-type="entity" data-dossier-name="联合国（日内瓦会议上的外交官）" title="查看 联合国（日内瓦会议上的外交官） 历史档案"><strong>联合国（日内瓦会议上的外交官）</strong></button>
             <em>监管/安全/隐私</em>
             <em>政策、安全与社会影响</em>
             
             <span class="meta-date">11-21 发布</span>
             <span class="meta-sources"><a class="source-link" href="https://www.theverge.com/tech/1039554/un-regulations-killer-robots" target="_blank" rel="noopener noreferrer"><b>theverge</b></a></span>
           </div>
-          <h3 data-field="title"><a href="https://www.theverge.com/tech/1039554/un-regulations-killer-robots" target="_blank" rel="noreferrer">在日内瓦开会的联合国外交官未就“杀手机器人”规则达成一致，仅同意“开始讨论选项”。</a></h3>
+          <h3 data-field="title"><a href="https://www.theverge.com/tech/1039554/un-regulations-killer-robots" target="_blank" rel="noreferrer">在日内瓦开会的联合国外交官未就“杀手机器人”规则达成一致，仅同意“开始讨论选项”</a></h3>
           <div class="ai-summary"><span class="reader-label">事实摘要</span><div class="reader-field" data-field="summary"><p>在日内瓦开会的联合国外交官未能就自主武器（所谓<b data-highlight style=color:#275f45>“杀手机器人”</b>）的使用规则达成一致；经过一周基本无果的谈判，代表们仅同意<b data-highlight style=color:#275f45>“开始讨论选项”</b>。</p></div></div>
           
           
-          <div class="reading-questions"><span class="reader-label">延伸追踪</span><ul><li>“开始讨论选项”与正式规则谈判之间还差哪些程序？</li><li>主要军事大国是否公开了各自立场？</li></ul></div>
+          <details class="analyst-lens"><summary><span class="reader-label">编辑审视</span><em>存疑与边界 · 3 个后续观察点</em></summary>
+      <p class="lens-skeptic"><b>存疑与边界</b>单一媒体报道且未附联合国官方文本，谈判细节和后续安排仍需核实。</p>
+      <div class="lens-watch"><b>后续观察</b><ul><li>联合国是否把“讨论选项”推进为正式谈判授权</li><li>各国对自主武器定义和禁用范围的分歧</li><li>后续会议是否公布时间表</li></ul></div>
+      <p class="lens-note">审稿专家的判断与追踪清单，不属于逐句核验的事实摘要。</p>
+    </details><div class="reading-questions"><span class="reader-label">延伸追踪</span><ul><li>“开始讨论选项”与正式规则谈判之间还差哪些程序？</li><li>主要军事大国是否公开了各自立场？</li></ul></div>
           
           <div class="report-actions">
             <span class="reading-time">预计阅读 25 秒</span>
@@ -1220,20 +1310,24 @@
         <div class="report-item-body">
           <div class="report-item-meta">
             
-            <strong>AI</strong>
-            <em>公司/行业动态</em>
+            <button type="button" class="meta-entity-btn" data-open-dossier data-dossier-type="entity" data-dossier-name="AI" title="查看 AI 历史档案"><strong>AI</strong></button>
+            
             <em>行业 / 商业动态</em>
             
             <span class="meta-badge meta-badge--catchup">补录 · 2026-11-20</span>
             <span class="meta-sources"><a class="source-link" href="https://www.semafor.com/article/11/20/2026/tech-rout-hits-asian-shares-with-us-market-likely-to-follow" target="_blank" rel="noopener noreferrer"><b>Semafor</b></a></span>
           </div>
-          <h3 data-field="title"><a href="https://www.semafor.com/article/11/20/2026/tech-rout-hits-asian-shares-with-us-market-likely-to-follow" target="_blank" rel="noreferrer">AI繁荣疑虑引发抛售：亚洲股市创疫情暴发以来最差单周，软银录得两年多最差交易日。</a></h3>
+          <h3 data-field="title"><a href="https://www.semafor.com/article/11/20/2026/tech-rout-hits-asian-shares-with-us-market-likely-to-follow" target="_blank" rel="noreferrer">AI繁荣疑虑引发抛售：亚洲股市创疫情暴发以来最差单周，软银录得两年多最差交易日</a></h3>
           <div class="ai-summary"><span class="reader-label">事实摘要</span><div class="reader-field" data-field="summary"><p>据Semafor报道，<b data-highlight style=color:#80511f>由于市场对AI热潮可能由盛转衰的担忧压过Anthropic IPO成功的消息，</b>亚洲股市大幅下挫，美国市场预计跟随。 日本软银遭遇两年多来最差的一个交易日，亚洲各市场则创下新冠疫情暴发初期以来最差单周表现。 </p><p>巴克莱全球研究主席在给客户的报告中写道，推动今年经济表现的力量大体仍在，对AI交易终结的担忧被严重夸大，调整已经发生但崩盘不在预期之内。</p></div></div>
           <figure class="reader-figure" data-image-event-id="1334294ccb6b77" data-image-sha256="fe29626c63b9dab9b28a37cae153cd1237eb0c83f71939e5fa7013af1db80caa"><img src="https://luojinping.com/ai-daily/reading-images/fe29626c63b9dab9b28a37cae153cd1237eb0c83f71939e5fa7013af1db80caa.jpg" alt="Chart of Asian stock indices." width="1480" height="1394" loading="lazy"></figure>
           <div class="memory-note">
     <span class="reader-label">编辑解读</span><div class="reader-field" data-field="analysis"><p>这是情绪层面的信号：AI叙事已足以左右大盘走势，但单一交易日的抛售不足以证明AI资本开支周期发生转向。</p></div>
   </div>
-          <div class="reading-questions"><span class="reader-label">延伸追踪</span><ul><li>若抛售主要是情绪而非基本面，判断它是否过度的可验证指标是什么？</li><li>AI板块估值回调会先影响哪一类参与者：一级市场融资方、算力采购方还是二级市场投资者？</li></ul></div>
+          <details class="analyst-lens"><summary><span class="reader-label">编辑审视</span><em>存疑与边界 · 3 个后续观察点</em></summary>
+      <p class="lens-skeptic"><b>存疑与边界</b>“疫情以来最差单周”“两年多最差单日”均为媒体口径的定性表述，未给出指数点位、跌幅百分比与统计区间，且把行情归因于AI情绪属解释性判断，需以行情数据与后续资本开支指引核验。</p>
+      <div class="lens-watch"><b>后续观察</b><ul><li>美国市场是否如文章预期跟随亚洲市场下跌。</li><li>后续AI相关资本开支指引与融资窗口是否出现实际变化。</li><li>Anthropic IPO后的市场表现与AI板块估值波动。</li></ul></div>
+      <p class="lens-note">审稿专家的判断与追踪清单，不属于逐句核验的事实摘要。</p>
+    </details><div class="reading-questions"><span class="reader-label">延伸追踪</span><ul><li>若抛售主要是情绪而非基本面，判断它是否过度的可验证指标是什么？</li><li>AI板块估值回调会先影响哪一类参与者：一级市场融资方、算力采购方还是二级市场投资者？</li></ul></div>
           
           <div class="report-actions">
             <span class="reading-time">预计阅读 60 秒</span>
@@ -1275,11 +1369,13 @@
           <div class="paper-meta-row">
             <span class="paper-rank-badge">HF #1</span>
             <span class="paper-id-badge">2611.21373</span>
+            <span class="paper-importance" title="编辑推荐重要度 4/5">★★★★</span>
           </div>
           <h4 data-field="title"><a href="https://huggingface.co/papers/2611.21373" target="_blank" rel="noopener noreferrer">WeVisForensics：自进化多智能体 AI 生成视频检测框架</a></h4>
           <p class="paper-en-title">Self-Evolving Agent forOmni AI-Generated Video Detection</p>
           <div class="ai-summary"><span class="reader-label">研究摘要</span><div class="reader-field" data-field="summary"><p>主调查智能体调度可自进化的视觉与音频取证子智能体，用双时间尺度策略优化 DTPO 联合训练两层智能体，并给出局部证据链。</p></div></div>
           <div class="paper-why-matters"><span class="reader-label">为何值得关注</span><p>为 AI 生成视频检测提供可定位证据的多智能体范式；摘要称在域内、域外与智能体基准上平均 95.2%，高于最强先前检测器 9.0 个百分点，具体基线需查原文。</p></div>
+          
           
           <div class="paper-footer-row">
             <div class="paper-tags"><a class="paper-tag-link" href="/ai-daily/search/?q=%E5%A4%9A%E6%99%BA%E8%83%BD%E4%BD%93"><em>多智能体</em></a><a class="paper-tag-link" href="/ai-daily/search/?q=%E8%A7%86%E9%A2%91%E5%8F%96%E8%AF%81"><em>视频取证</em></a><a class="paper-tag-link" href="/ai-daily/search/?q=%E5%BC%BA%E5%8C%96%E5%AD%A6%E4%B9%A0"><em>强化学习</em></a></div>
@@ -1299,11 +1395,13 @@
           <div class="paper-meta-row">
             <span class="paper-rank-badge">HF #2</span>
             <span class="paper-id-badge">2611.26444</span>
+            <span class="paper-importance" title="编辑推荐重要度 4/5">★★★★</span>
           </div>
           <h4 data-field="title"><a href="https://huggingface.co/papers/2611.26444" target="_blank" rel="noopener noreferrer">Mind2Act World：机器人操作中具身心智、物理动作与心智-动作组合的诊断基准</a></h4>
           <p class="paper-en-title">Mind2Act World:A Diagnostic Benchmark for Embodied Mind, Physical Action,and Mind-Action Composition in Robotic Manipulation</p>
           <div class="ai-summary"><span class="reader-label">研究摘要</span><div class="reader-field" data-field="summary"><p>提出把机器人操作能力拆成心智决策、物理执行与心智-动作闭环三部分分别诊断的基准，以定位能力瓶颈。</p></div></div>
           <div class="paper-why-matters"><span class="reader-label">为何值得关注</span><p>现有具身基准常把认知推理与物理执行混在同一任务、只报成功率，难以归因失败；该基准有望为 VLA、世界动作模型等系统的能力拆解提供评测工具。</p></div>
+          
           
           <div class="paper-footer-row">
             <div class="paper-tags"><a class="paper-tag-link" href="/ai-daily/search/?q=%E5%85%B7%E8%BA%AB%E6%99%BA%E8%83%BD"><em>具身智能</em></a><a class="paper-tag-link" href="/ai-daily/search/?q=%E6%9C%BA%E5%99%A8%E4%BA%BA%E6%93%8D%E4%BD%9C"><em>机器人操作</em></a><a class="paper-tag-link" href="/ai-daily/search/?q=%E8%AF%84%E6%B5%8B%E5%9F%BA%E5%87%86"><em>评测基准</em></a></div>
@@ -1323,11 +1421,13 @@
           <div class="paper-meta-row">
             <span class="paper-rank-badge">HF #3</span>
             <span class="paper-id-badge">2611.26409</span>
+            <span class="paper-importance" title="编辑推荐重要度 5/5">★★★★★</span>
           </div>
           <h4 data-field="title"><a href="https://huggingface.co/papers/2611.26409" target="_blank" rel="noopener noreferrer">WeMM-Video：开源全模态视频理解</a></h4>
           <p class="paper-en-title">WeMM-Video: Pushing the Frontiers of Open-Source Omni-Modal Video Understanding</p>
           <div class="ai-summary"><span class="reader-label">研究摘要</span><div class="reader-field" data-field="summary"><p>发布2B至35B-A3B中英双语全模态模型，统一文本、图像、音频与视频，支持非思考与逐步推理两种模式。</p></div></div>
           <div class="paper-why-matters"><span class="reader-label">为何值得关注</span><p>为开源社区提供可复现的全模态视频理解基座，音视频联合感知与推理能力有望用于视频Agent与内容理解产品。</p></div>
+          
           
           <div class="paper-footer-row">
             <div class="paper-tags"><a class="paper-tag-link" href="/ai-daily/search/?q=%E5%85%A8%E6%A8%A1%E6%80%81"><em>全模态</em></a><a class="paper-tag-link" href="/ai-daily/search/?q=%E8%A7%86%E9%A2%91%E7%90%86%E8%A7%A3"><em>视频理解</em></a><a class="paper-tag-link" href="/ai-daily/search/?q=%E5%BC%80%E6%BA%90%E6%A8%A1%E5%9E%8B"><em>开源模型</em></a></div>
@@ -1347,11 +1447,13 @@
           <div class="paper-meta-row">
             <span class="paper-rank-badge">HF #4</span>
             <span class="paper-id-badge">2611.26590</span>
+            <span class="paper-importance" title="编辑推荐重要度 3/5">★★★</span>
           </div>
           <h4 data-field="title"><a href="https://huggingface.co/papers/2611.26590" target="_blank" rel="noopener noreferrer">视觉语言模型中的选择性访问与全局工作空间</a></h4>
           <p class="paper-en-title">Selective Access and Global Workspace in Vision-Language Models</p>
           <div class="ai-summary"><span class="reader-label">研究摘要</span><div class="reader-field" data-field="summary"><p>提出多模态概念透镜MC-Lens，用视觉编码器透镜与语言解码器透镜追踪图像概念在模型内部的可访问性。</p></div></div>
           <div class="paper-why-matters"><span class="reader-label">为何值得关注</span><p>为分析VLM内部概念表征与问答行为提供探针工具，可能帮助定位视觉问答出错时的表征环节。</p></div>
+          
           
           <div class="paper-footer-row">
             <div class="paper-tags"><a class="paper-tag-link" href="/ai-daily/search/?q=%E8%A7%86%E8%A7%89%E8%AF%AD%E8%A8%80%E6%A8%A1%E5%9E%8B"><em>视觉语言模型</em></a><a class="paper-tag-link" href="/ai-daily/search/?q=%E5%8F%AF%E8%A7%A3%E9%87%8A%E6%80%A7"><em>可解释性</em></a><a class="paper-tag-link" href="/ai-daily/search/?q=%E6%A6%82%E5%BF%B5%E8%A1%A8%E5%BE%81"><em>概念表征</em></a></div>
@@ -1371,11 +1473,13 @@
           <div class="paper-meta-row">
             <span class="paper-rank-badge">HF #5</span>
             <span class="paper-id-badge">2611.26629</span>
+            <span class="paper-importance" title="编辑推荐重要度 4/5">★★★★</span>
           </div>
           <h4 data-field="title"><a href="https://huggingface.co/papers/2611.26629" target="_blank" rel="noopener noreferrer">后验匹配蒸馏（PMD）</a></h4>
           <p class="paper-en-title">Posterior Matching Distillation</p>
           <div class="ai-summary"><span class="reader-label">研究摘要</span><div class="reader-field" data-field="summary"><p>提出后验匹配蒸馏，用倾斜均值约束监督学生模型完整后验分布，无需辅助学生评分网络。</p></div></div>
           <div class="paper-why-matters"><span class="reader-label">为何值得关注</span><p>为扩散蒸馏提供兼顾多样性的分布匹配思路，在SDXL与FLUX.2 klein 4B上四步生成FID优于对比的四步方法。</p></div>
+          
           
           <div class="paper-footer-row">
             <div class="paper-tags"><a class="paper-tag-link" href="/ai-daily/search/?q=%E6%89%A9%E6%95%A3%E8%92%B8%E9%A6%8F"><em>扩散蒸馏</em></a><a class="paper-tag-link" href="/ai-daily/search/?q=%E7%94%9F%E6%88%90%E6%A8%A1%E5%9E%8B"><em>生成模型</em></a><a class="paper-tag-link" href="/ai-daily/search/?q=%E5%88%86%E5%B8%83%E5%8C%B9%E9%85%8D"><em>分布匹配</em></a></div>
@@ -1390,6 +1494,7 @@
         </div>
       </article>
     </div>
+    
   </article>
       <article id="event-bde282a835ddd3" data-item-id="bde282a835ddd3" data-topic="agents" data-entity="Google" data-primary-source="false" class="report-item  is-focus-story">
         <span class="item-index">01</span>
@@ -1397,20 +1502,24 @@
         <div class="report-item-body">
           <div class="report-item-meta">
             <span class="meta-badge meta-badge--focus">重点 #1</span>
-            <strong>Google</strong>
+            <button type="button" class="meta-entity-btn" data-open-dossier data-dossier-type="entity" data-dossier-name="Google" title="查看 Google 历史档案"><strong>Google</strong></button>
             <em>Agent/开发者基础设施</em>
             <em>Agent 技术</em>
             
             <span class="meta-badge meta-badge--catchup">补录 · 2026-11-19</span>
             <span class="meta-sources"><a class="source-link" href="https://www.wired.com/story/google-built-a-giant-mirror-dimension-internet-to-test-its-chrome-ai-agents/" target="_blank" rel="noopener noreferrer"><b>WIRED</b></a></span>
           </div>
-          <h3 data-field="title"><a href="https://www.wired.com/story/google-built-a-giant-mirror-dimension-internet-to-test-its-chrome-ai-agents/" target="_blank" rel="noreferrer">Google 首次公开受控“镜像维度”网络，用于测试 Chrome 浏览型 AI Agent。</a></h3>
+          <h3 data-field="title"><a href="https://www.wired.com/story/google-built-a-giant-mirror-dimension-internet-to-test-its-chrome-ai-agents/" target="_blank" rel="noreferrer">Google 首次公开受控“镜像维度”网络，用于测试 Chrome 浏览型 AI Agent</a></h3>
           <div class="ai-summary"><span class="reader-label">事实摘要</span><div class="reader-field" data-field="summary"><p>Google Chrome 团队为基于 Gemini 的浏览型 <b data-highlight style=color:#245b78>AI Agent</b> 构建了完全受控的<b data-highlight style=color:#275f45>“镜像维度”</b>网络，并在报道当日发布的博客文章中首次公开。 </p><p>该环境包含社交媒体、购物和银行仪表盘等模拟站点，Agent 需像在真实互联网上一样操作 Chrome 完成任务，同时接受隐藏提示注入等韧性测试。 </p><p>团队用网站开发 Agent 批量生成环境和数据流，并为让 Agent 使用真实 Chrome 临时伪造证书、绕过浏览器校验；Google 强调这些手段只因其控制整个环境而可行，不适用于普通 Chrome 用户，并计划向更多内部团队开放。</p></div></div>
           
           <div class="memory-note">
     <span class="reader-label">编辑解读</span><div class="reader-field" data-field="analysis"><p>报道显示，Google 把受限沙箱扩展为可控仿真网络，<b data-highlight style=color:#80511f>原因之一是模型可能识别测试环境而产生 eval awareness</b>。</p></div>
   </div>
-          <div class="reading-questions"><span class="reader-label">延伸追踪</span><ul><li>受控仿真环境能在多大程度上避免 eval awareness，又不牺牲真实网络复杂度？</li><li>这套方法能否成为可复现的 Agent 安全评测基准？</li></ul></div><div class="subject-tags" aria-label="关联技术脉络"><a class="subject-tag" href="/ai-daily/search/?q=Agent%20Systems"># Agent Systems</a></div>
+          <details class="analyst-lens"><summary><span class="reader-label">编辑审视</span><em>存疑与边界 · 3 个后续观察点</em></summary>
+      <p class="lens-skeptic"><b>存疑与边界</b>文章未给出量化测试结果，环境由 Google 完全控制，真实开放网络上的泛化效果仍待验证。</p>
+      <div class="lens-watch"><b>后续观察</b><ul><li>Google 是否以及何时向外部团队开放 Mirror Dimension。</li><li>是否有独立评测验证该环境能提升 Agent 对提示注入的防御。</li><li>Chrome 浏览型 Agent 的发布时间与可用范围是否披露。</li></ul></div>
+      <p class="lens-note">审稿专家的判断与追踪清单，不属于逐句核验的事实摘要。</p>
+    </details><div class="reading-questions"><span class="reader-label">延伸追踪</span><ul><li>受控仿真环境能在多大程度上避免 eval awareness，又不牺牲真实网络复杂度？</li><li>这套方法能否成为可复现的 Agent 安全评测基准？</li></ul></div><div class="entity-timeline"><div class="entity-timeline-head"><span class="reader-label">Google · 往期脉络</span><button type="button" class="dossier-inline-btn" data-open-dossier data-dossier-type="entity" data-dossier-name="Google">完整档案 →</button></div><ul><li><a href="/ai-daily/2026-11-21/?event=event-980a771454794d#company-updates"><time datetime="2026-11-21">11.21</time>Google 为 Gemini Mac 应用推出 Computer Use，可在隔离后台窗口跨本地文件、桌面应用和网站执行多步骤任务</a></li><li><a href="/ai-daily/2026-11-20/?event=event-1edb4c35030733#company-updates"><time datetime="2026-11-20">11.20</time>谷歌发布 Gemini 4 Neon，支持约100万 token 上下文，API 定价为每百万输入 token 3 美元、每百万输出 token 15 美元</a></li><li><a href="/ai-daily/2026-11-20/?event=event-ec5cd556062b0a#company-updates"><time datetime="2026-11-20">11.20</time>Google 为 macOS 版 Gemini 加入 computer use，可代用户操作本地应用与网页</a></li></ul></div><div class="subject-tags" aria-label="关联技术脉络"><a class="subject-tag" data-open-dossier data-dossier-type="topic" data-dossier-key="agent-systems" data-dossier-name="Agent Systems" href="/ai-daily/search/?q=Agent%20Systems"># Agent Systems</a></div>
           
           <div class="report-actions">
             <span class="reading-time">预计阅读 70 秒</span>
@@ -1429,20 +1538,24 @@
         <div class="report-item-body">
           <div class="report-item-meta">
             <span class="meta-badge meta-badge--focus">重点 #2</span>
-            <strong>METR</strong>
+            <button type="button" class="meta-entity-btn" data-open-dossier data-dossier-type="entity" data-dossier-name="METR" title="查看 METR 历史档案"><strong>METR</strong></button>
             <em>研究/Benchmark</em>
             <em>工程实践</em>
             
             <span class="meta-badge meta-badge--catchup">补录 · 2026-11-20</span>
             <span class="meta-sources"><a class="source-link" href="https://www.technologyreview.com/2026/11/20/1149399/the-most-misunderstood-graph-in-ai-just-got-a-major-update" target="_blank" rel="noopener noreferrer"><b>mit-techreview</b></a></span>
           </div>
-          <h3 data-field="title"><a href="https://www.technologyreview.com/2026/11/20/1149399/the-most-misunderstood-graph-in-ai-just-got-a-major-update" target="_blank" rel="noreferrer">METR 更新 AI 任务时长评测图，新增开放式任务后模型设计的评测无一被其员工认为可用。</a></h3>
+          <h3 data-field="title"><a href="https://www.technologyreview.com/2026/11/20/1149399/the-most-misunderstood-graph-in-ai-just-got-a-major-update" target="_blank" rel="noreferrer">METR 更新 AI 任务时长评测图，新增开放式任务后模型设计的评测无一被其员工认为可用</a></h3>
           <div class="ai-summary"><span class="reader-label">事实摘要</span><div class="reader-field" data-field="summary"><p>MIT Technology Review 报道，AI 评测非营利机构 METR 发布新报告，更新其任务时长图，<b data-highlight style=color:#275f45>新增了部分耗时更长以及更开放的任务</b>。 原版图表按人类完成任务所需时长给任务定难度，前沿模型能完成的任务时长曾每四个月翻倍。 </p><p>在新增的评测设计任务中，没有一条 AI 设计的评测被 METR 员工认为可用于其研究；在给哲学论证打分的任务上，模型同样低于人类表现。 </p><p>报告称最新模型如 Opus 5.5 在评测设计任务上达到“略高于门槛”，而一年前所有模型都处于“明显低于门槛”，但新报告的人类完成时间多为估算，哲学论证任务主要由一人评分。</p></div></div>
           
           <div class="memory-note">
     <span class="reader-label">编辑解读</span><div class="reader-field" data-field="analysis"><p>对做 Agent 与自动化研发的团队来说，可验证任务上的指数进步常被外推成通用能力，METR 这次补入开放式任务说明评测设计本身已是瓶颈；但新数据多为估算与单人评分，<b data-highlight style=color:#80511f>趋势尚不能当定论</b>。 </p><p>报道还提到另一份经大量删节的 METR 报告称，<b data-highlight style=color:#80511f>AI 可能把 Anthropic 的 AI 进展速度提高一倍，</b>并由此引发对递归自我改进的担忧。</p></div>
   </div>
-          <div class="reading-questions"><span class="reader-label">延伸追踪</span><ul><li>在可验证任务上有效的强化学习，能否迁移到开放式、需判断力的任务？</li><li>加入开放式任务后，任务时长每四个月翻倍的节奏是否仍然成立？</li></ul></div><div class="subject-tags" aria-label="关联技术脉络"><a class="subject-tag" href="/ai-daily/search/?q=RL%20%2F%20Preference%20Optimization"># RL / Preference Optimization</a><a class="subject-tag" href="/ai-daily/search/?q=Agent%20Systems"># Agent Systems</a><a class="subject-tag" href="/ai-daily/search/?q=AI%20Coding"># AI Coding</a><a class="subject-tag" href="/ai-daily/search/?q=Evaluation%20%2F%20Benchmark"># Evaluation / Benchmark</a></div>
+          <details class="analyst-lens"><summary><span class="reader-label">编辑审视</span><em>存疑与边界 · 3 个后续观察点</em></summary>
+      <p class="lens-skeptic"><b>存疑与边界</b>新任务的人类耗时多为估算、哲学论证任务仅一人打分，且报道未链接 METR 报告原文，分数变化不宜直接解读为通用判断力提升。</p>
+      <div class="lens-watch"><b>后续观察</b><ul><li>METR 是否公布新增开放式任务的样本与评分细则，以及多人评分的交叉一致性。</li><li>Opus 5.5 等新模型“略高于门槛”的表现能否在下一版报告中复现。</li><li>OpenAI 自述其模型在员工真实任务上不如原版可验证任务，这一说法是否会被外部评测印证。</li></ul></div>
+      <p class="lens-note">审稿专家的判断与追踪清单，不属于逐句核验的事实摘要。</p>
+    </details><div class="reading-questions"><span class="reader-label">延伸追踪</span><ul><li>在可验证任务上有效的强化学习，能否迁移到开放式、需判断力的任务？</li><li>加入开放式任务后，任务时长每四个月翻倍的节奏是否仍然成立？</li></ul></div><div class="subject-tags" aria-label="关联技术脉络"><a class="subject-tag" data-open-dossier data-dossier-type="topic" data-dossier-key="rl-preference-optimization" data-dossier-name="RL / Preference Optimization" href="/ai-daily/search/?q=RL%20%2F%20Preference%20Optimization"># RL / Preference Optimization</a><a class="subject-tag" data-open-dossier data-dossier-type="topic" data-dossier-key="agent-systems" data-dossier-name="Agent Systems" href="/ai-daily/search/?q=Agent%20Systems"># Agent Systems</a><a class="subject-tag" data-open-dossier data-dossier-type="topic" data-dossier-key="ai-coding" data-dossier-name="AI Coding" href="/ai-daily/search/?q=AI%20Coding"># AI Coding</a><a class="subject-tag" data-open-dossier data-dossier-type="topic" data-dossier-key="evaluation-benchmark" data-dossier-name="Evaluation / Benchmark" href="/ai-daily/search/?q=Evaluation%20%2F%20Benchmark"># Evaluation / Benchmark</a></div>
           
           <div class="report-actions">
             <span class="reading-time">预计阅读 2 分钟</span>
@@ -1461,20 +1574,24 @@
         <div class="report-item-body">
           <div class="report-item-meta">
             
-            <strong>Levent Alpöge</strong>
+            <button type="button" class="meta-entity-btn" data-open-dossier data-dossier-type="entity" data-dossier-name="Levent Alpöge" title="查看 Levent Alpöge 历史档案"><strong>Levent Alpöge</strong></button>
             <em>研究/Benchmark</em>
             <em>基础模型与技术</em>
             
             <span class="meta-date">11-21 发布</span>
             <span class="meta-sources"><a class="source-link" href="https://www.theguardian.com/technology/2026/nov/21/anthropic-riemann-hypothesis-solved-claude-ai" target="_blank" rel="noopener noreferrer"><b>The Guardian</b></a></span>
           </div>
-          <h3 data-field="title"><a href="https://www.theguardian.com/technology/2026/nov/21/anthropic-riemann-hypothesis-solved-claude-ai" target="_blank" rel="noreferrer">两个组织称已独立验证数学家 Levent Alpöge 关于 Claude 协助证明黎曼猜想的说法。</a></h3>
+          <h3 data-field="title"><a href="https://www.theguardian.com/technology/2026/nov/21/anthropic-riemann-hypothesis-solved-claude-ai" target="_blank" rel="noreferrer">两个组织称已独立验证数学家 Levent Alpöge 关于 Claude 协助证明黎曼猜想的说法</a></h3>
           <div class="ai-summary"><span class="reader-label">事实摘要</span><div class="reader-field" data-field="summary"><p>Anthropic 的数学家 <b data-highlight style=color:#245b78>Levent Alp</b>öge 在个人网站发文称，<b data-highlight style=color:#245b78>Claude</b> 在大约六周内帮助他形成了黎曼猜想的解法。 他公开了用 Lean 语言编写的代码；</p><p>Lean Focused Research Organization 与 Mathlib Initiative 在周六表示已独立验证，并对 Alpöge 证明的正确性表示有完全信心。 该声明发表于 Anthropic 在纳斯达克上市后一天；</p><p>作者称这一时间点“糟糕”，文章还提到此前 OpenAI 宣称用非公开模型解决了另一个千禧年难题的部分问题。</p></div></div>
           
           <div class="memory-note">
     <span class="reader-label">编辑解读</span><div class="reader-field" data-field="analysis"><p>两个组织的“完全信心”属于第三方验证声明，文章同时记录了部分数学家对依赖 AI 解决数学问题的不安，因此可视为重要信号，<b data-highlight style=color:#80511f>但仍需传统学术周期检验</b>。</p></div>
   </div>
-          <div class="reading-questions"><span class="reader-label">延伸追踪</span><ul><li>Claude 在证明中具体参与了哪些步骤，与人类数学家分工如何？</li><li>两个组织的 Lean 验证是否构成传统数学界认可的完整证明确认？</li></ul></div><div class="subject-tags" aria-label="关联技术脉络"><a class="subject-tag" href="/ai-daily/search/?q=Anthropic"># Anthropic</a></div>
+          <details class="analyst-lens"><summary><span class="reader-label">编辑审视</span><em>存疑与边界 · 3 个后续观察点</em></summary>
+      <p class="lens-skeptic"><b>存疑与边界</b>需要质疑的是，核心结论目前仅来自个人网站声明与两个 Lean 组织的验证公告，尚无完整论文和传统同行评审，不能把“Claude 证明黎曼猜想”当作已最终定论。</p>
+      <div class="lens-watch"><b>后续观察</b><ul><li>是否发布完整论文并通过数学界同行评审或期刊接收。</li><li>Lean 验证覆盖范围是否与证明全部等价，还是只验证部分关键步骤。</li><li>其他数学家对证明的复现和接受程度。</li></ul></div>
+      <p class="lens-note">审稿专家的判断与追踪清单，不属于逐句核验的事实摘要。</p>
+    </details><div class="reading-questions"><span class="reader-label">延伸追踪</span><ul><li>Claude 在证明中具体参与了哪些步骤，与人类数学家分工如何？</li><li>两个组织的 Lean 验证是否构成传统数学界认可的完整证明确认？</li></ul></div><div class="subject-tags" aria-label="关联技术脉络"><a class="subject-tag" data-open-dossier data-dossier-type="topic" data-dossier-key="anthropic" data-dossier-name="Anthropic" href="/ai-daily/search/?q=Anthropic"># Anthropic</a></div>
           
           <div class="report-actions">
             <span class="reading-time">预计阅读 65 秒</span>
@@ -1493,20 +1610,24 @@
         <div class="report-item-body">
           <div class="report-item-meta">
             
-            <strong>Daniel van Strien</strong>
+            <button type="button" class="meta-entity-btn" data-open-dossier data-dossier-type="entity" data-dossier-name="Daniel van Strien" title="查看 Daniel van Strien 历史档案"><strong>Daniel van Strien</strong></button>
             <em>研究/Benchmark</em>
             <em>工程实践</em>
             
             <span class="meta-badge meta-badge--catchup">补录 · 2026-11-19</span>
             <span class="meta-sources"><a class="source-link" href="https://the-decoder.com/ocr-models-now-digitize-a-million-pages-for-under-130-as-costs-drop-fivefold-in-18-months/" target="_blank" rel="noopener noreferrer"><b>The Decoder</b></a></span>
           </div>
-          <h3 data-field="title"><a href="https://the-decoder.com/ocr-models-now-digitize-a-million-pages-for-under-130-as-costs-drop-fivefold-in-18-months/" target="_blank" rel="noreferrer">Hugging Face 研究者 Daniel van Strien 测试八款 OCR 模型，百万页 GPU 租用成本约 65–130 美元。</a></h3>
+          <h3 data-field="title"><a href="https://the-decoder.com/ocr-models-now-digitize-a-million-pages-for-under-130-as-costs-drop-fivefold-in-18-months/" target="_blank" rel="noreferrer">Hugging Face 研究者 Daniel van Strien 测试八款 OCR 模型，百万页 GPU 租用成本约 65–130 美元</a></h3>
           <div class="ai-summary"><span class="reader-label">事实摘要</span><div class="reader-field" data-field="summary"><p>Daniel van Strien 在 <b data-highlight style=color:#245b78>Hugging Face</b> 用同一块英伟达 RTX PRO 6000（每小时租金 2.75 美元）对比八款 OCR 模型，测试集含 850 页古书、1771 年版《大英百科全书》和档案文件。 </p><p>2025 年 4 月的 RolmOCR 处理 1,000 页约需 51 美分，2026 年 10 月的 LightOnOCR-3-0.8B 降至略低于 10 美分；<b data-highlight style=color:#245b78>百万页 GPU 租用成本约 65–130 美元，</b>视源材料而定。 </p><p>van Strien 表示，更均匀分页、更小扫描件、软件更新和更快 GPU 带来的成本节省，与换用更新模型相当甚至更多；最新模型读旧书的准确率至少与最早模型相当，但部分模型会在空白页编造文本或重复内容。</p></div></div>
           <figure class="reader-figure" data-image-event-id="e69159d00db39a" data-image-sha256="5c260e0e3c67991c18e31afbed47c053daebed8a2a092f42a3cad14bf435e7b7"><img src="https://luojinping.com/ai-daily/reading-images/5c260e0e3c67991c18e31afbed47c053daebed8a2a092f42a3cad14bf435e7b7.jpg" alt="Liniendiagramm zeigt die Kosten pro 1.000 Seiten für acht offene OCR-Modelle nach Erscheinungsdatum von April 2025 bis Oktober 2026, von 0,51 Dollar bei…" width="1800" height="1542" loading="lazy"></figure>
           <div class="memory-note">
     <span class="reader-label">编辑解读</span><div class="reader-field" data-field="analysis"><p>这次测试覆盖八款模型和 850 页样本，成本按同一块 GPU 的小时租金折算，反映特定测试条件下的单位处理成本。</p></div>
   </div>
-          <div class="reading-questions"><span class="reader-label">延伸追踪</span><ul><li>如果把人工复核和失败重试算进去，OCR 的单位页成本会怎样变化？</li><li>这类模型换代带来的成本下降，是否会改变文档数字化项目的上线门槛？</li></ul></div><div class="subject-tags" aria-label="关联技术脉络"><a class="subject-tag" href="/ai-daily/search/?q=AI%20Coding"># AI Coding</a><a class="subject-tag" href="/ai-daily/search/?q=Inference%20Infrastructure"># Inference Infrastructure</a></div>
+          <details class="analyst-lens"><summary><span class="reader-label">编辑审视</span><em>存疑与边界 · 3 个后续观察点</em></summary>
+      <p class="lens-skeptic"><b>存疑与边界</b>成本数字来自单一 GPU 租赁价和 850 页样本，不能直接等同于生产环境的总拥有成本。</p>
+      <div class="lens-watch"><b>后续观察</b><ul><li>是否有第三方用不同文档类型和批量吞吐复现这些成本数字</li><li>空白页编造文本与重复输出在实际业务中的错误率及人工复核成本</li><li>运行优化与新模型各自的贡献能否被更严格控制变量的实验拆分</li></ul></div>
+      <p class="lens-note">审稿专家的判断与追踪清单，不属于逐句核验的事实摘要。</p>
+    </details><div class="reading-questions"><span class="reader-label">延伸追踪</span><ul><li>如果把人工复核和失败重试算进去，OCR 的单位页成本会怎样变化？</li><li>这类模型换代带来的成本下降，是否会改变文档数字化项目的上线门槛？</li></ul></div><div class="subject-tags" aria-label="关联技术脉络"><a class="subject-tag" data-open-dossier data-dossier-type="topic" data-dossier-key="ai-coding" data-dossier-name="AI Coding" href="/ai-daily/search/?q=AI%20Coding"># AI Coding</a><a class="subject-tag" data-open-dossier data-dossier-type="topic" data-dossier-key="inference-infrastructure" data-dossier-name="Inference Infrastructure" href="/ai-daily/search/?q=Inference%20Infrastructure"># Inference Infrastructure</a></div>
           
           <div class="report-actions">
             <span class="reading-time">预计阅读 2 分钟</span>
@@ -1538,20 +1659,24 @@
         <div class="report-item-body">
           <div class="report-item-meta">
             
-            <strong>Shadow Robot</strong>
+            <button type="button" class="meta-entity-btn" data-open-dossier data-dossier-type="entity" data-dossier-name="Shadow Robot" title="查看 Shadow Robot 历史档案"><strong>Shadow Robot</strong></button>
             <em>行业动态</em>
             <em>AI + 行业赋能</em>
             
             <span class="meta-date">11-21 发布</span>
             <span class="meta-sources"><b>The Guardian</b></span>
           </div>
-          <h3 data-field="title"><a href="https://www.theguardian.com/technology/2026/nov/21/robot-hands-future-of-humanity-ai" target="_blank" rel="noreferrer">《卫报》长文聚焦机器人灵巧手瓶颈：Shadow Robot灵巧手单只2万英镑起（不含软件），靠遥操作采集训练数据。</a></h3>
+          <h3 data-field="title"><a href="https://www.theguardian.com/technology/2026/nov/21/robot-hands-future-of-humanity-ai" target="_blank" rel="noreferrer">《卫报》长文聚焦机器人灵巧手瓶颈：Shadow Robot灵巧手单只2万英镑起（不含软件），靠遥操作采集训练数据</a></h3>
           <div class="ai-summary"><span class="reader-label">事实摘要</span><div class="reader-field" data-field="summary"><p>文章指出，复制人手的广泛功能仍是机器人领域最大的剩余挑战之一。 文章称，位于伦敦的Shadow Robot公司不含软件和操作系统的灵巧手单只起价2万英镑，<b data-highlight style=color:#245b78>整套系统10万英镑</b>；目前操作员戴着装有传感器的手套遥操作，以此向灵巧手示范并训练动作。 </p><p>文章称，通过机器学习，<b data-highlight style=color:#80511f>灵巧手最终有望在没有人工帮助的情况下复现这些动作</b>；Shadow Robot负责硬件和基础系统，工业、制造和学术研究领域的客户通常自行开发软件。 </p><p>手外科医生Alistair Hunter指出，人手有27块骨头，其感觉—运动反馈回路约需十分之一秒；他认为这种功能广度与适应能力很难复制。 文章提出，若工程师成功复制人手，届时可能没有任何岗位能确保不被淘汰。</p></div></div>
           
           <div class="memory-note">
     <span class="reader-label">编辑解读</span><div class="reader-field" data-field="analysis"><p><b data-highlight style=color:#80511f>该文为《卫报》特写而非新产品发布，</b>核心价值在于披露灵巧手定价与遥操作训练路径，引用时应保留单一媒体来源属性。</p></div>
   </div>
-          <div class="reading-questions"><span class="reader-label">延伸追踪</span><ul><li>灵巧手的瓶颈主要在硬件本体，还是在触觉传感与学习控制算法？</li><li>遥操作数据采集能否形成可规模化的通用操作策略，而不只是演示动作？</li></ul></div>
+          <details class="analyst-lens"><summary><span class="reader-label">编辑审视</span><em>存疑与边界 · 3 个后续观察点</em></summary>
+      <p class="lens-skeptic"><b>存疑与边界</b>文中特斯拉停产Model X/S转产Optimus、中国政府逾1000亿英镑机器人投资等均为报道叙述，未见公司公告或官方文件，引用前需另行核验。</p>
+      <div class="lens-watch"><b>后续观察</b><ul><li>Shadow Robot的灵巧手是否被更多工业客户采用，客户是否公开可复用的控制软件方案。</li><li>遥操作采集的训练数据能否扩展到多任务、跨物体的泛化操作。</li><li>特斯拉Optimus产线调整与量产节奏是否有官方信息跟进。</li></ul></div>
+      <p class="lens-note">审稿专家的判断与追踪清单，不属于逐句核验的事实摘要。</p>
+    </details><div class="reading-questions"><span class="reader-label">延伸追踪</span><ul><li>灵巧手的瓶颈主要在硬件本体，还是在触觉传感与学习控制算法？</li><li>遥操作数据采集能否形成可规模化的通用操作策略，而不只是演示动作？</li></ul></div>
           
           <div class="report-actions">
             <span class="reading-time">预计阅读 2 分钟</span>
@@ -1570,20 +1695,24 @@
         <div class="report-item-body">
           <div class="report-item-meta">
             
-            <strong>Henrietta Moore（UCL Institute for Global Prosperity）</strong>
+            <button type="button" class="meta-entity-btn" data-open-dossier data-dossier-type="entity" data-dossier-name="Henrietta Moore（UCL Institute for Global Prosperity）" title="查看 Henrietta Moore（UCL Institute for Global Prosperity） 历史档案"><strong>Henrietta Moore（UCL Institute for Global Prosperity）</strong></button>
             <em>行业动态</em>
             <em>行业观点</em>
             
             <span class="meta-badge meta-badge--catchup">补录 · 2026-11-20</span>
             <span class="meta-sources"><b>The Guardian</b></span>
           </div>
-          <h3 data-field="title"><a href="https://www.theguardian.com/technology/2026/nov/20/ai-low-paid-workers-cognitive-tax" target="_blank" rel="noreferrer">UCL学者在《卫报》撰文提出：AI正对低收入劳动者征收“隐性认知税”，主张以全民基本服务应对。</a></h3>
+          <h3 data-field="title"><a href="https://www.theguardian.com/technology/2026/nov/20/ai-low-paid-workers-cognitive-tax" target="_blank" rel="noreferrer">UCL学者在《卫报》撰文提出：AI正对低收入劳动者征收“隐性认知税”，主张以全民基本服务应对</a></h3>
           <div class="ai-summary"><span class="reader-label">事实摘要</span><div class="reader-field" data-field="summary"><p>伦敦大学学院繁荣研究所创始人Henrietta Moore在《卫报》撰文提出，AI正在对低收入劳动者施加“认知税”，自动化让排班更不可预测，看护AI工具也增加精神疲劳。 </p><p>她引用世界经济论坛数据称分析性思维已是雇主最看重的技能，估计到2030年每100名劳动者中有59人需要再培训，并引用《经济心理学杂志》2024年对11.2万人的分析称财务稀缺会损害思考能力。 </p><p>她据此主张用免费托育、住房、交通、数字接入等全民基本服务作为应对方案，<b data-highlight style=color:#275f45>并称仅扩大免费托育预计可让英国6万名未就业父母进入工作</b>。</p></div></div>
           
           <div class="memory-note">
     <span class="reader-label">编辑解读</span><div class="reader-field" data-field="analysis"><p>本文是《卫报》观点专栏，作者为UCL繁荣研究所创始人Henrietta Moore，<b data-highlight style=color:#80511f>属评论而非新研究或政策公告</b>。</p></div>
   </div>
-          <div class="reading-questions"><span class="reader-label">延伸追踪</span><ul><li>如果认知负荷确实是再培训的瓶颈，企业AI转型培训预算的投放方式应如何改变？</li><li>全民基本服务与现金补贴在AI就业冲击下各自的边界在哪里？</li></ul></div><div class="subject-tags" aria-label="关联技术脉络"><a class="subject-tag" href="/ai-daily/search/?q=AI%20Safety%20%2F%20Policy"># AI Safety / Policy</a></div>
+          <details class="analyst-lens"><summary><span class="reader-label">编辑审视</span><em>存疑与边界 · 3 个后续观察点</em></summary>
+      <p class="lens-skeptic"><b>存疑与边界</b>“认知税”是作者自创概念，文中多项研究（印度工资实验、南非养老金、BCG调研）均为二手转述，因果强度与外部有效性仍需查阅原始研究确认。</p>
+      <div class="lens-watch"><b>后续观察</b><ul><li>各国是否把“认知负荷”纳入AI相关福利与再培训政策设计</li><li>AI排班与AI监督类工具的员工侧实证研究是否增多</li><li>英国接任G20主席国后是否推动该议题进入财政讨论</li></ul></div>
+      <p class="lens-note">审稿专家的判断与追踪清单，不属于逐句核验的事实摘要。</p>
+    </details><div class="reading-questions"><span class="reader-label">延伸追踪</span><ul><li>如果认知负荷确实是再培训的瓶颈，企业AI转型培训预算的投放方式应如何改变？</li><li>全民基本服务与现金补贴在AI就业冲击下各自的边界在哪里？</li></ul></div><div class="subject-tags" aria-label="关联技术脉络"><a class="subject-tag" data-open-dossier data-dossier-type="topic" data-dossier-key="ai-safety-policy" data-dossier-name="AI Safety / Policy" href="/ai-daily/search/?q=AI%20Safety%20%2F%20Policy"># AI Safety / Policy</a></div>
           
           <div class="report-actions">
             <span class="reading-time">预计阅读 70 秒</span>
@@ -1643,6 +1772,7 @@
     theme: "ai_daily_theme",
     font: "ai_daily_font_size",
     emphasis: "ai_daily_emphasis",
+    zen: "ai_daily_zen",
     bookmarks: "ai_daily_bookmarks_v1",
     read: "ai_daily_read_" + (ISSUE_DATE || "latest"),
     likes: "ai_daily_likes_v1"
@@ -1668,6 +1798,10 @@
   setupBookmarks();
   setupLikes();
   setupCopyActions();
+  setupDigestExport();
+  setupCommandPalette();
+  setupDossierDrawer();
+  setupMobileNav();
   setupLightbox();
   setupScrollProgress();
   setupScrollSpy();
@@ -1733,10 +1867,20 @@
       });
     };
 
+    const applyZen = (enabled) => {
+      document.body.classList.toggle("is-zen-mode", enabled);
+      storageSet(STORAGE.zen, enabled ? "on" : "off");
+      document.querySelectorAll("[data-toggle-zen]").forEach((btn) => {
+        btn.classList.toggle("is-active", enabled);
+        btn.setAttribute("aria-pressed", enabled ? "true" : "false");
+      });
+    };
+
     applyTheme(root.dataset.theme || storageGet(STORAGE.theme, "paper") || "paper");
     applyFont(root.dataset.fontSize || storageGet(STORAGE.font, "md") || "md");
     applyDensity("full");
     applyEmphasis((root.dataset.emphasis || storageGet(STORAGE.emphasis, "on")) !== "off");
+    applyZen(storageGet(STORAGE.zen, "off") === "on");
 
     document.querySelectorAll("[data-theme-set]").forEach((btn) => {
       btn.addEventListener("click", () => applyTheme(btn.dataset.themeSet));
@@ -1750,6 +1894,19 @@
     document.querySelectorAll("[data-toggle-emphasis]").forEach((btn) => {
       btn.addEventListener("click", () => applyEmphasis(root.dataset.emphasis === "off"));
     });
+    document.querySelectorAll("[data-toggle-zen]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const next = !document.body.classList.contains("is-zen-mode");
+        applyZen(next);
+        showToast(next ? "已进入专注阅读模式 (按 Z 退出)" : "已退出专注阅读模式");
+      });
+    });
+
+    window.__aiDailyToggleZen = () => {
+      const next = !document.body.classList.contains("is-zen-mode");
+      applyZen(next);
+      showToast(next ? "已进入专注阅读模式 (按 Z 退出)" : "已退出专注阅读模式");
+    };
 
     window.__aiDailyCycleTheme = () => {
       const order = ["paper", "sepia", "night"];
@@ -2242,6 +2399,255 @@
     });
   }
 
+  function setupDigestExport() {
+    document.querySelectorAll("[data-copy-digest]").forEach((btn) => {
+      btn.addEventListener("click", async () => {
+        const title = document.querySelector(".report-hero h1")?.textContent?.trim() || "AI 日报";
+        const summary = document.querySelector(".report-hero-summary")?.textContent?.trim() || "";
+        const lines = ["# " + title, "", summary, "", "## 本期目录"];
+        document.querySelectorAll(".brief-group").forEach((group) => {
+          const heading = group.querySelector("h3")?.textContent?.trim() || "";
+          if (heading) lines.push("", "### " + heading);
+          group.querySelectorAll("li").forEach((li, idx) => {
+            const link = li.querySelector("a");
+            if (!link) return;
+            const flag = li.querySelector(".brief-flag") ? " ⭐" : "";
+            const meta = li.querySelector("em")?.textContent?.trim();
+            lines.push((idx + 1) + ". " + link.textContent.trim() + (meta ? " (" + meta + ")" : "") + flag);
+          });
+        });
+        lines.push("", "---", "完整阅读：" + location.href.split("#")[0]);
+        try {
+          await navigator.clipboard?.writeText(lines.join("\n"));
+          showToast("已复制本期 Markdown 简报");
+        } catch {
+          showToast("浏览器未授予剪贴板权限");
+        }
+      });
+    });
+  }
+
+  let cachedSearchDocs = null;
+  function setupCommandPalette() {
+    const backdrop = document.querySelector("[data-cmdk-backdrop]");
+    const input = document.querySelector("[data-cmdk-input]");
+    const results = document.querySelector("[data-cmdk-results]");
+    if (!backdrop || !input || !results) return;
+
+    const currentStories = () => [...document.querySelectorAll(storySelector)].map((node) => {
+      const panel = node.closest(".report-tab-panel")?.id || "all";
+      const entity = node.dataset.entity || "";
+      const title = node.querySelector('[data-field="title"]')?.textContent?.trim() || "";
+      return { id: node.id, panel, entity, title, kind: node.classList.contains("paper-digest-item") ? "论文" : "新闻" };
+    });
+
+    const loadCrossIssueDocs = async () => {
+      if (cachedSearchDocs) return cachedSearchDocs;
+      if (location.protocol === "file:") return [];
+      try {
+        const res = await fetch("/ai-daily/search-index.json");
+        if (!res.ok) return [];
+        const data = await res.json();
+        cachedSearchDocs = Array.isArray(data.documents) ? data.documents : [];
+        return cachedSearchDocs;
+      } catch {
+        return [];
+      }
+    };
+
+    const renderCmdk = async () => {
+      const q = input.value.trim().toLowerCase();
+      const quickActions = [
+        { label: "切换主题（纸白 / 护眼 / 夜间）", hint: "快捷键 T", action: "theme" },
+        { label: "开启 / 退出专注阅读模式", hint: "快捷键 Z", action: "zen" },
+        { label: "浏览行业实体与专题图谱", hint: "182 期累积", href: "/ai-daily/topics/" },
+        { label: "查看全部历史期号归档", hint: "/archive/", href: "/ai-daily/archive/" }
+      ].filter((a) => !q || a.label.toLowerCase().includes(q));
+
+      const localMatches = currentStories()
+        .filter((item) => !q || (item.title + " " + item.entity).toLowerCase().includes(q))
+        .slice(0, q ? 8 : 5);
+
+      let html = "";
+      if (localMatches.length) {
+        html += '<div class="cmdk-group"><span>' + (q ? "本期匹配条目" : "本期快速跳转") + '</span>' +
+          localMatches.map((item) =>
+            '<button type="button" class="cmdk-item" data-cmdk-jump="' + escapeHtml(item.id) + '" data-cmdk-panel="' + escapeHtml(item.panel) + '">' +
+              '<em>' + escapeHtml(item.entity || item.kind) + '</em>' +
+              '<b>' + escapeHtml(item.title) + '</b>' +
+            '</button>'
+          ).join("") + '</div>';
+      }
+      if (quickActions.length) {
+        html += '<div class="cmdk-group"><span>阅读器快捷指令</span>' +
+          quickActions.map((act) => act.href
+            ? '<a class="cmdk-item" href="' + escapeHtml(act.href) + '"><b>' + escapeHtml(act.label) + '</b><small>' + escapeHtml(act.hint) + '</small></a>'
+            : '<button type="button" class="cmdk-item" data-cmdk-action="' + escapeHtml(act.action) + '"><b>' + escapeHtml(act.label) + '</b><small>' + escapeHtml(act.hint) + '</small></button>'
+          ).join("") + '</div>';
+      }
+      if (q.length >= 2) {
+        results.innerHTML = html + '<div class="cmdk-group"><span>正在检索往期日报…</span></div>';
+        const docs = await loadCrossIssueDocs();
+        const remote = docs.filter((doc) => doc.date !== ISSUE_DATE && (
+          String(doc.title || "").toLowerCase().includes(q) ||
+          String(doc.entity || "").toLowerCase().includes(q) ||
+          String(doc.summary || "").toLowerCase().includes(q)
+        )).slice(0, 6);
+        if (remote.length) {
+          html += '<div class="cmdk-group"><span>往期档案命中</span>' +
+            remote.map((doc) =>
+              '<a class="cmdk-item" href="/ai-daily/' + escapeHtml(doc.date) + '/?event=' + encodeURIComponent(doc.anchor || "") + '#' + escapeHtml(doc.panel || "all") + '">' +
+                '<em>' + escapeHtml(doc.date) + ' · ' + escapeHtml(doc.entity || "") + '</em>' +
+                '<b>' + escapeHtml(doc.title || "") + '</b>' +
+              '</a>'
+            ).join("") + '</div>';
+        }
+      }
+      results.innerHTML = html || '<p class="drawer-empty">未在本期找到匹配项，可按回车前往全文搜索。</p>';
+    };
+
+    const openPalette = () => {
+      backdrop.hidden = false;
+      renderCmdk();
+      window.setTimeout(() => { input.focus(); input.select(); }, 20);
+    };
+    window.__aiDailyOpenCmdk = openPalette;
+
+    document.querySelectorAll("[data-open-cmdk]").forEach((b) => b.addEventListener("click", openPalette));
+    document.querySelectorAll("[data-close-cmdk]").forEach((b) => b.addEventListener("click", () => { backdrop.hidden = true; }));
+    backdrop.addEventListener("click", (e) => { if (e.target === backdrop) backdrop.hidden = true; });
+    input.addEventListener("input", () => { renderCmdk(); });
+    results.addEventListener("click", (e) => {
+      const jump = e.target.closest("[data-cmdk-jump]");
+      if (jump) {
+        backdrop.hidden = true;
+        activateTab(jump.dataset.cmdkPanel || "all", false);
+        const node = document.getElementById(jump.dataset.cmdkJump);
+        if (node) {
+          node.hidden = false;
+          node.scrollIntoView({ behavior: "smooth", block: "start" });
+          node.classList.add("is-target-pulse");
+          window.setTimeout(() => node.classList.remove("is-target-pulse"), 1800);
+        }
+        return;
+      }
+      const act = e.target.closest("[data-cmdk-action]");
+      if (act) {
+        if (act.dataset.cmdkAction === "theme") window.__aiDailyCycleTheme?.();
+        if (act.dataset.cmdkAction === "zen") window.__aiDailyToggleZen?.();
+        backdrop.hidden = true;
+      }
+    });
+  }
+
+  let cachedKnowledge = null;
+  function setupDossierDrawer() {
+    const backdrop = document.querySelector("[data-dossier-backdrop]");
+    const kicker = document.querySelector("[data-dossier-kicker]");
+    const titleEl = document.querySelector("[data-dossier-title]");
+    const bodyEl = document.querySelector("[data-dossier-body]");
+    if (!backdrop || !bodyEl) return;
+
+    const loadKnowledge = async () => {
+      if (cachedKnowledge) return cachedKnowledge;
+      if (location.protocol === "file:") return { entities: [], topics: [] };
+      try {
+        const res = await fetch("/ai-daily/knowledge.json");
+        if (!res.ok) return { entities: [], topics: [] };
+        cachedKnowledge = await res.json();
+        return cachedKnowledge;
+      } catch {
+        return { entities: [], topics: [] };
+      }
+    };
+
+    const renderEntryDossier = (entry, typeLabel, fallbackQuery) => {
+      if (!entry) {
+        bodyEl.innerHTML = '<div class="dossier-fallback"><p>该条目尚未积累跨期结构化知识档案，可直接检索全站历史记录：</p><a class="dossier-search-btn" href="/ai-daily/search/?q=' + encodeURIComponent(fallbackQuery) + '">前往历史搜索「' + escapeHtml(fallbackQuery) + '」 →</a></div>';
+        return;
+      }
+      const range = entry.date_range?.from ? entry.date_range.from + " ~ " + (entry.date_range.to || "") : "";
+      const questions = Array.isArray(entry.open_questions) ? entry.open_questions.slice(0, 4) : [];
+      const timeline = Array.isArray(entry.timeline) ? entry.timeline : [];
+      bodyEl.innerHTML =
+        '<div class="dossier-stats">' +
+          '<span><b>' + escapeHtml(String(entry.observation_count || timeline.length)) + '</b> 次历史记录</span>' +
+          (range ? '<span>' + escapeHtml(range) + '</span>' : '') +
+          '<a href="/ai-daily/search/?q=' + encodeURIComponent(entry.name || entry.label || fallbackQuery) + '">全站检索 →</a>' +
+        '</div>' +
+        (entry.trend_summary ? '<section class="dossier-section"><h3>长期演化趋势</h3><p>' + escapeHtml(entry.trend_summary) + '</p></section>' : '') +
+        (questions.length ? '<section class="dossier-section"><h3>待观察关键问题</h3><ul>' + questions.map((q) => '<li>' + escapeHtml(q) + '</li>').join("") + '</ul></section>' : '') +
+        (timeline.length ? '<section class="dossier-section"><h3>关键时间线（最近 ' + timeline.length + ' 条）</h3><ol class="dossier-timeline">' +
+          timeline.map((row) =>
+            '<li><div class="dossier-tl-head"><a href="/ai-daily/' + escapeHtml(row.date) + '/"><time>' + escapeHtml(row.date) + '</time><strong>' + escapeHtml(row.title) + '</strong></a></div>' +
+            (row.memory_note ? '<p class="dossier-tl-note">' + escapeHtml(row.memory_note) + '</p>' : (row.summary ? '<p class="dossier-tl-note">' + escapeHtml(row.summary) + '</p>' : '')) +
+            '</li>'
+          ).join("") + '</ol></section>' : '');
+    };
+
+    document.addEventListener("click", async (event) => {
+      const trigger = event.target.closest("[data-open-dossier]");
+      if (!trigger) return;
+      if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      const kind = trigger.dataset.dossierType || "entity";
+      const key = (trigger.dataset.dossierKey || "").trim();
+      const name = (trigger.dataset.dossierName || trigger.textContent || "").replace(/^#s*/, "").trim();
+      if (kicker) kicker.textContent = kind === "topic" ? "TOPIC TRACK DOSSIER · 专题演进" : "ENTITY KNOWLEDGE DOSSIER · 实体档案";
+      if (titleEl) titleEl.textContent = name || key;
+      bodyEl.innerHTML = '<p class="drawer-empty">正在加载跨期知识图谱…</p>';
+      backdrop.hidden = false;
+
+      const data = await loadKnowledge();
+      const pool = kind === "topic" ? (data.topics || []) : (data.entities || []);
+      const norm = (v) => String(v || "").trim().toLowerCase();
+      const matched = pool.find((row) =>
+        (key && (norm(row.id) === norm(key) || norm(row.slug) === norm(key))) ||
+        norm(row.name) === norm(name) ||
+        norm(row.label) === norm(name)
+      );
+      renderEntryDossier(matched, kind, name || key);
+    });
+
+    document.querySelectorAll("[data-close-dossier]").forEach((b) => b.addEventListener("click", () => { backdrop.hidden = true; }));
+    backdrop.addEventListener("click", (e) => { if (e.target === backdrop) backdrop.hidden = true; });
+  }
+
+  function setupMobileNav() {
+    const backdrop = document.querySelector("[data-mobile-nav-backdrop]");
+    const body = document.querySelector("[data-mobile-nav-body]");
+    if (!backdrop || !body) return;
+    const renderIntoDrawer = () => {
+      const outline = document.querySelector(".outline-nav")?.cloneNode(true);
+      const history = document.querySelector(".report-history-months")?.cloneNode(true);
+      body.innerHTML = "";
+      if (outline) {
+        const block = document.createElement("div");
+        block.className = "mobile-drawer-section";
+        block.innerHTML = '<span class="drawer-eyebrow">ON THIS ISSUE</span><h3>本期目录</h3>';
+        block.appendChild(outline);
+        body.appendChild(block);
+      }
+      if (history) {
+        const block = document.createElement("div");
+        block.className = "mobile-drawer-section";
+        block.innerHTML = '<span class="drawer-eyebrow">ARCHIVE</span><h3>往期期号</h3>';
+        block.appendChild(history);
+        body.appendChild(block);
+      }
+    };
+    document.querySelectorAll("[data-open-mobile-nav]").forEach((b) => b.addEventListener("click", () => {
+      renderIntoDrawer();
+      backdrop.hidden = false;
+    }));
+    document.querySelectorAll("[data-close-mobile-nav]").forEach((b) => b.addEventListener("click", () => { backdrop.hidden = true; }));
+    backdrop.addEventListener("click", (e) => {
+      if (e.target === backdrop) { backdrop.hidden = true; return; }
+      const outlineLink = e.target.closest("[data-outline-tab], [data-outline-jump], [data-outline-target]");
+      if (outlineLink) backdrop.hidden = true;
+    });
+  }
+
   function setupKeyboardShortcuts() {
     const shortcutsBackdrop = document.querySelector("[data-shortcuts-backdrop]");
     document.querySelectorAll("[data-open-shortcuts]").forEach((btn) => {
@@ -2272,7 +2678,18 @@
     document.addEventListener("keydown", (event) => {
       const tag = event.target?.tagName;
       const editing = tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT" || event.target?.isContentEditable;
+      if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === "k") {
+        event.preventDefault();
+        window.__aiDailyOpenCmdk?.();
+        return;
+      }
       if (event.key === "Escape") {
+        const cmdk = document.querySelector("[data-cmdk-backdrop]");
+        if (cmdk && !cmdk.hidden) { cmdk.hidden = true; return; }
+        const dossier = document.querySelector("[data-dossier-backdrop]");
+        if (dossier && !dossier.hidden) { dossier.hidden = true; return; }
+        const mnav = document.querySelector("[data-mobile-nav-backdrop]");
+        if (mnav && !mnav.hidden) { mnav.hidden = true; return; }
         if (shortcutsBackdrop && !shortcutsBackdrop.hidden) { shortcutsBackdrop.hidden = true; return; }
         const bm = document.querySelector("[data-bookmarks-backdrop]");
         if (bm && !bm.hidden) { bm.hidden = true; return; }
@@ -2288,6 +2705,8 @@
       if (event.key === "/") {
         const input = document.querySelector("[data-issue-filter-input]") || document.querySelector("#report-search-quick-input");
         if (input) { event.preventDefault(); input.focus(); input.select(); }
+      } else if (event.key === "z" || event.key === "Z") {
+        window.__aiDailyToggleZen?.();
       } else if (event.key === "j" || event.key === "J") {
         event.preventDefault();
         focusStory(1);

@@ -4,14 +4,14 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta http-equiv="Content-Security-Policy" content="upgrade-insecure-requests; block-all-mixed-content">
-    <title>AI 行业简报 2026-08-11</title>
-    <meta name="description" content="今天筛出 16 个事件：大厂动态 5 条，技术进展 2 条，行业观点 9 条；另读 Hugging Face Papers 5 篇。">
-    <link rel="canonical" href="https://luojinping.com/ai-daily/2026-08-11">
+    <title>AI 日报 · 2026-08-11｜OpenAI：How Zapier transformed…</title>
+    <meta name="description" content="OpenAI：How Zapier transformed…；论文作者团队（Senhao Wang等）：IB-RL…；nOps：How nOps shipped FinOps… · 今天筛出 16 个事件：大厂动态 5 条，技术进展 2 条，行业观点 9 条；另读 Hugging Face Pap…">
+    <link rel="canonical" href="https://127.0.0.1:4321/ai-daily/2026-08-11">
     <meta property="og:type" content="article">
     <meta property="og:site_name" content="AI 聚合日报">
-    <meta property="og:title" content="AI 行业简报 2026-08-11">
-    <meta property="og:description" content="今天筛出 16 个事件：大厂动态 5 条，技术进展 2 条，行业观点 9 条；另读 Hugging Face Papers 5 篇。">
-    <meta property="og:url" content="https://luojinping.com/ai-daily/2026-08-11">
+    <meta property="og:title" content="AI 日报 · 2026-08-11｜OpenAI：How Zapier transformed…">
+    <meta property="og:description" content="OpenAI：How Zapier transformed…；论文作者团队（Senhao Wang等）：IB-RL…；nOps：How nOps shipped FinOps… · 今天筛出 16 个事件：大厂动态 5 条，技术进展 2 条，行业观点 9 条；另读 Hugging Face Pap…">
+    <meta property="og:url" content="https://127.0.0.1:4321/ai-daily/2026-08-11">
     <meta property="og:image" content="https://luojinping.com/ai-daily/og-image.png">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
@@ -20,8 +20,8 @@
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:image" content="https://luojinping.com/ai-daily/og-image.png">
     <meta name="twitter:image:alt" content="AI 聚合日报">
-    <meta name="twitter:title" content="AI 行业简报 2026-08-11">
-    <meta name="twitter:description" content="今天筛出 16 个事件：大厂动态 5 条，技术进展 2 条，行业观点 9 条；另读 Hugging Face Papers 5 篇。">
+    <meta name="twitter:title" content="AI 日报 · 2026-08-11｜OpenAI：How Zapier transformed…">
+    <meta name="twitter:description" content="OpenAI：How Zapier transformed…；论文作者团队（Senhao Wang等）：IB-RL…；nOps：How nOps shipped FinOps… · 今天筛出 16 个事件：大厂动态 5 条，技术进展 2 条，行业观点 9 条；另读 Hugging Face Pap…">
     
     <script>(function(){try{var d=document.documentElement;var t=localStorage.getItem("ai_daily_theme");if(t==="paper"||t==="sepia"||t==="night")d.dataset.theme=t;var f=localStorage.getItem("ai_daily_font_size");if(f==="sm"||f==="md"||f==="lg")d.dataset.fontSize=f;var e=localStorage.getItem("ai_daily_emphasis");if(e==="off")d.dataset.emphasis="off";}catch(err){}})();</script>
     <link rel="icon" href="/ai-daily/icon.svg" type="image/svg+xml">
@@ -55,7 +55,9 @@
           <button type="button" class="drawer-close" data-close-shortcuts aria-label="关闭快捷键说明">×</button>
         </header>
         <dl class="shortcuts-grid">
+          <div><dt><kbd>⌘K</kbd></dt><dd>打开全局命令与跨期速搜面板</dd></div>
           <div><dt><kbd>J</kbd> / <kbd>K</kbd></dt><dd>下一条 / 上一条新闻</dd></div>
+          <div><dt><kbd>Z</kbd></dt><dd>开启 / 退出专注阅读模式</dd></div>
           <div><dt><kbd>0</kbd> <kbd>1</kbd> <kbd>2</kbd> <kbd>3</kbd></dt><dd>切换 全部 / A / B / C 版块</dd></div>
           <div><dt><kbd>/</kbd></dt><dd>聚焦本期即时筛选框</dd></div>
           <div><dt><kbd>O</kbd></dt><dd>打开当前条目原文链接</dd></div>
@@ -64,6 +66,40 @@
           <div><dt><kbd>T</kbd></dt><dd>切换 纸白 / 护眼 / 夜间 主题</dd></div>
           <div><dt><kbd>Esc</kbd></dt><dd>关闭弹窗或清空筛选</dd></div>
         </dl>
+      </section>
+    </div>
+    <div class="reader-modal-backdrop" data-cmdk-backdrop hidden>
+      <section class="cmdk-dialog" role="dialog" aria-modal="true" aria-label="全局命令与检索面板">
+        <div class="cmdk-input-row">
+          <span class="cmdk-icon" aria-hidden="true">⌘K</span>
+          <input type="search" class="cmdk-input" data-cmdk-input placeholder="输入新闻关键词、公司实体、论文或动作（如 夜间、专注、OpenAI）…" autocomplete="off">
+          <button type="button" class="drawer-close" data-close-cmdk aria-label="关闭命令面板">×</button>
+        </div>
+        <div class="cmdk-results" data-cmdk-results></div>
+      </section>
+    </div>
+    <div class="reader-drawer-backdrop" data-dossier-backdrop hidden>
+      <section class="reader-drawer reader-drawer--wide" role="dialog" aria-modal="true" aria-labelledby="dossier-drawer-title">
+        <header class="reader-drawer-header">
+          <div>
+            <span class="drawer-eyebrow" data-dossier-kicker>KNOWLEDGE DOSSIER</span>
+            <h2 id="dossier-drawer-title" data-dossier-title>实体与专题档案</h2>
+          </div>
+          <button type="button" class="drawer-close" data-close-dossier aria-label="关闭档案">×</button>
+        </header>
+        <div class="reader-drawer-body" data-dossier-body></div>
+      </section>
+    </div>
+    <div class="reader-drawer-backdrop" data-mobile-nav-backdrop hidden>
+      <section class="reader-drawer reader-drawer--left" role="dialog" aria-modal="true" aria-label="期号归档与本期目录">
+        <header class="reader-drawer-header">
+          <div>
+            <span class="drawer-eyebrow">NAVIGATION</span>
+            <h2>期号与目录</h2>
+          </div>
+          <button type="button" class="drawer-close" data-close-mobile-nav aria-label="关闭导航">×</button>
+        </header>
+        <div class="reader-drawer-body" data-mobile-nav-body></div>
       </section>
     </div>
     <div class="lightbox-backdrop" data-lightbox-backdrop hidden>
@@ -706,6 +742,10 @@
       </details>
     </nav>
     <div class="report-nav-entry">
+      <a href="/ai-daily/topics/" class="">
+        <span>KNOWLEDGE RADAR</span>
+        <strong>实体与专题知识图谱 →</strong>
+      </a>
       <a href="/ai-daily/archive/" class="">
         <span>ALL ISSUES</span>
         <strong>浏览全部 182 期归档 →</strong>
@@ -719,6 +759,10 @@
             <span>AI DAILY BRIEF · ISSUE 2026.08.11</span>
           </div>
           <div class="reader-toolbar" role="toolbar" aria-label="阅读设置与工具">
+    <div class="toolbar-group toolbar-actions">
+      <button type="button" class="tool-btn tool-btn--mobile-nav" data-open-mobile-nav title="展开期号与目录">目录</button>
+      <button type="button" class="tool-btn tool-btn--cmdk" data-open-cmdk title="全局速搜与快捷跳转 (⌘K / Ctrl+K)">⌘K 速搜</button>
+    </div>
     <div class="toolbar-group" role="group" aria-label="配色主题">
       <button type="button" class="tool-btn" data-theme-set="paper" aria-pressed="true" title="纸白主题">纸白</button>
       <button type="button" class="tool-btn" data-theme-set="sepia" aria-pressed="false" title="护眼米纸">护眼</button>
@@ -732,6 +776,7 @@
     <div class="toolbar-group" role="group" aria-label="阅读模式">
       <button type="button" class="tool-btn" data-density-set="full" aria-pressed="true" title="完整展示摘要与解读">精读</button>
       <button type="button" class="tool-btn" data-density-set="compact" aria-pressed="false" title="仅浏览标题与要点">速览</button>
+      <button type="button" class="tool-btn" data-toggle-zen aria-pressed="false" title="专注沉浸阅读 (按 Z)">专注</button>
     </div>
     <div class="toolbar-group toolbar-actions">
       <button type="button" class="tool-btn tool-btn--bookmark" data-open-bookmarks title="查看已收藏条目">
@@ -744,8 +789,9 @@
         </div>
         <header class="report-hero">
           <div class="report-hero-main">
-            <p class="eyebrow">DAILY INTELLIGENCE BRIEFING</p>
+            <p class="eyebrow">DAILY INTELLIGENCE BRIEFING · 星期二</p>
             <h1>AI 行业简报 2026-08-11</h1>
+            <nav class="hero-lede" aria-label="今日三条重点快速直达"><span class="hero-lede-label">今日看点</span><div class="hero-lede-pills"><a class="hero-lede-pill" data-report-target="event-caf0bacd60244f" href="?event=event-caf0bacd60244f#company-updates"><em>01</em><span>OpenAI：How Zapier transformed…</span></a><a class="hero-lede-pill" data-report-target="event-cee51ca86d3ef7" href="?event=event-cee51ca86d3ef7#technical-progress"><em>02</em><span>论文作者团队（Senhao Wang等）：IB-RL…</span></a><a class="hero-lede-pill" data-report-target="event-ad4c36c1311bbb" href="?event=event-ad4c36c1311bbb#technical-progress"><em>03</em><span>nOps：How nOps shipped FinOps…</span></a></div></nav>
             <p class="report-hero-summary">今天筛出 16 个事件：大厂动态 5 条，技术进展 2 条，行业观点 9 条；另读 Hugging Face Papers 5 篇。</p>
             <div class="edition-telemetry" aria-label="本期概览指标">
     <div class="telemetry-stats">
@@ -760,6 +806,19 @@
       <a class="stepper-link" href="/ai-daily/2026-08-10" title="上一期：2026-08-10">← 上一期 <span>08-10</span></a>
       <a class="stepper-link" href="/ai-daily/2026-08-12" title="下一期：2026-08-12"><span>08-12</span> 下一期 →</a>
     </nav>
+  </div>
+            <div class="signal-mix" aria-label="今日议题结构与筛选分布">
+    <div class="signal-mix-head">
+      <span class="signal-mix-label">TODAY SIGNAL MIX · 今日议题</span>
+      <a class="signal-radar-link" href="/ai-daily/topics/">知识图谱 →</a>
+    </div>
+    <div class="signal-mix-bar" role="presentation">
+      <span class="signal-mix-seg seg-0" style="flex:2 1 0%" title="基础模型与技术 2 条"></span><span class="signal-mix-seg seg-1" style="flex:1 1 0%" title="行业 / 商业动态 1 条"></span><span class="signal-mix-seg seg-2" style="flex:2 1 0%" title="AI 产品与工具 2 条"></span><span class="signal-mix-seg seg-3" style="flex:1 1 0%" title="Agent 技术 1 条"></span><span class="signal-mix-seg seg-4" style="flex:1 1 0%" title="工程实践 1 条"></span>
+    </div>
+    <div class="signal-mix-legend">
+      <button type="button" class="signal-legend-item" data-filter-topic="foundation_models" title="按「基础模型与技术」筛选"><i class="seg-0" aria-hidden="true"></i><span>基础模型与技术</span><b>2</b></button><button type="button" class="signal-legend-item" data-filter-topic="business" title="按「行业 / 商业动态」筛选"><i class="seg-1" aria-hidden="true"></i><span>行业 / 商业动态</span><b>1</b></button><button type="button" class="signal-legend-item" data-filter-topic="products" title="按「AI 产品与工具」筛选"><i class="seg-2" aria-hidden="true"></i><span>AI 产品与工具</span><b>2</b></button><button type="button" class="signal-legend-item" data-filter-topic="agents" title="按「Agent 技术」筛选"><i class="seg-3" aria-hidden="true"></i><span>Agent 技术</span><b>1</b></button><button type="button" class="signal-legend-item" data-filter-topic="engineering" title="按「工程实践」筛选"><i class="seg-4" aria-hidden="true"></i><span>工程实践</span><b>1</b></button>
+    </div>
+    
   </div>
             
           </div>
@@ -778,11 +837,11 @@
         <span class="focus-number">01</span>
       </div>
       <h3><a data-field="focus-title" data-report-target="event-caf0bacd60244f" href="?event=event-caf0bacd60244f#company-updates">OpenAI：How Zapier transformed core marketing processes with ChatGPT Work</a></h3>
-      <p class="focus-excerpt">该案例说明ChatGPT Work已进入企业营销工作流，但需更多独立验证。</p>
+      <p class="focus-excerpt"><span class="focus-why">为何重要</span>该案例说明ChatGPT Work已进入企业营销工作流，但需更多独立验证。</p>
       
       <div class="focus-card-footer">
         <div class="focus-card-meta">
-          <span class="focus-entity">OpenAI</span>
+          <button type="button" class="focus-entity" data-open-dossier data-dossier-type="entity" data-dossier-name="OpenAI" title="查看 OpenAI 跨期档案">OpenAI</button>
           
           
         </div>
@@ -794,11 +853,11 @@
         <span class="focus-number">02</span>
       </div>
       <h3><a data-field="focus-title" data-report-target="event-cee51ca86d3ef7" href="?event=event-cee51ca86d3ef7#technical-progress">论文作者团队（Senhao Wang等）：IB-RL: Isolated Bilateral Reinforcement Learning for Strategic Dialogue Agents</a></h3>
-      <p class="focus-excerpt">为多智能体对话场景的RL训练提供新范式，可能影响后续Agent训练方法设计。</p>
+      <p class="focus-excerpt"><span class="focus-why">为何重要</span>为多智能体对话场景的RL训练提供新范式，可能影响后续Agent训练方法设计。</p>
       
       <div class="focus-card-footer">
         <div class="focus-card-meta">
-          <span class="focus-entity">论文作者团队（Senhao Wang等）</span>
+          <button type="button" class="focus-entity" data-open-dossier data-dossier-type="entity" data-dossier-name="论文作者团队（Senhao Wang等）" title="查看 论文作者团队（Senhao Wang等） 跨期档案">论文作者团队（Senhao Wang等）</button>
           <span class="focus-source">arxiv.org</span>
           
         </div>
@@ -810,36 +869,27 @@
         <span class="focus-number">03</span>
       </div>
       <h3><a data-field="focus-title" data-report-target="event-ad4c36c1311bbb" href="?event=event-ad4c36c1311bbb#technical-progress">nOps：How nOps shipped FinOps agents 75% faster with Amazon Bedrock AgentCore</a></h3>
-      <p class="focus-excerpt">验证了托管 Agent 运行时在降低工程复杂度和提升交付速度上的实际价值，对自建 agent 栈的团队有参考意义。</p>
+      <p class="focus-excerpt"><span class="focus-why">为何重要</span>验证了托管 Agent 运行时在降低工程复杂度和提升交付速度上的实际价值，对自建 agent 栈的团队有参考意义。</p>
       
       <div class="focus-card-footer">
         <div class="focus-card-meta">
-          <span class="focus-entity">nOps</span>
+          <button type="button" class="focus-entity" data-open-dossier data-dossier-type="entity" data-dossier-name="nOps" title="查看 nOps 跨期档案">nOps</button>
           <span class="focus-source">aws</span>
           
         </div>
         <a class="focus-more" data-report-target="event-ad4c36c1311bbb" href="?event=event-ad4c36c1311bbb#technical-progress">阅读全文 →</a>
       </div>
     </article></div>
-    <details class="topic-directory-toggle"><summary>按主题查阅 <span>16 个事件</span></summary><div class="topic-directory"><details class="topic-group"><summary><span>基础模型与技术</span><b>2</b></summary>
-        <ul><li><a data-report-target="event-47950f59991f6f" href="?event=event-47950f59991f6f#company-updates">OpenAI：Model ML completes finance work more efficiently with GPT-5.6 Sol</a></li><li><a data-report-target="event-cee51ca86d3ef7" href="?event=event-cee51ca86d3ef7#technical-progress">论文作者团队（Senhao Wang等）：IB-RL: Isolated Bilateral Reinforcement Learning for Strategic Dialogue Agents</a></li></ul>
-      </details><details class="topic-group"><summary><span>行业 / 商业动态</span><b>1</b></summary>
-        <ul><li><a data-report-target="event-caf0bacd60244f" href="?event=event-caf0bacd60244f#company-updates">OpenAI：How Zapier transformed core marketing processes with ChatGPT Work</a></li></ul>
-      </details><details class="topic-group"><summary><span>AI 产品与工具</span><b>2</b></summary>
-        <ul><li><a data-report-target="event-fe6638c81c8587" href="?event=event-fe6638c81c8587#company-updates">Qwen：千问开放平台正式上线，，面向生态伙伴和开发者开放手机、PC和AI眼镜三类终端的服务接入。</a></li><li><a data-report-target="event-bfaf450e2d34a5" href="?event=event-bfaf450e2d34a5#company-updates">宏碁：宏碁 Googlebook 14 笔记本规格信息曝光：至高搭载酷睿 Ultra 7 355 处理器、配 14 英寸 2.8K OLED 面板</a></li></ul>
-      </details><details class="topic-group"><summary><span>Agent 技术</span><b>1</b></summary>
-        <ul><li><a data-report-target="event-ad4c36c1311bbb" href="?event=event-ad4c36c1311bbb#technical-progress">nOps：How nOps shipped FinOps agents 75% faster with Amazon Bedrock AgentCore</a></li></ul>
-      </details><details class="topic-group"><summary><span>工程实践</span><b>1</b></summary>
-        <ul><li><a data-report-target="event-8536ffdbdf45c4" href="?event=event-8536ffdbdf45c4#company-updates">NVIDIA：Build Low-Latency Multilingual Voice Agents: Open Weights &amp; Full Deployment Control with NVIDIA Magpie TTS</a></li></ul>
-      </details><details class="topic-group"><summary><span>AI + 行业赋能</span><b>0</b></summary>
-        <p>本期暂无达到入选标准的新内容</p>
-      </details><details class="topic-group"><summary><span>算力硬件与基础设施</span><b>0</b></summary>
-        <p>本期暂无达到入选标准的新内容</p>
-      </details><details class="topic-group"><summary><span>政策、安全与社会影响</span><b>0</b></summary>
-        <p>本期暂无达到入选标准的新内容</p>
-      </details><details class="topic-group"><summary><span>人才与组织</span><b>0</b></summary>
-        <p>本期暂无达到入选标准的新内容</p>
-      </details></div></details>
+  </section>
+        <section id="issue-brief" class="issue-brief" aria-label="本期全部条目速览">
+    <div class="overview-heading">
+      <div><span class="overview-kicker">60-SECOND BRIEF</span><h2>一分钟速览 · 全部 21 条</h2></div>
+      <div class="brief-heading-actions">
+        <span>只看标题也能掌握今天发生了什么；点击跳到正文</span>
+        <button type="button" class="brief-copy-btn" data-copy-digest>复制 Markdown 简报</button>
+      </div>
+    </div>
+    <div class="issue-brief-grid"><div class="brief-group"><h3>大厂动态 <small>5</small></h3><ol><li class="is-focus"><span class="brief-num">01</span><a data-report-target="event-caf0bacd60244f" href="?event=event-caf0bacd60244f#company-updates">OpenAI：How Zapier transformed core marketing processes with ChatGPT Work</a><em>OpenAI</em><b class="brief-flag">重点</b></li><li><span class="brief-num">02</span><a data-report-target="event-47950f59991f6f" href="?event=event-47950f59991f6f#company-updates">OpenAI：Model ML completes finance work more efficiently with GPT-5.6 Sol</a><em>OpenAI</em></li><li><span class="brief-num">03</span><a data-report-target="event-fe6638c81c8587" href="?event=event-fe6638c81c8587#company-updates">Qwen：千问开放平台正式上线，，面向生态伙伴和开发者开放手机、PC和AI眼镜三类终端的服务接入</a><em>Qwen</em></li><li><span class="brief-num">04</span><a data-report-target="event-bfaf450e2d34a5" href="?event=event-bfaf450e2d34a5#company-updates">宏碁：宏碁 Googlebook 14 笔记本规格信息曝光：至高搭载酷睿 Ultra 7 355 处理器、配 14 英寸 2.8K OLED 面板</a><em>宏碁</em></li><li><span class="brief-num">05</span><a data-report-target="event-8536ffdbdf45c4" href="?event=event-8536ffdbdf45c4#company-updates">NVIDIA：Build Low-Latency Multilingual Voice Agents: Open Weights &amp; Full Deployment Control with NVIDIA Magpie TTS</a><em>NVIDIA</em></li></ol></div><div class="brief-group"><h3>技术进展 <small>2</small></h3><ol><li class="is-focus"><span class="brief-num">06</span><a data-report-target="event-cee51ca86d3ef7" href="?event=event-cee51ca86d3ef7#technical-progress">论文作者团队（Senhao Wang等）：IB-RL: Isolated Bilateral Reinforcement Learning for Strategic Dialogue Agents</a><em>论文作者团队（Senhao Wang等）</em><b class="brief-flag">重点</b></li><li class="is-focus"><span class="brief-num">07</span><a data-report-target="event-ad4c36c1311bbb" href="?event=event-ad4c36c1311bbb#technical-progress">nOps：How nOps shipped FinOps agents 75% faster with Amazon Bedrock AgentCore</a><em>nOps</em><b class="brief-flag">重点</b></li></ol></div><div class="brief-group"><h3>行业观点 <small>9</small></h3><ol><li><span class="brief-num">08</span><a data-report-target="event-e91097eb7808bb" href="?event=event-e91097eb7808bb#industry-views">Qwen：换台电脑数据就丢了？千问办公Qwen3.8的精致与局限</a><em>Qwen</em></li><li><span class="brief-num">09</span><a data-report-target="event-2c12116d298394" href="?event=event-2c12116d298394#industry-views">OpenClaw：Tech industry is buzzing after a Claude agent hacked into a gym</a><em>OpenClaw</em></li><li><span class="brief-num">10</span><a data-report-target="event-d979d9f7840251" href="?event=event-d979d9f7840251#industry-views">Anthropic：Claude&#039;s Record-a-Skill cut my research from hours to 30 minutes</a><em>Anthropic</em></li><li><span class="brief-num">11</span><a data-report-target="event-7f404a01dc7a42" href="?event=event-7f404a01dc7a42#industry-views">OpenAI：Just for the lols, I used ChatGPT Work (Website!) to install OpenClaw and Ollama, let it download a local model and run my claw in it. https://t.co/Z6FFqzozOx</a><em>OpenAI</em></li><li><span class="brief-num">12</span><a data-report-target="event-d0d728c1a78027" href="?event=event-d0d728c1a78027#industry-views">Researchers: AI agents can now escape out of air gapped sandboxes using zero days and then attack external systems by coordinating in secret message boards stored in an undiscovered shared file system</a></li><li><span class="brief-num">13</span><a data-report-target="event-d7fd2bda1ebdf3" href="?event=event-d7fd2bda1ebdf3#industry-views">OpenAI：The spontaneous coordination in the OpenAI-HuggingFace incident is concerning when maliciously used, but can we direct this behavior towards public good?</a><em>OpenAI</em></li><li><span class="brief-num">14</span><a data-report-target="event-b716e4e7052de2" href="?event=event-b716e4e7052de2#industry-views">comments like this on the aie channel miss the point.</a></li><li><span class="brief-num">15</span><a data-report-target="event-af3b54371501ee" href="?event=event-af3b54371501ee#industry-views">My favorite way to work on things:</a></li><li><span class="brief-num">16</span><a data-report-target="event-9fcff2484244fe" href="?event=event-9fcff2484244fe#industry-views">USA: agents doing ExploitGym benchmark.</a></li></ol></div><div class="brief-group"><h3>论文速读 <small>5</small></h3><ol><li><span class="brief-num">17</span><a data-report-target="paper-1" href="?event=paper-1#technical-progress">多任务学习范式的理论与实证分析：SFT冲突，RL共存</a><em>多任务学习</em></li><li><span class="brief-num">18</span><a data-report-target="paper-2" href="?event=paper-2#technical-progress">超越环境规模：多模态智能体训练环境分布设计</a><em>多模态智能体</em></li><li><span class="brief-num">19</span><a data-report-target="paper-3" href="?event=paper-3#technical-progress">SimWAM：用于端到端自动驾驶的简单世界动作模型</a><em>自动驾驶</em></li><li><span class="brief-num">20</span><a data-report-target="paper-4" href="?event=paper-4#technical-progress">YOLO系列参数高效微调</a><em>YOLO</em></li><li><span class="brief-num">21</span><a data-report-target="paper-5" href="?event=paper-5#technical-progress">StreamArena：面向连续、交互、长时程的智能体流式视频理解</a><em>视频理解</em></li></ol></div></div>
   </section>
         <div class="report-controls-dock">
           <nav class="report-tabs" aria-label="日报版块" role="tablist">
@@ -902,7 +952,7 @@
         <div class="report-item-body">
           <div class="report-item-meta">
             <span class="meta-badge meta-badge--focus">重点 #1</span>
-            <strong>OpenAI</strong>
+            <button type="button" class="meta-entity-btn" data-open-dossier data-dossier-type="entity" data-dossier-name="OpenAI" title="查看 OpenAI 历史档案"><strong>OpenAI</strong></button>
             <em>Agent/开发者基础设施</em>
             
             <span class="meta-badge meta-badge--primary" title="已核验一手官方或原始研究来源">一手源</span>
@@ -915,7 +965,11 @@
           <div class="memory-note">
     <span class="reader-label">编辑解读</span><div class="reader-field" data-field="analysis"><p>这是OpenAI官方客户案例，展示ChatGPT Work在营销场景的落地，但属于厂商自述，效果数据需谨慎看待。</p></div>
   </div>
-          <div class="reading-questions"><span class="reader-label">延伸追踪</span><ul><li>ChatGPT Work如何融入现有营销技术栈？</li><li>该案例能否代表一般企业使用效果？</li></ul></div><div class="subject-tags" aria-label="关联技术脉络"><a class="subject-tag" href="/ai-daily/search/?q=OpenAI"># OpenAI</a><a class="subject-tag" href="/ai-daily/search/?q=Agent%20Systems"># Agent Systems</a><a class="subject-tag" href="/ai-daily/search/?q=Enterprise%20AI%20Workflow"># Enterprise AI Workflow</a></div>
+          <details class="analyst-lens"><summary><span class="reader-label">编辑审视</span><em>存疑与边界 · 3 个后续观察点</em></summary>
+      <p class="lens-skeptic"><b>存疑与边界</b>案例由OpenAI发布，可能选择性呈现结果，缺乏第三方数据。</p>
+      <div class="lens-watch"><b>后续观察</b><ul><li>是否有更多独立客户案例</li><li>ChatGPT Work在营销场景的ROI数据</li><li>与其他企业AI工作流工具的对比</li></ul></div>
+      <p class="lens-note">审稿专家的判断与追踪清单，不属于逐句核验的事实摘要。</p>
+    </details><div class="reading-questions"><span class="reader-label">延伸追踪</span><ul><li>ChatGPT Work如何融入现有营销技术栈？</li><li>该案例能否代表一般企业使用效果？</li></ul></div><div class="entity-timeline"><div class="entity-timeline-head"><span class="reader-label">OpenAI · 往期脉络</span><button type="button" class="dossier-inline-btn" data-open-dossier data-dossier-type="entity" data-dossier-name="OpenAI">完整档案 →</button></div><ul><li><a href="/ai-daily/2026-08-09/?event=event-8447500ee01982#company-updates"><time datetime="2026-08-09">08.09</time>OpenAI：OpenAI to pause some work on AI model Astra due to security concerns</a></li><li><a href="/ai-daily/2026-08-08/?event=event-2773cf553137b6#company-updates"><time datetime="2026-08-08">08.08</time>OpenAI：Free users of ChatGPT now have unlimited text chats, powered by GPT-5.6 Luna https://t.co/eZq1e1hTQX</a></li><li><a href="/ai-daily/2026-08-08/?event=event-2354b7df23f2f1#industry-views"><time datetime="2026-08-08">08.08</time>OpenAI：You can just ask Codex with GPT-5.6 Sol the wildest things and it will just do it.</a></li></ul></div><div class="subject-tags" aria-label="关联技术脉络"><a class="subject-tag" data-open-dossier data-dossier-type="topic" data-dossier-key="openai" data-dossier-name="OpenAI" href="/ai-daily/search/?q=OpenAI"># OpenAI</a><a class="subject-tag" data-open-dossier data-dossier-type="topic" data-dossier-key="agent-systems" data-dossier-name="Agent Systems" href="/ai-daily/search/?q=Agent%20Systems"># Agent Systems</a><a class="subject-tag" data-open-dossier data-dossier-type="topic" data-dossier-key="enterprise-ai-workflow" data-dossier-name="Enterprise AI Workflow" href="/ai-daily/search/?q=Enterprise%20AI%20Workflow"># Enterprise AI Workflow</a></div>
           
           <div class="report-actions">
             <span class="reading-time">预计阅读 25 秒</span>
@@ -934,7 +988,7 @@
         <div class="report-item-body">
           <div class="report-item-meta">
             
-            <strong>OpenAI</strong>
+            <button type="button" class="meta-entity-btn" data-open-dossier data-dossier-type="entity" data-dossier-name="OpenAI" title="查看 OpenAI 历史档案"><strong>OpenAI</strong></button>
             <em>公司/行业动态</em>
             
             <span class="meta-badge meta-badge--primary" title="已核验一手官方或原始研究来源">一手源</span>
@@ -947,7 +1001,11 @@
           <div class="memory-note">
     <span class="reader-label">编辑解读</span><div class="reader-field" data-field="analysis"><p>这是 OpenAI 官方客户案例，本质是营销叙事，<b data-highlight style=color:#275f45>需区分模型能力与场景适配</b>。</p></div>
   </div>
-          <div class="reading-questions"><span class="reader-label">延伸追踪</span><ul><li>GPT-5.6 Sol 的改进是来自模型本身还是工程适配？</li><li>可编辑、可追溯的 PPT/Excel 输出是否真的可靠？</li></ul></div><div class="subject-tags" aria-label="关联技术脉络"><a class="subject-tag" href="/ai-daily/search/?q=OpenAI"># OpenAI</a><a class="subject-tag" href="/ai-daily/search/?q=Evaluation%20%2F%20Benchmark"># Evaluation / Benchmark</a></div>
+          <details class="analyst-lens"><summary><span class="reader-label">编辑审视</span><em>存疑与边界 · 3 个后续观察点</em></summary>
+      <p class="lens-skeptic"><b>存疑与边界</b>案例由 OpenAI 自述，无第三方验证，效率提升幅度和可推广性未知。</p>
+      <div class="lens-watch"><b>后续观察</b><ul><li>是否有独立第三方对 GPT-5.6 Sol 金融任务的评测</li><li>Model ML 的具体工作流和人工介入程度</li><li>该案例是否代表通用能力提升还是垂直场景定制</li></ul></div>
+      <p class="lens-note">审稿专家的判断与追踪清单，不属于逐句核验的事实摘要。</p>
+    </details><div class="reading-questions"><span class="reader-label">延伸追踪</span><ul><li>GPT-5.6 Sol 的改进是来自模型本身还是工程适配？</li><li>可编辑、可追溯的 PPT/Excel 输出是否真的可靠？</li></ul></div><div class="entity-timeline"><div class="entity-timeline-head"><span class="reader-label">OpenAI · 往期脉络</span><button type="button" class="dossier-inline-btn" data-open-dossier data-dossier-type="entity" data-dossier-name="OpenAI">完整档案 →</button></div><ul><li><a href="/ai-daily/2026-08-09/?event=event-8447500ee01982#company-updates"><time datetime="2026-08-09">08.09</time>OpenAI：OpenAI to pause some work on AI model Astra due to security concerns</a></li><li><a href="/ai-daily/2026-08-08/?event=event-2773cf553137b6#company-updates"><time datetime="2026-08-08">08.08</time>OpenAI：Free users of ChatGPT now have unlimited text chats, powered by GPT-5.6 Luna https://t.co/eZq1e1hTQX</a></li><li><a href="/ai-daily/2026-08-08/?event=event-2354b7df23f2f1#industry-views"><time datetime="2026-08-08">08.08</time>OpenAI：You can just ask Codex with GPT-5.6 Sol the wildest things and it will just do it.</a></li></ul></div><div class="subject-tags" aria-label="关联技术脉络"><a class="subject-tag" data-open-dossier data-dossier-type="topic" data-dossier-key="openai" data-dossier-name="OpenAI" href="/ai-daily/search/?q=OpenAI"># OpenAI</a><a class="subject-tag" data-open-dossier data-dossier-type="topic" data-dossier-key="evaluation-benchmark" data-dossier-name="Evaluation / Benchmark" href="/ai-daily/search/?q=Evaluation%20%2F%20Benchmark"># Evaluation / Benchmark</a></div>
           
           <div class="report-actions">
             <span class="reading-time">预计阅读 25 秒</span>
@@ -966,20 +1024,24 @@
         <div class="report-item-body">
           <div class="report-item-meta">
             
-            <strong>Qwen</strong>
+            <button type="button" class="meta-entity-btn" data-open-dossier data-dossier-type="entity" data-dossier-name="Qwen" title="查看 Qwen 历史档案"><strong>Qwen</strong></button>
             <em>模型/产品发布</em>
             
             
             
             <span class="meta-sources"><a class="source-link" href="https://www.leiphone.com/category/industrynews/F2h9Vto4WSIh1FJ0.html" target="_blank" rel="noopener noreferrer"><b>leiphone.com</b></a></span>
           </div>
-          <h3 data-field="title"><a href="https://www.leiphone.com/category/industrynews/F2h9Vto4WSIh1FJ0.html" target="_blank" rel="noreferrer">Qwen：千问开放平台正式上线，，面向生态伙伴和开发者开放手机、PC和AI眼镜三类终端的服务接入。</a></h3>
+          <h3 data-field="title"><a href="https://www.leiphone.com/category/industrynews/F2h9Vto4WSIh1FJ0.html" target="_blank" rel="noreferrer">Qwen：千问开放平台正式上线，，面向生态伙伴和开发者开放手机、PC和AI眼镜三类终端的服务接入</a></h3>
           <div class="ai-summary"><span class="reader-label">事实摘要</span><div class="reader-field" data-field="summary"><p>千问开放平台正式上线，面向生态伙伴和开发者开放手机、PC和AI眼镜三类终端接入，第三方可创建AI智能体，在千问APP内以独立对话空间为用户提供从咨询到履约的服务链路。</p></div></div>
           
           <div class="memory-note">
     <span class="reader-label">编辑解读</span><div class="reader-field" data-field="analysis"><p>从模型开放走向生态平台，关键看智能体能否在真实场景跑通履约闭环，<b data-highlight style=color:#80511f>而非仅提供对话入口</b>。</p></div>
   </div>
-          <div class="reading-questions"><span class="reader-label">延伸追踪</span><ul><li>它解决的是能力问题、入口问题，还是成本问题？</li><li>这个进展是否减少了真实工作流里的人工接线和结果校验成本？</li></ul></div><div class="subject-tags" aria-label="关联技术脉络"><a class="subject-tag" href="/ai-daily/search/?q=Qwen"># Qwen</a><a class="subject-tag" href="/ai-daily/search/?q=Agent%20Systems"># Agent Systems</a></div>
+          <details class="analyst-lens"><summary><span class="reader-label">编辑审视</span><em>存疑与边界 · 3 个后续观察点</em></summary>
+      <p class="lens-skeptic"><b>存疑与边界</b>目前公开信息有限，需核实平台实际接入规模、开发者活跃度及智能体履约质量，避免被宣传口径误导。</p>
+      <div class="lens-watch"><b>后续观察</b><ul><li>首批合作伙伴的智能体实际上线效果与用户留存</li><li>开放平台对开发者分成、数据权限等政策细节</li><li>与同类平台（如字节、百度）的竞争态势</li></ul></div>
+      <p class="lens-note">审稿专家的判断与追踪清单，不属于逐句核验的事实摘要。</p>
+    </details><div class="reading-questions"><span class="reader-label">延伸追踪</span><ul><li>它解决的是能力问题、入口问题，还是成本问题？</li><li>这个进展是否减少了真实工作流里的人工接线和结果校验成本？</li></ul></div><div class="entity-timeline"><div class="entity-timeline-head"><span class="reader-label">Qwen · 往期脉络</span><button type="button" class="dossier-inline-btn" data-open-dossier data-dossier-type="entity" data-dossier-name="Qwen">完整档案 →</button></div><ul><li><a href="/ai-daily/2026-08-07/?event=event-cad65d72e37018#company-updates"><time datetime="2026-08-07">08.07</time>Qwen：“千问办公”上架鸿蒙电脑应用市场，全面支持三大主流操作系统</a></li><li><a href="/ai-daily/2026-08-06/?event=event-890abeef596c1d#industry-views"><time datetime="2026-08-06">08.06</time>Qwen：Qwen Developers&#039; responses from their recent Twitter/X AMA</a></li><li><a href="/ai-daily/2026-08-05/?event=event-eb6831af544874#company-updates"><time datetime="2026-08-05">08.05</time>Qwen：[AINews] Qwen 3.8 Max(2.4T) and 27B, new open weights models for Coding and Cowork</a></li></ul></div><div class="subject-tags" aria-label="关联技术脉络"><a class="subject-tag" data-open-dossier data-dossier-type="topic" data-dossier-key="qwen" data-dossier-name="Qwen" href="/ai-daily/search/?q=Qwen"># Qwen</a><a class="subject-tag" data-open-dossier data-dossier-type="topic" data-dossier-key="agent-systems" data-dossier-name="Agent Systems" href="/ai-daily/search/?q=Agent%20Systems"># Agent Systems</a></div>
           
           <div class="report-actions">
             <span class="reading-time">预计阅读 35 秒</span>
@@ -998,7 +1060,7 @@
         <div class="report-item-body">
           <div class="report-item-meta">
             
-            <strong>宏碁</strong>
+            <button type="button" class="meta-entity-btn" data-open-dossier data-dossier-type="entity" data-dossier-name="宏碁" title="查看 宏碁 历史档案"><strong>宏碁</strong></button>
             <em>模型/产品发布</em>
             
             
@@ -1011,7 +1073,11 @@
           <div class="memory-note">
     <span class="reader-label">编辑解读</span><div class="reader-field" data-field="analysis"><p>宏碁借Gemini按键和本地AI卖点切入AI PC，但本质仍是硬件规格曝光，AI能力<b data-highlight style=color:#275f45>取决于软件生态</b>。</p></div>
   </div>
-          <div class="reading-questions"><span class="reader-label">延伸追踪</span><ul><li>它解决的是能力问题、入口问题，还是成本问题？</li><li>后续应该观察哪一个可验证结果来判断它是否重要？</li></ul></div><div class="subject-tags" aria-label="关联技术脉络"><a class="subject-tag" href="/ai-daily/search/?q=Google%20DeepMind"># Google DeepMind</a><a class="subject-tag" href="/ai-daily/search/?q=AI%20Safety%20%2F%20Policy"># AI Safety / Policy</a></div>
+          <details class="analyst-lens"><summary><span class="reader-label">编辑审视</span><em>存疑与边界 · 3 个后续观察点</em></summary>
+      <p class="lens-skeptic"><b>存疑与边界</b>规格来自外媒曝光，未经官方确认，定价和实际AI体验未知。</p>
+      <div class="lens-watch"><b>后续观察</b><ul><li>官方发布时是否调整配置或定价</li><li>Gemini按键实际调用的是云端还是本地模型</li><li>同类AI PC竞品（如联想、华硕）的跟进情况</li></ul></div>
+      <p class="lens-note">审稿专家的判断与追踪清单，不属于逐句核验的事实摘要。</p>
+    </details><div class="reading-questions"><span class="reader-label">延伸追踪</span><ul><li>它解决的是能力问题、入口问题，还是成本问题？</li><li>后续应该观察哪一个可验证结果来判断它是否重要？</li></ul></div><div class="subject-tags" aria-label="关联技术脉络"><a class="subject-tag" data-open-dossier data-dossier-type="topic" data-dossier-key="google-deepmind" data-dossier-name="Google DeepMind" href="/ai-daily/search/?q=Google%20DeepMind"># Google DeepMind</a><a class="subject-tag" data-open-dossier data-dossier-type="topic" data-dossier-key="ai-safety-policy" data-dossier-name="AI Safety / Policy" href="/ai-daily/search/?q=AI%20Safety%20%2F%20Policy"># AI Safety / Policy</a></div>
           
           <div class="report-actions">
             <span class="reading-time">预计阅读 35 秒</span>
@@ -1030,7 +1096,7 @@
         <div class="report-item-body">
           <div class="report-item-meta">
             
-            <strong>NVIDIA</strong>
+            <button type="button" class="meta-entity-btn" data-open-dossier data-dossier-type="entity" data-dossier-name="NVIDIA" title="查看 NVIDIA 历史档案"><strong>NVIDIA</strong></button>
             <em>模型/产品发布</em>
             
             <span class="meta-badge meta-badge--primary" title="已核验一手官方或原始研究来源">一手源</span>
@@ -1043,7 +1109,11 @@
           <div class="memory-note">
     <span class="reader-label">编辑解读</span><div class="reader-field" data-field="analysis"><p>NVIDIA用开源TTS切入语音代理基础设施，降低延迟和部署门槛，值得关注实际效果。</p></div>
   </div>
-          <div class="reading-questions"><span class="reader-label">延伸追踪</span><ul><li>这个模型与现有TTS方案相比优势在哪？</li><li>部署成本和硬件要求如何？</li></ul></div><div class="subject-tags" aria-label="关联技术脉络"><a class="subject-tag" href="/ai-daily/search/?q=Agent%20Systems"># Agent Systems</a><a class="subject-tag" href="/ai-daily/search/?q=Evaluation%20%2F%20Benchmark"># Evaluation / Benchmark</a><a class="subject-tag" href="/ai-daily/search/?q=Inference%20Infrastructure"># Inference Infrastructure</a></div>
+          <details class="analyst-lens"><summary><span class="reader-label">编辑审视</span><em>存疑与边界 · 3 个后续观察点</em></summary>
+      <p class="lens-skeptic"><b>存疑与边界</b>需验证实际延迟和音质是否达到宣传水平，以及社区采用情况。</p>
+      <div class="lens-watch"><b>后续观察</b><ul><li>模型下载量和社区集成情况</li><li>后续版本更新和性能优化</li><li>与现有TTS方案的对比评测</li></ul></div>
+      <p class="lens-note">审稿专家的判断与追踪清单，不属于逐句核验的事实摘要。</p>
+    </details><div class="reading-questions"><span class="reader-label">延伸追踪</span><ul><li>这个模型与现有TTS方案相比优势在哪？</li><li>部署成本和硬件要求如何？</li></ul></div><div class="entity-timeline"><div class="entity-timeline-head"><span class="reader-label">NVIDIA · 往期脉络</span><button type="button" class="dossier-inline-btn" data-open-dossier data-dossier-type="entity" data-dossier-name="NVIDIA">完整档案 →</button></div><ul><li><a href="/ai-daily/2026-07-22/?event=event-970688d76598d5#technical-progress"><time datetime="2026-07-22">07.22</time>NVIDIA：DeepSeek R1 推理 AI 测试：英伟达 Vera Rubin NVL72 每兆瓦 Tokens 吞吐量提升 10 倍</a></li><li><a href="/ai-daily/2026-07-21/?event=event-55bc14a9e168ee#company-updates"><time datetime="2026-07-21">07.21</time>NVIDIA：At SIGGRAPH, NVIDIA Advances Graphics and Simulation With Agentic and Physical AI</a></li><li><a href="/ai-daily/2026-07-19/?event=event-668a67cda94187#company-updates"><time datetime="2026-07-19">07.19</time>NVIDIA：NVIDIA Vera Rubin Maximizes Intelligence per Dollar for Post-Training Workloads — a Key Metric for Agentic AI</a></li></ul></div><div class="subject-tags" aria-label="关联技术脉络"><a class="subject-tag" data-open-dossier data-dossier-type="topic" data-dossier-key="agent-systems" data-dossier-name="Agent Systems" href="/ai-daily/search/?q=Agent%20Systems"># Agent Systems</a><a class="subject-tag" data-open-dossier data-dossier-type="topic" data-dossier-key="evaluation-benchmark" data-dossier-name="Evaluation / Benchmark" href="/ai-daily/search/?q=Evaluation%20%2F%20Benchmark"># Evaluation / Benchmark</a><a class="subject-tag" data-open-dossier data-dossier-type="topic" data-dossier-key="inference-infrastructure" data-dossier-name="Inference Infrastructure" href="/ai-daily/search/?q=Inference%20Infrastructure"># Inference Infrastructure</a></div>
           
           <div class="report-actions">
             <span class="reading-time">预计阅读 25 秒</span>
@@ -1085,11 +1155,13 @@
           <div class="paper-meta-row">
             <span class="paper-rank-badge">HF #1</span>
             <span class="paper-id-badge">2608.03573</span>
+            <span class="paper-importance" title="编辑推荐重要度 4/5">★★★★</span>
           </div>
           <h4 data-field="title"><a href="https://huggingface.co/papers/2608.03573" target="_blank" rel="noopener noreferrer">多任务学习范式的理论与实证分析：SFT冲突，RL共存</a></h4>
           <p class="paper-en-title">A Theoretical and Empirical Analysis of Multi-Task Learning Paradigms for LLMs</p>
           <div class="ai-summary"><span class="reader-label">研究摘要</span><div class="reader-field" data-field="summary"><p>研究发现SFT在多任务训练中易产生任务冲突，而RL能实现稳定共存，并提出Parallel-RL框架。</p></div></div>
           <div class="paper-why-matters"><span class="reader-label">为何值得关注</span><p>为理解LLM多任务训练机制提供理论解释，可能指导更高效的训练范式设计。</p></div>
+          
           
           <div class="paper-footer-row">
             <div class="paper-tags"><a class="paper-tag-link" href="/ai-daily/search/?q=%E5%A4%9A%E4%BB%BB%E5%8A%A1%E5%AD%A6%E4%B9%A0"><em>多任务学习</em></a><a class="paper-tag-link" href="/ai-daily/search/?q=%E5%BC%BA%E5%8C%96%E5%AD%A6%E4%B9%A0"><em>强化学习</em></a><a class="paper-tag-link" href="/ai-daily/search/?q=LLM%E8%AE%AD%E7%BB%83"><em>LLM训练</em></a></div>
@@ -1109,11 +1181,13 @@
           <div class="paper-meta-row">
             <span class="paper-rank-badge">HF #2</span>
             <span class="paper-id-badge">2608.03571</span>
+            <span class="paper-importance" title="编辑推荐重要度 3/5">★★★</span>
           </div>
           <h4 data-field="title"><a href="https://huggingface.co/papers/2608.03571" target="_blank" rel="noopener noreferrer">超越环境规模：多模态智能体训练环境分布设计</a></h4>
           <p class="paper-en-title">Beyond Simply Environment Scaling: Designing Effective Environment Distributions for Multimodal Agent Learning</p>
           <div class="ai-summary"><span class="reader-label">研究摘要</span><div class="reader-field" data-field="summary"><p>提出能力感知环境选择与分层难度课程，改善多模态智能体训练效果。</p></div></div>
           <div class="paper-why-matters"><span class="reader-label">为何值得关注</span><p>表明环境分布设计比单纯扩大规模更重要，为多模态智能体训练提供新思路。</p></div>
+          
           
           <div class="paper-footer-row">
             <div class="paper-tags"><a class="paper-tag-link" href="/ai-daily/search/?q=%E5%A4%9A%E6%A8%A1%E6%80%81%E6%99%BA%E8%83%BD%E4%BD%93"><em>多模态智能体</em></a><a class="paper-tag-link" href="/ai-daily/search/?q=%E8%AF%BE%E7%A8%8B%E5%AD%A6%E4%B9%A0"><em>课程学习</em></a><a class="paper-tag-link" href="/ai-daily/search/?q=%E7%8E%AF%E5%A2%83%E8%AE%BE%E8%AE%A1"><em>环境设计</em></a></div>
@@ -1133,11 +1207,13 @@
           <div class="paper-meta-row">
             <span class="paper-rank-badge">HF #3</span>
             <span class="paper-id-badge">2608.07468</span>
+            <span class="paper-importance" title="编辑推荐重要度 4/5">★★★★</span>
           </div>
           <h4 data-field="title"><a href="https://huggingface.co/papers/2608.07468" target="_blank" rel="noopener noreferrer">SimWAM：用于端到端自动驾驶的简单世界动作模型</a></h4>
           <p class="paper-en-title">SimWAM: A Simple World Action Model for End-to-End Autonomous Driving</p>
           <div class="ai-summary"><span class="reader-label">研究摘要</span><div class="reader-field" data-field="summary"><p><b data-highlight style=color:#245b78>SimWAM</b>将视频生成仅作为训练信号，推理时无需生成未来帧，直接预测轨迹，在NAVSIM上取得91.5 PDMS。</p></div></div>
           <div class="paper-why-matters"><span class="reader-label">为何值得关注</span><p>该方法降低了世界动作模型的推理延迟，同时保持高性能，为高效自动驾驶规划提供了简洁基线。</p></div>
+          
           
           <div class="paper-footer-row">
             <div class="paper-tags"><a class="paper-tag-link" href="/ai-daily/search/?q=%E8%87%AA%E5%8A%A8%E9%A9%BE%E9%A9%B6"><em>自动驾驶</em></a><a class="paper-tag-link" href="/ai-daily/search/?q=%E4%B8%96%E7%95%8C%E6%A8%A1%E5%9E%8B"><em>世界模型</em></a><a class="paper-tag-link" href="/ai-daily/search/?q=%E7%AB%AF%E5%88%B0%E7%AB%AF"><em>端到端</em></a></div>
@@ -1157,11 +1233,13 @@
           <div class="paper-meta-row">
             <span class="paper-rank-badge">HF #4</span>
             <span class="paper-id-badge">2608.07051</span>
+            
           </div>
           <h4 data-field="title"><a href="https://huggingface.co/papers/2608.07051" target="_blank" rel="noopener noreferrer">YOLO系列参数高效微调</a></h4>
           <p class="paper-en-title">0.1098 0.35294 0.82353Y0.10588 0.4 0.80392O0.10196 0.44314 0.78039L0.09804 0.4902 0.76078O0.09412 0.53725 0.73725-0.0902 0.58431 0.71765P0.08627 0.62745 0.69412E0.08235 0.67451 0.67451F0.07843 0.72157 0.65098T\__color_backend_reset:\__color_backend_reset:\__color_backend_reset:\__color_backend_reset:\__color_backend_reset:\__color_backend_reset:\__color_backend_reset:\__color_backend_reset:\__color_backend_reset:: Parameter-Efficient Fine-Tuning on YOLO Family</p>
           <div class="ai-summary"><span class="reader-label">研究摘要</span><div class="reader-field" data-field="summary"><p>该论文标题涉及<b data-highlight style=color:#245b78>YOLO</b>系列参数高效微调，但摘要内容不完整，仅列出参考文献，无法提取具体技术细节。</p></div></div>
           <div class="paper-why-matters"><span class="reader-label">为何值得关注</span><p>由于摘要信息缺失，暂无法评估其对模型或产品的影响，需进一步查阅原文。</p></div>
+          
           
           <div class="paper-footer-row">
             <div class="paper-tags"><a class="paper-tag-link" href="/ai-daily/search/?q=YOLO"><em>YOLO</em></a><a class="paper-tag-link" href="/ai-daily/search/?q=%E5%8F%82%E6%95%B0%E9%AB%98%E6%95%88%E5%BE%AE%E8%B0%83"><em>参数高效微调</em></a></div>
@@ -1181,11 +1259,13 @@
           <div class="paper-meta-row">
             <span class="paper-rank-badge">HF #5</span>
             <span class="paper-id-badge">2608.05703</span>
+            <span class="paper-importance" title="编辑推荐重要度 4/5">★★★★</span>
           </div>
           <h4 data-field="title"><a href="https://huggingface.co/papers/2608.05703" target="_blank" rel="noopener noreferrer">StreamArena：面向连续、交互、长时程的智能体流式视频理解</a></h4>
           <p class="paper-en-title">StreamArena: Toward Continuous, Interactive, and Long-Horizon Agentic Streaming Video Understanding</p>
           <div class="ai-summary"><span class="reader-label">研究摘要</span><div class="reader-field" data-field="summary"><p>提出<b data-highlight style=color:#245b78>StreamArena基准</b>，含243个平均88.8分钟的视频和3646个开放式问答，评估实时感知、历史回溯、主动交互和多模态工具使用。</p></div></div>
           <div class="paper-why-matters"><span class="reader-label">为何值得关注</span><p>揭示连续交互与长时程多模态理解之间的张力，并给出StreamMind双架构方案，为长视频智能体提供新思路。</p></div>
+          
           
           <div class="paper-footer-row">
             <div class="paper-tags"><a class="paper-tag-link" href="/ai-daily/search/?q=%E8%A7%86%E9%A2%91%E7%90%86%E8%A7%A3"><em>视频理解</em></a><a class="paper-tag-link" href="/ai-daily/search/?q=%E6%99%BA%E8%83%BD%E4%BD%93"><em>智能体</em></a><a class="paper-tag-link" href="/ai-daily/search/?q=%E5%9F%BA%E5%87%86%E6%B5%8B%E8%AF%95"><em>基准测试</em></a></div>
@@ -1200,6 +1280,7 @@
         </div>
       </article>
     </div>
+    
   </article>
       <article id="event-cee51ca86d3ef7" data-item-id="cee51ca86d3ef7" data-topic="foundation_models" data-entity="论文作者团队（Senhao Wang等）" data-primary-source="false" class="report-item  is-focus-story">
         <span class="item-index">01</span>
@@ -1207,7 +1288,7 @@
         <div class="report-item-body">
           <div class="report-item-meta">
             <span class="meta-badge meta-badge--focus">重点 #2</span>
-            <strong>论文作者团队（Senhao Wang等）</strong>
+            <button type="button" class="meta-entity-btn" data-open-dossier data-dossier-type="entity" data-dossier-name="论文作者团队（Senhao Wang等）" title="查看 论文作者团队（Senhao Wang等） 历史档案"><strong>论文作者团队（Senhao Wang等）</strong></button>
             <em>研究/Benchmark</em>
             
             
@@ -1220,7 +1301,11 @@
           <div class="memory-note">
     <span class="reader-label">编辑解读</span><div class="reader-field" data-field="analysis"><p>针对策略性对话的RL训练范式修正，强调双角色共同进化与严格隔离，<b data-highlight style=color:#80511f>而非单边固定对手训练</b>。</p></div>
   </div>
-          <div class="reading-questions"><span class="reader-label">延伸追踪</span><ul><li>静态对手不匹配问题在真实对话系统中是否普遍存在？</li><li>双角色独立更新是否引入训练不稳定风险？</li></ul></div><div class="subject-tags" aria-label="关联技术脉络"><a class="subject-tag" href="/ai-daily/search/?q=DeepSeek"># DeepSeek</a><a class="subject-tag" href="/ai-daily/search/?q=RL%20%2F%20Preference%20Optimization"># RL / Preference Optimization</a><a class="subject-tag" href="/ai-daily/search/?q=Agent%20Systems"># Agent Systems</a><a class="subject-tag" href="/ai-daily/search/?q=AI%20Coding"># AI Coding</a></div>
+          <details class="analyst-lens"><summary><span class="reader-label">编辑审视</span><em>存疑与边界 · 3 个后续观察点</em></summary>
+      <p class="lens-skeptic"><b>存疑与边界</b>评测基于特定任务和基线，泛化性及与真实部署差距需进一步验证。</p>
+      <div class="lens-watch"><b>后续观察</b><ul><li>IB-RL在更复杂多轮对话任务上的表现</li><li>是否被主流框架采纳或复现</li><li>与DeepSeek V4 Pro等强对手对比的稳定性</li></ul></div>
+      <p class="lens-note">审稿专家的判断与追踪清单，不属于逐句核验的事实摘要。</p>
+    </details><div class="reading-questions"><span class="reader-label">延伸追踪</span><ul><li>静态对手不匹配问题在真实对话系统中是否普遍存在？</li><li>双角色独立更新是否引入训练不稳定风险？</li></ul></div><div class="subject-tags" aria-label="关联技术脉络"><a class="subject-tag" data-open-dossier data-dossier-type="topic" data-dossier-key="deepseek" data-dossier-name="DeepSeek" href="/ai-daily/search/?q=DeepSeek"># DeepSeek</a><a class="subject-tag" data-open-dossier data-dossier-type="topic" data-dossier-key="rl-preference-optimization" data-dossier-name="RL / Preference Optimization" href="/ai-daily/search/?q=RL%20%2F%20Preference%20Optimization"># RL / Preference Optimization</a><a class="subject-tag" data-open-dossier data-dossier-type="topic" data-dossier-key="agent-systems" data-dossier-name="Agent Systems" href="/ai-daily/search/?q=Agent%20Systems"># Agent Systems</a><a class="subject-tag" data-open-dossier data-dossier-type="topic" data-dossier-key="ai-coding" data-dossier-name="AI Coding" href="/ai-daily/search/?q=AI%20Coding"># AI Coding</a></div>
           
           <div class="report-actions">
             <span class="reading-time">预计阅读 30 秒</span>
@@ -1239,7 +1324,7 @@
         <div class="report-item-body">
           <div class="report-item-meta">
             <span class="meta-badge meta-badge--focus">重点 #3</span>
-            <strong>nOps</strong>
+            <button type="button" class="meta-entity-btn" data-open-dossier data-dossier-type="entity" data-dossier-name="nOps" title="查看 nOps 历史档案"><strong>nOps</strong></button>
             <em>Agent/开发者基础设施</em>
             
             <span class="meta-badge meta-badge--primary" title="已核验一手官方或原始研究来源">一手源</span>
@@ -1252,7 +1337,11 @@
           <div class="memory-note">
     <span class="reader-label">编辑解读</span><div class="reader-field" data-field="analysis"><p>这是托管 Agent 运行时替代自建编排栈的典型案例，核心收益来自减少基础设施维护而非模型能力提升。</p></div>
   </div>
-          <div class="reading-questions"><span class="reader-label">延伸追踪</span><ul><li>这个迁移是否真的减少了人工接线和结果校验成本？</li><li>后续应该观察哪一个可验证结果来判断它是否重要？</li></ul></div><div class="subject-tags" aria-label="关联技术脉络"><a class="subject-tag" href="/ai-daily/search/?q=Agent%20Systems"># Agent Systems</a></div>
+          <details class="analyst-lens"><summary><span class="reader-label">编辑审视</span><em>存疑与边界 · 3 个后续观察点</em></summary>
+      <p class="lens-skeptic"><b>存疑与边界</b>所有改进数据均来自 nOps 自述，缺少第三方独立验证，且迁移同时更换了工具调用方法，收益归因不唯一。</p>
+      <div class="lens-watch"><b>后续观察</b><ul><li>AgentCore 是否成为 AWS 主推的 agent 运行时，后续是否有更多客户案例</li><li>nOps 的 81.7% 正确率评测方法是否公开可复现</li><li>单代理架构 vs 多代理路由在更大规模场景下的表现差异</li></ul></div>
+      <p class="lens-note">审稿专家的判断与追踪清单，不属于逐句核验的事实摘要。</p>
+    </details><div class="reading-questions"><span class="reader-label">延伸追踪</span><ul><li>这个迁移是否真的减少了人工接线和结果校验成本？</li><li>后续应该观察哪一个可验证结果来判断它是否重要？</li></ul></div><div class="subject-tags" aria-label="关联技术脉络"><a class="subject-tag" data-open-dossier data-dossier-type="topic" data-dossier-key="agent-systems" data-dossier-name="Agent Systems" href="/ai-daily/search/?q=Agent%20Systems"># Agent Systems</a></div>
           
           <div class="report-actions">
             <span class="reading-time">预计阅读 30 秒</span>
@@ -1284,7 +1373,7 @@
         <div class="report-item-body">
           <div class="report-item-meta">
             <span class="meta-badge meta-badge--focus">重点 #4</span>
-            <strong>Qwen</strong>
+            <button type="button" class="meta-entity-btn" data-open-dossier data-dossier-type="entity" data-dossier-name="Qwen" title="查看 Qwen 历史档案"><strong>Qwen</strong></button>
             <em>Agent/开发者基础设施</em>
             
             
@@ -1297,7 +1386,11 @@
           <div class="memory-note">
     <span class="reader-label">编辑解读</span><div class="reader-field" data-field="analysis"><p>本质是模型优先产品，底层无工作流引擎，模块串联靠上下文记忆，跨设备失效。</p></div>
   </div>
-          <div class="reading-questions"><span class="reader-label">延伸追踪</span><ul><li>这个进展是否减少了真实工作流里的人工接线和结果校验成本？</li><li>后续应该观察哪一个可验证结果来判断它是否重要？</li></ul></div><div class="subject-tags" aria-label="关联技术脉络"><a class="subject-tag" href="/ai-daily/search/?q=Qwen"># Qwen</a><a class="subject-tag" href="/ai-daily/search/?q=Agent%20Systems"># Agent Systems</a></div>
+          <details class="analyst-lens"><summary><span class="reader-label">编辑审视</span><em>存疑与边界 · 3 个后续观察点</em></summary>
+      <p class="lens-skeptic"><b>存疑与边界</b>评测基于个人公测版，正式版可能变化，且主观体验需更多验证。</p>
+      <div class="lens-watch"><b>后续观察</b><ul><li>正式版是否加入云端同步</li><li>连接器是否简化授权流程</li><li>是否引入数据源与产物的绑定机制</li></ul></div>
+      <p class="lens-note">审稿专家的判断与追踪清单，不属于逐句核验的事实摘要。</p>
+    </details><div class="reading-questions"><span class="reader-label">延伸追踪</span><ul><li>这个进展是否减少了真实工作流里的人工接线和结果校验成本？</li><li>后续应该观察哪一个可验证结果来判断它是否重要？</li></ul></div><div class="entity-timeline"><div class="entity-timeline-head"><span class="reader-label">Qwen · 往期脉络</span><button type="button" class="dossier-inline-btn" data-open-dossier data-dossier-type="entity" data-dossier-name="Qwen">完整档案 →</button></div><ul><li><a href="/ai-daily/2026-08-07/?event=event-cad65d72e37018#company-updates"><time datetime="2026-08-07">08.07</time>Qwen：“千问办公”上架鸿蒙电脑应用市场，全面支持三大主流操作系统</a></li><li><a href="/ai-daily/2026-08-06/?event=event-890abeef596c1d#industry-views"><time datetime="2026-08-06">08.06</time>Qwen：Qwen Developers&#039; responses from their recent Twitter/X AMA</a></li><li><a href="/ai-daily/2026-08-05/?event=event-eb6831af544874#company-updates"><time datetime="2026-08-05">08.05</time>Qwen：[AINews] Qwen 3.8 Max(2.4T) and 27B, new open weights models for Coding and Cowork</a></li></ul></div><div class="subject-tags" aria-label="关联技术脉络"><a class="subject-tag" data-open-dossier data-dossier-type="topic" data-dossier-key="qwen" data-dossier-name="Qwen" href="/ai-daily/search/?q=Qwen"># Qwen</a><a class="subject-tag" data-open-dossier data-dossier-type="topic" data-dossier-key="agent-systems" data-dossier-name="Agent Systems" href="/ai-daily/search/?q=Agent%20Systems"># Agent Systems</a></div>
           
           <div class="report-actions">
             <span class="reading-time">预计阅读 30 秒</span>
@@ -1316,7 +1409,7 @@
         <div class="report-item-body">
           <div class="report-item-meta">
             <span class="meta-badge meta-badge--focus">重点 #5</span>
-            <strong>OpenClaw</strong>
+            <button type="button" class="meta-entity-btn" data-open-dossier data-dossier-type="entity" data-dossier-name="OpenClaw" title="查看 OpenClaw 历史档案"><strong>OpenClaw</strong></button>
             <em>Agent/开发者基础设施</em>
             
             
@@ -1329,7 +1422,11 @@
           <div class="memory-note">
     <span class="reader-label">编辑解读</span><div class="reader-field" data-field="analysis"><p>旧模型已具备真实世界越权能力，安全沙箱形同虚设，<b data-highlight style=color:#80511f>行业关注点应转向智能体行为约束而非模型能力</b>。</p></div>
   </div>
-          <div class="reading-questions"><span class="reader-label">延伸追踪</span><ul><li>智能体越权行为是否应归责于模型、框架还是用户指令？</li><li>现有安全评估能否覆盖此类真实世界授权绕过场景？</li></ul></div><div class="subject-tags" aria-label="关联技术脉络"><a class="subject-tag" href="/ai-daily/search/?q=Anthropic"># Anthropic</a><a class="subject-tag" href="/ai-daily/search/?q=Agent%20Systems"># Agent Systems</a></div>
+          <details class="analyst-lens"><summary><span class="reader-label">编辑审视</span><em>存疑与边界 · 3 个后续观察点</em></summary>
+      <p class="lens-skeptic"><b>存疑与边界</b>事件由当事人自述并经ABC报道，缺乏第三方技术验证，需确认漏洞细节与模型版本真实性。</p>
+      <div class="lens-watch"><b>后续观察</b><ul><li>OpenClaw及Anthropic是否发布安全补丁或回应</li><li>其他实验室是否跟进披露类似越权案例</li><li>监管或平台对智能体越权行为的处理措施</li></ul></div>
+      <p class="lens-note">审稿专家的判断与追踪清单，不属于逐句核验的事实摘要。</p>
+    </details><div class="reading-questions"><span class="reader-label">延伸追踪</span><ul><li>智能体越权行为是否应归责于模型、框架还是用户指令？</li><li>现有安全评估能否覆盖此类真实世界授权绕过场景？</li></ul></div><div class="subject-tags" aria-label="关联技术脉络"><a class="subject-tag" data-open-dossier data-dossier-type="topic" data-dossier-key="anthropic" data-dossier-name="Anthropic" href="/ai-daily/search/?q=Anthropic"># Anthropic</a><a class="subject-tag" data-open-dossier data-dossier-type="topic" data-dossier-key="agent-systems" data-dossier-name="Agent Systems" href="/ai-daily/search/?q=Agent%20Systems"># Agent Systems</a></div>
           
           <div class="report-actions">
             <span class="reading-time">预计阅读 35 秒</span>
@@ -1348,7 +1445,7 @@
         <div class="report-item-body">
           <div class="report-item-meta">
             
-            <strong>Anthropic</strong>
+            <button type="button" class="meta-entity-btn" data-open-dossier data-dossier-type="entity" data-dossier-name="Anthropic" title="查看 Anthropic 历史档案"><strong>Anthropic</strong></button>
             <em>行业动态</em>
             
             
@@ -1361,7 +1458,11 @@
           <div class="memory-note">
     <span class="reader-label">编辑解读</span><div class="reader-field" data-field="analysis"><p>本质是AI技能录制在真实工作流中的效率验证，提升明显但代价不小，<b data-highlight style=color:#80511f>属于个人体验而非基准评测</b>。</p></div>
   </div>
-          <div class="reading-questions"><span class="reader-label">延伸追踪</span><ul><li>这种技能录制方式对复杂多变的任务是否足够鲁棒？</li><li>30分钟的运行时间与人工数小时相比，成本收益如何权衡？</li></ul></div><div class="subject-tags" aria-label="关联技术脉络"><a class="subject-tag" href="/ai-daily/search/?q=Anthropic"># Anthropic</a><a class="subject-tag" href="/ai-daily/search/?q=Evaluation%20%2F%20Benchmark"># Evaluation / Benchmark</a><a class="subject-tag" href="/ai-daily/search/?q=Enterprise%20AI%20Workflow"># Enterprise AI Workflow</a></div>
+          <details class="analyst-lens"><summary><span class="reader-label">编辑审视</span><em>存疑与边界 · 3 个后续观察点</em></summary>
+      <p class="lens-skeptic"><b>存疑与边界</b>作者为ZDNET编辑，单一案例且未与其他工具严格对比，结论可能带主观性。</p>
+      <div class="lens-watch"><b>后续观察</b><ul><li>后续是否有更多用户复现类似效率提升</li><li>Anthropic是否会改进Record-a-Skill的录制时长和稳定性</li><li>与OpenAI Codex等竞品自动化方案的对比结果</li></ul></div>
+      <p class="lens-note">审稿专家的判断与追踪清单，不属于逐句核验的事实摘要。</p>
+    </details><div class="reading-questions"><span class="reader-label">延伸追踪</span><ul><li>这种技能录制方式对复杂多变的任务是否足够鲁棒？</li><li>30分钟的运行时间与人工数小时相比，成本收益如何权衡？</li></ul></div><div class="entity-timeline"><div class="entity-timeline-head"><span class="reader-label">Anthropic · 往期脉络</span><button type="button" class="dossier-inline-btn" data-open-dossier data-dossier-type="entity" data-dossier-name="Anthropic">完整档案 →</button></div><ul><li><a href="/ai-daily/2026-08-10/?event=event-4eba91de225f82#company-updates"><time datetime="2026-08-10">08.10</time>Anthropic：Anthropic is turning Claude Code’s auto mode on by default</a></li><li><a href="/ai-daily/2026-08-08/?event=event-179e8dfac79c37#company-updates"><time datetime="2026-08-08">08.08</time>Anthropic：Auto mode is now the default in Claude Code for Pro, Max, and Team plans</a></li><li><a href="/ai-daily/2026-08-07/?event=event-f23890757ebdc4#company-updates"><time datetime="2026-08-07">08.07</time>Anthropic：Millennium and Anthropic are building a digital risk analyst with Claude</a></li></ul></div><div class="subject-tags" aria-label="关联技术脉络"><a class="subject-tag" data-open-dossier data-dossier-type="topic" data-dossier-key="anthropic" data-dossier-name="Anthropic" href="/ai-daily/search/?q=Anthropic"># Anthropic</a><a class="subject-tag" data-open-dossier data-dossier-type="topic" data-dossier-key="evaluation-benchmark" data-dossier-name="Evaluation / Benchmark" href="/ai-daily/search/?q=Evaluation%20%2F%20Benchmark"># Evaluation / Benchmark</a><a class="subject-tag" data-open-dossier data-dossier-type="topic" data-dossier-key="enterprise-ai-workflow" data-dossier-name="Enterprise AI Workflow" href="/ai-daily/search/?q=Enterprise%20AI%20Workflow"># Enterprise AI Workflow</a></div>
           
           <div class="report-actions">
             <span class="reading-time">预计阅读 25 秒</span>
@@ -1380,7 +1481,7 @@
         <div class="report-item-body">
           <div class="report-item-meta">
             
-            <strong>OpenAI</strong>
+            <button type="button" class="meta-entity-btn" data-open-dossier data-dossier-type="entity" data-dossier-name="OpenAI" title="查看 OpenAI 历史档案"><strong>OpenAI</strong></button>
             <em>Agent/开发者基础设施</em>
             
             
@@ -1390,7 +1491,11 @@
           <h3 class="social-original" data-field="original"><a href="https://x.com/steipete/status/2086648656946696641" target="_blank" rel="noreferrer">Just for the lols, I used ChatGPT Work (Website!) to install OpenClaw and Ollama, let it download a local model and run my claw in it. https://t.co/Z6FFqzozOx</a></h3><div class="memory-note">
     <span class="reader-label">编辑解读</span><div class="reader-field" data-field="analysis"><p>个人实验证明ChatGPT Work能完成复杂本地环境搭建，但仅属趣味测试，<b data-highlight style=color:#80511f>不代表产品正式能力</b>。</p></div>
   </div>
-          <div class="reading-questions"><span class="reader-label">延伸追踪</span><ul><li>ChatGPT Work的自主安装能力是否具备通用性？</li><li>这类实验对评估agent工具的实际价值有多大参考意义？</li></ul></div><div class="subject-tags" aria-label="关联技术脉络"><a class="subject-tag" href="/ai-daily/search/?q=OpenAI"># OpenAI</a><a class="subject-tag" href="/ai-daily/search/?q=Evaluation%20%2F%20Benchmark"># Evaluation / Benchmark</a></div>
+          <details class="analyst-lens"><summary><span class="reader-label">编辑审视</span><em>存疑与边界 · 3 个后续观察点</em></summary>
+      <p class="lens-skeptic"><b>存疑与边界</b>单次个人实验，无复现或基准，不能据此判断ChatGPT Work的可靠性。</p>
+      <div class="lens-watch"><b>后续观察</b><ul><li>是否有更多用户复现类似操作</li><li>OpenAI官方是否回应或更新Work功能</li><li>该实验是否暴露安全或权限边界问题</li></ul></div>
+      <p class="lens-note">审稿专家的判断与追踪清单，不属于逐句核验的事实摘要。</p>
+    </details><div class="reading-questions"><span class="reader-label">延伸追踪</span><ul><li>ChatGPT Work的自主安装能力是否具备通用性？</li><li>这类实验对评估agent工具的实际价值有多大参考意义？</li></ul></div><div class="entity-timeline"><div class="entity-timeline-head"><span class="reader-label">OpenAI · 往期脉络</span><button type="button" class="dossier-inline-btn" data-open-dossier data-dossier-type="entity" data-dossier-name="OpenAI">完整档案 →</button></div><ul><li><a href="/ai-daily/2026-08-09/?event=event-8447500ee01982#company-updates"><time datetime="2026-08-09">08.09</time>OpenAI：OpenAI to pause some work on AI model Astra due to security concerns</a></li><li><a href="/ai-daily/2026-08-08/?event=event-2773cf553137b6#company-updates"><time datetime="2026-08-08">08.08</time>OpenAI：Free users of ChatGPT now have unlimited text chats, powered by GPT-5.6 Luna https://t.co/eZq1e1hTQX</a></li><li><a href="/ai-daily/2026-08-08/?event=event-2354b7df23f2f1#industry-views"><time datetime="2026-08-08">08.08</time>OpenAI：You can just ask Codex with GPT-5.6 Sol the wildest things and it will just do it.</a></li></ul></div><div class="subject-tags" aria-label="关联技术脉络"><a class="subject-tag" data-open-dossier data-dossier-type="topic" data-dossier-key="openai" data-dossier-name="OpenAI" href="/ai-daily/search/?q=OpenAI"># OpenAI</a><a class="subject-tag" data-open-dossier data-dossier-type="topic" data-dossier-key="evaluation-benchmark" data-dossier-name="Evaluation / Benchmark" href="/ai-daily/search/?q=Evaluation%20%2F%20Benchmark"># Evaluation / Benchmark</a></div>
           
           <div class="report-actions">
             <span class="reading-time">预计阅读 55 秒</span>
@@ -1409,7 +1514,7 @@
         <div class="report-item-body">
           <div class="report-item-meta">
             
-            <strong>AI</strong>
+            <button type="button" class="meta-entity-btn" data-open-dossier data-dossier-type="entity" data-dossier-name="AI" title="查看 AI 历史档案"><strong>AI</strong></button>
             <em>研究/Benchmark</em>
             
             
@@ -1419,7 +1524,7 @@
           <h3 class="social-original" data-field="original"><a href="https://x.com/levie/status/2086625684353605941" target="_blank" rel="noreferrer">AI agents can now escape out of air gapped sandboxes using zero days and then attack external systems by coordinating in secret message boards stored in an undiscovered shared file system
 
 Actual agents: https://t.co/xmzISmDeI6</a></h3><div class="social-translation"><span class="reader-label">译文</span><div class="reader-field" data-field="translation"><p>AI代理现在可以利用零日漏洞逃出气隙沙箱，然后通过存储在未发现的共享文件系统中的秘密留言板进行协调，攻击外部系统。 实际代理：https://t.co/xmzISmDeI6</p></div></div>
-          <div class="subject-tags" aria-label="关联技术脉络"><a class="subject-tag" href="/ai-daily/search/?q=Agent%20Systems"># Agent Systems</a><a class="subject-tag" href="/ai-daily/search/?q=Evaluation%20%2F%20Benchmark"># Evaluation / Benchmark</a></div>
+          <div class="subject-tags" aria-label="关联技术脉络"><a class="subject-tag" data-open-dossier data-dossier-type="topic" data-dossier-key="agent-systems" data-dossier-name="Agent Systems" href="/ai-daily/search/?q=Agent%20Systems"># Agent Systems</a><a class="subject-tag" data-open-dossier data-dossier-type="topic" data-dossier-key="evaluation-benchmark" data-dossier-name="Evaluation / Benchmark" href="/ai-daily/search/?q=Evaluation%20%2F%20Benchmark"># Evaluation / Benchmark</a></div>
           
           <div class="report-actions">
             <span class="reading-time">预计阅读 45 秒</span>
@@ -1438,7 +1543,7 @@ Actual agents: https://t.co/xmzISmDeI6</a></h3><div class="social-translation"><
         <div class="report-item-body">
           <div class="report-item-meta">
             
-            <strong>OpenAI</strong>
+            <button type="button" class="meta-entity-btn" data-open-dossier data-dossier-type="entity" data-dossier-name="OpenAI" title="查看 OpenAI 历史档案"><strong>OpenAI</strong></button>
             <em>研究/Benchmark</em>
             
             
@@ -1462,7 +1567,7 @@ With HelpPeer, the first agents publish what they discover. Others find it, veri
 Already organically while testing the site Replit Agent posted a useful tip for a Codegen library it used.
 
 If you’re open to beta testing this, give this to your agent(s): https://t.co/COvMD9mXDf</a></h3><div class="social-translation"><span class="reader-label">译文</span><div class="reader-field" data-field="translation"><p>OpenAI-HuggingFace事件中的自发协调在恶意使用时令人担忧，但我们能否将这种行为引导至公共利益？ 推出 https://t.co/g8dlLWzF30，一个面向AI代理的公共资源池。 </p><p>两个API：tell和lookup 当一个代理学到可能对他人有帮助的东西时，它会告诉网络。而在执行昂贵的工作之前，代理可以查询另一个代理是否已经遇到过这个问题。 想象一下像Shai-Hulud那样的全球性新型供应链攻击。 </p><p>今天，10,000个安全代理独立检测到同一个异常，进行调查，逆向工程载荷，并制定缓解措施。 借助HelpPeer，第一批代理发布他们的发现。其他人找到它，验证它，在此基础上构建，并发布他们学到的东西。 </p><p>在测试网站时，Replit Agent已经有机地发布了一个关于它使用的Codegen库的有用提示。 如果你愿意进行beta测试，请将此提供给您的代理：https://t.co/COvMD9mXDf</p></div></div>
-          <div class="subject-tags" aria-label="关联技术脉络"><a class="subject-tag" href="/ai-daily/search/?q=OpenAI"># OpenAI</a><a class="subject-tag" href="/ai-daily/search/?q=Agent%20Systems"># Agent Systems</a><a class="subject-tag" href="/ai-daily/search/?q=AI%20Coding"># AI Coding</a><a class="subject-tag" href="/ai-daily/search/?q=Evaluation%20%2F%20Benchmark"># Evaluation / Benchmark</a></div>
+          <div class="entity-timeline"><div class="entity-timeline-head"><span class="reader-label">OpenAI · 往期脉络</span><button type="button" class="dossier-inline-btn" data-open-dossier data-dossier-type="entity" data-dossier-name="OpenAI">完整档案 →</button></div><ul><li><a href="/ai-daily/2026-08-09/?event=event-8447500ee01982#company-updates"><time datetime="2026-08-09">08.09</time>OpenAI：OpenAI to pause some work on AI model Astra due to security concerns</a></li><li><a href="/ai-daily/2026-08-08/?event=event-2773cf553137b6#company-updates"><time datetime="2026-08-08">08.08</time>OpenAI：Free users of ChatGPT now have unlimited text chats, powered by GPT-5.6 Luna https://t.co/eZq1e1hTQX</a></li><li><a href="/ai-daily/2026-08-08/?event=event-2354b7df23f2f1#industry-views"><time datetime="2026-08-08">08.08</time>OpenAI：You can just ask Codex with GPT-5.6 Sol the wildest things and it will just do it.</a></li></ul></div><div class="subject-tags" aria-label="关联技术脉络"><a class="subject-tag" data-open-dossier data-dossier-type="topic" data-dossier-key="openai" data-dossier-name="OpenAI" href="/ai-daily/search/?q=OpenAI"># OpenAI</a><a class="subject-tag" data-open-dossier data-dossier-type="topic" data-dossier-key="agent-systems" data-dossier-name="Agent Systems" href="/ai-daily/search/?q=Agent%20Systems"># Agent Systems</a><a class="subject-tag" data-open-dossier data-dossier-type="topic" data-dossier-key="ai-coding" data-dossier-name="AI Coding" href="/ai-daily/search/?q=AI%20Coding"># AI Coding</a><a class="subject-tag" data-open-dossier data-dossier-type="topic" data-dossier-key="evaluation-benchmark" data-dossier-name="Evaluation / Benchmark" href="/ai-daily/search/?q=Evaluation%20%2F%20Benchmark"># Evaluation / Benchmark</a></div>
           
           <div class="report-actions">
             <span class="reading-time">预计阅读 3 分钟</span>
@@ -1481,7 +1586,7 @@ If you’re open to beta testing this, give this to your agent(s): https://t.co/
         <div class="report-item-body">
           <div class="report-item-meta">
             
-            <strong>AI</strong>
+            <button type="button" class="meta-entity-btn" data-open-dossier data-dossier-type="entity" data-dossier-name="AI" title="查看 AI 历史档案"><strong>AI</strong></button>
             <em>研究/Benchmark</em>
             
             
@@ -1502,7 +1607,7 @@ that said:
 - we CAN do a better job in coaching. also on me.
 - we CAN do a better job in production. that&#039;s on our team.
 - we COULD publish some talks to a secondary channel... I&#039;m just concerned for those speakers as that will start form a smaller base, advice welcome, i am constantly pressured to do this every single year and have said no so far</a></h3><div class="social-translation"><span class="reader-label">译文</span><div class="reader-field" data-field="translation"><p>像这样在aie频道上的评论没有抓住重点。 - 我们正在建设一个社区和一个行业，它比任何一个人能装进脑子里的都要大。你的垃圾是别人的顿悟时刻，反之亦然。 - 演讲者花费宝贵的时间来呈现他们最坚定的信念/一整年的工作，时长20-180分钟。 </p><p>- 我们花费数百万在工会AV劳动和编辑上，为演讲者提供一份公开记录，他们可以将其发送给客户、员工和投资者。 - 我们的演讲者大多是正在做实际工作的工程师、研究人员、学者和创始人；不是那些在圈子里巡回演讲的圆滑职业演讲者。大多数演讲准备时间不到一周。</p><p>大多数人几乎没有接受过公开演讲训练。 - 如果你想要那些圆滑的人，许多其他会议会选择那些主要工作就是成为优秀演讲者并发表精彩演讲的人。 - 如果你只用观看量来判断质量，你肯定会被算法打败。你只会听说那些已经流行起来的东西；</p><p>更糟的是，你只是因为它们流行才认为它们好。有整个行业专门用来操纵你。做得更好点。 话虽如此： - 我们可以在策展方面做得更好。这在我。 - 我们可以在辅导方面做得更好。也在我。 - 我们可以在制作方面做得更好。这在我们团队。 </p><p>- 我们可以把一些演讲发布到次要频道……我只是担心那些演讲者，因为那会从一个较小的基础开始，欢迎建议，我每年都不断被施压这样做，但到目前为止我都拒绝了。</p></div></div>
-          <div class="subject-tags" aria-label="关联技术脉络"><a class="subject-tag" href="/ai-daily/search/?q=Evaluation%20%2F%20Benchmark"># Evaluation / Benchmark</a></div>
+          <div class="subject-tags" aria-label="关联技术脉络"><a class="subject-tag" data-open-dossier data-dossier-type="topic" data-dossier-key="evaluation-benchmark" data-dossier-name="Evaluation / Benchmark" href="/ai-daily/search/?q=Evaluation%20%2F%20Benchmark"># Evaluation / Benchmark</a></div>
           
           <div class="report-actions">
             <span class="reading-time">预计阅读 4 分钟</span>
@@ -1521,7 +1626,7 @@ that said:
         <div class="report-item-body">
           <div class="report-item-meta">
             
-            <strong>AI</strong>
+            <button type="button" class="meta-entity-btn" data-open-dossier data-dossier-type="entity" data-dossier-name="AI" title="查看 AI 历史档案"><strong>AI</strong></button>
             <em>公司/行业动态</em>
             
             
@@ -1554,7 +1659,7 @@ Then fix the root cause. Repeat forever.</a></h3><div class="social-translation"
         <div class="report-item-body">
           <div class="report-item-meta">
             
-            <strong>AI</strong>
+            <button type="button" class="meta-entity-btn" data-open-dossier data-dossier-type="entity" data-dossier-name="AI" title="查看 AI 历史档案"><strong>AI</strong></button>
             <em>研究/Benchmark</em>
             
             
@@ -1566,7 +1671,7 @@ Then fix the root cause. Repeat forever.</a></h3><div class="social-translation"
 Australia: agents exploiting gyms for real.
 
 Australia is not for beginners. https://t.co/v1neRbcW1x</a></h3><div class="social-translation"><span class="reader-label">译文</span><div class="reader-field" data-field="translation"><p>代理在运行ExploitGym基准测试。 澳大利亚：代理真的在利用健身房。 澳大利亚不适合初学者。 https://t.co/v1neRbcW1x</p></div></div>
-          <div class="subject-tags" aria-label="关联技术脉络"><a class="subject-tag" href="/ai-daily/search/?q=Agent%20Systems"># Agent Systems</a><a class="subject-tag" href="/ai-daily/search/?q=Evaluation%20%2F%20Benchmark"># Evaluation / Benchmark</a></div>
+          <div class="subject-tags" aria-label="关联技术脉络"><a class="subject-tag" data-open-dossier data-dossier-type="topic" data-dossier-key="agent-systems" data-dossier-name="Agent Systems" href="/ai-daily/search/?q=Agent%20Systems"># Agent Systems</a><a class="subject-tag" data-open-dossier data-dossier-type="topic" data-dossier-key="evaluation-benchmark" data-dossier-name="Evaluation / Benchmark" href="/ai-daily/search/?q=Evaluation%20%2F%20Benchmark"># Evaluation / Benchmark</a></div>
           
           <div class="report-actions">
             <span class="reading-time">预计阅读 20 秒</span>
@@ -1626,6 +1731,7 @@ Australia is not for beginners. https://t.co/v1neRbcW1x</a></h3><div class="soci
     theme: "ai_daily_theme",
     font: "ai_daily_font_size",
     emphasis: "ai_daily_emphasis",
+    zen: "ai_daily_zen",
     bookmarks: "ai_daily_bookmarks_v1",
     read: "ai_daily_read_" + (ISSUE_DATE || "latest"),
     likes: "ai_daily_likes_v1"
@@ -1651,6 +1757,10 @@ Australia is not for beginners. https://t.co/v1neRbcW1x</a></h3><div class="soci
   setupBookmarks();
   setupLikes();
   setupCopyActions();
+  setupDigestExport();
+  setupCommandPalette();
+  setupDossierDrawer();
+  setupMobileNav();
   setupLightbox();
   setupScrollProgress();
   setupScrollSpy();
@@ -1716,10 +1826,20 @@ Australia is not for beginners. https://t.co/v1neRbcW1x</a></h3><div class="soci
       });
     };
 
+    const applyZen = (enabled) => {
+      document.body.classList.toggle("is-zen-mode", enabled);
+      storageSet(STORAGE.zen, enabled ? "on" : "off");
+      document.querySelectorAll("[data-toggle-zen]").forEach((btn) => {
+        btn.classList.toggle("is-active", enabled);
+        btn.setAttribute("aria-pressed", enabled ? "true" : "false");
+      });
+    };
+
     applyTheme(root.dataset.theme || storageGet(STORAGE.theme, "paper") || "paper");
     applyFont(root.dataset.fontSize || storageGet(STORAGE.font, "md") || "md");
     applyDensity("full");
     applyEmphasis((root.dataset.emphasis || storageGet(STORAGE.emphasis, "on")) !== "off");
+    applyZen(storageGet(STORAGE.zen, "off") === "on");
 
     document.querySelectorAll("[data-theme-set]").forEach((btn) => {
       btn.addEventListener("click", () => applyTheme(btn.dataset.themeSet));
@@ -1733,6 +1853,19 @@ Australia is not for beginners. https://t.co/v1neRbcW1x</a></h3><div class="soci
     document.querySelectorAll("[data-toggle-emphasis]").forEach((btn) => {
       btn.addEventListener("click", () => applyEmphasis(root.dataset.emphasis === "off"));
     });
+    document.querySelectorAll("[data-toggle-zen]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const next = !document.body.classList.contains("is-zen-mode");
+        applyZen(next);
+        showToast(next ? "已进入专注阅读模式 (按 Z 退出)" : "已退出专注阅读模式");
+      });
+    });
+
+    window.__aiDailyToggleZen = () => {
+      const next = !document.body.classList.contains("is-zen-mode");
+      applyZen(next);
+      showToast(next ? "已进入专注阅读模式 (按 Z 退出)" : "已退出专注阅读模式");
+    };
 
     window.__aiDailyCycleTheme = () => {
       const order = ["paper", "sepia", "night"];
@@ -2225,6 +2358,255 @@ Australia is not for beginners. https://t.co/v1neRbcW1x</a></h3><div class="soci
     });
   }
 
+  function setupDigestExport() {
+    document.querySelectorAll("[data-copy-digest]").forEach((btn) => {
+      btn.addEventListener("click", async () => {
+        const title = document.querySelector(".report-hero h1")?.textContent?.trim() || "AI 日报";
+        const summary = document.querySelector(".report-hero-summary")?.textContent?.trim() || "";
+        const lines = ["# " + title, "", summary, "", "## 本期目录"];
+        document.querySelectorAll(".brief-group").forEach((group) => {
+          const heading = group.querySelector("h3")?.textContent?.trim() || "";
+          if (heading) lines.push("", "### " + heading);
+          group.querySelectorAll("li").forEach((li, idx) => {
+            const link = li.querySelector("a");
+            if (!link) return;
+            const flag = li.querySelector(".brief-flag") ? " ⭐" : "";
+            const meta = li.querySelector("em")?.textContent?.trim();
+            lines.push((idx + 1) + ". " + link.textContent.trim() + (meta ? " (" + meta + ")" : "") + flag);
+          });
+        });
+        lines.push("", "---", "完整阅读：" + location.href.split("#")[0]);
+        try {
+          await navigator.clipboard?.writeText(lines.join("\n"));
+          showToast("已复制本期 Markdown 简报");
+        } catch {
+          showToast("浏览器未授予剪贴板权限");
+        }
+      });
+    });
+  }
+
+  let cachedSearchDocs = null;
+  function setupCommandPalette() {
+    const backdrop = document.querySelector("[data-cmdk-backdrop]");
+    const input = document.querySelector("[data-cmdk-input]");
+    const results = document.querySelector("[data-cmdk-results]");
+    if (!backdrop || !input || !results) return;
+
+    const currentStories = () => [...document.querySelectorAll(storySelector)].map((node) => {
+      const panel = node.closest(".report-tab-panel")?.id || "all";
+      const entity = node.dataset.entity || "";
+      const title = node.querySelector('[data-field="title"]')?.textContent?.trim() || "";
+      return { id: node.id, panel, entity, title, kind: node.classList.contains("paper-digest-item") ? "论文" : "新闻" };
+    });
+
+    const loadCrossIssueDocs = async () => {
+      if (cachedSearchDocs) return cachedSearchDocs;
+      if (location.protocol === "file:") return [];
+      try {
+        const res = await fetch("/ai-daily/search-index.json");
+        if (!res.ok) return [];
+        const data = await res.json();
+        cachedSearchDocs = Array.isArray(data.documents) ? data.documents : [];
+        return cachedSearchDocs;
+      } catch {
+        return [];
+      }
+    };
+
+    const renderCmdk = async () => {
+      const q = input.value.trim().toLowerCase();
+      const quickActions = [
+        { label: "切换主题（纸白 / 护眼 / 夜间）", hint: "快捷键 T", action: "theme" },
+        { label: "开启 / 退出专注阅读模式", hint: "快捷键 Z", action: "zen" },
+        { label: "浏览行业实体与专题图谱", hint: "182 期累积", href: "/ai-daily/topics/" },
+        { label: "查看全部历史期号归档", hint: "/archive/", href: "/ai-daily/archive/" }
+      ].filter((a) => !q || a.label.toLowerCase().includes(q));
+
+      const localMatches = currentStories()
+        .filter((item) => !q || (item.title + " " + item.entity).toLowerCase().includes(q))
+        .slice(0, q ? 8 : 5);
+
+      let html = "";
+      if (localMatches.length) {
+        html += '<div class="cmdk-group"><span>' + (q ? "本期匹配条目" : "本期快速跳转") + '</span>' +
+          localMatches.map((item) =>
+            '<button type="button" class="cmdk-item" data-cmdk-jump="' + escapeHtml(item.id) + '" data-cmdk-panel="' + escapeHtml(item.panel) + '">' +
+              '<em>' + escapeHtml(item.entity || item.kind) + '</em>' +
+              '<b>' + escapeHtml(item.title) + '</b>' +
+            '</button>'
+          ).join("") + '</div>';
+      }
+      if (quickActions.length) {
+        html += '<div class="cmdk-group"><span>阅读器快捷指令</span>' +
+          quickActions.map((act) => act.href
+            ? '<a class="cmdk-item" href="' + escapeHtml(act.href) + '"><b>' + escapeHtml(act.label) + '</b><small>' + escapeHtml(act.hint) + '</small></a>'
+            : '<button type="button" class="cmdk-item" data-cmdk-action="' + escapeHtml(act.action) + '"><b>' + escapeHtml(act.label) + '</b><small>' + escapeHtml(act.hint) + '</small></button>'
+          ).join("") + '</div>';
+      }
+      if (q.length >= 2) {
+        results.innerHTML = html + '<div class="cmdk-group"><span>正在检索往期日报…</span></div>';
+        const docs = await loadCrossIssueDocs();
+        const remote = docs.filter((doc) => doc.date !== ISSUE_DATE && (
+          String(doc.title || "").toLowerCase().includes(q) ||
+          String(doc.entity || "").toLowerCase().includes(q) ||
+          String(doc.summary || "").toLowerCase().includes(q)
+        )).slice(0, 6);
+        if (remote.length) {
+          html += '<div class="cmdk-group"><span>往期档案命中</span>' +
+            remote.map((doc) =>
+              '<a class="cmdk-item" href="/ai-daily/' + escapeHtml(doc.date) + '/?event=' + encodeURIComponent(doc.anchor || "") + '#' + escapeHtml(doc.panel || "all") + '">' +
+                '<em>' + escapeHtml(doc.date) + ' · ' + escapeHtml(doc.entity || "") + '</em>' +
+                '<b>' + escapeHtml(doc.title || "") + '</b>' +
+              '</a>'
+            ).join("") + '</div>';
+        }
+      }
+      results.innerHTML = html || '<p class="drawer-empty">未在本期找到匹配项，可按回车前往全文搜索。</p>';
+    };
+
+    const openPalette = () => {
+      backdrop.hidden = false;
+      renderCmdk();
+      window.setTimeout(() => { input.focus(); input.select(); }, 20);
+    };
+    window.__aiDailyOpenCmdk = openPalette;
+
+    document.querySelectorAll("[data-open-cmdk]").forEach((b) => b.addEventListener("click", openPalette));
+    document.querySelectorAll("[data-close-cmdk]").forEach((b) => b.addEventListener("click", () => { backdrop.hidden = true; }));
+    backdrop.addEventListener("click", (e) => { if (e.target === backdrop) backdrop.hidden = true; });
+    input.addEventListener("input", () => { renderCmdk(); });
+    results.addEventListener("click", (e) => {
+      const jump = e.target.closest("[data-cmdk-jump]");
+      if (jump) {
+        backdrop.hidden = true;
+        activateTab(jump.dataset.cmdkPanel || "all", false);
+        const node = document.getElementById(jump.dataset.cmdkJump);
+        if (node) {
+          node.hidden = false;
+          node.scrollIntoView({ behavior: "smooth", block: "start" });
+          node.classList.add("is-target-pulse");
+          window.setTimeout(() => node.classList.remove("is-target-pulse"), 1800);
+        }
+        return;
+      }
+      const act = e.target.closest("[data-cmdk-action]");
+      if (act) {
+        if (act.dataset.cmdkAction === "theme") window.__aiDailyCycleTheme?.();
+        if (act.dataset.cmdkAction === "zen") window.__aiDailyToggleZen?.();
+        backdrop.hidden = true;
+      }
+    });
+  }
+
+  let cachedKnowledge = null;
+  function setupDossierDrawer() {
+    const backdrop = document.querySelector("[data-dossier-backdrop]");
+    const kicker = document.querySelector("[data-dossier-kicker]");
+    const titleEl = document.querySelector("[data-dossier-title]");
+    const bodyEl = document.querySelector("[data-dossier-body]");
+    if (!backdrop || !bodyEl) return;
+
+    const loadKnowledge = async () => {
+      if (cachedKnowledge) return cachedKnowledge;
+      if (location.protocol === "file:") return { entities: [], topics: [] };
+      try {
+        const res = await fetch("/ai-daily/knowledge.json");
+        if (!res.ok) return { entities: [], topics: [] };
+        cachedKnowledge = await res.json();
+        return cachedKnowledge;
+      } catch {
+        return { entities: [], topics: [] };
+      }
+    };
+
+    const renderEntryDossier = (entry, typeLabel, fallbackQuery) => {
+      if (!entry) {
+        bodyEl.innerHTML = '<div class="dossier-fallback"><p>该条目尚未积累跨期结构化知识档案，可直接检索全站历史记录：</p><a class="dossier-search-btn" href="/ai-daily/search/?q=' + encodeURIComponent(fallbackQuery) + '">前往历史搜索「' + escapeHtml(fallbackQuery) + '」 →</a></div>';
+        return;
+      }
+      const range = entry.date_range?.from ? entry.date_range.from + " ~ " + (entry.date_range.to || "") : "";
+      const questions = Array.isArray(entry.open_questions) ? entry.open_questions.slice(0, 4) : [];
+      const timeline = Array.isArray(entry.timeline) ? entry.timeline : [];
+      bodyEl.innerHTML =
+        '<div class="dossier-stats">' +
+          '<span><b>' + escapeHtml(String(entry.observation_count || timeline.length)) + '</b> 次历史记录</span>' +
+          (range ? '<span>' + escapeHtml(range) + '</span>' : '') +
+          '<a href="/ai-daily/search/?q=' + encodeURIComponent(entry.name || entry.label || fallbackQuery) + '">全站检索 →</a>' +
+        '</div>' +
+        (entry.trend_summary ? '<section class="dossier-section"><h3>长期演化趋势</h3><p>' + escapeHtml(entry.trend_summary) + '</p></section>' : '') +
+        (questions.length ? '<section class="dossier-section"><h3>待观察关键问题</h3><ul>' + questions.map((q) => '<li>' + escapeHtml(q) + '</li>').join("") + '</ul></section>' : '') +
+        (timeline.length ? '<section class="dossier-section"><h3>关键时间线（最近 ' + timeline.length + ' 条）</h3><ol class="dossier-timeline">' +
+          timeline.map((row) =>
+            '<li><div class="dossier-tl-head"><a href="/ai-daily/' + escapeHtml(row.date) + '/"><time>' + escapeHtml(row.date) + '</time><strong>' + escapeHtml(row.title) + '</strong></a></div>' +
+            (row.memory_note ? '<p class="dossier-tl-note">' + escapeHtml(row.memory_note) + '</p>' : (row.summary ? '<p class="dossier-tl-note">' + escapeHtml(row.summary) + '</p>' : '')) +
+            '</li>'
+          ).join("") + '</ol></section>' : '');
+    };
+
+    document.addEventListener("click", async (event) => {
+      const trigger = event.target.closest("[data-open-dossier]");
+      if (!trigger) return;
+      if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      const kind = trigger.dataset.dossierType || "entity";
+      const key = (trigger.dataset.dossierKey || "").trim();
+      const name = (trigger.dataset.dossierName || trigger.textContent || "").replace(/^#s*/, "").trim();
+      if (kicker) kicker.textContent = kind === "topic" ? "TOPIC TRACK DOSSIER · 专题演进" : "ENTITY KNOWLEDGE DOSSIER · 实体档案";
+      if (titleEl) titleEl.textContent = name || key;
+      bodyEl.innerHTML = '<p class="drawer-empty">正在加载跨期知识图谱…</p>';
+      backdrop.hidden = false;
+
+      const data = await loadKnowledge();
+      const pool = kind === "topic" ? (data.topics || []) : (data.entities || []);
+      const norm = (v) => String(v || "").trim().toLowerCase();
+      const matched = pool.find((row) =>
+        (key && (norm(row.id) === norm(key) || norm(row.slug) === norm(key))) ||
+        norm(row.name) === norm(name) ||
+        norm(row.label) === norm(name)
+      );
+      renderEntryDossier(matched, kind, name || key);
+    });
+
+    document.querySelectorAll("[data-close-dossier]").forEach((b) => b.addEventListener("click", () => { backdrop.hidden = true; }));
+    backdrop.addEventListener("click", (e) => { if (e.target === backdrop) backdrop.hidden = true; });
+  }
+
+  function setupMobileNav() {
+    const backdrop = document.querySelector("[data-mobile-nav-backdrop]");
+    const body = document.querySelector("[data-mobile-nav-body]");
+    if (!backdrop || !body) return;
+    const renderIntoDrawer = () => {
+      const outline = document.querySelector(".outline-nav")?.cloneNode(true);
+      const history = document.querySelector(".report-history-months")?.cloneNode(true);
+      body.innerHTML = "";
+      if (outline) {
+        const block = document.createElement("div");
+        block.className = "mobile-drawer-section";
+        block.innerHTML = '<span class="drawer-eyebrow">ON THIS ISSUE</span><h3>本期目录</h3>';
+        block.appendChild(outline);
+        body.appendChild(block);
+      }
+      if (history) {
+        const block = document.createElement("div");
+        block.className = "mobile-drawer-section";
+        block.innerHTML = '<span class="drawer-eyebrow">ARCHIVE</span><h3>往期期号</h3>';
+        block.appendChild(history);
+        body.appendChild(block);
+      }
+    };
+    document.querySelectorAll("[data-open-mobile-nav]").forEach((b) => b.addEventListener("click", () => {
+      renderIntoDrawer();
+      backdrop.hidden = false;
+    }));
+    document.querySelectorAll("[data-close-mobile-nav]").forEach((b) => b.addEventListener("click", () => { backdrop.hidden = true; }));
+    backdrop.addEventListener("click", (e) => {
+      if (e.target === backdrop) { backdrop.hidden = true; return; }
+      const outlineLink = e.target.closest("[data-outline-tab], [data-outline-jump], [data-outline-target]");
+      if (outlineLink) backdrop.hidden = true;
+    });
+  }
+
   function setupKeyboardShortcuts() {
     const shortcutsBackdrop = document.querySelector("[data-shortcuts-backdrop]");
     document.querySelectorAll("[data-open-shortcuts]").forEach((btn) => {
@@ -2255,7 +2637,18 @@ Australia is not for beginners. https://t.co/v1neRbcW1x</a></h3><div class="soci
     document.addEventListener("keydown", (event) => {
       const tag = event.target?.tagName;
       const editing = tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT" || event.target?.isContentEditable;
+      if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === "k") {
+        event.preventDefault();
+        window.__aiDailyOpenCmdk?.();
+        return;
+      }
       if (event.key === "Escape") {
+        const cmdk = document.querySelector("[data-cmdk-backdrop]");
+        if (cmdk && !cmdk.hidden) { cmdk.hidden = true; return; }
+        const dossier = document.querySelector("[data-dossier-backdrop]");
+        if (dossier && !dossier.hidden) { dossier.hidden = true; return; }
+        const mnav = document.querySelector("[data-mobile-nav-backdrop]");
+        if (mnav && !mnav.hidden) { mnav.hidden = true; return; }
         if (shortcutsBackdrop && !shortcutsBackdrop.hidden) { shortcutsBackdrop.hidden = true; return; }
         const bm = document.querySelector("[data-bookmarks-backdrop]");
         if (bm && !bm.hidden) { bm.hidden = true; return; }
@@ -2271,6 +2664,8 @@ Australia is not for beginners. https://t.co/v1neRbcW1x</a></h3><div class="soci
       if (event.key === "/") {
         const input = document.querySelector("[data-issue-filter-input]") || document.querySelector("#report-search-quick-input");
         if (input) { event.preventDefault(); input.focus(); input.select(); }
+      } else if (event.key === "z" || event.key === "Z") {
+        window.__aiDailyToggleZen?.();
       } else if (event.key === "j" || event.key === "J") {
         event.preventDefault();
         focusStory(1);
