@@ -6,12 +6,12 @@
     <meta http-equiv="Content-Security-Policy" content="upgrade-insecure-requests; block-all-mixed-content">
     <title>历史日报归档 · AI 聚合日报</title>
     <meta name="description" content="AI 聚合日报完整历史归档，共 191 期，按月份索引。">
-    <link rel="canonical" href="https://luojinping.com/ai-daily/archive/">
+    <link rel="canonical" href="https://127.0.0.1:4321/ai-daily/archive/">
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="AI 聚合日报">
     <meta property="og:title" content="历史日报归档 · AI 聚合日报">
     <meta property="og:description" content="AI 聚合日报完整历史归档，共 191 期，按月份索引。">
-    <meta property="og:url" content="https://luojinping.com/ai-daily/archive/">
+    <meta property="og:url" content="https://127.0.0.1:4321/ai-daily/archive/">
     <meta property="og:image" content="https://luojinping.com/ai-daily/og-image.png">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
@@ -23,7 +23,7 @@
     <meta name="twitter:title" content="历史日报归档 · AI 聚合日报">
     <meta name="twitter:description" content="AI 聚合日报完整历史归档，共 191 期，按月份索引。">
     
-    <script>(function(){try{var d=document.documentElement;var t=localStorage.getItem("ai_daily_theme");if(t==="paper"||t==="sepia"||t==="night")d.dataset.theme=t;var f=localStorage.getItem("ai_daily_font_size");if(f==="sm"||f==="md"||f==="lg")d.dataset.fontSize=f;var e=localStorage.getItem("ai_daily_emphasis");if(e==="off")d.dataset.emphasis="off";}catch(err){}})();</script>
+    <script>(function(){try{var d=document.documentElement;var t=localStorage.getItem("ai_daily_theme");if(t==="paper"||t==="sepia"||t==="night"){d.dataset.theme=t;}else if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches){d.dataset.theme="night";}var f=localStorage.getItem("ai_daily_font_size");if(f==="sm"||f==="md"||f==="lg")d.dataset.fontSize=f;var e=localStorage.getItem("ai_daily_emphasis");if(e==="off")d.dataset.emphasis="off";}catch(err){}})();</script>
     <link rel="icon" href="/ai-daily/icon.svg" type="image/svg+xml">
     <link rel="alternate icon" href="/ai-daily/icon.svg">
     <link rel="alternate" type="application/atom+xml" title="AI 聚合日报" href="/ai-daily/feed.xml">
@@ -135,9 +135,9 @@
           <em>14 期</em>
         </summary>
         <div class="report-history-month-items">
-          <a href="/ai-daily/2026-12-14" class="" aria-label="2026-12-14，10 条">
+          <a href="/ai-daily/2026-12-14" class="" aria-label="2026-12-14，15 条">
             <time datetime="2026-12-14">14 日</time>
-            <em>10 条</em>
+            <em>15 条</em>
           </a><a href="/ai-daily/2026-12-13" class="" aria-label="2026-12-13，13 条">
             <time datetime="2026-12-13">13 日</time>
             <em>13 条</em>
@@ -818,7 +818,7 @@
             <div class="edition-telemetry">
               <div class="telemetry-stats">
                 <span class="telemetry-chip"><b>191</b> 期归档</span>
-                <span class="telemetry-chip"><b>2693</b> 条核实事件</span>
+                <span class="telemetry-chip"><b>2698</b> 条核实事件</span>
                 <span class="telemetry-chip"><b>949</b> 篇论文速读</span>
               </div>
               <nav class="issue-stepper" aria-label="快捷入口">
@@ -846,13 +846,13 @@
               <a class="archive-entry" href="/ai-daily/2026-12-14">
                 <div class="archive-entry-head">
                   <time datetime="2026-12-14">2026-12-14 · 星期一</time>
-                  <em>10 条 · 5 篇论文</em>
+                  <em>15 条 · 5 篇论文</em>
                 </div>
-                <strong class="archive-entry-lead">Midjourney 全员迁至 V9，新增文字排版、Thinking 模式与 4K 放大器</strong>
-                <ul class="archive-entry-highlights"><li>谷歌发布 Nano Banana 3 图像模型，新增图层拆分与透明背景编辑</li><li>Ai2开源Molmo 3，4B/8B版本支持3D空间理解</li></ul>
+                <strong class="archive-entry-lead">OpenAI 发布 GPT-6.3 Astra，三档付费套餐额度提至前代三倍</strong>
+                <ul class="archive-entry-highlights"><li>Midjourney 全员迁至 V9，支持整段文字与图表生成并升级 4K 放大器</li><li>Nscale 暂停西弗吉尼亚旗舰园区建设，寻求融资并将 IPO 推迟至 2027</li></ul>
                 <div class="archive-entry-foot">
-                  <div class="archive-entities"><span>Aaron Levie</span><span>Ai2（Allen Institute for AI）</span><span>Andon Labs</span><span>Anthropic</span></div>
-                  <span class="archive-counts">A 3 · B 6 · C 1</span>
+                  <div class="archive-entities"><span>OpenAI</span><span>阿里巴巴通义Qwen团队</span><span>欧洲能源初创企业</span><span>Aaron Levie</span></div>
+                  <span class="archive-counts">A 8 · B 3 · C 4</span>
                 </div>
               </a><a class="archive-entry" href="/ai-daily/2026-12-13">
                 <div class="archive-entry-head">
@@ -3061,6 +3061,19 @@
     if (!rm) return;
     saveBookmarks(getBookmarks().filter((item) => item.key !== rm.dataset.removeBookmark));
     syncBookmarks();
+  });
+  const openUtilitySearch = () => {
+    const input = document.querySelector("#search-input, input[type='search'], input[data-search-input]");
+    if (input) { input.focus(); input.select?.(); return; }
+    location.href = "/ai-daily/search/";
+  };
+  document.querySelectorAll("[data-open-cmdk]").forEach((btn) => btn.addEventListener("click", openUtilitySearch));
+  document.addEventListener("keydown", (e) => {
+    if ((e.metaKey || e.ctrlKey) && String(e.key || "").toLowerCase() === "k") {
+      e.preventDefault();
+      openUtilitySearch();
+    }
+  });
   });
 
   const archiveInput = document.querySelector("[data-archive-filter]");
