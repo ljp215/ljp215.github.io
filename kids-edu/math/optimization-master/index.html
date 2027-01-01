@@ -1,0 +1,2923 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta http-equiv="Content-Security-Policy" content="upgrade-insecure-requests; block-all-mixed-content" />
+  <title>🥞 烙饼大师与时间统筹 - 小学四年级数学广角·优化</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    body {
+      font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Helvetica Neue", Arial, sans-serif;
+      background: linear-gradient(160deg, #fffdf5 0%, #fef7e6 45%, #f0fdf4 100%);
+      min-height: 100vh;
+      color: #292524;
+    }
+
+    @keyframes popBounce {
+      0% { transform: scale(0.7); opacity: 0.4; }
+      60% { transform: scale(1.12); }
+      100% { transform: scale(1); opacity: 1; }
+    }
+    .animate-pop {
+      animation: popBounce 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    @keyframes sizzlePulse {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(249, 115, 22, 0.35); }
+      50% { box-shadow: 0 0 0 10px rgba(249, 115, 22, 0); }
+    }
+    .sizzle-glow {
+      animation: sizzlePulse 1.6s infinite;
+    }
+
+    #confetti-canvas {
+      pointer-events: none;
+    }
+  </style>
+</head>
+<body class="pb-16">
+  <!-- 彩带庆祝画布 -->
+  <canvas id="confetti-canvas" class="fixed inset-0 z-50 w-full h-full hidden"></canvas>
+
+  <div class="max-w-6xl mx-auto px-3 sm:px-6 pt-4 sm:pt-6">
+
+    <!-- ==================== 顶部面包屑导航 ==================== -->
+    <nav class="mb-3.5 text-xs sm:text-sm font-bold text-stone-500 flex flex-wrap items-center gap-2">
+      <a href="/kids-edu/" class="hover:text-emerald-700 transition">🚀 趣味探索乐园</a>
+      <span>/</span>
+      <a href="/kids-edu/math/" class="hover:text-emerald-700 transition">🧮 数学思维实验室</a>
+      <span>/</span>
+      <span class="text-stone-800">🥞 烙饼大师与时间统筹</span>
+    </nav>
+
+    <!-- ==================== 顶部阳光标题栏 ==================== -->
+    <header class="bg-white/95 backdrop-blur rounded-3xl shadow-md border-2 border-amber-200/80 p-4 sm:p-6 mb-5">
+      <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+        <div class="flex items-center gap-3.5">
+          <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-amber-300 via-orange-400 to-emerald-400 flex items-center justify-center text-3xl shadow-sm shrink-0 border-2 border-white">
+            🥞
+          </div>
+          <div>
+            <div class="flex flex-wrap items-center gap-2 mb-0.5">
+              <span class="text-xs font-extrabold bg-amber-100 text-amber-800 px-2.5 py-0.5 rounded-full border border-amber-200">四年级上册必考 · 数学广角</span>
+              <span class="text-xs font-extrabold bg-emerald-100 text-emerald-800 px-2.5 py-0.5 rounded-full border border-emerald-200">纯算术逻辑 · 零方程</span>
+            </div>
+            <h1 class="text-2xl sm:text-3xl font-black text-stone-800 tracking-tight">
+              🥞 烙饼大师与时间统筹
+            </h1>
+            <p class="text-xs sm:text-sm text-emerald-700 font-bold mt-0.5">
+              吃透一锅多位烙饼、正反异时烤鱼、等待期超载变形、双龙头排队与必胜博弈！
+            </p>
+          </div>
+        </div>
+
+        <!-- 四大核心法宝徽章 -->
+        <div class="grid grid-cols-2 sm:flex sm:flex-wrap items-center gap-2 bg-amber-50/90 px-3.5 py-2.5 rounded-2xl border border-amber-200 text-xs font-extrabold">
+          <span class="px-2.5 py-1 rounded-xl bg-white text-orange-700 border border-orange-200">🍳 满锅不空位</span>
+          <span class="px-2.5 py-1 rounded-xl bg-white text-emerald-700 border border-emerald-200">🍵 并联省时间</span>
+          <span class="px-2.5 py-1 rounded-xl bg-white text-sky-700 border border-sky-200">🚰 短时排前头</span>
+          <span class="px-2.5 py-1 rounded-xl bg-white text-purple-700 border border-purple-200">🐎 错位与周期</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- ==================== 4 大主导航标签页 ==================== -->
+    <nav class="grid grid-cols-2 lg:grid-cols-4 gap-2.5 sm:gap-3 mb-6" role="tablist">
+      <button onclick="switchMainTab('pan')" id="nav-pan"
+        class="nav-btn flex items-center justify-center gap-2 py-3.5 px-3 rounded-2xl font-extrabold text-sm sm:text-base transition-all shadow-md border-2 bg-orange-500 text-white border-orange-500">
+        <span>🍳</span><span>百变烙饼实验室</span>
+      </button>
+      <button onclick="switchMainTab('time')" id="nav-time"
+        class="nav-btn flex items-center justify-center gap-2 py-3.5 px-3 rounded-2xl font-extrabold text-sm sm:text-base transition-all shadow-sm border-2 bg-white text-stone-600 border-amber-200 hover:border-emerald-400">
+        <span>🍵</span><span>时间统筹与排队优化</span>
+      </button>
+      <button onclick="switchMainTab('game')" id="nav-game"
+        class="nav-btn flex items-center justify-center gap-2 py-3.5 px-3 rounded-2xl font-extrabold text-sm sm:text-base transition-all shadow-sm border-2 bg-white text-stone-600 border-amber-200 hover:border-sky-400">
+        <span>🐎</span><span>田忌赛马与必胜对策</span>
+      </button>
+      <button onclick="switchMainTab('dojo')" id="nav-dojo"
+        class="nav-btn flex items-center justify-center gap-2 py-3.5 px-3 rounded-2xl font-extrabold text-sm sm:text-base transition-all shadow-sm border-2 bg-white text-stone-600 border-amber-200 hover:border-amber-400">
+        <span>🏆</span><span>分级闯关道场</span>
+      </button>
+    </nav>
+
+    <!-- ===================================================================== -->
+    <!-- 模块一：🍳 百变烙饼实验室（一锅2/3/4位 + 少饼陷阱 + 正反不同时） -->
+    <!-- ===================================================================== -->
+    <section id="panel-pan" class="main-panel space-y-5">
+      <!-- 顶部 5 大高频考题预设栏 -->
+      <div class="bg-white rounded-3xl shadow-md border-2 border-orange-200/80 p-4 sm:p-5">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-3">
+          <div class="text-sm sm:text-base font-black text-stone-800 flex items-center gap-2">
+            <span class="bg-orange-500 text-white text-xs px-2.5 py-1 rounded-full">一题多变</span>
+            <span>点击切换 5 类必考烙饼/烧烤模型（不止一锅2饼！）</span>
+          </div>
+          <!-- 双子模式直接切换 -->
+          <div class="flex items-center gap-2">
+            <button onclick="switchPanSubMode('equal')" id="pan-mode-equal"
+              class="px-3 py-1.5 rounded-xl text-xs font-extrabold border-2 bg-orange-500 text-white border-orange-500 transition">
+              🍳 亲手排班锅（正反同时间）
+            </button>
+            <button onclick="switchPanSubMode('unequal')" id="pan-mode-unequal"
+              class="px-3 py-1.5 rounded-xl text-xs font-extrabold border-2 bg-white text-stone-600 border-stone-200 hover:border-orange-300 transition">
+              🐟 正反不同时动画图解
+            </button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-2">
+          <button onclick="applyPanPreset(1)" id="pan-preset-1"
+            class="text-left p-2.5 rounded-2xl border-2 transition bg-orange-50 border-orange-400 shadow-sm">
+            <div class="text-xs font-black text-orange-700">① 经典必考</div>
+            <div class="text-sm font-extrabold text-stone-800">1锅2位 · 烙3张饼</div>
+            <div class="text-[11px] text-stone-500 font-bold">每面3分 → 交替法9分</div>
+          </button>
+          <button onclick="applyPanPreset(2)" id="pan-preset-2"
+            class="text-left p-2.5 rounded-2xl border-2 transition bg-white border-amber-200 hover:border-orange-300">
+            <div class="text-xs font-black text-emerald-700">② 大锅进阶</div>
+            <div class="text-sm font-extrabold text-stone-800">1锅3位 · 烙4张饼</div>
+            <div class="text-[11px] text-stone-500 font-bold">8面÷3=2余2 → 3次9分</div>
+          </button>
+          <button onclick="applyPanPreset(3)" id="pan-preset-3"
+            class="text-left p-2.5 rounded-2xl border-2 transition bg-white border-amber-200 hover:border-orange-300">
+            <div class="text-xs font-black text-sky-700">③ 大锅余数</div>
+            <div class="text-sm font-extrabold text-stone-800">1锅3位 · 烙5张饼</div>
+            <div class="text-[11px] text-stone-500 font-bold">10面÷3=3余1 → 4次12分</div>
+          </button>
+          <button onclick="applyPanPreset(4)" id="pan-preset-4"
+            class="text-left p-2.5 rounded-2xl border-2 transition bg-white border-amber-200 hover:border-rose-300">
+            <div class="text-xs font-black text-rose-600">④ ⚠️ 高频陷阱</div>
+            <div class="text-sm font-extrabold text-stone-800">1锅4位 · 只烙2张饼</div>
+            <div class="text-[11px] text-stone-500 font-bold">饼少于坑位 → 仍需2次!</div>
+          </button>
+          <button onclick="applyPanPreset(5)" id="pan-preset-5"
+            class="text-left p-2.5 rounded-2xl border-2 transition bg-white border-amber-200 hover:border-purple-300">
+            <div class="text-xs font-black text-purple-700">⑤ 🔥 拔高变形</div>
+            <div class="text-sm font-extrabold text-stone-800">烤鱼/面包正反不同时</div>
+            <div class="text-[11px] text-stone-500 font-bold">正3反2烤3鱼 → 8分钟!</div>
+          </button>
+        </div>
+      </div>
+
+      <!-- ==================== 子模式 1A：亲手排班平底锅 ==================== -->
+      <div id="pan-sub-equal" class="space-y-5">
+        <!-- 参数自定义与防坑提醒 -->
+        <div class="bg-white rounded-3xl shadow-md border-2 border-amber-200/80 p-4 sm:p-5">
+          <div class="flex flex-wrap items-center justify-between gap-4">
+            <!-- 锅容量 K -->
+            <div class="flex items-center gap-2">
+              <span class="text-xs sm:text-sm font-black text-stone-700">🍳 锅容量：</span>
+              <div class="flex gap-1.5" id="pan-k-btns"></div>
+            </div>
+            <!-- 饼数 N -->
+            <div class="flex items-center gap-2">
+              <span class="text-xs sm:text-sm font-black text-stone-700">🥞 饼数：</span>
+              <div class="flex flex-wrap gap-1.5" id="pan-n-btns"></div>
+            </div>
+            <!-- 每面时间 M -->
+            <div class="flex items-center gap-2">
+              <span class="text-xs sm:text-sm font-black text-stone-700">⏱️ 每面耗时：</span>
+              <div class="flex gap-1.5" id="pan-m-btns"></div>
+            </div>
+          </div>
+
+          <!-- 少饼陷阱特别警示条 -->
+          <div id="pan-trap-alert" class="hidden mt-4 bg-rose-50 border-2 border-rose-300 rounded-2xl p-3.5 text-xs sm:text-sm font-bold text-rose-800">
+            ⚠️ <span class="font-black">高频考题避坑警报（饼数 &lt; 锅容量）：</span>
+            现在平底锅能放 <span id="trap-k-val" class="font-black underline">4</span> 张饼，但只有 <span id="trap-n-val" class="font-black underline">2</span> 张饼！
+            千万不能用「总面数 ÷ 锅容量 = 1次」来算，因为<strong>同一张饼不能劈成两半同时烙正反两面</strong>！正面1次、反面1次，至少要烙 <strong>2 次</strong>！
+          </div>
+        </div>
+
+        <!-- 核心互动区：左侧案板与平底锅 + 右侧黄金算术口诀与实时仪表盘 -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+          <!-- 左侧：案板 + 滋滋平底锅 (7列) -->
+          <div class="lg:col-span-7 bg-white rounded-3xl shadow-md border-2 border-orange-200 p-4 sm:p-5 space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <h2 class="text-base sm:text-lg font-black text-stone-800">
+                👨‍🍳 第一步：点击案板上的饼放入平底锅
+              </h2>
+              <span id="pan-task-summary" class="text-xs font-extrabold bg-amber-100 text-amber-800 px-3 py-1 rounded-full"></span>
+            </div>
+
+            <!-- 案板区 -->
+            <div class="bg-amber-50/70 rounded-2xl border-2 border-amber-200 p-3.5">
+              <div class="text-xs font-extrabold text-amber-800 mb-2.5 flex items-center justify-between">
+                <span>🍽️ 案板与出锅盘（点击未熟的饼可下锅 / 撤回）</span>
+                <span id="pan-finished-counter" class="text-emerald-700">已熟出锅：0 / 3 张</span>
+              </div>
+              <div id="pan-counter-grid" class="grid grid-cols-2 sm:grid-cols-4 gap-2.5"></div>
+            </div>
+
+            <!-- 平底锅区 -->
+            <div class="bg-stone-800 rounded-3xl p-4 sm:p-5 text-white border-4 border-stone-700 shadow-inner relative">
+              <div class="flex items-center justify-between mb-3">
+                <div class="flex items-center gap-2">
+                  <span class="text-xl">🔥</span>
+                  <span class="font-black text-sm sm:text-base text-amber-300">滋滋大铁锅（最多同时烙 <span id="skillet-cap-label">2</span> 个面）</span>
+                </div>
+                <span id="skillet-fill-badge" class="text-xs font-extrabold px-2.5 py-1 rounded-full bg-stone-700 text-stone-300">
+                  锅内：0 / 2
+                </span>
+              </div>
+
+              <!-- 坑位网格 -->
+              <div id="skillet-slots-grid" class="grid grid-cols-2 sm:grid-cols-4 gap-3 my-2"></div>
+
+              <!-- 操作反馈提示 -->
+              <div id="pan-live-msg" class="mt-3 text-xs font-bold text-amber-200 bg-stone-900/70 rounded-xl px-3 py-2">
+                💡 小贴士：尽量把锅的坑位装满，别让火力白白浪费哦！
+              </div>
+            </div>
+
+            <!-- 控制按钮组 -->
+            <div class="flex flex-wrap items-center gap-2.5">
+              <button onclick="cookOneRound()"
+                class="flex-1 min-w-[160px] py-3 px-4 rounded-2xl bg-gradient-to-r from-orange-500 to-amber-500 hover:from-orange-600 hover:to-amber-600 text-white font-black text-sm sm:text-base shadow-md transition active:scale-95 sizzle-glow">
+                🔥 开火烙 1 轮 (+<span id="btn-cook-min">3</span>分钟)
+              </button>
+              <button onclick="smartFillSkillet()"
+                class="py-3 px-3.5 rounded-2xl bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border-2 border-emerald-300 font-extrabold text-xs sm:text-sm transition">
+                🤖 帮我填满本轮
+              </button>
+              <button onclick="autoDemoOptimalPan()" id="btn-pan-autodemo"
+                class="py-3 px-3.5 rounded-2xl bg-sky-500 hover:bg-sky-600 text-white font-extrabold text-xs sm:text-sm shadow-sm transition">
+                ✨ 自动演示最优排班
+              </button>
+              <button onclick="resetPanSim()"
+                class="py-3 px-3.5 rounded-2xl bg-stone-100 hover:bg-stone-200 text-stone-700 font-extrabold text-xs sm:text-sm transition">
+                🔄 重置
+              </button>
+            </div>
+
+            <!-- 成功庆祝横幅 -->
+            <div id="pan-victory-banner" class="hidden rounded-2xl p-4 border-2 animate-pop"></div>
+          </div>
+
+          <!-- 右侧：实时战绩对比 + 四年级必背黄金公式卡片 (5列) -->
+          <div class="lg:col-span-5 space-y-4">
+            <!-- 战绩仪表盘 -->
+            <div class="bg-white rounded-3xl shadow-md border-2 border-emerald-200 p-4 sm:p-5">
+              <h3 class="text-sm sm:text-base font-black text-stone-800 mb-3">📊 实时耗时 vs 最优目标</h3>
+              <div class="grid grid-cols-2 gap-3">
+                <div class="bg-orange-50 rounded-2xl p-3 border border-orange-200 text-center">
+                  <div class="text-xs font-bold text-stone-500">当前已烙次数 / 耗时</div>
+                  <div class="text-xl sm:text-2xl font-black text-orange-600 mt-1">
+                    <span id="pan-cur-rounds">0</span> 次 · <span id="pan-cur-mins">0</span> 分
+                  </div>
+                </div>
+                <div class="bg-emerald-50 rounded-2xl p-3 border border-emerald-200 text-center">
+                  <div class="text-xs font-bold text-stone-500">🎯 理论最少次数 / 耗时</div>
+                  <div class="text-xl sm:text-2xl font-black text-emerald-700 mt-1">
+                    <span id="pan-opt-rounds">3</span> 次 · <span id="pan-opt-mins">9</span> 分
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- 动态算术推导卡 -->
+            <div class="bg-gradient-to-br from-amber-50 via-orange-50 to-yellow-50 rounded-3xl shadow-md border-2 border-amber-300 p-4 sm:p-5 space-y-3">
+              <div class="flex items-center justify-between">
+                <h3 class="text-sm sm:text-base font-black text-amber-900">📘 当前题目纯算术列式推导</h3>
+                <span class="text-[11px] font-extrabold bg-amber-500 text-white px-2.5 py-0.5 rounded-full">卷面满分写法</span>
+              </div>
+              <div id="pan-formula-derivation" class="bg-white/90 rounded-2xl p-3.5 border border-amber-200 text-xs sm:text-sm space-y-1.5 font-bold text-stone-700 leading-relaxed">
+              </div>
+
+              <div class="bg-white/80 rounded-2xl p-3.5 border border-orange-200 text-xs space-y-1.5 text-stone-700">
+                <div class="font-black text-orange-800">🌟 百变烙饼万能两步口诀（适用于任意锅容量）：</div>
+                <div>1️⃣ <strong>先比饼数和坑位</strong>：如果 <code class="bg-rose-100 text-rose-700 px-1 rounded">饼数 ≤ 锅容量</code>，不管锅多大都固定要烙 <strong>2 次</strong>！</div>
+                <div>2️⃣ <strong>饼多就除以坑位</strong>：如果 <code class="bg-emerald-100 text-emerald-800 px-1 rounded">饼数 &gt; 锅容量</code>，先算 <code class="bg-amber-100 px-1 rounded">总面数 = 饼数 × 2</code>，再用 <code class="bg-amber-100 px-1 rounded">总面数 ÷ 锅容量</code>：整除取商，<strong>有余数必须「商 + 1」</strong>！</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 排班甘特图时间轴表 -->
+        <div class="bg-white rounded-3xl shadow-md border-2 border-stone-200 p-4 sm:p-5">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+            <h3 class="text-base font-black text-stone-800">🗓️ 烙饼排班甘特记录表（每一轮烙了哪几面？）</h3>
+            <span class="text-xs font-bold text-stone-500">橙色 = 烙正面（半熟）｜ 翠绿 = 烙反面（熟透出锅！）</span>
+          </div>
+          <div id="pan-gantt-empty" class="text-center py-6 text-sm font-bold text-stone-400 bg-stone-50 rounded-2xl border border-dashed border-stone-200">
+            还没有开火记录哦！快在上面把饼放进锅里开火，或点击「✨ 自动演示最优排班」看看吧～
+          </div>
+          <div id="pan-gantt-wrap" class="hidden overflow-x-auto">
+            <table class="w-full text-xs sm:text-sm text-left border-collapse">
+              <thead id="pan-gantt-head" class="bg-amber-50 text-amber-900 font-black"></thead>
+              <tbody id="pan-gantt-body" class="divide-y divide-stone-100 font-bold"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- ==================== 子模式 1B：正反面时间不同·错峰插空动画图解 ==================== -->
+      <div id="pan-sub-unequal" class="hidden space-y-5">
+        <div class="bg-white rounded-3xl shadow-md border-2 border-purple-200 p-4 sm:p-6 space-y-5">
+          <div class="flex flex-col md:flex-row md:items-center justify-between gap-3">
+            <div>
+              <span class="inline-block bg-purple-600 text-white text-xs font-extrabold px-2.5 py-0.5 rounded-full mb-1">🔥 压轴拔高变形</span>
+              <h2 class="text-lg sm:text-xl font-black text-stone-800">正反面时间不同怎么办？——「错峰接力插空法」</h2>
+              <p class="text-xs sm:text-sm text-stone-600 font-medium mt-0.5">
+                核心秘诀：正面熟了先拿出来让位给第3个，用前两个较短的「反面时间」接力陪跑第3个较长的「正面时间」！
+              </p>
+            </div>
+            <div class="flex flex-wrap gap-2">
+              <button onclick="selectUnequalCase('fish')" id="unequal-btn-fish"
+                class="px-4 py-2.5 rounded-2xl font-extrabold text-xs sm:text-sm border-2 bg-purple-600 text-white border-purple-600 shadow-sm transition">
+                🐟 烤3条鱼（正3分 / 反2分 → 8分钟）
+              </button>
+              <button onclick="selectUnequalCase('bread')" id="unequal-btn-bread"
+                class="px-4 py-2.5 rounded-2xl font-extrabold text-xs sm:text-sm border-2 bg-white text-stone-600 border-stone-200 hover:border-purple-300 transition">
+                🍞 烤3片面包（正2分 / 反1分 → 5分钟）
+              </button>
+            </div>
+          </div>
+
+          <!-- 题目描述与算术下界推导 -->
+          <div id="unequal-problem-box" class="bg-purple-50 border-2 border-purple-200 rounded-2xl p-4 text-xs sm:text-sm font-bold text-stone-800 space-y-1.5">
+          </div>
+
+          <!-- 逐分钟播放器控制栏 -->
+          <div class="flex flex-wrap items-center justify-between gap-3 bg-stone-50 p-3.5 rounded-2xl border border-stone-200">
+            <div class="flex items-center gap-2">
+              <button onclick="stepUnequalMinute(-1)"
+                class="px-3.5 py-2 rounded-xl bg-white border border-stone-300 hover:bg-stone-100 font-extrabold text-xs sm:text-sm transition">
+                ⏮ 上一分钟
+              </button>
+              <button onclick="toggleUnequalPlay()" id="btn-unequal-play"
+                class="px-4 py-2 rounded-xl bg-purple-600 hover:bg-purple-700 text-white font-extrabold text-xs sm:text-sm shadow-sm transition">
+                ▶ 自动播放逐分钟动画
+              </button>
+              <button onclick="stepUnequalMinute(1)"
+                class="px-3.5 py-2 rounded-xl bg-white border border-stone-300 hover:bg-stone-100 font-extrabold text-xs sm:text-sm transition">
+                下一分钟 ⏭
+              </button>
+            </div>
+            <div id="unequal-min-pills" class="flex flex-wrap gap-1.5"></div>
+          </div>
+
+          <!-- 烧烤架实时画面 + 3个食材进度 -->
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
+            <!-- 烧烤架 2个位置 -->
+            <div class="lg:col-span-6 bg-stone-800 text-white rounded-3xl p-4 sm:p-5 border-4 border-stone-700">
+              <div class="flex items-center justify-between mb-3">
+                <span class="font-black text-amber-300 text-sm sm:text-base" id="unequal-minute-title">⏱️ 第 1 分钟（0 ~ 1分）</span>
+                <span class="text-xs font-extrabold bg-purple-500/30 border border-purple-400 text-purple-200 px-2.5 py-0.5 rounded-full">烤架容量：2 个位置</span>
+              </div>
+              <div id="unequal-grill-slots" class="grid grid-cols-2 gap-3 my-3"></div>
+              <div id="unequal-minute-note" class="mt-3 text-xs sm:text-sm font-bold text-amber-200 bg-stone-900/80 rounded-xl p-3 leading-relaxed"></div>
+            </div>
+
+            <!-- 3件食材当前熟度进度条 -->
+            <div class="lg:col-span-6 bg-amber-50/70 rounded-3xl p-4 sm:p-5 border-2 border-amber-200 space-y-3">
+              <div class="font-black text-stone-800 text-sm sm:text-base">🍽️ 3 份食材截至当前分钟的熟度进度</div>
+              <div id="unequal-items-progress" class="space-y-2.5"></div>
+            </div>
+          </div>
+
+          <!-- 完整逐分钟甘特总表 -->
+          <div>
+            <div class="text-sm font-black text-stone-800 mb-2">📊 全程逐分钟甘特总表（一眼看清没有同一条鱼同时烤正反面！）</div>
+            <div class="overflow-x-auto">
+              <table class="w-full text-xs sm:text-sm border-collapse text-center">
+                <thead id="unequal-table-head" class="bg-purple-50 text-purple-900 font-black"></thead>
+                <tbody id="unequal-table-body" class="divide-y divide-stone-200 font-bold"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- 模块二：🍵 时间统筹与排队优化（串并联流程图 + 单/双窗口排队） -->
+    <!-- ===================================================================== -->
+    <section id="panel-time" class="main-panel hidden space-y-5">
+      <!-- 子模块切换导航 -->
+      <div class="bg-white rounded-3xl shadow-md border-2 border-emerald-200 p-3 sm:p-4 flex flex-wrap items-center justify-between gap-3">
+        <div class="flex flex-wrap gap-2">
+          <button onclick="switchTimeSubTab('flow')" id="time-subbtn-flow"
+            class="px-4 py-2.5 rounded-2xl font-extrabold text-xs sm:text-sm border-2 bg-emerald-500 text-white border-emerald-500 shadow-sm transition">
+            🍵 子模块 A：家务/沏茶串并联统筹（含等待期超载变形！）
+          </button>
+          <button onclick="switchTimeSubTab('queue')" id="time-subbtn-queue"
+            class="px-4 py-2.5 rounded-2xl font-extrabold text-xs sm:text-sm border-2 bg-white text-stone-600 border-stone-200 hover:border-sky-400 transition">
+            🚰 子模块 B：排队等候总时间最小（单水龙头 + 双水龙头分流）
+          </button>
+        </div>
+      </div>
+
+      <!-- ==================== 子模块 2A：家务/沏茶串并联统筹沙盘 ==================== -->
+      <div id="time-sub-flow" class="space-y-5">
+        <div class="bg-white rounded-3xl shadow-md border-2 border-emerald-200 p-4 sm:p-6 space-y-5">
+          <!-- 3个场景切换按钮 -->
+          <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+            <div>
+              <h2 class="text-lg sm:text-xl font-black text-stone-800">🍵 串并联时间统筹沙盘</h2>
+              <p class="text-xs sm:text-sm text-stone-600 font-medium">
+                点击下方的「灵活支线任务」，把它们塞进主线的<strong>自动等待期</strong>同时做，观察双轨时间轴的变化！
+              </p>
+            </div>
+            <div class="flex flex-wrap gap-2">
+              <button onclick="selectFlowScenario('tea')" id="flow-btn-tea"
+                class="px-3.5 py-2 rounded-xl font-extrabold text-xs sm:text-sm border-2 bg-emerald-500 text-white border-emerald-500 shadow-sm transition">
+                🍵 经典沏茶（等待期够用）
+              </button>
+              <button onclick="selectFlowScenario('cook')" id="flow-btn-cook"
+                class="px-3.5 py-2 rounded-xl font-extrabold text-xs sm:text-sm border-2 bg-white text-stone-600 border-stone-200 hover:border-emerald-300 transition">
+                🍳 营养早餐（等待期够用）
+              </button>
+              <button onclick="selectFlowScenario('laundry')" id="flow-btn-laundry"
+                class="px-3.5 py-2 rounded-xl font-extrabold text-xs sm:text-sm border-2 bg-white text-rose-700 border-rose-200 hover:border-rose-400 transition">
+                🧺 洗衣做家务（⚠️等待期不够用！）
+              </button>
+            </div>
+          </div>
+
+          <!-- 任务卡片分配区 -->
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
+            <!-- 主线必经步骤 -->
+            <div class="lg:col-span-5 bg-emerald-50/70 rounded-2xl p-4 border-2 border-emerald-200 space-y-2.5">
+              <div class="text-xs sm:text-sm font-black text-emerald-900 flex items-center justify-between">
+                <span>🛤️ 主线先后工序（顺序不能乱）</span>
+                <span class="text-[11px] bg-emerald-200 text-emerald-900 px-2 py-0.5 rounded-full">固定先后</span>
+              </div>
+              <div id="flow-main-steps" class="space-y-2"></div>
+            </div>
+
+            <!-- 灵活支线任务（点击切换串行/并行） -->
+            <div class="lg:col-span-7 bg-amber-50/70 rounded-2xl p-4 border-2 border-amber-200 space-y-3">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <span class="text-xs sm:text-sm font-black text-amber-900">⚡ 灵活支线任务（点击卡片切换：单独排队做 ⇄ 等待期顺手做）</span>
+                <div class="flex gap-1.5">
+                  <button onclick="setAllFlowParallel(true)"
+                    class="px-3 py-1 rounded-lg bg-emerald-500 hover:bg-emerald-600 text-white text-xs font-extrabold transition">
+                    ✨ 一键全部放进等待期
+                  </button>
+                  <button onclick="setAllFlowParallel(false)"
+                    class="px-3 py-1 rounded-lg bg-stone-200 hover:bg-stone-300 text-stone-700 text-xs font-extrabold transition">
+                    全部串行对比
+                  </button>
+                </div>
+              </div>
+              <div id="flow-side-tasks" class="grid grid-cols-1 sm:grid-cols-3 gap-2.5"></div>
+              <div id="flow-window-meter" class="text-xs font-bold rounded-xl p-2.5 border"></div>
+            </div>
+          </div>
+
+          <!-- 双轨水平时间轴可视化 -->
+          <div class="bg-stone-900 text-white rounded-3xl p-4 sm:p-5 space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div class="font-black text-sm sm:text-base text-amber-300">📏 双轨并行时间轴（一眼看懂「包得住」与「超载溢出」）</div>
+              <div class="text-sm sm:text-base font-black">
+                当前总耗时：<span id="flow-cur-total" class="text-2xl text-emerald-400">11</span> 分钟
+                <span id="flow-saved-badge" class="ml-2 text-xs bg-emerald-500/30 border border-emerald-400 text-emerald-200 px-2.5 py-0.5 rounded-full"></span>
+              </div>
+            </div>
+
+            <!-- 轨道 1：主线机器/水壶轨 -->
+            <div class="space-y-1.5">
+              <div class="text-xs font-bold text-stone-300">轨道① 主线流程（水壶 / 电饭煲 / 洗衣机 + 前后工序）：</div>
+              <div id="flow-lane-top" class="w-full bg-stone-800 rounded-xl p-2 flex items-center gap-1 min-h-[48px] overflow-x-auto"></div>
+            </div>
+
+            <!-- 轨道 2：人手并行干活轨 -->
+            <div class="space-y-1.5">
+              <div class="text-xs font-bold text-stone-300">轨道② 等待期双手同时做的事：</div>
+              <div id="flow-lane-bottom" class="w-full bg-stone-800 rounded-xl p-2 flex items-center gap-1 min-h-[48px] overflow-x-auto"></div>
+            </div>
+          </div>
+
+          <!-- 算术列式与超载避坑总结 -->
+          <div id="flow-formula-box" class="rounded-2xl p-4 border-2 text-xs sm:text-sm font-bold space-y-1.5"></div>
+        </div>
+      </div>
+
+      <!-- ==================== 子模块 2B：排队等候总时间最小 ==================== -->
+      <div id="time-sub-queue" class="hidden space-y-5">
+        <div class="bg-white rounded-3xl shadow-md border-2 border-sky-200 p-4 sm:p-6 space-y-5">
+          <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+            <div>
+              <h2 class="text-lg sm:text-xl font-black text-stone-800">🚰 排队接水：怎样排让总等待时间最少？</h2>
+              <p class="text-xs sm:text-sm text-stone-600 font-medium">
+                点击任意两张人物卡即可<strong>交换排队位置</strong>（或点左右箭头微调），观察每个人被后面几个人等！
+              </p>
+            </div>
+            <div class="flex flex-wrap gap-2">
+              <button onclick="sortQueueOptimal()"
+                class="px-3.5 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-600 text-white font-extrabold text-xs sm:text-sm shadow-sm transition">
+                ✨ 一键最优排序（从小到大）
+              </button>
+              <button onclick="sortQueueWorst()"
+                class="px-3.5 py-2 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 font-extrabold text-xs sm:text-sm transition">
+                💥 最慢排法对比（从大到小）
+              </button>
+            </div>
+          </div>
+
+          <!-- 审题双口径切换开关（高频易错点！） -->
+          <div class="bg-amber-50 border-2 border-amber-300 rounded-2xl p-3.5 flex flex-col md:flex-row md:items-center justify-between gap-3">
+            <div class="text-xs sm:text-sm font-bold text-amber-950">
+              👀 <span class="font-black">考试审题必看开关：</span>题目问的到底是哪一种总时间？
+            </div>
+            <div class="flex flex-wrap gap-2">
+              <button onclick="setQueueMode('include')" id="queue-mode-include"
+                class="px-3.5 py-1.5 rounded-xl text-xs font-extrabold border-2 bg-amber-500 text-white border-amber-500 shadow-sm transition">
+                📌 口径一：等候 + 自己接水总时间（最常考）
+              </button>
+              <button onclick="setQueueMode('pure')" id="queue-mode-pure"
+                class="px-3.5 py-1.5 rounded-xl text-xs font-extrabold border-2 bg-white text-stone-700 border-amber-200 hover:border-amber-400 transition">
+                📌 口径二：纯等待时间（不含自己接水）
+              </button>
+            </div>
+          </div>
+
+          <!-- 4人互动排队卡片区 -->
+          <div class="bg-sky-50/70 rounded-3xl p-4 border-2 border-sky-200">
+            <div class="flex items-center justify-between mb-3">
+              <span class="text-xs sm:text-sm font-black text-sky-900">🚰 水龙头在这边 👉 第1名先接，后面的人都要等前面的人接完！</span>
+              <span id="queue-swap-tip" class="text-xs font-bold text-sky-700">点击卡片可选中交换</span>
+            </div>
+            <div id="queue-cards-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3"></div>
+          </div>
+
+          <!-- 实时计算明细与乘法权重公式 -->
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
+            <div class="lg:col-span-7 bg-stone-50 rounded-2xl p-4 border border-stone-200 space-y-2">
+              <div class="text-sm font-black text-stone-800">📝 每个人耗时明细拆解：</div>
+              <div id="queue-person-breakdown" class="space-y-1.5 text-xs sm:text-sm font-bold"></div>
+            </div>
+            <div class="lg:col-span-5 bg-gradient-to-br from-sky-50 to-emerald-50 rounded-2xl p-4 border-2 border-sky-200 flex flex-col justify-between space-y-3">
+              <div>
+                <div class="text-xs font-extrabold text-sky-800" id="queue-mode-title">当前口径：等候 + 自己接水总和</div>
+                <div class="text-2xl sm:text-3xl font-black text-stone-800 mt-1">
+                  总计：<span id="queue-total-val" class="text-sky-600">28</span> 分钟
+                </div>
+                <div id="queue-opt-badge" class="mt-1.5 text-xs font-extrabold"></div>
+              </div>
+              <div id="queue-mult-formula" class="bg-white/90 rounded-xl p-3 border border-sky-200 text-xs font-bold text-stone-700 leading-relaxed"></div>
+            </div>
+          </div>
+
+          <!-- 升级：双水龙头分流互动演示卡 -->
+          <div class="bg-gradient-to-r from-indigo-50 via-sky-50 to-teal-50 rounded-3xl p-4 sm:p-5 border-2 border-indigo-200 space-y-4">
+            <div class="flex flex-col md:flex-row md:items-center justify-between gap-3">
+              <div>
+                <span class="inline-block bg-indigo-600 text-white text-xs font-extrabold px-2.5 py-0.5 rounded-full mb-1">🚰🚰 拔高题型</span>
+                <h3 class="text-base sm:text-lg font-black text-stone-800">如果有 2 个水龙头同时接水，怎么分流最省时？</h3>
+                <p class="text-xs sm:text-sm text-stone-600 font-bold">
+                  黄金法则：先把所有人<strong>按时间从小到大排序</strong>，再<strong>轮流交替</strong>分到两个水龙头（保证最慢的几个人都在各队最后一名只算1次）！
+                </p>
+              </div>
+              <div class="flex gap-2 shrink-0">
+                <button onclick="setDualTapDemo(4)" id="dualtap-btn-4"
+                  class="px-3.5 py-2 rounded-xl text-xs font-extrabold border-2 bg-indigo-600 text-white border-indigo-600 transition">
+                  4人分2龙头 (1, 2, 5, 8分)
+                </button>
+                <button onclick="setDualTapDemo(5)" id="dualtap-btn-5"
+                  class="px-3.5 py-2 rounded-xl text-xs font-extrabold border-2 bg-white text-indigo-700 border-indigo-200 hover:border-indigo-400 transition">
+                  5人分2龙头 (1, 2, 4, 5, 8分)
+                </button>
+              </div>
+            </div>
+
+            <div id="dualtap-visual-box" class="grid grid-cols-1 md:grid-cols-2 gap-3"></div>
+            <div id="dualtap-summary-box" class="bg-white/90 rounded-2xl p-3.5 border border-indigo-200 text-xs sm:text-sm font-bold text-stone-700"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- 模块三：🐎 田忌赛马与必胜对策（博弈矩阵 + 抢草莓必胜模拟器） -->
+    <!-- ===================================================================== -->
+    <section id="panel-game" class="main-panel hidden space-y-5">
+      <!-- 子模块切换导航 -->
+      <div class="bg-white rounded-3xl shadow-md border-2 border-sky-200 p-3 sm:p-4 flex flex-wrap gap-2">
+        <button onclick="switchGameSubTab('horse')" id="game-subbtn-horse"
+          class="px-4 py-2.5 rounded-2xl font-extrabold text-xs sm:text-sm border-2 bg-sky-500 text-white border-sky-500 shadow-sm transition">
+          🐎 子模块 A：田忌赛马互动排阵台（6种排法全表 + 防套路开关）
+        </button>
+        <button onclick="switchGameSubTab('berry')" id="game-subbtn-berry"
+          class="px-4 py-2.5 rounded-2xl font-extrabold text-xs sm:text-sm border-2 bg-white text-stone-600 border-stone-200 hover:border-rose-400 transition">
+          🍓 子模块 B：抢草莓必胜决斗场（周期倒推法 + 关键点透视灯）
+        </button>
+      </div>
+
+      <!-- ==================== 子模块 3A：田忌赛马互动排阵台 ==================== -->
+      <div id="game-sub-horse" class="space-y-5">
+        <div class="bg-white rounded-3xl shadow-md border-2 border-sky-200 p-4 sm:p-6 space-y-5">
+          <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+            <div>
+              <h2 class="text-lg sm:text-xl font-black text-stone-800">🐎 田忌赛马：以弱胜强的三局两胜排阵术</h2>
+              <p class="text-xs sm:text-sm text-stone-600 font-medium">
+                每个等级齐王的马都比田忌快一点点！试试给田忌的三匹马安排出场顺序，赢下三局两胜！
+              </p>
+            </div>
+            <!-- 防套路反例开关 -->
+            <button onclick="toggleHorseCounterExample()" id="btn-horse-counter"
+              class="px-4 py-2.5 rounded-2xl font-extrabold text-xs sm:text-sm border-2 bg-amber-50 text-amber-900 border-amber-300 hover:bg-amber-100 transition self-start lg:self-auto">
+              ⚠️ 防套路开关：任何时候都能逆袭吗？（当前：标准可逆袭局）
+            </button>
+          </div>
+
+          <!-- 防套路反例警示条 -->
+          <div id="horse-counter-alert" class="hidden bg-rose-50 border-2 border-rose-300 rounded-2xl p-3.5 text-xs sm:text-sm font-bold text-rose-800">
+            🚨 <strong>实力悬殊反例模式已开启！</strong>现在齐王的马战力是 <strong>上(100)、中(95)、下(80)</strong>，连齐王的中等马(95)都比田忌最强的上等马(90)还要快！
+            快点「⚔️ 开始三局两胜对决」看看：就算用田忌赛马策略也是 <strong>0胜3败</strong>！<br/>
+            📌 <strong>必考结论：</strong>田忌赛马能逆袭的前提是——<strong>我方上等能赢对方中等，且我方中等能赢对方下等</strong>（实力差距不能太大，而且必须让对方先出牌）！
+          </div>
+
+          <!-- 三局对决排阵台 -->
+          <div id="horse-arena-grid" class="grid grid-cols-1 md:grid-cols-3 gap-4"></div>
+
+          <!-- 对决按钮与结果横幅 -->
+          <div class="flex flex-wrap items-center gap-3">
+            <button onclick="runHorseBattle()"
+              class="px-6 py-3 rounded-2xl bg-gradient-to-r from-sky-500 to-indigo-600 hover:from-sky-600 hover:to-indigo-700 text-white font-black text-sm sm:text-base shadow-md transition active:scale-95">
+              ⚔️ 开始三局两胜对决！
+            </button>
+            <button onclick="applyHorseLineup([2, 0, 1])"
+              class="px-4 py-3 rounded-2xl bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border-2 border-emerald-300 font-extrabold text-xs sm:text-sm transition">
+              ✨ 一键摆出孙膑必胜阵（下→上→中）
+            </button>
+          </div>
+
+          <div id="horse-battle-result" class="hidden rounded-2xl p-4 border-2 text-sm font-bold animate-pop"></div>
+
+          <!-- 6种排法全览表 -->
+          <div class="space-y-2">
+            <h3 class="text-sm sm:text-base font-black text-stone-800">📋 田忌所有 6 种出场方案胜负全表（点击任意一行可直接摆阵）</h3>
+            <div class="overflow-x-auto">
+              <table class="w-full text-xs sm:text-sm border-collapse text-center">
+                <thead class="bg-sky-50 text-sky-900 font-black">
+                  <tr>
+                    <th class="p-2.5 border border-sky-200">方案</th>
+                    <th class="p-2.5 border border-sky-200" id="th-king-1">第一局（对齐王上95）</th>
+                    <th class="p-2.5 border border-sky-200" id="th-king-2">第二局（对齐王中80）</th>
+                    <th class="p-2.5 border border-sky-200" id="th-king-3">第三局（对齐王下65）</th>
+                    <th class="p-2.5 border border-sky-200">比分</th>
+                    <th class="p-2.5 border border-sky-200">最终结果</th>
+                  </tr>
+                </thead>
+                <tbody id="horse-matrix-body" class="divide-y divide-stone-200 font-bold"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ==================== 子模块 3B：抢草莓必胜决斗场 ==================== -->
+      <div id="game-sub-berry" class="hidden space-y-5">
+        <div class="bg-white rounded-3xl shadow-md border-2 border-rose-200 p-4 sm:p-6 space-y-5">
+          <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+            <div>
+              <h2 class="text-lg sm:text-xl font-black text-stone-800">🍓 抢草莓必胜决斗场（对战 🦊 机智小狐狸）</h2>
+              <p class="text-xs sm:text-sm text-stone-600 font-medium">
+                规则：两人轮流拿草莓，<strong>谁拿到最后一颗草莓谁就获胜！</strong>打开「关键点透视灯」一眼看穿必胜周期！
+              </p>
+            </div>
+            <button onclick="toggleBerryXray()" id="btn-berry-xray"
+              class="px-4 py-2.5 rounded-2xl font-extrabold text-xs sm:text-sm border-2 bg-amber-400 text-stone-900 border-amber-500 shadow-sm transition self-start lg:self-auto">
+              👁️ 关键点透视灯：已开启
+            </button>
+          </div>
+
+          <!-- 关卡与先后手选择栏 -->
+          <div class="flex flex-wrap items-center justify-between gap-3 bg-rose-50/70 p-3.5 rounded-2xl border border-rose-200">
+            <div class="flex flex-wrap gap-2">
+              <button onclick="selectBerryRule('g10')" id="berry-rule-g10"
+                class="px-3.5 py-2 rounded-xl text-xs font-extrabold border-2 bg-rose-500 text-white border-rose-500 transition">
+                🍓 10颗 · 每次拿1~2颗（有余数）
+              </button>
+              <button onclick="selectBerryRule('g15')" id="berry-rule-g15"
+                class="px-3.5 py-2 rounded-xl text-xs font-extrabold border-2 bg-white text-stone-700 border-rose-200 hover:border-rose-400 transition">
+                🍓 15颗 · 每次拿1~3颗（有余数）
+              </button>
+              <button onclick="selectBerryRule('g12')" id="berry-rule-g12"
+                class="px-3.5 py-2 rounded-xl text-xs font-extrabold border-2 bg-white text-stone-700 border-rose-200 hover:border-rose-400 transition">
+                🍓 12颗 · 每次拿1~3颗（⚠️整除陷阱！）
+              </button>
+            </div>
+
+            <div class="flex items-center gap-2">
+              <span class="text-xs font-black text-stone-700">重新开局：</span>
+              <button onclick="startBerryGame('player')"
+                class="px-3.5 py-1.5 rounded-xl bg-emerald-500 hover:bg-emerald-600 text-white text-xs font-extrabold shadow-sm transition">
+                🙋 我先拿
+              </button>
+              <button onclick="startBerryGame('fox')"
+                class="px-3.5 py-1.5 rounded-xl bg-amber-500 hover:bg-amber-600 text-white text-xs font-extrabold shadow-sm transition">
+                🦊 让小狐狸先拿
+              </button>
+            </div>
+          </div>
+
+          <!-- 草莓盘可视化 -->
+          <div class="bg-gradient-to-br from-amber-50/70 to-rose-50/60 rounded-3xl p-4 sm:p-5 border-2 border-amber-200 space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div id="berry-turn-banner" class="text-sm sm:text-base font-black text-stone-800"></div>
+              <div class="text-xs sm:text-sm font-extrabold text-rose-700">
+                盘中还剩：<span id="berry-rem-count" class="text-lg font-black">10</span> 颗
+              </div>
+            </div>
+
+            <div id="berry-plate-grid" class="grid grid-cols-5 sm:grid-cols-8 lg:grid-cols-10 gap-2.5"></div>
+
+            <!-- 拿取操作按钮 -->
+            <div class="flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-amber-200/80">
+              <div id="berry-take-btns" class="flex flex-wrap gap-2.5"></div>
+              <div id="berry-coach-tip" class="text-xs font-bold text-amber-900 bg-amber-100/90 px-3.5 py-2 rounded-xl border border-amber-300"></div>
+            </div>
+          </div>
+
+          <!-- 对战记录与必胜算术秘籍 -->
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
+            <div class="lg:col-span-6 bg-stone-50 rounded-2xl p-4 border border-stone-200">
+              <div class="text-xs sm:text-sm font-black text-stone-800 mb-2">📜 实时过招记录</div>
+              <div id="berry-log-list" class="space-y-1.5 text-xs font-bold text-stone-600 max-h-44 overflow-y-auto"></div>
+            </div>
+            <div id="berry-strategy-card" class="lg:col-span-6 bg-emerald-50/80 rounded-2xl p-4 border-2 border-emerald-200 text-xs sm:text-sm font-bold text-stone-700 space-y-1.5 leading-relaxed">
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- 模块四：🏆 分级闯关道场（10 道多题型精选真题） -->
+    <!-- ===================================================================== -->
+    <section id="panel-dojo" class="main-panel hidden space-y-5">
+      <!-- 顶部闯关战绩栏 -->
+      <div class="bg-white rounded-3xl shadow-md border-2 border-amber-200 p-4 sm:p-6">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-4">
+          <div>
+            <h2 class="text-xl sm:text-2xl font-black text-stone-800">🏆 统筹优化分级闯关道场（精选 10 关）</h2>
+            <p class="text-xs sm:text-sm text-stone-600 font-bold mt-0.5">
+              覆盖大锅烙饼、少饼陷阱、双面复印、等待期超载、单/双龙头排队、正反异时烤面包与抢棋子必胜！
+            </p>
+          </div>
+          <div class="flex items-center gap-3 bg-amber-50 px-4 py-2.5 rounded-2xl border border-amber-200 shrink-0">
+            <div class="text-right">
+              <div class="text-xs font-bold text-stone-500">当前称号：<span id="dojo-rank-badge" class="text-amber-700 font-black">🌱 统筹小萌新</span></div>
+              <div class="text-sm font-black text-stone-800">已通关：<span id="dojo-solved-count" class="text-emerald-600 text-lg">0</span> / 10 关（⭐ <span id="dojo-star-count">0</span>）</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 进度条与难度筛选 -->
+        <div class="w-full h-3.5 bg-stone-100 rounded-full overflow-hidden border border-stone-200 mb-4">
+          <div id="dojo-progress-bar" class="h-full bg-gradient-to-r from-amber-400 via-orange-400 to-emerald-500 transition-all duration-500" style="width: 0%"></div>
+        </div>
+
+        <div class="flex flex-wrap gap-2">
+          <button onclick="filterDojo('all')" id="dojo-filter-all"
+            class="px-3.5 py-1.5 rounded-xl text-xs font-extrabold border-2 bg-stone-800 text-white border-stone-800 transition">
+            全部 10 关
+          </button>
+          <button onclick="filterDojo('basic')" id="dojo-filter-basic"
+            class="px-3.5 py-1.5 rounded-xl text-xs font-extrabold border-2 bg-white text-emerald-700 border-emerald-200 hover:border-emerald-400 transition">
+            🟢 基础必拿（第 1~3 关）
+          </button>
+          <button onclick="filterDojo('medium')" id="dojo-filter-medium"
+            class="px-3.5 py-1.5 rounded-xl text-xs font-extrabold border-2 bg-white text-amber-700 border-amber-200 hover:border-amber-400 transition">
+            🟡 巩固变形（第 4~7 关）
+          </button>
+          <button onclick="filterDojo('hard')" id="dojo-filter-hard"
+            class="px-3.5 py-1.5 rounded-xl text-xs font-extrabold border-2 bg-white text-rose-700 border-rose-200 hover:border-rose-400 transition">
+            🔴 压轴挑战（第 8~10 关）
+          </button>
+        </div>
+      </div>
+
+      <!-- 10 道题目列表 -->
+      <div id="dojo-list" class="space-y-4"></div>
+    </section>
+
+  </div>
+
+  <!-- ======================================================================= -->
+  <!-- 交互逻辑脚本 -->
+  <!-- ======================================================================= -->
+  <script>
+    // =========================================================================
+    // 0. 全局主导航切换与定时器清理
+    // =========================================================================
+    let panAutoTimer = null;
+    let unequalAutoTimer = null;
+    let foxThinkTimer = null;
+
+    function clearAllTimers() {
+      if (panAutoTimer) {
+        clearInterval(panAutoTimer);
+        panAutoTimer = null;
+      }
+      if (unequalAutoTimer) {
+        clearInterval(unequalAutoTimer);
+        unequalAutoTimer = null;
+        const btn = document.getElementById("btn-unequal-play");
+        if (btn) btn.textContent = "▶ 自动播放逐分钟动画";
+      }
+      if (foxThinkTimer) {
+        clearTimeout(foxThinkTimer);
+        foxThinkTimer = null;
+      }
+    }
+
+    function switchMainTab(tab) {
+      clearAllTimers();
+      const tabs = ["pan", "time", "game", "dojo"];
+      const activeStyles = {
+        pan: "bg-orange-500 text-white border-orange-500 shadow-md",
+        time: "bg-emerald-500 text-white border-emerald-500 shadow-md",
+        game: "bg-sky-500 text-white border-sky-500 shadow-md",
+        dojo: "bg-amber-500 text-white border-amber-500 shadow-md"
+      };
+
+      tabs.forEach((t) => {
+        const panel = document.getElementById(`panel-${t}`);
+        const btn = document.getElementById(`nav-${t}`);
+        if (t === tab) {
+          panel.classList.remove("hidden");
+          btn.className = `nav-btn flex items-center justify-center gap-2 py-3.5 px-3 rounded-2xl font-extrabold text-sm sm:text-base transition-all border-2 ${activeStyles[t]}`;
+        } else {
+          panel.classList.add("hidden");
+          btn.className = "nav-btn flex items-center justify-center gap-2 py-3.5 px-3 rounded-2xl font-extrabold text-sm sm:text-base transition-all shadow-sm border-2 bg-white text-stone-600 border-amber-200 hover:border-orange-300";
+        }
+      });
+    }
+
+    // =========================================================================
+    // 1. 模块一：🍳 百变烙饼实验室
+    // =========================================================================
+    let panState = {
+      subMode: "equal", // 'equal' | 'unequal'
+      activePreset: 1,
+      K: 2,             // 锅容量 2, 3, 4
+      N: 3,             // 饼数 1..7
+      M: 3,             // 每面时间 2..5
+      pancakes: [],     // { id, frontDone, backDone, inPan }
+      history: [],      // [{ round, items: [{id, side}], wasted }]
+      celebrated: false
+    };
+
+    function getOptimalPanRounds(K, N) {
+      if (N <= K) return 2;
+      return Math.ceil((N * 2) / K);
+    }
+
+    function initPancakesArray(N) {
+      return Array.from({ length: N }, (_, idx) => ({
+        id: idx + 1,
+        frontDone: false,
+        backDone: false,
+        inPan: false
+      }));
+    }
+
+    function switchPanSubMode(mode) {
+      clearAllTimers();
+      panState.subMode = mode;
+      const eqDiv = document.getElementById("pan-sub-equal");
+      const unDiv = document.getElementById("pan-sub-unequal");
+      const eqBtn = document.getElementById("pan-mode-equal");
+      const unBtn = document.getElementById("pan-mode-unequal");
+
+      if (mode === "equal") {
+        eqDiv.classList.remove("hidden");
+        unDiv.classList.add("hidden");
+        eqBtn.className = "px-3 py-1.5 rounded-xl text-xs font-extrabold border-2 bg-orange-500 text-white border-orange-500 transition";
+        unBtn.className = "px-3 py-1.5 rounded-xl text-xs font-extrabold border-2 bg-white text-stone-600 border-stone-200 hover:border-orange-300 transition";
+        renderPanEqual();
+      } else {
+        eqDiv.classList.add("hidden");
+        unDiv.classList.remove("hidden");
+        unBtn.className = "px-3 py-1.5 rounded-xl text-xs font-extrabold border-2 bg-purple-600 text-white border-purple-600 transition";
+        eqBtn.className = "px-3 py-1.5 rounded-xl text-xs font-extrabold border-2 bg-white text-stone-600 border-stone-200 hover:border-orange-300 transition";
+        renderUnequalView();
+      }
+    }
+
+    function highlightPanPresetBtn(presetIdx) {
+      panState.activePreset = presetIdx;
+      for (let i = 1; i <= 5; i++) {
+        const b = document.getElementById(`pan-preset-${i}`);
+        if (i === presetIdx) {
+          b.className = "text-left p-2.5 rounded-2xl border-2 transition bg-orange-50 border-orange-400 shadow-sm ring-2 ring-orange-200";
+        } else {
+          b.className = "text-left p-2.5 rounded-2xl border-2 transition bg-white border-amber-200 hover:border-orange-300";
+        }
+      }
+    }
+
+    function applyPanPreset(idx) {
+      clearAllTimers();
+      highlightPanPresetBtn(idx);
+      if (idx === 1) {
+        setPanParams(2, 3, 3, true);
+        switchPanSubMode("equal");
+      } else if (idx === 2) {
+        setPanParams(3, 4, 3, true);
+        switchPanSubMode("equal");
+      } else if (idx === 3) {
+        setPanParams(3, 5, 3, true);
+        switchPanSubMode("equal");
+      } else if (idx === 4) {
+        setPanParams(4, 2, 3, true);
+        switchPanSubMode("equal");
+      } else if (idx === 5) {
+        selectUnequalCase("fish");
+        switchPanSubMode("unequal");
+      }
+    }
+
+    function setPanParams(K, N, M, keepPreset) {
+      clearAllTimers();
+      if (!keepPreset) highlightPanPresetBtn(0);
+      panState.K = K;
+      panState.N = N;
+      panState.M = M;
+      panState.pancakes = initPancakesArray(N);
+      panState.history = [];
+      panState.celebrated = false;
+      document.getElementById("pan-live-msg").textContent = "💡 小贴士：点击案板上的生饼放进锅里，尽量把坑位装满再开火哦！";
+      renderPanEqual();
+    }
+
+    function resetPanSim() {
+      clearAllTimers();
+      panState.pancakes = initPancakesArray(panState.N);
+      panState.history = [];
+      panState.celebrated = false;
+      document.getElementById("pan-live-msg").textContent = "🔄 已重置所有生饼！你可以自己排班，或者点「✨ 自动演示最优排班」。";
+      renderPanEqual();
+    }
+
+    function togglePancakeInSkillet(id) {
+      if (panAutoTimer) return;
+      const p = panState.pancakes.find((item) => item.id === id);
+      if (!p) return;
+      if (p.frontDone && p.backDone) {
+        document.getElementById("pan-live-msg").textContent = `😋 ${p.id}号饼已经正反两面金黄熟透啦，不用再下锅咯！`;
+        return;
+      }
+      if (p.inPan) {
+        p.inPan = false;
+        document.getElementById("pan-live-msg").textContent = `↩️ 已把 ${p.id}号饼拿回案板。`;
+      } else {
+        const curInPan = panState.pancakes.filter((x) => x.inPan).length;
+        if (curInPan >= panState.K) {
+          document.getElementById("pan-live-msg").textContent = `⚠️ 这口锅最多只能放 ${panState.K} 张饼，已经满锅啦！先开火或撤回一张饼吧。`;
+          return;
+        }
+        p.inPan = true;
+        const sideName = !p.frontDone ? "正面" : "反面";
+        document.getElementById("pan-live-msg").textContent = `🍳 已放入 ${p.id}号饼（本轮准备烙【${sideName}】）！`;
+      }
+      renderPanEqual();
+    }
+
+    // 贪心最优单轮选饼：优先选还剩2面(!frontDone)的生饼，其次选还剩1面(!backDone)的半熟饼
+    function pickOptimalForCurrentRound() {
+      panState.pancakes.forEach((p) => { p.inPan = false; });
+      const unfinished = panState.pancakes
+        .filter((p) => !(p.frontDone && p.backDone))
+        .sort((a, b) => {
+          const remA = (!a.frontDone ? 1 : 0) + (!a.backDone ? 1 : 0);
+          const remB = (!b.frontDone ? 1 : 0) + (!b.backDone ? 1 : 0);
+          if (remB !== remA) return remB - remA;
+          return a.id - b.id;
+        });
+      unfinished.slice(0, panState.K).forEach((p) => {
+        p.inPan = true;
+      });
+      return unfinished.length;
+    }
+
+    function smartFillSkillet() {
+      if (panAutoTimer) return;
+      const count = pickOptimalForCurrentRound();
+      if (count === 0) {
+        document.getElementById("pan-live-msg").textContent = "🎉 所有饼都已经烙熟出锅啦！点「🔄 重置」可以再试一次。";
+      } else {
+        document.getElementById("pan-live-msg").textContent = "🤖 已按「优先烙生饼正面、不空锅」原则填好本轮最优组合，点「🔥 开火烙 1 轮」吧！";
+      }
+      renderPanEqual();
+    }
+
+    function cookOneRound(isFromAuto) {
+      if (!isFromAuto && panAutoTimer) return;
+      const inPanList = panState.pancakes.filter((p) => p.inPan);
+      const allUnfinished = panState.pancakes.filter((p) => !(p.frontDone && p.backDone));
+
+      if (allUnfinished.length === 0) {
+        document.getElementById("pan-live-msg").textContent = "🎉 全部烙熟啦！点「🔄 重置」或切换上方其他考题试试吧！";
+        return;
+      }
+
+      if (inPanList.length === 0) {
+        document.getElementById("pan-live-msg").textContent = "🍳 锅里还是空的呢！先点击案板上的饼放进锅里（或点「🤖 帮我填满本轮」）再开火哦！";
+        return;
+      }
+
+      const maxPossibleThisRound = Math.min(panState.K, allUnfinished.length);
+      const wasted = inPanList.length < maxPossibleThisRound;
+
+      const roundRecord = inPanList.map((p) => {
+        const side = !p.frontDone ? "正面" : "反面";
+        if (!p.frontDone) {
+          p.frontDone = true;
+        } else {
+          p.backDone = true;
+        }
+        p.inPan = false;
+        return { id: p.id, side };
+      });
+
+      panState.history.push({
+        round: panState.history.length + 1,
+        items: roundRecord,
+        wasted
+      });
+
+      const remainAfter = panState.pancakes.filter((p) => !(p.frontDone && p.backDone)).length;
+      if (remainAfter === 0) {
+        const optR = getOptimalPanRounds(panState.K, panState.N);
+        if (panState.history.length === optR) {
+          document.getElementById("pan-live-msg").textContent = `🏆 太牛了！第 ${panState.history.length} 轮完美收官，一分钟都没浪费！`;
+          if (!panState.celebrated) {
+            panState.celebrated = true;
+            launchConfetti();
+          }
+        } else {
+          document.getElementById("pan-live-msg").textContent = `😋 饼全部熟啦！不过你用了 ${panState.history.length} 次，最优只需 ${optR} 次，点「✨ 自动演示最优排班」看看哪里能省！`;
+        }
+      } else if (wasted) {
+        document.getElementById("pan-live-msg").textContent = `💡 第 ${panState.history.length} 轮完成！不过刚才案板上还有饼，锅却没装满，可能会多花时间哦～`;
+      } else {
+        document.getElementById("pan-live-msg").textContent = `🔥 滋滋滋！第 ${panState.history.length} 轮烙好啦（+${panState.M}分钟），继续安排下一轮吧！`;
+      }
+
+      renderPanEqual();
+    }
+
+    function autoDemoOptimalPan() {
+      clearAllTimers();
+      panState.pancakes = initPancakesArray(panState.N);
+      panState.history = [];
+      panState.celebrated = false;
+      renderPanEqual();
+
+      let phase = "fill"; // 'fill' -> 'cook'
+      document.getElementById("pan-live-msg").textContent = "✨ 正在自动演示最优排班方案，请看平底锅与下方甘特表……";
+
+      panAutoTimer = setInterval(() => {
+        const rem = panState.pancakes.filter((p) => !(p.frontDone && p.backDone)).length;
+        if (rem === 0) {
+          clearInterval(panAutoTimer);
+          panAutoTimer = null;
+          return;
+        }
+        if (phase === "fill") {
+          pickOptimalForCurrentRound();
+          renderPanEqual();
+          phase = "cook";
+        } else {
+          cookOneRound(true);
+          phase = "fill";
+        }
+      }, 480);
+    }
+
+    function renderPanEqual() {
+      const { K, N, M, pancakes, history } = panState;
+      const optRounds = getOptimalPanRounds(K, N);
+      const optMins = optRounds * M;
+      const curRounds = history.length;
+      const curMins = curRounds * M;
+
+      // 参数按钮组渲染
+      document.getElementById("pan-k-btns").innerHTML = [2, 3, 4].map((val) => `
+        <button onclick="setPanParams(${val}, ${N}, ${M}, false)"
+          class="px-3 py-1.5 rounded-xl text-xs font-extrabold border-2 transition ${
+            K === val ? "bg-orange-500 text-white border-orange-500 shadow-sm" : "bg-white text-stone-600 border-stone-200 hover:border-orange-300"
+          }">${val}个坑位</button>
+      `).join("");
+
+      document.getElementById("pan-n-btns").innerHTML = [1, 2, 3, 4, 5, 6, 7].map((val) => `
+        <button onclick="setPanParams(${K}, ${val}, ${M}, false)"
+          class="w-8 h-8 rounded-xl text-xs font-black border-2 transition ${
+            N === val ? "bg-amber-500 text-white border-amber-500 shadow-sm" : "bg-white text-stone-600 border-stone-200 hover:border-amber-300"
+          }">${val}</button>
+      `).join("");
+
+      document.getElementById("pan-m-btns").innerHTML = [2, 3, 4, 5].map((val) => `
+        <button onclick="setPanParams(${K}, ${N}, ${val}, false)"
+          class="px-2.5 py-1.5 rounded-xl text-xs font-extrabold border-2 transition ${
+            M === val ? "bg-emerald-500 text-white border-emerald-500 shadow-sm" : "bg-white text-stone-600 border-stone-200 hover:border-emerald-300"
+          }">${val}分</button>
+      `).join("");
+
+      // 少饼陷阱提示条
+      const trapAlert = document.getElementById("pan-trap-alert");
+      if (N < K) {
+        trapAlert.classList.remove("hidden");
+        document.getElementById("trap-k-val").textContent = K;
+        document.getElementById("trap-n-val").textContent = N;
+      } else {
+        trapAlert.classList.add("hidden");
+      }
+
+      document.getElementById("pan-task-summary").textContent = `1锅最多 ${K} 张 · 烙 ${N} 张饼 · 每面 ${M} 分钟`;
+      const doneCount = pancakes.filter((p) => p.frontDone && p.backDone).length;
+      document.getElementById("pan-finished-counter").textContent = `已熟出锅：${doneCount} / ${N} 张`;
+      document.getElementById("skillet-cap-label").textContent = K;
+      document.getElementById("btn-cook-min").textContent = M;
+
+      const inPanList = pancakes.filter((p) => p.inPan);
+      document.getElementById("skillet-fill-badge").textContent = `锅内：${inPanList.length} / ${K}`;
+
+      // 案板上的饼
+      document.getElementById("pan-counter-grid").innerHTML = pancakes.map((p) => {
+        const isDone = p.frontDone && p.backDone;
+        let cardCls = "bg-white border-amber-200 hover:border-orange-400";
+        let statusTag = "⚪ 待烙正面";
+        let circleBg = "from-amber-100 to-yellow-100 border-amber-300";
+
+        if (isDone) {
+          cardCls = "bg-emerald-50 border-emerald-300";
+          statusTag = "✅ 已熟出锅";
+          circleBg = "from-amber-400 to-orange-400 border-amber-500 text-white";
+        } else if (p.inPan) {
+          cardCls = "bg-orange-100 border-orange-500 ring-2 ring-orange-300";
+          statusTag = !p.frontDone ? "🔥 锅中(烙正面)" : "🔥 锅中(烙反面)";
+          circleBg = "from-orange-300 to-amber-300 border-orange-500";
+        } else if (p.frontDone) {
+          cardCls = "bg-amber-50 border-amber-400 hover:border-orange-500";
+          statusTag = "🌓 正熟·待烙反面";
+          circleBg = "from-amber-300 to-yellow-100 border-amber-400";
+        }
+
+        return `
+          <button onclick="togglePancakeInSkillet(${p.id})"
+            class="flex flex-col items-center p-2.5 rounded-2xl border-2 ${cardCls} transition active:scale-95 text-center">
+            <div class="w-11 h-11 rounded-full bg-gradient-to-br ${circleBg} border-2 flex items-center justify-center font-black text-sm shadow-sm mb-1">
+              ${p.id}号
+            </div>
+            <div class="text-[11px] font-black text-stone-700">${statusTag}</div>
+            <div class="flex items-center gap-1 mt-1 text-[10px] font-extrabold">
+              <span class="px-1.5 py-0.5 rounded ${p.frontDone ? "bg-emerald-200 text-emerald-900" : "bg-stone-200 text-stone-600"}">
+                正:${p.frontDone ? "熟" : "生"}
+              </span>
+              <span class="px-1.5 py-0.5 rounded ${p.backDone ? "bg-emerald-200 text-emerald-900" : "bg-stone-200 text-stone-600"}">
+                反:${p.backDone ? "熟" : "生"}
+              </span>
+            </div>
+          </button>
+        `;
+      }).join("");
+
+      // 平底锅 K 个坑位
+      const slotsHtml = [];
+      for (let s = 0; s < K; s++) {
+        const item = inPanList[s];
+        if (item) {
+          const nextSide = !item.frontDone ? "正面" : "反面";
+          slotsHtml.push(`
+            <button onclick="togglePancakeInSkillet(${item.id})"
+              class="h-24 rounded-2xl bg-gradient-to-br from-amber-300 via-orange-300 to-amber-400 text-stone-900 border-2 border-yellow-200 flex flex-col items-center justify-center p-2 shadow-md transition hover:scale-105 animate-pop"
+              title="点击撤回案板">
+              <div class="text-sm font-black">🥞 ${item.id}号饼</div>
+              <div class="text-xs font-extrabold bg-stone-900/80 text-amber-200 px-2 py-0.5 rounded-full mt-1">
+                正在烙：${nextSide}
+              </div>
+              <div class="text-[10px] font-bold text-stone-800 mt-0.5">点击移出</div>
+            </button>
+          `);
+        } else {
+          const emptyHint = N < K && inPanList.length === N
+            ? "同一张饼不能拆两半"
+            : "点击案板生饼放入";
+          slotsHtml.push(`
+            <div class="h-24 rounded-2xl border-2 border-dashed border-stone-500 bg-stone-900/40 flex flex-col items-center justify-center p-2 text-stone-400 text-center">
+              <div class="text-xs font-extrabold">${s + 1}号坑位（空）</div>
+              <div class="text-[10px] mt-1 text-stone-500">${emptyHint}</div>
+            </div>
+          `);
+        }
+      }
+      document.getElementById("skillet-slots-grid").innerHTML = slotsHtml.join("");
+
+      // 仪表盘数字
+      document.getElementById("pan-cur-rounds").textContent = curRounds;
+      document.getElementById("pan-cur-mins").textContent = curMins;
+      document.getElementById("pan-opt-rounds").textContent = optRounds;
+      document.getElementById("pan-opt-mins").textContent = optMins;
+
+      // 通关庆祝横幅
+      const victoryBanner = document.getElementById("pan-victory-banner");
+      if (doneCount === N && curRounds > 0) {
+        victoryBanner.classList.remove("hidden");
+        if (curRounds === optRounds) {
+          victoryBanner.className = "rounded-2xl p-4 border-2 bg-emerald-50 border-emerald-400 text-emerald-900 animate-pop";
+          victoryBanner.innerHTML = `
+            <div class="font-black text-sm sm:text-base">🎉 恭喜晋升烙饼大师！成功达成理论最短时间：${optRounds} 次 = ${optMins} 分钟！</div>
+            <div class="text-xs font-bold mt-1 text-emerald-700">你可以查看下方完整的排班甘特表，或者点击顶部预设体验大锅余数与少饼陷阱！</div>
+          `;
+        } else {
+          victoryBanner.className = "rounded-2xl p-4 border-2 bg-amber-50 border-amber-300 text-amber-900 animate-pop";
+          victoryBanner.innerHTML = `
+            <div class="font-black text-sm sm:text-base">😋 ${N} 张饼全部熟透啦！你用了 ${curRounds} 次（${curMins} 分钟），最优方案只需 ${optRounds} 次（${optMins} 分钟）！</div>
+            <div class="text-xs font-bold mt-1">点击上方蓝色按钮「✨ 自动演示最优排班」，看看怎样插空能省下 ${(curRounds - optRounds) * M} 分钟吧！</div>
+          `;
+        }
+      } else {
+        victoryBanner.classList.add("hidden");
+      }
+
+      // 动态算术列式推导
+      const derivBox = document.getElementById("pan-formula-derivation");
+      if (N < K) {
+        derivBox.innerHTML = `
+          <div class="text-rose-700">⚠️ 第一步（比大小判陷阱）：饼数 ${N} 张 &lt; 锅容量 ${K} 张！</div>
+          <div>第二步（定最少次数）：1 张饼不能同时烙正反两面，必须正面 1 次 + 反面 1 次 = <span class="text-orange-600 font-black">2 次</span></div>
+          <div>第三步（算最少时间）：2 × ${M} = <span class="text-emerald-700 font-black text-base">${2 * M} 分钟</span></div>
+        `;
+      } else if (N === K) {
+        derivBox.innerHTML = `
+          <div>第一步（算总面数）：${N} × 2 = <strong>${N * 2}（个面）</strong></div>
+          <div>第二步（算最少次数）：${N * 2} ÷ ${K} = <span class="text-orange-600 font-black">2（次）</span>（正好满锅烙2轮）</div>
+          <div>第三步（算最少时间）：2 × ${M} = <span class="text-emerald-700 font-black text-base">${2 * M} 分钟</span></div>
+        `;
+      } else {
+        const totalFaces = N * 2;
+        const q = Math.floor(totalFaces / K);
+        const r = totalFaces % K;
+        if (r === 0) {
+          derivBox.innerHTML = `
+            <div>第一步（算总面数）：${N} × 2 = <strong>${totalFaces}（个面）</strong></div>
+            <div>第二步（算最少次数）：${totalFaces} ÷ ${K} = <span class="text-orange-600 font-black">${q}（次）</span>（刚好整除，每轮都满锅！）</div>
+            <div>第三步（算最少时间）：${q} × ${M} = <span class="text-emerald-700 font-black text-base">${optMins} 分钟</span></div>
+          `;
+        } else {
+          derivBox.innerHTML = `
+            <div>第一步（算总面数）：${N} × 2 = <strong>${totalFaces}（个面）</strong></div>
+            <div>第二步（算最少次数）：${totalFaces} ÷ ${K} = ${q}（次）……余 <strong>${r}（个面）</strong></div>
+            <div class="text-orange-700">👉 余下的 ${r} 个面也要单独烙 1 次：${q} + 1 = <span class="font-black">${optRounds}（次）</span></div>
+            <div>第三步（算最少时间）：${optRounds} × ${M} = <span class="text-emerald-700 font-black text-base">${optMins} 分钟</span></div>
+          `;
+        }
+      }
+
+      // 渲染甘特图表格
+      const ganttEmpty = document.getElementById("pan-gantt-empty");
+      const ganttWrap = document.getElementById("pan-gantt-wrap");
+      if (history.length === 0) {
+        ganttEmpty.classList.remove("hidden");
+        ganttWrap.classList.add("hidden");
+      } else {
+        ganttEmpty.classList.add("hidden");
+        ganttWrap.classList.remove("hidden");
+
+        let headCols = `<th class="p-2.5 border border-amber-200">轮次</th><th class="p-2.5 border border-amber-200">本轮时间</th>`;
+        for (let s = 1; s <= K; s++) {
+          headCols += `<th class="p-2.5 border border-amber-200">${s}号坑位</th>`;
+        }
+        headCols += `<th class="p-2.5 border border-amber-200">锅位利用</th>`;
+        document.getElementById("pan-gantt-head").innerHTML = `<tr>${headCols}</tr>`;
+
+        document.getElementById("pan-gantt-body").innerHTML = history.map((h) => {
+          const startMin = (h.round - 1) * M;
+          const endMin = h.round * M;
+          let slotCells = "";
+          for (let s = 0; s < K; s++) {
+            const it = h.items[s];
+            if (it) {
+              const badgeCls = it.side === "正面"
+                ? "bg-amber-100 text-amber-900 border border-amber-300"
+                : "bg-emerald-100 text-emerald-900 border border-emerald-300";
+              const suffix = it.side === "反面" ? " 🎉出锅" : "";
+              slotCells += `<td class="p-2.5 border border-stone-100"><span class="inline-block px-2.5 py-1 rounded-xl text-xs font-extrabold ${badgeCls}">${it.id}号饼·${it.side}${suffix}</span></td>`;
+            } else {
+              slotCells += `<td class="p-2.5 border border-stone-100 text-stone-400 text-xs">⚪ 空置</td>`;
+            }
+          }
+          const utilBadge = h.items.length === K
+            ? `<span class="text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-full text-xs">🔥 满载 (${K}/${K})</span>`
+            : (h.wasted
+                ? `<span class="text-rose-600 bg-rose-50 px-2 py-0.5 rounded-full text-xs">⚠️ 未装满 (${h.items.length}/${K})</span>`
+                : `<span class="text-amber-700 bg-amber-50 px-2 py-0.5 rounded-full text-xs">收尾余面 (${h.items.length}/${K})</span>`);
+
+          return `
+            <tr class="hover:bg-amber-50/40">
+              <td class="p-2.5 border border-stone-100 font-black text-stone-800">第 ${h.round} 次</td>
+              <td class="p-2.5 border border-stone-100 text-stone-600">${startMin}~${endMin}分 (+${M}分)</td>
+              ${slotCells}
+              <td class="p-2.5 border border-stone-100">${utilBadge}</td>
+            </tr>
+          `;
+        }).join("");
+      }
+    }
+
+    // =========================================================================
+    // 1B. 正反面时间不同·逐分钟错峰动画图解
+    // =========================================================================
+    const unequalCases = {
+      fish: {
+        name: "烤鲜鱼",
+        emoji: "🐟",
+        unit: "条鱼",
+        frontMin: 3,
+        backMin: 2,
+        totalMin: 8,
+        problemHtml: `
+          <div>📌 <strong>拔高真题（烤3条鱼）：</strong>烤鱼架一次最多放 <strong>2 条</strong> 鱼。每条鱼烤<strong>正面需要 3 分钟</strong>，烤<strong>反面需要 2 分钟</strong>。烤熟 <strong>3 条鱼</strong> 最少需要多少分钟？</div>
+          <div class="text-purple-800">🧮 <strong>算术总工时法：</strong>1条鱼共需 3 + 2 = 5 分钟，3条鱼总工时 = 3 × 5 = <strong>15（鱼·分钟）</strong>。烤架每分钟最多烤 2 条，15 ÷ 2 = 7（分钟）……余 1（鱼·分钟），所以至少需要 <strong>7 + 1 = 8 分钟</strong>！看下方逐分钟拆解如何完美实现 8 分钟：</div>
+        `,
+        // 每一分钟 1..8 的两个坑位状态
+        minutes: [
+          { s1: { item: "A", side: "正", step: "1/3" }, s2: { item: "B", side: "正", step: "1/3" }, note: "第1分钟：鱼A和鱼B一起上烤架烤【正面】（各完成 1/3）。" },
+          { s1: { item: "A", side: "正", step: "2/3" }, s2: { item: "B", side: "正", step: "2/3" }, note: "第2分钟：鱼A和鱼B继续烤【正面】（各完成 2/3）。" },
+          { s1: { item: "A", side: "正", step: "3/3正面熟!" }, s2: { item: "B", side: "正", step: "3/3正面熟!" }, note: "🔑 第3分钟结束时：鱼A和鱼B正面都熟了！千万别同时翻面——先把【鱼B】盛出暂放，腾位置给【鱼C】烤正面！" },
+          { s1: { item: "A", side: "反", step: "1/2" }, s2: { item: "C", side: "正", step: "1/3" }, note: "第4分钟：1号位烤【鱼A反面(第1分)】，2号位烤【鱼C正面(第1分)】。" },
+          { s1: { item: "A", side: "反", step: "2/2🎉出炉" }, s2: { item: "C", side: "正", step: "2/3" }, note: "🎉 第5分钟结束：鱼A反面满2分钟香喷喷出炉！鱼C正面还差最后1分钟，正好把暂放的【鱼B】请回来烤反面！" },
+          { s1: { item: "B", side: "反", step: "1/2" }, s2: { item: "C", side: "正", step: "3/3正面熟!" }, note: "🔑 第6分钟：1号位【鱼B反面(第1分)】，2号位【鱼C正面(第3分刚好熟透!)】。下一分钟鱼C翻面，时间严丝合缝！" },
+          { s1: { item: "B", side: "反", step: "2/2🎉出炉" }, s2: { item: "C", side: "反", step: "1/2" }, note: "🎉 第7分钟：1号位【鱼B反面满2分钟出炉！】，2号位【鱼C反面(第1分)】。" },
+          { s1: null, s2: { item: "C", side: "反", step: "2/2🎉出炉" }, note: "🏆 第8分钟：只剩鱼C烤完最后1分钟反面出炉！全程无重叠冲突，仅用 8 分钟（比常规 10 分钟省下 2 分钟）！" }
+        ]
+      },
+      bread: {
+        name: "烤面包",
+        emoji: "🍞",
+        unit: "片面包",
+        frontMin: 2,
+        backMin: 1,
+        totalMin: 5,
+        problemHtml: `
+          <div>📌 <strong>拔高真题（烤3片面包）：</strong>烤面包架一次最多放 <strong>2 片</strong> 面包。每片烤<strong>正面需要 2 分钟</strong>，烤<strong>反面只需 1 分钟</strong>。烤熟 <strong>3 片面包</strong> 最少需要多少分钟？</div>
+          <div class="text-purple-800">🧮 <strong>算术总工时法：</strong>1片面包共需 2 + 1 = 3 分钟，3片总工时 = 3 × 3 = <strong>9（片·分钟）</strong>。9 ÷ 2 = 4（分钟）……余 1，最少需要 <strong>4 + 1 = 5 分钟</strong>！（用A反1分 + B反1分接力陪跑C正2分，比常规6分钟省1分钟！）</div>
+        `,
+        minutes: [
+          { s1: { item: "A", side: "正", step: "1/2" }, s2: { item: "B", side: "正", step: "1/2" }, note: "第1分钟：面包A和面包B同时烤【正面】（各完成 1/2）。" },
+          { s1: { item: "A", side: "正", step: "2/2正面熟!" }, s2: { item: "B", side: "正", step: "2/2正面熟!" }, note: "🔑 第2分钟结束：A和B正面都熟了！先把【面包B】取出等1分钟，换【面包C】上场烤正面！" },
+          { s1: { item: "A", side: "反", step: "1/1🎉出炉" }, s2: { item: "C", side: "正", step: "1/2" }, note: "🎉 第3分钟：1号位【A反面只需1分钟直接出炉！】，2号位【C正面(前半1/2)】。" },
+          { s1: { item: "B", side: "反", step: "1/1🎉出炉" }, s2: { item: "C", side: "正", step: "2/2正面熟!" }, note: "🎉 第4分钟：刚才暂放的【B回来烤反面1分钟出炉！】，同时【C正面后半2/2刚好烤熟】！A反+B反合起来正好2分钟配完C正！" },
+          { s1: null, s2: { item: "C", side: "反", step: "1/1🎉出炉" }, note: "🏆 第5分钟：面包C翻面烤完最后 1 分钟反面出炉！全程只需 5 分钟！" }
+        ]
+      }
+    };
+
+    let unequalState = {
+      caseKey: "fish",
+      curMin: 1 // 1..totalMin
+    };
+
+    function selectUnequalCase(key) {
+      clearAllTimers();
+      unequalState.caseKey = key;
+      unequalState.curMin = 1;
+      const btnF = document.getElementById("unequal-btn-fish");
+      const btnB = document.getElementById("unequal-btn-bread");
+      if (key === "fish") {
+        btnF.className = "px-4 py-2.5 rounded-2xl font-extrabold text-xs sm:text-sm border-2 bg-purple-600 text-white border-purple-600 shadow-sm transition";
+        btnB.className = "px-4 py-2.5 rounded-2xl font-extrabold text-xs sm:text-sm border-2 bg-white text-stone-600 border-stone-200 hover:border-purple-300 transition";
+      } else {
+        btnB.className = "px-4 py-2.5 rounded-2xl font-extrabold text-xs sm:text-sm border-2 bg-purple-600 text-white border-purple-600 shadow-sm transition";
+        btnF.className = "px-4 py-2.5 rounded-2xl font-extrabold text-xs sm:text-sm border-2 bg-white text-stone-600 border-stone-200 hover:border-purple-300 transition";
+      }
+      renderUnequalView();
+    }
+
+    function setUnequalMinute(m) {
+      clearAllTimers();
+      unequalState.curMin = m;
+      renderUnequalView();
+    }
+
+    function stepUnequalMinute(delta) {
+      clearAllTimers();
+      const cfg = unequalCases[unequalState.caseKey];
+      const next = Math.max(1, Math.min(cfg.totalMin, unequalState.curMin + delta));
+      unequalState.curMin = next;
+      renderUnequalView();
+    }
+
+    function toggleUnequalPlay() {
+      const btn = document.getElementById("btn-unequal-play");
+      if (unequalAutoTimer) {
+        clearAllTimers();
+        return;
+      }
+      const cfg = unequalCases[unequalState.caseKey];
+      if (unequalState.curMin >= cfg.totalMin) {
+        unequalState.curMin = 1;
+      }
+      btn.textContent = "⏸ 暂停播放";
+      renderUnequalView();
+
+      unequalAutoTimer = setInterval(() => {
+        if (unequalState.curMin < cfg.totalMin) {
+          unequalState.curMin += 1;
+          renderUnequalView();
+          if (unequalState.curMin === cfg.totalMin) {
+            launchConfetti();
+            clearAllTimers();
+          }
+        } else {
+          clearAllTimers();
+        }
+      }, 1150);
+    }
+
+    function renderUnequalView() {
+      const cfg = unequalCases[unequalState.caseKey];
+      const m = unequalState.curMin;
+      const curData = cfg.minutes[m - 1];
+
+      document.getElementById("unequal-problem-box").innerHTML = cfg.problemHtml;
+
+      // 分钟按钮组
+      document.getElementById("unequal-min-pills").innerHTML = cfg.minutes.map((_, idx) => {
+        const minNum = idx + 1;
+        const active = minNum === m;
+        return `
+          <button onclick="setUnequalMinute(${minNum})"
+            class="px-2.5 py-1.5 rounded-xl text-xs font-black border transition ${
+              active ? "bg-purple-600 text-white border-purple-600 shadow-sm" : "bg-white text-stone-600 border-stone-300 hover:border-purple-400"
+            }">第${minNum}分</button>
+        `;
+      }).join("");
+
+      document.getElementById("unequal-minute-title").textContent = `⏱️ 第 ${m} 分钟（${m - 1} ~ ${m} 分钟）`;
+      document.getElementById("unequal-minute-note").textContent = curData.note;
+
+      // 两个烤架位置卡片
+      const renderGrillSlot = (slotObj, slotNum) => {
+        if (!slotObj) {
+          return `
+            <div class="h-28 rounded-2xl border-2 border-dashed border-stone-500 bg-stone-900/50 flex flex-col items-center justify-center p-3 text-stone-400">
+              <div class="text-xs font-extrabold">${slotNum}号烤位（空）</div>
+              <div class="text-[11px] mt-1">只剩最后1份食材啦</div>
+            </div>
+          `;
+        }
+        const isFront = slotObj.side === "正";
+        const bg = isFront
+          ? "from-amber-300 to-orange-400 text-stone-900 border-yellow-200"
+          : "from-emerald-300 to-teal-400 text-stone-900 border-emerald-100";
+        return `
+          <div class="h-28 rounded-2xl bg-gradient-to-br ${bg} border-2 flex flex-col items-center justify-center p-3 shadow-md animate-pop">
+            <div class="text-base font-black">${cfg.emoji} ${slotObj.item}号${cfg.name}</div>
+            <div class="text-xs font-extrabold bg-stone-900/80 text-white px-2.5 py-0.5 rounded-full mt-1">
+              烤${slotObj.side}面 (${slotObj.step})
+            </div>
+          </div>
+        `;
+      };
+      document.getElementById("unequal-grill-slots").innerHTML =
+        renderGrillSlot(curData.s1, 1) + renderGrillSlot(curData.s2, 2);
+
+      // 计算截至第 m 分钟 A, B, C 各自的正面已烤分钟和反面已烤分钟
+      const progress = { A: { f: 0, b: 0 }, B: { f: 0, b: 0 }, C: { f: 0, b: 0 } };
+      for (let i = 0; i < m; i++) {
+        [cfg.minutes[i].s1, cfg.minutes[i].s2].forEach((s) => {
+          if (s) {
+            if (s.side === "正") progress[s.item].f += 1;
+            else progress[s.item].b += 1;
+          }
+        });
+      }
+
+      document.getElementById("unequal-items-progress").innerHTML = ["A", "B", "C"].map((key) => {
+        const p = progress[key];
+        const fPct = (p.f / cfg.frontMin) * 100;
+        const bPct = (p.b / cfg.backMin) * 100;
+        const allDone = p.f === cfg.frontMin && p.b === cfg.backMin;
+        return `
+          <div class="bg-white rounded-2xl p-3 border ${allDone ? "border-emerald-400 bg-emerald-50/40" : "border-amber-200"}">
+            <div class="flex items-center justify-between text-xs font-black mb-1.5">
+              <span>${cfg.emoji} ${key}号${cfg.name}</span>
+              <span class="${allDone ? "text-emerald-700" : "text-stone-500"}">
+                ${allDone ? "🎉 已熟透出炉！" : `正面 ${p.f}/${cfg.frontMin}分 · 反面 ${p.b}/${cfg.backMin}分`}
+              </span>
+            </div>
+            <div class="grid grid-cols-2 gap-2 text-[11px] font-bold">
+              <div>
+                <div class="text-amber-800 mb-0.5">正面（需${cfg.frontMin}分）</div>
+                <div class="h-2.5 bg-stone-200 rounded-full overflow-hidden">
+                  <div class="h-full bg-amber-500 transition-all duration-300" style="width:${fPct}%"></div>
+                </div>
+              </div>
+              <div>
+                <div class="text-emerald-800 mb-0.5">反面（需${cfg.backMin}分）</div>
+                <div class="h-2.5 bg-stone-200 rounded-full overflow-hidden">
+                  <div class="h-full bg-emerald-500 transition-all duration-300" style="width:${bPct}%"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join("");
+
+      // 渲染底部完整逐分钟甘特总表
+      document.getElementById("unequal-table-head").innerHTML = `
+        <tr>
+          <th class="p-2 border border-purple-200">烤位</th>
+          ${cfg.minutes.map((_, i) => `<th class="p-2 border border-purple-200 ${i + 1 === m ? "bg-purple-600 text-white" : ""}">第${i + 1}分</th>`).join("")}
+        </tr>
+      `;
+
+      const formatCell = (s, idx) => {
+        const highlight = idx + 1 === m ? "ring-2 ring-purple-500" : "";
+        if (!s) return `<td class="p-2 border border-stone-200 text-stone-400 ${highlight}">空位</td>`;
+        const cls = s.side === "正"
+          ? "bg-amber-100 text-amber-900"
+          : "bg-emerald-100 text-emerald-900";
+        return `<td class="p-2 border border-stone-200 ${cls} ${highlight}">${s.item}${s.side}<div class="text-[10px] opacity-80">${s.step}</div></td>`;
+      };
+
+      document.getElementById("unequal-table-body").innerHTML = `
+        <tr>
+          <td class="p-2 border border-stone-200 bg-stone-50 font-black">1号位</td>
+          ${cfg.minutes.map((row, idx) => formatCell(row.s1, idx)).join("")}
+        </tr>
+        <tr>
+          <td class="p-2 border border-stone-200 bg-stone-50 font-black">2号位</td>
+          ${cfg.minutes.map((row, idx) => formatCell(row.s2, idx)).join("")}
+        </tr>
+      `;
+    }
+
+    // =========================================================================
+    // 2. 模块二：🍵 时间统筹与排队优化
+    // =========================================================================
+    function switchTimeSubTab(sub) {
+      const flowDiv = document.getElementById("time-sub-flow");
+      const queueDiv = document.getElementById("time-sub-queue");
+      const flowBtn = document.getElementById("time-subbtn-flow");
+      const queueBtn = document.getElementById("time-subbtn-queue");
+
+      if (sub === "flow") {
+        flowDiv.classList.remove("hidden");
+        queueDiv.classList.add("hidden");
+        flowBtn.className = "px-4 py-2.5 rounded-2xl font-extrabold text-xs sm:text-sm border-2 bg-emerald-500 text-white border-emerald-500 shadow-sm transition";
+        queueBtn.className = "px-4 py-2.5 rounded-2xl font-extrabold text-xs sm:text-sm border-2 bg-white text-stone-600 border-stone-200 hover:border-sky-400 transition";
+        renderFlowSim();
+      } else {
+        flowDiv.classList.add("hidden");
+        queueDiv.classList.remove("hidden");
+        queueBtn.className = "px-4 py-2.5 rounded-2xl font-extrabold text-xs sm:text-sm border-2 bg-sky-500 text-white border-sky-500 shadow-sm transition";
+        flowBtn.className = "px-4 py-2.5 rounded-2xl font-extrabold text-xs sm:text-sm border-2 bg-white text-stone-600 border-stone-200 hover:border-emerald-400 transition";
+        renderQueueSim();
+      }
+    }
+
+    // ---------------- 子模块 2A：家务/沏茶串并联统筹沙盘 ----------------
+    const flowScenarios = {
+      tea: {
+        title: "经典沏茶",
+        preSteps: [
+          { name: "① 洗水壶", min: 1 },
+          { name: "② 接水", min: 1 }
+        ],
+        waitStep: { name: "③ 烧水（自动等待期）", min: 8 },
+        postSteps: [
+          { name: "④ 沏茶", min: 1 }
+        ],
+        sideTasks: [
+          { id: "cup", name: "洗茶杯", min: 2, parallel: true },
+          { id: "leaf", name: "找茶叶", min: 1, parallel: true }
+        ]
+      },
+      cook: {
+        title: "营养早餐",
+        preSteps: [
+          { name: "① 淘米下锅", min: 2 }
+        ],
+        waitStep: { name: "② 电饭煲煮粥（自动等待期）", min: 15 },
+        postSteps: [
+          { name: "③ 盛粥开饭", min: 1 }
+        ],
+        sideTasks: [
+          { id: "washv", name: "洗菜", min: 3, parallel: true },
+          { id: "cutv", name: "切菜", min: 4, parallel: true },
+          { id: "fryv", name: "炒菜", min: 6, parallel: true }
+        ]
+      },
+      laundry: {
+        title: "洗衣做家务（等待期超载变形）",
+        preSteps: [
+          { name: "① 放衣服加洗衣液", min: 2 }
+        ],
+        waitStep: { name: "② 洗衣机自动洗（等待期20分）", min: 20 },
+        postSteps: [
+          { name: "③ 晾衣服", min: 3 }
+        ],
+        sideTasks: [
+          { id: "sweep", name: "扫地", min: 8, parallel: true },
+          { id: "mop", name: "拖地", min: 10, parallel: true },
+          { id: "wipe", name: "擦桌子", min: 6, parallel: true }
+        ]
+      }
+    };
+
+    let flowState = {
+      key: "tea",
+      tasks: []
+    };
+
+    function selectFlowScenario(key) {
+      flowState.key = key;
+      flowState.tasks = flowScenarios[key].sideTasks.map((t) => ({ ...t }));
+      ["tea", "cook", "laundry"].forEach((k) => {
+        const btn = document.getElementById(`flow-btn-${k}`);
+        if (k === key) {
+          btn.className = k === "laundry"
+            ? "px-3.5 py-2 rounded-xl font-extrabold text-xs sm:text-sm border-2 bg-rose-600 text-white border-rose-600 shadow-sm transition"
+            : "px-3.5 py-2 rounded-xl font-extrabold text-xs sm:text-sm border-2 bg-emerald-500 text-white border-emerald-500 shadow-sm transition";
+        } else {
+          btn.className = k === "laundry"
+            ? "px-3.5 py-2 rounded-xl font-extrabold text-xs sm:text-sm border-2 bg-white text-rose-700 border-rose-200 hover:border-rose-400 transition"
+            : "px-3.5 py-2 rounded-xl font-extrabold text-xs sm:text-sm border-2 bg-white text-stone-600 border-stone-200 hover:border-emerald-300 transition";
+        }
+      });
+      renderFlowSim();
+    }
+
+    function toggleFlowTask(idx) {
+      flowState.tasks[idx].parallel = !flowState.tasks[idx].parallel;
+      renderFlowSim();
+    }
+
+    function setAllFlowParallel(val) {
+      flowState.tasks.forEach((t) => { t.parallel = val; });
+      renderFlowSim();
+    }
+
+    function renderFlowSim() {
+      const sc = flowScenarios[flowState.key];
+      const preSum = sc.preSteps.reduce((acc, s) => acc + s.min, 0);
+      const waitMin = sc.waitStep.min;
+      const postSum = sc.postSteps.reduce((acc, s) => acc + s.min, 0);
+
+      const parallelTasks = flowState.tasks.filter((t) => t.parallel);
+      const serialTasks = flowState.tasks.filter((t) => !t.parallel);
+      const parallelSum = parallelTasks.reduce((acc, t) => acc + t.min, 0);
+      const serialExtraSum = serialTasks.reduce((acc, t) => acc + t.min, 0);
+      const allSideSum = parallelSum + serialExtraSum;
+
+      const middleMin = Math.max(waitMin, parallelSum);
+      const curTotal = preSum + middleMin + postSum + serialExtraSum;
+      const worstSerialTotal = preSum + waitMin + postSum + allSideSum;
+      const saved = worstSerialTotal - curTotal;
+
+      // 主线步骤列表
+      const mainStepsHtml = [
+        ...sc.preSteps.map((s) => `<div class="bg-white rounded-xl px-3 py-2 border border-emerald-200 text-xs sm:text-sm font-bold flex justify-between"><span>${s.name}</span><span class="text-emerald-700 font-black">${s.min} 分钟</span></div>`),
+        `<div class="bg-amber-100 rounded-xl px-3 py-2.5 border-2 border-amber-400 text-xs sm:text-sm font-black text-amber-950 flex justify-between"><span>🔥 ${sc.waitStep.name}</span><span>${waitMin} 分钟</span></div>`,
+        ...sc.postSteps.map((s) => `<div class="bg-white rounded-xl px-3 py-2 border border-emerald-200 text-xs sm:text-sm font-bold flex justify-between"><span>${s.name}</span><span class="text-emerald-700 font-black">${s.min} 分钟</span></div>`)
+      ];
+      document.getElementById("flow-main-steps").innerHTML = mainStepsHtml.join("");
+
+      // 支线任务卡片
+      document.getElementById("flow-side-tasks").innerHTML = flowState.tasks.map((t, idx) => `
+        <button onclick="toggleFlowTask(${idx})"
+          class="p-3 rounded-2xl border-2 text-left transition active:scale-95 ${
+            t.parallel
+              ? "bg-emerald-100 border-emerald-400 text-emerald-950 shadow-sm"
+              : "bg-white border-stone-300 text-stone-700 hover:border-amber-400"
+          }">
+          <div class="flex items-center justify-between">
+            <span class="font-black text-sm">${t.name}</span>
+            <span class="text-xs font-extrabold px-2 py-0.5 rounded-full ${t.parallel ? "bg-emerald-500 text-white" : "bg-stone-200 text-stone-700"}">${t.min}分</span>
+          </div>
+          <div class="text-[11px] font-extrabold mt-2 ${t.parallel ? "text-emerald-800" : "text-rose-600"}">
+            ${t.parallel ? "⚡ 已放入等待期同时做" : "➕ 当前排在主线后单独做"}
+          </div>
+        </button>
+      `).join("");
+
+      // 等待期容量状态条
+      const meter = document.getElementById("flow-window-meter");
+      if (parallelSum <= waitMin) {
+        meter.className = "text-xs font-bold rounded-xl p-2.5 border bg-emerald-50 border-emerald-300 text-emerald-900";
+        meter.innerHTML = `✅ 等待期容量检查：已塞入 <strong>${parallelSum} 分钟</strong> 支线任务 ≤ 等待期 <strong>${waitMin} 分钟</strong>（完全包得住，还空余 ${waitMin - parallelSum} 分钟！）`;
+      } else {
+        const overflow = parallelSum - waitMin;
+        meter.className = "text-xs font-bold rounded-xl p-2.5 border-2 bg-rose-50 border-rose-400 text-rose-800";
+        meter.innerHTML = `⚠️ <strong>等待期超载警报：</strong>支线任务共需 <strong>${parallelSum} 分钟</strong> &gt; 等待期 <strong>${waitMin} 分钟</strong>！机器停下时手头的活还差 <strong>${overflow} 分钟</strong> 才干完，中间段必须按更长的 <strong>${parallelSum} 分钟</strong> 算！`;
+      }
+
+      document.getElementById("flow-cur-total").textContent = curTotal;
+      document.getElementById("flow-saved-badge").textContent = `比全部串行(${worstSerialTotal}分)省了 ${saved} 分钟`;
+
+      // 双轨比例渲染
+      const pct = (val) => `${Math.max(8, (val / curTotal) * 100).toFixed(1)}%`;
+
+      // 轨道 1（主线）
+      let topBlocks = sc.preSteps.map((s) => `
+        <div style="width:${pct(s.min)}" class="bg-sky-500 text-white text-[11px] font-black rounded-lg px-2 py-2 text-center truncate" title="${s.name} ${s.min}分">
+          ${s.name}(${s.min}分)
+        </div>
+      `).join("");
+
+      topBlocks += `
+        <div style="width:${pct(waitMin)}" class="bg-amber-500 text-stone-950 text-[11px] font-black rounded-lg px-2 py-2 text-center truncate" title="${sc.waitStep.name}">
+          🔥 等待期(${waitMin}分)
+        </div>
+      `;
+
+      if (parallelSum > waitMin) {
+        const over = parallelSum - waitMin;
+        topBlocks += `
+          <div style="width:${pct(over)}" class="bg-rose-500 text-white text-[11px] font-black rounded-lg px-2 py-2 text-center truncate animate-pop" title="等手头活干完(${over}分)">
+            ⚠️等活干完(+${over}分)
+          </div>
+        `;
+      }
+
+      topBlocks += sc.postSteps.map((s) => `
+        <div style="width:${pct(s.min)}" class="bg-emerald-500 text-white text-[11px] font-black rounded-lg px-2 py-2 text-center truncate">
+          ${s.name}(${s.min}分)
+        </div>
+      `).join("");
+
+      if (serialExtraSum > 0) {
+        topBlocks += serialTasks.map((t) => `
+          <div style="width:${pct(t.min)}" class="bg-stone-500 text-white text-[11px] font-black rounded-lg px-2 py-2 text-center truncate">
+            串行:${t.name}(${t.min}分)
+          </div>
+        `).join("");
+      }
+      document.getElementById("flow-lane-top").innerHTML = topBlocks;
+
+      // 轨道 2（等待期并行）
+      let botBlocks = `
+        <div style="width:${pct(preSum)}" class="bg-stone-700/60 text-stone-400 text-[11px] font-bold rounded-lg px-2 py-2 text-center truncate">
+          做前置(${preSum}分)
+        </div>
+      `;
+      if (parallelTasks.length > 0) {
+        botBlocks += parallelTasks.map((t) => `
+          <div style="width:${pct(t.min)}" class="bg-teal-400 text-stone-950 text-[11px] font-black rounded-lg px-2 py-2 text-center truncate">
+            ⚡${t.name}(${t.min}分)
+          </div>
+        `).join("");
+      }
+      if (parallelSum < waitMin) {
+        const idle = waitMin - parallelSum;
+        botBlocks += `
+          <div style="width:${pct(idle)}" class="border border-dashed border-stone-500 text-stone-400 text-[11px] font-bold rounded-lg px-2 py-2 text-center truncate">
+            空闲等水/机(${idle}分)
+          </div>
+        `;
+      }
+      botBlocks += `
+        <div style="width:${pct(postSum + serialExtraSum)}" class="bg-stone-700/60 text-stone-400 text-[11px] font-bold rounded-lg px-2 py-2 text-center truncate">
+          收尾工序(${postSum + serialExtraSum}分)
+        </div>
+      `;
+      document.getElementById("flow-lane-bottom").innerHTML = botBlocks;
+
+      // 底部算术公式卡片
+      const fBox = document.getElementById("flow-formula-box");
+      const optSideTotal = sc.sideTasks.reduce((a, b) => a + b.min, 0);
+      if (optSideTotal <= waitMin) {
+        fBox.className = "rounded-2xl p-4 border-2 bg-emerald-50 border-emerald-300 text-xs sm:text-sm font-bold text-stone-800 space-y-1.5";
+        fBox.innerHTML = `
+          <div class="font-black text-emerald-800">📘 卷面标准算术写法（等待期够用型）：</div>
+          <div>① 检查同时做的事：${sc.sideTasks.map((t) => `${t.name}(${t.min}分)`).join(" + ")} = <strong>${optSideTotal} 分钟 ≤ ${waitMin} 分钟</strong>（可以在等待期全部顺手做完！）</div>
+          <div>② 算主线最少总时间：${sc.preSteps.map((s) => s.min).join(" + ")} + <strong>${waitMin}</strong> + ${sc.postSteps.map((s) => s.min).join(" + ")} = <span class="text-emerald-700 font-black text-base">${preSum + waitMin + postSum} 分钟</span>！</div>
+        `;
+      } else {
+        const diff = optSideTotal - waitMin;
+        fBox.className = "rounded-2xl p-4 border-2 bg-rose-50 border-rose-300 text-xs sm:text-sm font-bold text-stone-800 space-y-1.5";
+        fBox.innerHTML = `
+          <div class="font-black text-rose-800">🚨 卷面标准算术写法（等待期不够用·高频变形题！）：</div>
+          <div>① 比较时长：扫地(8分) + 拖地(10分) + 擦桌子(6分) = <strong>${optSideTotal} 分钟 &gt; 洗衣等待期 ${waitMin} 分钟</strong>（超出了 ${diff} 分钟！）</div>
+          <div>② 千万不能算成 <del class="text-rose-600">2 + 20 + 3 = 25 分钟</del>！因为 20 分钟洗完衣服时，家务还没干完！</div>
+          <div>③ 正确列式：2 + <strong>${optSideTotal}</strong> + 3 = <span class="text-rose-700 font-black text-base">${preSum + optSideTotal + postSum} 分钟</span>（或写成：2 + 20 + (${optSideTotal} - 20) + 3 = <strong>${preSum + optSideTotal + postSum} 分钟</strong>）！</div>
+        `;
+      }
+    }
+
+    // ---------------- 子模块 2B：排队等候总时间最小 ----------------
+    let queueState = {
+      mode: "include", // 'include' (含自己接水) | 'pure' (纯等待)
+      selectedIdx: null,
+      dualCount: 4,
+      people: [
+        { id: "aunt", name: "王阿姨", emoji: "👩", tool: "大水桶", min: 8 },
+        { id: "duo", name: "朵朵", emoji: "👧", tool: "保温壶", min: 5 },
+        { id: "yu", name: "小宇", emoji: "👦", tool: "运动水壶", min: 2 },
+        { id: "li", name: "李老师", emoji: "🧑‍🏫", tool: "小茶杯", min: 1 }
+      ]
+    };
+
+    function setQueueMode(mode) {
+      queueState.mode = mode;
+      const incBtn = document.getElementById("queue-mode-include");
+      const purBtn = document.getElementById("queue-mode-pure");
+      if (mode === "include") {
+        incBtn.className = "px-3.5 py-1.5 rounded-xl text-xs font-extrabold border-2 bg-amber-500 text-white border-amber-500 shadow-sm transition";
+        purBtn.className = "px-3.5 py-1.5 rounded-xl text-xs font-extrabold border-2 bg-white text-stone-700 border-amber-200 hover:border-amber-400 transition";
+      } else {
+        purBtn.className = "px-3.5 py-1.5 rounded-xl text-xs font-extrabold border-2 bg-amber-500 text-white border-amber-500 shadow-sm transition";
+        incBtn.className = "px-3.5 py-1.5 rounded-xl text-xs font-extrabold border-2 bg-white text-stone-700 border-amber-200 hover:border-amber-400 transition";
+      }
+      renderQueueSim();
+    }
+
+    function clickQueueCard(idx) {
+      if (queueState.selectedIdx === null) {
+        queueState.selectedIdx = idx;
+      } else if (queueState.selectedIdx === idx) {
+        queueState.selectedIdx = null;
+      } else {
+        const tmp = queueState.people[queueState.selectedIdx];
+        queueState.people[queueState.selectedIdx] = queueState.people[idx];
+        queueState.people[idx] = tmp;
+        queueState.selectedIdx = null;
+      }
+      renderQueueSim();
+    }
+
+    function moveQueueItem(idx, dir, evt) {
+      evt.stopPropagation();
+      const target = idx + dir;
+      if (target < 0 || target >= queueState.people.length) return;
+      const tmp = queueState.people[idx];
+      queueState.people[idx] = queueState.people[target];
+      queueState.people[target] = tmp;
+      queueState.selectedIdx = null;
+      renderQueueSim();
+    }
+
+    function sortQueueOptimal() {
+      queueState.people.sort((a, b) => a.min - b.min);
+      queueState.selectedIdx = null;
+      launchConfetti();
+      renderQueueSim();
+    }
+
+    function sortQueueWorst() {
+      queueState.people.sort((a, b) => b.min - a.min);
+      queueState.selectedIdx = null;
+      renderQueueSim();
+    }
+
+    function setDualTapDemo(count) {
+      queueState.dualCount = count;
+      const b4 = document.getElementById("dualtap-btn-4");
+      const b5 = document.getElementById("dualtap-btn-5");
+      if (count === 4) {
+        b4.className = "px-3.5 py-2 rounded-xl text-xs font-extrabold border-2 bg-indigo-600 text-white border-indigo-600 transition";
+        b5.className = "px-3.5 py-2 rounded-xl text-xs font-extrabold border-2 bg-white text-indigo-700 border-indigo-200 hover:border-indigo-400 transition";
+      } else {
+        b5.className = "px-3.5 py-2 rounded-xl text-xs font-extrabold border-2 bg-indigo-600 text-white border-indigo-600 transition";
+        b4.className = "px-3.5 py-2 rounded-xl text-xs font-extrabold border-2 bg-white text-indigo-700 border-indigo-200 hover:border-indigo-400 transition";
+      }
+      renderDualTapSection();
+    }
+
+    function renderQueueSim() {
+      const { people, mode, selectedIdx } = queueState;
+      const n = people.length;
+
+      document.getElementById("queue-swap-tip").textContent =
+        selectedIdx !== null
+          ? `已选中【${people[selectedIdx].name}】，请点击另一人交换位置！`
+          : "💡 点击任意两张卡片即可交换顺序";
+
+      // 渲染4张排队卡片
+      document.getElementById("queue-cards-grid").innerHTML = people.map((p, idx) => {
+        const isSel = selectedIdx === idx;
+        const mult = mode === "include" ? (n - idx) : (n - 1 - idx);
+        return `
+          <div onclick="clickQueueCard(${idx})"
+            class="cursor-pointer rounded-2xl p-3.5 border-2 bg-white transition select-none ${
+              isSel ? "border-sky-500 ring-4 ring-sky-200 scale-[1.02]" : "border-sky-200 hover:border-sky-400"
+            }">
+            <div class="flex items-center justify-between mb-2">
+              <span class="text-xs font-black px-2 py-0.5 rounded-full bg-sky-100 text-sky-800">第 ${idx + 1} 个接水</span>
+              <div class="flex gap-1">
+                <button onclick="moveQueueItem(${idx}, -1, event)" class="w-6 h-6 rounded bg-stone-100 hover:bg-stone-200 text-xs font-black ${idx === 0 ? "opacity-30 cursor-not-allowed" : ""}" ${idx === 0 ? "disabled" : ""}>←</button>
+                <button onclick="moveQueueItem(${idx}, 1, event)" class="w-6 h-6 rounded bg-stone-100 hover:bg-stone-200 text-xs font-black ${idx === n - 1 ? "opacity-30 cursor-not-allowed" : ""}" ${idx === n - 1 ? "disabled" : ""}>→</button>
+              </div>
+            </div>
+            <div class="flex items-center gap-2.5">
+              <div class="text-3xl">${p.emoji}</div>
+              <div>
+                <div class="font-black text-stone-800 text-sm sm:text-base">${p.name}</div>
+                <div class="text-xs font-bold text-stone-500">${p.tool} · 需 <span class="text-orange-600 font-black">${p.min}分钟</span></div>
+              </div>
+            </div>
+            <div class="mt-2.5 pt-2 border-t border-stone-100 text-[11px] font-extrabold text-sky-800">
+              ${
+                mode === "include"
+                  ? `这段 ${p.min} 分钟会被算 <strong>×${mult} 次</strong>（含自己+后${n - 1 - idx}人）`
+                  : `这段 ${p.min} 分钟让后面 <strong>${mult} 个人</strong>干等`
+              }
+            </div>
+          </div>
+        `;
+      }).join("");
+
+      // 计算明细
+      let waitBefore = 0;
+      let totalSum = 0;
+      const breakdownLines = people.map((p, idx) => {
+        const myStay = mode === "include" ? (waitBefore + p.min) : waitBefore;
+        const expr = mode === "include"
+          ? (idx === 0 ? `${p.min}分（直接接水）` : `等 ${waitBefore}分 + 接水 ${p.min}分 = ${myStay}分`)
+          : (idx === 0 ? `0分（不用等别人）` : `纯等前面 ${waitBefore}分`);
+        waitBefore += p.min;
+        totalSum += myStay;
+        return `<div class="flex justify-between bg-white px-3 py-1.5 rounded-xl border border-stone-200"><span>第${idx + 1}位 ${p.emoji}${p.name}：</span><span class="text-sky-700">${expr}</span></div>`;
+      });
+      document.getElementById("queue-person-breakdown").innerHTML = breakdownLines.join("");
+
+      const optTotal = mode === "include" ? 28 : 12;
+      document.getElementById("queue-mode-title").textContent =
+        mode === "include" ? "📌 当前口径一：等候 + 自己接水总时间" : "📌 当前口径二：纯等待时间（不含自己接水）";
+      document.getElementById("queue-total-val").textContent = totalSum;
+
+      const badge = document.getElementById("queue-opt-badge");
+      if (totalSum === optTotal) {
+        badge.className = "mt-1.5 text-xs font-black text-emerald-700 bg-emerald-100 px-2.5 py-1 rounded-full inline-block";
+        badge.textContent = `🏆 已达全班最少总时间（${optTotal} 分钟）！`;
+      } else {
+        badge.className = "mt-1.5 text-xs font-extrabold text-rose-600 bg-rose-50 px-2.5 py-1 rounded-full inline-block";
+        badge.textContent = `💡 还能再省 ${totalSum - optTotal} 分钟！把接水快的人往前调试试！`;
+      }
+
+      // 乘法速算公式
+      const multTerms = people
+        .map((p, idx) => {
+          const m = mode === "include" ? (n - idx) : (n - 1 - idx);
+          return m > 0 ? `${p.min}×${m}` : `${p.min}×0`;
+        })
+        .join(" + ");
+      document.getElementById("queue-mult-formula").innerHTML = `
+        <div class="font-black text-sky-900 mb-1">⚡ 四年级秒杀乘法列式：</div>
+        <div>总时间 = ${multTerms} = <strong>${totalSum} 分钟</strong></div>
+        <div class="text-[11px] text-stone-500 mt-1">规律：越靠前的人被乘的次数越多，所以<strong>耗时越短的人越要排前面</strong>！</div>
+      `;
+
+      renderDualTapSection();
+    }
+
+    function renderDualTapSection() {
+      const is4 = queueState.dualCount === 4;
+      const tapA = is4
+        ? [{ name: "李老师", min: 1 }, { name: "朵朵", min: 5 }]
+        : [{ name: "李老师", min: 1 }, { name: "林林", min: 4 }, { name: "王阿姨", min: 8 }];
+      const tapB = is4
+        ? [{ name: "小宇", min: 2 }, { name: "王阿姨", min: 8 }]
+        : [{ name: "小宇", min: 2 }, { name: "朵朵", min: 5 }];
+
+      const calcTap = (arr) => arr.reduce((acc, item, idx) => acc + item.min * (arr.length - idx), 0);
+      const sumA = calcTap(tapA);
+      const sumB = calcTap(tapB);
+
+      const stylesMap = {
+        indigo: {
+          cardBorder: "border-indigo-200",
+          titleText: "text-indigo-800",
+          badgeCls: "bg-indigo-100 text-indigo-800",
+          pillCls: "bg-indigo-50 border-indigo-200"
+        },
+        teal: {
+          cardBorder: "border-teal-200",
+          titleText: "text-teal-800",
+          badgeCls: "bg-teal-100 text-teal-800",
+          pillCls: "bg-teal-50 border-teal-200"
+        }
+      };
+
+      const renderTapCard = (title, arr, sum, themeKey) => {
+        const st = stylesMap[themeKey];
+        return `
+        <div class="bg-white rounded-2xl p-3.5 border-2 ${st.cardBorder} space-y-2">
+          <div class="flex items-center justify-between">
+            <span class="font-black text-sm ${st.titleText}">${title}</span>
+            <span class="text-xs font-extrabold ${st.badgeCls} px-2.5 py-0.5 rounded-full">小计(含接水)：${sum} 分钟</span>
+          </div>
+          <div class="flex flex-wrap items-center gap-1.5 text-xs font-extrabold">
+            ${arr.map((p, i) => `
+              <span class="px-2.5 py-1.5 rounded-xl border ${st.pillCls} text-stone-800">
+                第${i + 1}位：${p.name}(${p.min}分 ×${arr.length - i})
+              </span>
+              ${i < arr.length - 1 ? "<span>→</span>" : ""}
+            `).join("")}
+          </div>
+          <div class="text-xs font-bold text-stone-500">
+            列式：${arr.map((p, i) => `${p.min}×${arr.length - i}`).join(" + ")} = ${sum} 分钟
+          </div>
+        </div>
+      `;
+      };
+
+      document.getElementById("dualtap-visual-box").innerHTML =
+        renderTapCard("🅰️ 1号水龙头队列", tapA, sumA, "indigo") +
+        renderTapCard("🅱️ 2号水龙头队列", tapB, sumB, "teal");
+
+      const singleSum = is4 ? 28 : (1 * 5 + 2 * 4 + 4 * 3 + 5 * 2 + 8 * 1);
+      document.getElementById("dualtap-summary-box").innerHTML = `
+        🎯 <strong>双水龙头最少总耗时（含接水）</strong> = ${sumA} + ${sumB} = <span class="text-indigo-700 font-black text-base">${sumA + sumB} 分钟</span>（比单水龙头的 ${singleSum} 分钟足足省下 <strong>${singleSum - (sumA + sumB)} 分钟</strong>！）。
+        <br/>✨ <strong>为什么这样分一定最小？</strong>两个龙头都有「最后1名(×1)」「倒数第2名(×2)」${is4 ? "" : "，只有1个龙头有「倒数第3名(×3)」"}——把最慢的2个人放在两个队的末尾(只×1)，把最快的人放在被乘次数最多的排头！
+      `;
+    }
+
+    // =========================================================================
+    // 3. 模块三：🐎 田忌赛马与必胜对策
+    // =========================================================================
+    function switchGameSubTab(sub) {
+      clearAllTimers();
+      const hDiv = document.getElementById("game-sub-horse");
+      const bDiv = document.getElementById("game-sub-berry");
+      const hBtn = document.getElementById("game-subbtn-horse");
+      const bBtn = document.getElementById("game-subbtn-berry");
+
+      if (sub === "horse") {
+        hDiv.classList.remove("hidden");
+        bDiv.classList.add("hidden");
+        hBtn.className = "px-4 py-2.5 rounded-2xl font-extrabold text-xs sm:text-sm border-2 bg-sky-500 text-white border-sky-500 shadow-sm transition";
+        bBtn.className = "px-4 py-2.5 rounded-2xl font-extrabold text-xs sm:text-sm border-2 bg-white text-stone-600 border-stone-200 hover:border-rose-400 transition";
+        renderHorseView();
+      } else {
+        hDiv.classList.add("hidden");
+        bDiv.classList.remove("hidden");
+        bBtn.className = "px-4 py-2.5 rounded-2xl font-extrabold text-xs sm:text-sm border-2 bg-rose-500 text-white border-rose-500 shadow-sm transition";
+        hBtn.className = "px-4 py-2.5 rounded-2xl font-extrabold text-xs sm:text-sm border-2 bg-white text-stone-600 border-stone-200 hover:border-sky-400 transition";
+        renderBerryView();
+      }
+    }
+
+    // ---------------- 子模块 3A：田忌赛马 ----------------
+    const tianHorses = [
+      { idx: 0, tier: "上等马", speed: 90, badge: "🔥 上等马 (90)" },
+      { idx: 1, tier: "中等马", speed: 75, badge: "⚡ 中等马 (75)" },
+      { idx: 2, tier: "下等马", speed: 60, badge: "🌱 下等马 (60)" }
+    ];
+
+    let horseState = {
+      counterMode: false, // false: 齐王 95/80/65; true: 齐王 100/95/80
+      lineup: [0, 1, 2],  // Round 1, 2, 3 -> index into tianHorses
+      battled: false
+    };
+
+    function getKingHorses() {
+      return horseState.counterMode
+        ? [
+            { tier: "上等马", speed: 100 },
+            { tier: "中等马", speed: 95 },
+            { tier: "下等马", speed: 80 }
+          ]
+        : [
+            { tier: "上等马", speed: 95 },
+            { tier: "中等马", speed: 80 },
+            { tier: "下等马", speed: 65 }
+          ];
+    }
+
+    function toggleHorseCounterExample() {
+      horseState.counterMode = !horseState.counterMode;
+      horseState.battled = false;
+      const btn = document.getElementById("btn-horse-counter");
+      const alertBox = document.getElementById("horse-counter-alert");
+      if (horseState.counterMode) {
+        btn.textContent = "🔄 切回标准可逆袭局（当前：⚠️实力悬殊反例局）";
+        btn.className = "px-4 py-2.5 rounded-2xl font-extrabold text-xs sm:text-sm border-2 bg-rose-600 text-white border-rose-600 shadow-sm transition self-start lg:self-auto";
+        alertBox.classList.remove("hidden");
+      } else {
+        btn.textContent = "⚠️ 防套路开关：任何时候都能逆袭吗？（当前：标准可逆袭局）";
+        btn.className = "px-4 py-2.5 rounded-2xl font-extrabold text-xs sm:text-sm border-2 bg-amber-50 text-amber-900 border-amber-300 hover:bg-amber-100 transition self-start lg:self-auto";
+        alertBox.classList.add("hidden");
+      }
+      document.getElementById("horse-battle-result").classList.add("hidden");
+      renderHorseView();
+    }
+
+    function assignHorseToRound(roundIdx, horseIdx) {
+      const prevRound = horseState.lineup.indexOf(horseIdx);
+      if (prevRound !== -1 && prevRound !== roundIdx) {
+        horseState.lineup[prevRound] = horseState.lineup[roundIdx];
+      }
+      horseState.lineup[roundIdx] = horseIdx;
+      horseState.battled = false;
+      document.getElementById("horse-battle-result").classList.add("hidden");
+      renderHorseView();
+    }
+
+    function applyHorseLineup(arr) {
+      horseState.lineup = [...arr];
+      runHorseBattle();
+    }
+
+    function runHorseBattle() {
+      horseState.battled = true;
+      renderHorseView();
+
+      const king = getKingHorses();
+      let wins = 0;
+      horseState.lineup.forEach((hIdx, r) => {
+        if (tianHorses[hIdx].speed > king[r].speed) wins++;
+      });
+
+      const resBox = document.getElementById("horse-battle-result");
+      resBox.classList.remove("hidden");
+      if (wins >= 2) {
+        resBox.className = "rounded-2xl p-4 border-2 bg-emerald-50 border-emerald-400 text-emerald-900 text-sm font-bold animate-pop";
+        resBox.innerHTML = `🏆 <strong>三局两胜逆袭成功（${wins} 胜 ${3 - wins} 败）！</strong>孙膑妙计：第一局用我方<strong>下等马(60)</strong>兑掉齐王最强的<strong>上等马(95)</strong>，保存主力后两局<strong>上对中(90&gt;80)、中对下(75&gt;65)</strong>连赢两场！`;
+        launchConfetti();
+      } else if (horseState.counterMode) {
+        resBox.className = "rounded-2xl p-4 border-2 bg-rose-50 border-rose-300 text-rose-900 text-sm font-bold animate-pop";
+        resBox.innerHTML = `💥 <strong>${wins} 胜 ${3 - wins} 败！</strong>看到没？当齐王的中等马(95)比田忌的上等马(90)还快时，任何排阵都赢不了！所以考试判断题「只要用田忌赛马策略就一定能赢」是 <strong>❌ 错误的</strong>！`;
+      } else {
+        resBox.className = "rounded-2xl p-4 border-2 bg-amber-50 border-amber-300 text-amber-900 text-sm font-bold animate-pop";
+        resBox.innerHTML = `😮 <strong>${wins} 胜 ${3 - wins} 败，惜败给齐王！</strong>别硬碰硬哦——试试让田忌最慢的「下等马」在第一局去消耗齐王最强的「上等马」！`;
+      }
+    }
+
+    function renderHorseView() {
+      const king = getKingHorses();
+      document.getElementById("th-king-1").textContent = `第一局（对齐王上${king[0].speed}）`;
+      document.getElementById("th-king-2").textContent = `第二局（对齐王中${king[1].speed}）`;
+      document.getElementById("th-king-3").textContent = `第三局（对齐王下${king[2].speed}）`;
+
+      document.getElementById("horse-arena-grid").innerHTML = [0, 1, 2].map((r) => {
+        const kH = king[r];
+        const tH = tianHorses[horseState.lineup[r]];
+        const isWin = tH.speed > kH.speed;
+        const outcomeTag = horseState.battled
+          ? (isWin
+              ? `<span class="px-2.5 py-0.5 rounded-full bg-emerald-500 text-white text-xs font-black">✅ 我方胜 (${tH.speed} &gt; ${kH.speed})</span>`
+              : `<span class="px-2.5 py-0.5 rounded-full bg-rose-500 text-white text-xs font-black">❌ 齐王胜 (${tH.speed} &lt; ${kH.speed})</span>`)
+          : `<span class="text-xs font-bold text-stone-400">等待开赛</span>`;
+
+        return `
+          <div class="rounded-3xl p-4 border-2 ${
+            horseState.battled ? (isWin ? "bg-emerald-50/60 border-emerald-300" : "bg-rose-50/50 border-rose-200") : "bg-sky-50/50 border-sky-200"
+          } space-y-3">
+            <div class="flex items-center justify-between">
+              <span class="font-black text-stone-800 text-sm">第 ${r + 1} 局</span>
+              ${outcomeTag}
+            </div>
+
+            <div class="bg-white rounded-2xl p-3 border border-stone-200 flex items-center justify-between">
+              <span class="text-xs font-bold text-stone-500">👑 对手齐王固定出：</span>
+              <span class="text-sm font-black text-purple-700">${kH.tier} (战力 ${kH.speed})</span>
+            </div>
+
+            <div class="space-y-1.5">
+              <div class="text-xs font-extrabold text-sky-900">🐎 选择我方田忌本局出战马匹：</div>
+              <div class="grid grid-cols-3 gap-1.5">
+                ${tianHorses.map((h) => `
+                  <button onclick="assignHorseToRound(${r}, ${h.idx})"
+                    class="py-2 px-1 rounded-xl text-xs font-extrabold border-2 transition ${
+                      horseState.lineup[r] === h.idx
+                        ? "bg-sky-500 text-white border-sky-500 shadow-sm"
+                        : "bg-white text-stone-600 border-stone-200 hover:border-sky-300"
+                    }">
+                    ${h.tier.slice(0, 2)}(${h.speed})
+                  </button>
+                `).join("")}
+              </div>
+            </div>
+          </div>
+        `;
+      }).join("");
+
+      // 6种排列全表
+      const perms = [
+        [0, 1, 2],
+        [0, 2, 1],
+        [1, 0, 2],
+        [1, 2, 0],
+        [2, 1, 0],
+        [2, 0, 1]
+      ];
+      document.getElementById("horse-matrix-body").innerHTML = perms.map((p, idx) => {
+        let w = 0;
+        const cells = p.map((hIdx, r) => {
+          const h = tianHorses[hIdx];
+          const win = h.speed > king[r].speed;
+          if (win) w++;
+          return `<td class="p-2.5 border border-stone-200 ${win ? "text-emerald-700 bg-emerald-50/50" : "text-rose-600"}">${h.tier}(${h.speed}) · ${win ? "胜" : "败"}</td>`;
+        }).join("");
+        const overallWin = w >= 2;
+        const isCur = horseState.lineup[0] === p[0] && horseState.lineup[1] === p[1] && horseState.lineup[2] === p[2];
+        return `
+          <tr onclick="applyHorseLineup([${p.join(",")}])"
+            class="cursor-pointer transition ${overallWin ? "bg-emerald-50 font-black" : "hover:bg-stone-50"} ${isCur ? "ring-2 ring-inset ring-sky-500" : ""}">
+            <td class="p-2.5 border border-stone-200">方案 ${idx + 1}</td>
+            ${cells}
+            <td class="p-2.5 border border-stone-200">${w}胜 ${3 - w}败</td>
+            <td class="p-2.5 border border-stone-200 ${overallWin ? "text-emerald-700" : "text-stone-500"}">
+              ${overallWin ? "🏆 逆袭获胜！" : "输"}
+            </td>
+          </tr>
+        `;
+      }).join("");
+    }
+
+    // ---------------- 子模块 3B：🍓 抢草莓必胜决斗场 ----------------
+    const berryRules = {
+      g10: { total: 10, maxTake: 2, label: "共10颗，每次拿1~2颗" },
+      g15: { total: 15, maxTake: 3, label: "共15颗，每次拿1~3颗" },
+      g12: { total: 12, maxTake: 3, label: "共12颗，每次拿1~3颗（整除陷阱）" }
+    };
+
+    let berryState = {
+      ruleKey: "g10",
+      taken: 0,
+      owners: [], // 'player' | 'fox' for each taken strawberry
+      turn: "player", // 'player' | 'fox' | 'over'
+      winner: null,
+      xray: true,
+      logs: [],
+      lastFoxMove: null
+    };
+
+    function toggleBerryXray() {
+      berryState.xray = !berryState.xray;
+      const btn = document.getElementById("btn-berry-xray");
+      if (berryState.xray) {
+        btn.textContent = "👁️ 关键点透视灯：已开启";
+        btn.className = "px-4 py-2.5 rounded-2xl font-extrabold text-xs sm:text-sm border-2 bg-amber-400 text-stone-900 border-amber-500 shadow-sm transition self-start lg:self-auto";
+      } else {
+        btn.textContent = "👁️ 关键点透视灯：已关闭";
+        btn.className = "px-4 py-2.5 rounded-2xl font-extrabold text-xs sm:text-sm border-2 bg-white text-stone-600 border-stone-300 transition self-start lg:self-auto";
+      }
+      renderBerryView();
+    }
+
+    function selectBerryRule(key) {
+      clearAllTimers();
+      berryState.ruleKey = key;
+      ["g10", "g15", "g12"].forEach((k) => {
+        const b = document.getElementById(`berry-rule-${k}`);
+        b.className = k === key
+          ? "px-3.5 py-2 rounded-xl text-xs font-extrabold border-2 bg-rose-500 text-white border-rose-500 transition"
+          : "px-3.5 py-2 rounded-xl text-xs font-extrabold border-2 bg-white text-stone-700 border-rose-200 hover:border-rose-400 transition";
+      });
+      startBerryGame("player");
+    }
+
+    function startBerryGame(firstActor) {
+      clearAllTimers();
+      berryState.taken = 0;
+      berryState.owners = [];
+      berryState.turn = firstActor;
+      berryState.winner = null;
+      berryState.lastFoxMove = null;
+      berryState.logs = [`🎬 新对局开始（${berryRules[berryState.ruleKey].label}）：${firstActor === "player" ? "你先拿" : "🦊小狐狸先拿"}！`];
+      renderBerryView();
+
+      if (firstActor === "fox") {
+        scheduleFoxTurn();
+      }
+    }
+
+    function playerTakeBerries(k) {
+      if (berryState.turn !== "player" || foxThinkTimer) return;
+      const cfg = berryRules[berryState.ruleKey];
+      const rem = cfg.total - berryState.taken;
+      if (k < 1 || k > cfg.maxTake || k > rem) return;
+
+      applyBerryMove("player", k);
+      if (berryState.turn === "fox") {
+        scheduleFoxTurn();
+      }
+    }
+
+    function applyBerryMove(actor, k) {
+      const cfg = berryRules[berryState.ruleKey];
+      const cycle = 1 + cfg.maxTake;
+      for (let i = 0; i < k; i++) {
+        berryState.owners.push(actor);
+      }
+      berryState.taken += k;
+      const remAfter = cfg.total - berryState.taken;
+      const hitCheckpoint = remAfter % cycle === 0;
+      const actorName = actor === "player" ? "🙋 你" : "🦊 小狐狸";
+
+      if (actor === "fox") berryState.lastFoxMove = k;
+
+      berryState.logs.unshift(
+        `${actorName}拿了 ${k} 颗（拿到第 ${berryState.taken} 颗${hitCheckpoint ? " 👑关键点" : ""}，还剩 ${remAfter} 颗）`
+      );
+
+      if (remAfter === 0) {
+        berryState.turn = "over";
+        berryState.winner = actor;
+        if (actor === "player") {
+          launchConfetti();
+        }
+      } else {
+        berryState.turn = actor === "player" ? "fox" : "player";
+      }
+      renderBerryView();
+    }
+
+    function scheduleFoxTurn() {
+      foxThinkTimer = setTimeout(() => {
+        foxThinkTimer = null;
+        if (berryState.turn !== "fox") return;
+        const cfg = berryRules[berryState.ruleKey];
+        const cycle = 1 + cfg.maxTake;
+        const rem = cfg.total - berryState.taken;
+        const want = rem % cycle;
+        let move = 1;
+        if (want >= 1 && want <= Math.min(cfg.maxTake, rem)) {
+          move = want;
+        } else {
+          // 已被玩家锁进周期倍数，随机合法拿取
+          move = Math.min(rem, 1 + Math.floor(Math.random() * cfg.maxTake));
+        }
+        applyBerryMove("fox", move);
+      }, 450);
+    }
+
+    function renderBerryView() {
+      const cfg = berryRules[berryState.ruleKey];
+      const cycle = 1 + cfg.maxTake;
+      const rem = cfg.total - berryState.taken;
+
+      document.getElementById("berry-rem-count").textContent = rem;
+
+      const banner = document.getElementById("berry-turn-banner");
+      if (berryState.turn === "over") {
+        banner.innerHTML = berryState.winner === "player"
+          ? `<span class="text-emerald-700">🎉 你拿到了最后一颗（第 ${cfg.total} 颗）草莓，大获全胜！</span>`
+          : `<span class="text-rose-600">🦊 哎呀，小狐狸拿走了最后一颗草莓！看右下角必胜秘籍再来一局吧！</span>`;
+      } else if (berryState.turn === "fox") {
+        banner.innerHTML = `<span class="text-amber-700">🦊 小狐狸正在动脑筋拿草莓……</span>`;
+      } else {
+        banner.innerHTML = `<span class="text-stone-800">🙋 轮到你拿草莓啦（每次可拿 1 ~ ${cfg.maxTake} 颗）！</span>`;
+      }
+
+      // 草莓网格 1..total
+      const berriesHtml = [];
+      for (let num = 1; num <= cfg.total; num++) {
+        const isTaken = num <= berryState.taken;
+        const owner = isTaken ? berryState.owners[num - 1] : null;
+        const isCheckpoint = (cfg.total - num) % cycle === 0;
+        const isLast = num === cfg.total;
+
+        let boxCls = "bg-white border-rose-200";
+        if (isTaken) {
+          boxCls = owner === "player"
+            ? "bg-emerald-100/80 border-emerald-300 opacity-75"
+            : "bg-amber-100/80 border-amber-300 opacity-75";
+        } else if (berryState.xray && isCheckpoint) {
+          boxCls = "bg-amber-50 border-amber-500 ring-2 ring-amber-300 shadow-sm";
+        }
+
+        berriesHtml.push(`
+          <div class="rounded-2xl p-2 border-2 ${boxCls} flex flex-col items-center justify-center text-center relative">
+            ${
+              berryState.xray && isCheckpoint
+                ? `<span class="text-[10px] font-black px-1.5 rounded-full bg-amber-400 text-stone-900 mb-0.5">${isLast ? "🏆决胜位" : "👑必抢位"}</span>`
+                : `<span class="text-[10px] font-bold text-stone-400 mb-0.5">第${num}颗</span>`
+            }
+            <div class="text-xl sm:text-2xl">${isTaken ? (owner === "player" ? "✅" : "🦊") : "🍓"}</div>
+            <div class="text-[10px] font-extrabold text-stone-600 mt-0.5">
+              ${isTaken ? (owner === "player" ? "你拿了" : "狐狸拿") : `#${num}`}
+            </div>
+          </div>
+        `);
+      }
+      document.getElementById("berry-plate-grid").innerHTML = berriesHtml.join("");
+
+      // 拿取按钮
+      const btns = [];
+      for (let k = 1; k <= cfg.maxTake; k++) {
+        const disabled = berryState.turn !== "player" || k > rem;
+        btns.push(`
+          <button onclick="playerTakeBerries(${k})" ${disabled ? "disabled" : ""}
+            class="px-4 py-2.5 rounded-2xl font-black text-xs sm:text-sm transition ${
+              disabled
+                ? "bg-stone-200 text-stone-400 cursor-not-allowed"
+                : "bg-rose-500 hover:bg-rose-600 text-white shadow-sm active:scale-95"
+            }">
+            拿 ${k} 颗 ${"🍓".repeat(k)}
+          </button>
+        `);
+      }
+      document.getElementById("berry-take-btns").innerHTML = btns.join("");
+
+      // 实时教练提示
+      const coach = document.getElementById("berry-coach-tip");
+      const wantNow = rem % cycle;
+      if (berryState.turn === "over") {
+        coach.textContent = berryState.winner === "player"
+          ? "🏆 完美掌控周期关键点！"
+          : "💡 秘诀：谁能每次拿完后给对方留下「" + cycle + " 的倍数」颗，谁就稳赢！";
+      } else if (berryState.turn === "player") {
+        if (wantNow === 0) {
+          coach.textContent = `⚠️ 当前剩 ${rem} 颗（正好是周期 ${cycle} 的倍数）！小狐狸占住了关键点，试试在上方切换先后手！`;
+        } else if (berryState.lastFoxMove !== null && (berryState.lastFoxMove + wantNow === cycle)) {
+          coach.textContent = `💡 凑周期口诀：小狐狸刚拿了 ${berryState.lastFoxMove} 颗，你拿 ${cycle} - ${berryState.lastFoxMove} = ${wantNow} 颗就能踩上👑必抢位！`;
+        } else {
+          coach.textContent = `💡 必胜提示：现在拿 ${wantNow} 颗，就能踩上👑必抢位（给小狐狸留下 ${rem - wantNow} 颗）！`;
+        }
+      } else {
+        coach.textContent = "🦊 等待小狐狸出手……";
+      }
+
+      // 日志
+      document.getElementById("berry-log-list").innerHTML = berryState.logs
+        .map((line) => `<div class="bg-white px-2.5 py-1.5 rounded-lg border border-stone-200">${line}</div>`)
+        .join("");
+
+      // 必胜算术公式解析卡
+      const totalMod = cfg.total % cycle;
+      const q = Math.floor(cfg.total / cycle);
+      const checkpoints = [];
+      for (let i = 1; i <= cfg.total; i++) {
+        if ((cfg.total - i) % cycle === 0) checkpoints.push(i);
+      }
+
+      document.getElementById("berry-strategy-card").innerHTML = totalMod > 0
+        ? `
+          <div class="font-black text-emerald-900">📘 当前关卡必胜倒推算术公式（有余数 → 先手必胜！）：</div>
+          <div>① <strong>找周期</strong>：最小可拿(1) + 最大可拿(${cfg.maxTake}) = <strong>${cycle} 颗/组</strong></div>
+          <div>② <strong>算余数</strong>：${cfg.total} ÷ ${cycle} = ${q}（组）……余 <strong class="text-rose-600">${totalMod} 颗</strong></div>
+          <div>③ <strong>必胜策略</strong>：选<strong>「我先拿」</strong>，第一步先拿走余数 <strong>${totalMod} 颗</strong>（抢占第 ${totalMod} 颗👑），以后小狐狸拿 <em>a</em> 颗，你就拿 <strong>(${cycle} - <em>a</em>) 颗</strong>，稳抢关键点：${checkpoints.join("、")}！</div>
+        `
+        : `
+          <div class="font-black text-amber-900">📘 当前关卡必胜倒推算术公式（刚好整除 → 后手必胜！）：</div>
+          <div>① <strong>找周期</strong>：最小可拿(1) + 最大可拿(${cfg.maxTake}) = <strong>${cycle} 颗/组</strong></div>
+          <div>② <strong>算余数</strong>：${cfg.total} ÷ ${cycle} = ${q}（组）……<strong>没有余数（余0）！</strong></div>
+          <div>③ <strong>必胜策略</strong>：一定要选<strong>「🦊 让小狐狸先拿」</strong>（后手必胜）！小狐狸拿 <em>a</em> 颗，你就拿 <strong>(${cycle} - <em>a</em>) 颗</strong>，稳稳占住关键点：${checkpoints.join("、")}！</div>
+        `;
+    }
+
+    // =========================================================================
+    // 4. 模块四：🏆 分级闯关道场（10 道多题型精选真题）
+    // =========================================================================
+    const dojoQuestions = [
+      {
+        id: 1,
+        level: "basic",
+        levelBadge: "🟢 基础第1关 · 经典1锅2饼",
+        title: "一口平底锅每次最多能烙 2 张饼，两面都要烙，每面需要 4 分钟。妈妈要烙 5 张饼，至少需要多少分钟？",
+        fields: [{ label: "至少需要", ans: 20, unit: "分钟" }],
+        hints: [
+          "5 张饼两面都要烙，一共有 5 × 2 = 10 个面。每次最多烙 2 个面，最少要烙几次？",
+          "10 ÷ 2 = 5（次）！前 2 张一起烙用 2 次，后 3 张用「交替烙饼法」只需 3 次，总共 5 次 × 每面 4 分钟 = 20 分钟！"
+        ],
+        solution: [
+          "① 算总面数：5 × 2 = 10（个面）",
+          "② 算最少次数：10 ÷ 2 = 5（次）（前2张合烙2次，后3张交替烙3次，锅里始终满载2张饼）",
+          "③ 算最少时间：5 × 4 = 20（分钟）"
+        ],
+        tip: "饼数 ≥ 2 且一锅2饼时：最少时间 = 饼数 × 每面时间（5 × 4 = 20 分钟）！",
+        customCheck: (vals) => {
+          if (vals[0] === 24) return "🤔 你填了 24 分钟（烙了 6 次）！是不是把最后 1 张饼单独烙了 2 次（半锅空着）？后 3 张饼用「交替烙饼法」只需 3 次（12分钟），合起来只要 5 次 = 20 分钟哦！";
+          if (vals[0] === 5) return "💡 5 是最少需要烙的「次数」，别忘了乘每面的 4 分钟算出总时间哦！";
+          if (vals[0] === 10) return "💡 10 是总面数（5×2=10面），还要除以一锅 2 面得 5 次，再乘每面 4 分钟哦！";
+          return null;
+        }
+      },
+      {
+        id: 2,
+        level: "basic",
+        levelBadge: "🟢 基础第2关 · 沏茶时间统筹",
+        title: "爸爸沏茶：洗茶壶 1 分钟，接水 1 分钟，烧水 10 分钟，洗茶杯 3 分钟，拿茶叶 2 分钟，冲茶 1 分钟。合理安排顺序，爸爸最快多少分钟能喝上茶？",
+        fields: [{ label: "最快需要", ans: 13, unit: "分钟" }],
+        hints: [
+          "先找出必须按先后顺序做的「主线流程」：洗茶壶(1分) → 接水(1分) → 烧水(10分) → 冲茶(1分)。",
+          "在烧水的 10 分钟等待期里，可以同时洗茶杯(3分) + 拿茶叶(2分) = 5 分钟 ≤ 10 分钟，完全包得住！"
+        ],
+        solution: [
+          "① 确定主线先后顺序：洗茶壶(1分) → 接水(1分) → 烧水(10分) → 冲茶(1分)",
+          "② 检查等待期能否包住支线：3 + 2 = 5（分钟），5 分钟 < 10 分钟（烧水时可同时洗茶杯、拿茶叶）",
+          "③ 最少总时间：1 + 1 + 10 + 1 = 13（分钟）"
+        ],
+        tip: "能同时做的事放进「自动等待期」，只要总和不超过等待期，就不额外占用总时间！",
+        customCheck: (vals) => {
+          if (vals[0] === 18) return "🤔 18 分钟是把所有工序一件接一件串行相加啦（1+1+10+3+2+1=18）！烧水的 10 分钟里人不用干等着，可以顺手洗茶杯和拿茶叶哦！";
+          if (vals[0] === 15 || vals[0] === 16) return "💡 烧水有整整 10 分钟，洗茶杯(3分)和拿茶叶(2分)加起来才 5 分钟，两件事都能塞进烧水期间做完哦！";
+          return null;
+        }
+      },
+      {
+        id: 3,
+        level: "basic",
+        levelBadge: "🟢 基础第3关 · 少饼高频坑题",
+        title: "一个大烤盘一次最多能同时放 4 块鸡排，每块鸡排正反两面都要煎，每面需要 3 分钟。现在妈妈只煎 2 块鸡排，最少需要多少分钟？",
+        fields: [{ label: "最少需要", ans: 6, unit: "分钟" }],
+        hints: [
+          "小心高频陷阱！虽然烤盘能放 4 块，现在只有 2 块，但同一块鸡排能不能把正面和反面拆开同时煎？",
+          "不能！每块鸡排都必须先煎正面（3分钟），翻面再煎反面（3分钟），至少要煎 2 次！"
+        ],
+        solution: [
+          "① 判断饼数与锅容量：2 块 < 4 块（食材数量少于锅容量！）",
+          "② 确定最少次数：同一块鸡排不能同时煎正反两面，必须第1次一起煎正面、第2次一起煎反面，共 2 次",
+          "③ 算最少时间：2 × 3 = 6（分钟）"
+        ],
+        tip: "只要饼数 ≤ 锅容量（且不少于1张），不管锅有多大，最少都要烙 2 次！",
+        customCheck: (vals) => {
+          if (vals[0] === 3) return "⚠️ 掉进考卷头号陷阱啦！虽然 2×2=4 个面、锅有 4 个坑位，但【同一块鸡排不能劈成两半同时煎正反面】呀！正面3分钟 + 反面3分钟 = 至少 6 分钟！";
+          if (vals[0] === 12) return "💡 2 块鸡排可以同时放进大烤盘里一起煎正面（3分钟），再一起煎反面（3分钟），不用一块一块分开煎哦！";
+          return null;
+        }
+      },
+      {
+        id: 4,
+        level: "medium",
+        levelBadge: "🟡 巩固第4关 · 大锅1锅3饼有余数",
+        title: "大号电饼铛一次最多能放 3 张馅饼，两面都要烙，每面需要 3 分钟。烙 5 张馅饼最少需要烙几次？一共最少需要多少分钟？",
+        fields: [
+          { label: "最少烙", ans: 4, unit: "次" },
+          { label: "最少需要", ans: 12, unit: "分钟" }
+        ],
+        hints: [
+          "5 张馅饼 > 锅容量 3 张！先算 5 张馅饼一共有几个面：5 × 2 = 10（个面）。",
+          "一锅最多烙 3 个面，10 ÷ 3 = 3（次）……余 1（个面）。余下的 1 个面也要开火烙 1 次，所以要 3 + 1 = 4 次！"
+        ],
+        solution: [
+          "① 算总面数：5 × 2 = 10（个面）",
+          "② 算最少次数：10 ÷ 3 = 3（次）……1（个面），进一法得 3 + 1 = 4（次）",
+          "   （排班示范：第1次[1正,2正,3正] → 第2次[4正,5正,1反] → 第3次[2反,3反,4反] → 第4次[5反]）",
+          "③ 算最少时间：4 × 3 = 12（分钟）"
+        ],
+        tip: "总面数 ÷ 锅容量有余数时，哪怕只余 1 个面，也必须用「商 + 1」次！",
+        customCheck: (vals) => {
+          if (vals[0] === 3) return "⚠️ 注意余数哦！5×2=10 个面，10 ÷ 3 = 3次……还余下 1 个面没熟呢！剩下的 1 个面也必须单独烙第 4 次！";
+          return null;
+        }
+      },
+      {
+        id: 5,
+        level: "medium",
+        levelBadge: "🟡 巩固第5关 · 双面复印机问题",
+        title: "办公室复印机一次可以并排放入 2 张资料复印单面，每次复印耗时 10 秒。现在有 7 张资料需要正反两面都复印，最少需要多少秒？",
+        fields: [{ label: "最少需要", ans: 70, unit: "秒" }],
+        hints: [
+          "「一次并排印 2 张单面，每张印正反两面」其实就是「一锅烙 2 张饼，一共烙 7 张饼」！",
+          "总面数 = 7 × 2 = 14（面），每次印 2 面，最少印 14 ÷ 2 = 7（次），再乘每次 10 秒！"
+        ],
+        solution: [
+          "① 转化为烙饼模型：每次最多印 2 个面，7 张双面资料共有 7 × 2 = 14（个面）",
+          "② 算最少复印次数：14 ÷ 2 = 7（次）（前4张印4次，后3张交替印3次）",
+          "③ 算最少时间：7 × 10 = 70（秒）"
+        ],
+        tip: "烤肉、煎鱼、双面打印/复印，只要「每次限容量 K、每件做正反2面」，全都是烙饼问题！",
+        customCheck: (vals) => {
+          if (vals[0] === 80) return "🤔 你算成了 8 次（80 秒）！最后 3 张资料不要「2张印2次 + 1张单印2次」，用 3 张饼交替法只需 3 次就能印完，总共 7 次 = 70 秒！";
+          if (vals[0] === 7) return "💡 7 是最少复印的「次数」，每次要 10 秒，记得乘 10 哦！";
+          return null;
+        }
+      },
+      {
+        id: 6,
+        level: "medium",
+        levelBadge: "🟡 巩固第6关 · 等待期超载变形题",
+        title: "周末做家务：往洗衣机放衣服加水 2 分钟，洗衣机自动洗衣服 18 分钟（期间人可以离开做别的事），晾衣服 4 分钟。此外还要扫地 9 分钟、拖地 12 分钟。做完所有家务最少需要多少分钟？",
+        fields: [{ label: "最少需要", ans: 27, unit: "分钟" }],
+        hints: [
+          "千万别不看大小就直接算 2 + 18 + 4！先算算扫地(9分) + 拖地(12分) 一共要几分钟？",
+          "9 + 12 = 21 分钟 > 洗衣机自动洗的 18 分钟！洗衣机停下时地还没拖完（超出了 3 分钟），所以中间那段实际要花 21 分钟！"
+        ],
+        solution: [
+          "① 算等待期并行家务时长：9 + 12 = 21（分钟）",
+          "② 与自动等待期比较：21 分钟 > 18 分钟（等待期不够用，超出了 21 - 18 = 3 分钟！）",
+          "③ 算最少总时间：放衣服 2 + 扫地拖地 21 + 晾衣服 4 = 27（分钟）",
+          "   （也可列式：2 + 18 + (21 - 18) + 4 = 27 分钟）"
+        ],
+        tip: "做时间统筹题一定要「先比大小再相加」：支线总时长 > 等待期时，中间按更长的支线总时长算！",
+        customCheck: (vals) => {
+          if (vals[0] === 24) return "🚨 抓到经典易错点啦！2 + 18 + 4 = 24 分钟只有在「等待期够用」时才成立。这里扫地+拖地要 9+12=21 分钟 > 洗衣 18 分钟，洗衣机洗完时地还差 3 分钟没拖完，总时间是 2 + 21 + 4 = 27 分钟！";
+          if (vals[0] === 45) return "💡 洗衣机自动洗衣服的 18 分钟里可以同时扫地和拖地，能省掉整整 18 分钟哦！";
+          return null;
+        }
+      },
+      {
+        id: 7,
+        level: "medium",
+        levelBadge: "🟡 巩固第7关 · 单窗口排队等候总和",
+        title: "4 位同学去医务室检查：甲要 3 分钟，乙要 6 分钟，丙要 1 分钟，丁要 4 分钟。只有 1 位校医，合理安排顺序，使 4 人等候和检查时间的总和（每人从开始排队到检查完离开）最少，这个最少总时间是多少分钟？",
+        fields: [{ label: "最少总时间", ans: 27, unit: "分钟" }],
+        hints: [
+          "按耗时从小到大排队：丙(1分) → 甲(3分) → 丁(4分) → 乙(6分)。",
+          "第1名的 1 分钟会被 4 个人算进去（1×4），第2名的 3 分钟被 3 个人算进去（3×3），接着是 4×2 和 6×1！"
+        ],
+        solution: [
+          "① 按从小到大排序：丙(1分) → 甲(3分) → 丁(4分) → 乙(6分)",
+          "② 算每人的等候+检查时间：丙 1分，甲 1+3=4分，丁 1+3+4=8分，乙 1+3+4+6=14分",
+          "③ 求总和：1 + 4 + 8 + 14 = 27（分钟）（或速算：1×4 + 3×3 + 4×2 + 6×1 = 27 分钟）"
+        ],
+        tip: "看清审题口径：「等候和检查时间总和」最后一名要 ×1；「纯等待不含自己检查」最后一名 ×0！",
+        customCheck: (vals) => {
+          if (vals[0] === 13) return "👀 审题小提醒！13 分钟（1×3 + 3×2 + 4×1 = 13）是不含自己检查的「纯等待时间」。本题问「等候和检查时间的总和」，还要加上 4 人自己的检查时间 1+3+4+6=14 分钟，共 27 分钟！";
+          if (vals[0] === 14) return "💡 14 分钟是校医忙完的总时间，题目问的是「4 个人各自等候+检查时间的总和」哦！";
+          return null;
+        }
+      },
+      {
+        id: 8,
+        level: "hard",
+        levelBadge: "🔴 挑战第8关 · 双水龙头分流排队",
+        title: "水房有 2 个水龙头可以同时接水。5 位同学接水所需时间分别是：2分钟、3分钟、4分钟、6分钟、8分钟。合理分配到两个水龙头并排好顺序，使 5 人等候与接水的总时间（含自己接水）最少，最少总时间是多少分钟？",
+        fields: [{ label: "最少总时间", ans: 34, unit: "分钟" }],
+        hints: [
+          "先把 5 人按从小到大排好：2分、3分、4分、6分、8分，然后轮流交替分给两个水龙头！",
+          "1号龙头排 3 人（2分→4分→8分），耗时 = 2×3 + 4×2 + 8×1 = 22分；2号龙头排 2 人（3分→6分），耗时 = 3×2 + 6×1 = 12分！"
+        ],
+        solution: [
+          "① 从小到大排序后交替分流：1号龙头分到 [2分、4分、8分]，2号龙头分到 [3分、6分]",
+          "② 算1号龙头总时间：2×3 + 4×2 + 8×1 = 6 + 8 + 8 = 22（分钟）",
+          "③ 算2号龙头总时间：3×2 + 6×1 = 6 + 6 = 12（分钟）",
+          "④ 合计最少总时间：22 + 12 = 34（分钟）",
+          "   （原理：5个位置的倍数固定是 ×3、×2、×2、×1、×1，把2分放×3，3分和4分放×2，6分和8分放×1，2×3+(3+4)×2+(6+8)×1 = 34 分钟达到绝对最小值！）"
+        ],
+        tip: "多窗口排队口诀：先整体从小到大排，再轮流发牌分到各窗口，让最慢的几人都在队尾只算 1 次！",
+        customCheck: (vals) => {
+          if (vals[0] === 57) return "💡 57 分钟是只有 1 个水龙头时的总时间！现在有 2 个水龙头可以同时分流接水哦！";
+          if (vals[0] === 35 || vals[0] === 36) return "🤏 只差 1~2 分钟啦！一定要让最短的「2分钟」去排 3 人那队的第 1 名（只让 2 被乘 3 次）：一队 [2, 4, 8] = 22分，另一队 [3, 6] = 12分，合起来 34 分钟最小！";
+          if (vals[0] === 11) return "👀 11 分钟是不含自己接水的纯等待时间，题目问「等候与接水的总时间（含自己接水）」，加上 2+3+4+6+8=23 分钟就是 34 分钟！";
+          return null;
+        }
+      },
+      {
+        id: 9,
+        level: "hard",
+        levelBadge: "🔴 挑战第9关 · 正反不同时烤面包",
+        title: "烤面包架一次最多放 2 片面包。每片面包烤正面需要 2 分钟，烤反面只需要 1 分钟。妈妈要烤 3 片面包，最少需要多少分钟？",
+        fields: [{ label: "最少需要", ans: 5, unit: "分钟" }],
+        hints: [
+          "先算总工时：每片要 2 + 1 = 3 分钟，3 片共需 3 × 3 = 9（片·分钟）。烤架每分钟最多烤 2 片，9 ÷ 2 = 4……1，至少要 5 分钟！",
+          "前2分钟烤 A正、B正；第3分钟先把B拿出来，烤【A反(1分出炉) + C正(前半)】；第4分钟烤【B反(1分出炉) + C正(后半)】；第5分钟烤【C反】！"
+        ],
+        solution: [
+          "① 第1~2分钟（2分）：同时烤 A正面(熟)、B正面(熟)，把 B 暂时取出",
+          "② 第3分钟（1分）：烤 A反面(熟·出炉！) 和 C正面(第1分钟)",
+          "③ 第4分钟（1分）：烤 B反面(熟·出炉！) 和 C正面(第2分钟·熟)",
+          "④ 第5分钟（1分）：烤 C反面(熟·出炉！)",
+          "⑤ 总计最少时间：2 + 1 + 1 + 1 = 5（分钟）"
+        ],
+        tip: "正反不同时秘诀：用两片较短的「反面(1分+1分)」接力拼成 2 分钟，刚好陪第 3 片烤完「正面(2分)」！",
+        customCheck: (vals) => {
+          if (vals[0] === 6) return "🤔 6 分钟是先烤完2片(3分)再单烤第3片(3分)！试试在 A、B 烤完正面(2分)后先取出 B，用 A反(1分) + B反(1分) 接力陪 C正(2分) 一起烤，最后 1 分钟烤 C反，只要 5 分钟！（可回第一页看动画图解哦）";
+          if (vals[0] === 4) return "💡 3 片面包共需 3×(2+1)=9 个「片·分钟」，2 个烤位 4 分钟最多才烤 4×2=8 < 9，所以 4 分钟不可能烤完，最少 5 分钟哦！";
+          return null;
+        }
+      },
+      {
+        id: 10,
+        level: "hard",
+        levelBadge: "🔴 挑战第10关 · 抢棋子必胜先手策略",
+        title: "桌上有 26 颗围棋子，萝卜和爸爸轮流拿，每人每次最少拿 1 颗、最多拿 3 颗，谁拿到最后一颗谁获胜。如果萝卜先拿，为了保证必胜，萝卜第一次应该拿几颗？",
+        fields: [{ label: "第一次应拿", ans: 2, unit: "颗" }],
+        hints: [
+          "先找一个回合的必胜周期：最小可拿数(1) + 最大可拿数(3) = 4 颗为一组！",
+          "用总数除以周期：26 ÷ 4 = 6（组）……余 2（颗）。第一步先把余数拿走，给爸爸留下 24 颗（4的倍数）就稳赢啦！"
+        ],
+        solution: [
+          "① 算必胜周期：1 + 3 = 4（颗）",
+          "② 总数除以周期求余数：26 ÷ 4 = 6（组）……2（颗）",
+          "③ 确定第一步：萝卜先拿走余数 2 颗（剩下 24 颗是 4 的倍数）。之后爸爸每次拿 k 颗，萝卜就拿 (4 - k) 颗，最后一颗一定归萝卜！"
+        ],
+        tip: "抢物取胜公式：总数 ÷ (最小数 + 最大数)，有余数就先手拿走余数；没余数就让对手先拿！",
+        customCheck: (vals) => {
+          if (vals[0] === 1 || vals[0] === 3) return "🤔 先算周期：1 + 3 = 4（颗），再用 26 ÷ 4 看看余数是几？第一步必须把「余数」拿走，让剩下的棋子刚好是 4 的倍数才能锁死胜局哦！";
+          if (vals[0] > 3) return "⚠️ 规则规定每人每次最多只能拿 3 颗（1~3颗），不能超过 3 颗哦！";
+          return null;
+        }
+      }
+    ];
+
+    let dojoState = {
+      filter: "all",
+      solvedSet: new Set(),
+      hintLevel: {}
+    };
+
+    function filterDojo(level) {
+      dojoState.filter = level;
+      const styles = {
+        all: "bg-stone-800 text-white border-stone-800",
+        basic: "bg-emerald-500 text-white border-emerald-500",
+        medium: "bg-amber-500 text-white border-amber-500",
+        hard: "bg-rose-500 text-white border-rose-500"
+      };
+      ["all", "basic", "medium", "hard"].forEach((k) => {
+        const btn = document.getElementById(`dojo-filter-${k}`);
+        if (k === level) {
+          btn.className = `px-3.5 py-1.5 rounded-xl text-xs font-extrabold border-2 transition ${styles[k]}`;
+        } else {
+          btn.className = "px-3.5 py-1.5 rounded-xl text-xs font-extrabold border-2 bg-white text-stone-600 border-stone-200 hover:border-amber-400 transition";
+        }
+      });
+      renderDojoList();
+    }
+
+    function renderDojoList() {
+      const list = dojoQuestions.filter((q) => dojoState.filter === "all" || q.level === dojoState.filter);
+      document.getElementById("dojo-list").innerHTML = list.map((q) => {
+        const solved = dojoState.solvedSet.has(q.id);
+        const borderCls = q.level === "basic"
+          ? "border-emerald-200"
+          : (q.level === "medium" ? "border-amber-200" : "border-rose-200");
+
+        return `
+          <div class="bg-white rounded-3xl shadow-md border-2 ${borderCls} p-4 sm:p-6 transition">
+            <div class="flex items-center justify-between gap-2 mb-2.5">
+              <span class="text-xs font-black px-3 py-1 rounded-full ${
+                q.level === "basic"
+                  ? "bg-emerald-100 text-emerald-800"
+                  : (q.level === "medium" ? "bg-amber-100 text-amber-800" : "bg-rose-100 text-rose-800")
+              }">${q.levelBadge}</span>
+              <span id="dojo-status-${q.id}" class="text-sm font-black ${solved ? "text-emerald-600" : "text-stone-400"}">
+                ${solved ? "⭐ 已通关" : "待挑战"}
+              </span>
+            </div>
+
+            <p class="text-sm sm:text-base font-extrabold text-stone-800 leading-relaxed mb-4">
+              ${q.id}. ${q.title}
+            </p>
+
+            <div class="flex flex-wrap items-center gap-3">
+              ${q.fields.map((f, idx) => `
+                <label class="flex items-center gap-2 bg-stone-50 px-3 py-2 rounded-2xl border border-stone-200 text-xs sm:text-sm font-bold">
+                  <span>${f.label}</span>
+                  <input type="number" id="dojo-in-${q.id}-${idx}"
+                    class="w-20 px-2.5 py-1.5 rounded-xl border-2 border-amber-300 focus:border-emerald-500 outline-none text-center font-black text-base bg-white"
+                    placeholder="?" />
+                  <span>${f.unit}</span>
+                </label>
+              `).join("")}
+
+              <button onclick="checkDojoAnswer(${q.id})"
+                class="px-5 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-600 text-white font-extrabold text-xs sm:text-sm shadow-sm transition active:scale-95">
+                提交核对
+              </button>
+              <button onclick="showNextDojoHint(${q.id})"
+                class="px-4 py-2.5 rounded-xl bg-amber-50 hover:bg-amber-100 text-amber-800 border border-amber-200 font-extrabold text-xs sm:text-sm transition">
+                💡 阶梯提示
+              </button>
+              <button onclick="toggleDojoSolution(${q.id})"
+                class="px-4 py-2.5 rounded-xl bg-sky-50 hover:bg-sky-100 text-sky-800 border border-sky-200 font-extrabold text-xs sm:text-sm transition">
+                📖 查看完整算术解析
+              </button>
+            </div>
+
+            <!-- 反馈提示 -->
+            <div id="dojo-fb-${q.id}" class="hidden text-xs sm:text-sm font-bold rounded-2xl p-3.5 mt-3"></div>
+
+            <!-- 阶梯提示 -->
+            <div id="dojo-hint-box-${q.id}" class="hidden text-xs sm:text-sm text-amber-900 bg-amber-50 border border-amber-200 rounded-2xl p-3.5 mt-3 space-y-1.5 leading-relaxed font-bold"></div>
+
+            <!-- 完整纯算术解析 -->
+            <div id="dojo-sol-box-${q.id}" class="hidden text-xs sm:text-sm text-stone-700 bg-sky-50/80 border-2 border-sky-200 rounded-2xl p-4 mt-3 space-y-1.5">
+              <div class="font-black text-sky-900 mb-1">📖 纯算术分步解析（无方程 x、y）：</div>
+              ${q.solution.map((line) => `<div class="font-bold">${line}</div>`).join("")}
+              <div class="mt-2 pt-2 border-t border-sky-200 font-black text-emerald-700">✨ 满分思维锦囊：${q.tip}</div>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function checkDojoAnswer(id) {
+      const q = dojoQuestions.find((item) => item.id === id);
+      const vals = q.fields.map((_, idx) => parseInt(document.getElementById(`dojo-in-${id}-${idx}`).value, 10));
+      const fb = document.getElementById(`dojo-fb-${id}`);
+      fb.classList.remove("hidden");
+
+      if (vals.some((v) => isNaN(v))) {
+        fb.className = "text-xs sm:text-sm font-bold rounded-2xl p-3.5 mt-3 bg-amber-50 text-amber-800 border border-amber-200";
+        fb.textContent = "✏️ 请先把空格填上数字再提交核对哦！";
+        return;
+      }
+
+      const allCorrect = q.fields.every((f, idx) => vals[idx] === f.ans);
+      if (allCorrect) {
+        fb.className = "text-xs sm:text-sm font-extrabold rounded-2xl p-3.5 mt-3 bg-emerald-50 text-emerald-700 border-2 border-emerald-300 animate-pop";
+        fb.textContent = "🎉 完全正确！思路太清晰啦，点亮一颗智慧星 ⭐！";
+        if (!dojoState.solvedSet.has(id)) {
+          dojoState.solvedSet.add(id);
+          updateDojoProgress();
+          launchConfetti();
+        }
+        const st = document.getElementById(`dojo-status-${id}`);
+        if (st) {
+          st.textContent = "⭐ 已通关";
+          st.className = "text-sm font-black text-emerald-600";
+        }
+        return;
+      }
+
+      fb.className = "text-xs sm:text-sm font-bold rounded-2xl p-3.5 mt-3 bg-rose-50 text-rose-700 border border-rose-200";
+      if (q.customCheck) {
+        const msg = q.customCheck(vals);
+        if (msg) {
+          fb.textContent = msg;
+          return;
+        }
+      }
+      fb.textContent = "💪 差一点点！点一下「💡 阶梯提示」看看第一步怎么拆解，再算一次吧！";
+    }
+
+    function showNextDojoHint(id) {
+      const q = dojoQuestions.find((item) => item.id === id);
+      const box = document.getElementById(`dojo-hint-box-${id}`);
+      const cur = dojoState.hintLevel[id] || 0;
+      const next = Math.min(q.hints.length, cur + 1);
+      dojoState.hintLevel[id] = next;
+      box.classList.remove("hidden");
+      box.innerHTML = q.hints.slice(0, next).map((h, i) => `<div>💡 提示${i + 1}：${h}</div>`).join("");
+    }
+
+    function toggleDojoSolution(id) {
+      document.getElementById(`dojo-sol-box-${id}`).classList.toggle("hidden");
+    }
+
+    function updateDojoProgress() {
+      const count = dojoState.solvedSet.size;
+      document.getElementById("dojo-solved-count").textContent = count;
+      document.getElementById("dojo-star-count").textContent = count;
+      document.getElementById("dojo-progress-bar").style.width = `${(count / dojoQuestions.length) * 100}%`;
+
+      const badge = document.getElementById("dojo-rank-badge");
+      if (count <= 2) {
+        badge.textContent = "🌱 统筹小萌新";
+      } else if (count <= 5) {
+        badge.textContent = "🍳 烙饼巧手";
+      } else if (count <= 8) {
+        badge.textContent = "⚡ 时间管理达人";
+      } else {
+        badge.textContent = "👑 运筹帷幄大宗师！";
+      }
+    }
+
+    // =========================================================================
+    // 5. 彩带庆祝动画
+    // =========================================================================
+    function launchConfetti() {
+      const canvas = document.getElementById("confetti-canvas");
+      const ctx = canvas.getContext("2d");
+      canvas.classList.remove("hidden");
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+
+      const colors = ["#f97316", "#fbbf24", "#34d399", "#38bdf8", "#fb7185", "#a78bfa"];
+      const particles = Array.from({ length: 85 }, () => ({
+        x: Math.random() * canvas.width,
+        y: -20 - Math.random() * 180,
+        w: 8 + Math.random() * 6,
+        h: 6 + Math.random() * 6,
+        vx: (Math.random() - 0.5) * 4,
+        vy: 3 + Math.random() * 4,
+        rot: Math.random() * 360,
+        vrot: (Math.random() - 0.5) * 10,
+        color: colors[Math.floor(Math.random() * colors.length)]
+      }));
+
+      let frames = 0;
+      function draw() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        particles.forEach((p) => {
+          p.x += p.vx;
+          p.y += p.vy;
+          p.rot += p.vrot;
+          ctx.save();
+          ctx.translate(p.x, p.y);
+          ctx.rotate((p.rot * Math.PI) / 180);
+          ctx.fillStyle = p.color;
+          ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+          ctx.restore();
+        });
+        frames++;
+        if (frames < 115) {
+          requestAnimationFrame(draw);
+        } else {
+          canvas.classList.add("hidden");
+        }
+      }
+      draw();
+    }
+
+    // =========================================================================
+    // 6. 页面初始化
+    // =========================================================================
+    window.onload = function () {
+      applyPanPreset(1);
+      renderUnequalView();
+      selectFlowScenario("tea");
+      renderQueueSim();
+      renderHorseView();
+      startBerryGame("player");
+      renderDojoList();
+    };
+  </script>
+  <!-- Cloudflare Web Analytics --><script>(function(){var h=String(location&&location.hostname||'').toLowerCase();if(["luojinping.com","www.luojinping.com"].indexOf(h)===-1)return;try{var p=new URLSearchParams(location.search||'').get('debug_no_track');if(p==='1')localStorage.setItem("ai_daily_no_track",'1');else if(p==='0')localStorage.removeItem("ai_daily_no_track");if(localStorage.getItem("ai_daily_no_track")==='1'||localStorage.getItem("ai_daily_no_track")==='true')return;}catch(_){}var s=document.createElement('script');s.defer=true;s.src='https://static.cloudflareinsights.com/beacon.min.js';s.setAttribute('data-cf-beacon','{"token":"e8b65008306a4e0da3c280747b56211c"}');(document.body||document.head||document.documentElement).appendChild(s);})();</script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>

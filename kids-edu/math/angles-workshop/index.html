@@ -1,0 +1,2945 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta http-equiv="Content-Security-Policy" content="upgrade-insecure-requests; block-all-mixed-content" />
+  <title>🎯 角的度量与三角板拼角工作台 - 小学四年级趣味数学</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    body {
+      font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Helvetica Neue", Arial, sans-serif;
+      background: linear-gradient(160deg, #fffdf5 0%, #fef7e6 45%, #f0fdf4 100%);
+      min-height: 100vh;
+      color: #292524;
+    }
+
+    /* 阳光滑块样式 */
+    input[type="range"].sunny-slider {
+      -webkit-appearance: none;
+      appearance: none;
+      height: 12px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #fbbf24 0%, #34d399 50%, #38bdf8 100%);
+      outline: none;
+    }
+    input[type="range"].sunny-slider::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      background: #ffffff;
+      border: 4px solid #10b981;
+      box-shadow: 0 3px 10px rgba(16, 185, 129, 0.35);
+      cursor: pointer;
+      transition: transform 0.15s ease;
+    }
+    input[type="range"].sunny-slider::-webkit-slider-thumb:hover {
+      transform: scale(1.15);
+    }
+
+    @keyframes popBounce {
+      0% { transform: scale(0.7); opacity: 0.4; }
+      60% { transform: scale(1.1); }
+      100% { transform: scale(1); opacity: 1; }
+    }
+    .animate-pop {
+      animation: popBounce 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    @keyframes glowPulse {
+      0%, 100% { filter: drop-shadow(0 0 4px rgba(16, 185, 129, 0.65)); }
+      50% { filter: drop-shadow(0 0 10px rgba(16, 185, 129, 0.95)); }
+    }
+    .glow-arc {
+      animation: glowPulse 1.6s infinite ease-in-out;
+    }
+
+    .protractor-touch {
+      touch-action: none;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+
+    #confetti-canvas {
+      pointer-events: none;
+    }
+  </style>
+</head>
+<body class="pb-16">
+  <!-- 彩带庆祝画布 -->
+  <canvas id="confetti-canvas" class="fixed inset-0 z-50 w-full h-full hidden"></canvas>
+
+  <div class="max-w-6xl mx-auto px-3 sm:px-6 pt-4 sm:pt-6">
+
+    <!-- ==================== 顶部面包屑导航 ==================== -->
+    <nav class="mb-3 text-xs sm:text-sm font-bold text-stone-500 flex flex-wrap items-center gap-1.5 sm:gap-2">
+      <a href="/kids-edu/" class="hover:text-emerald-700 transition">🚀 趣味探索乐园</a>
+      <span>/</span>
+      <a href="/kids-edu/math/" class="hover:text-emerald-700 transition">🧮 数学思维实验室</a>
+      <span>/</span>
+      <span class="text-stone-800">🎯 角的度量与三角板拼角工作台</span>
+    </nav>
+
+    <!-- ==================== 顶部阳光标题卡片 ==================== -->
+    <header class="bg-white/95 backdrop-blur rounded-3xl shadow-md border-2 border-amber-200/80 p-4 sm:p-6 mb-5">
+      <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+        <div class="flex items-center gap-3.5">
+          <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-amber-300 via-emerald-300 to-sky-400 flex items-center justify-center text-3xl shadow-sm shrink-0 border-2 border-white">
+            📐
+          </div>
+          <div>
+            <h1 class="text-xl sm:text-3xl font-black text-stone-800 tracking-tight">
+              🎯 角的度量与三角板拼角工作台
+            </h1>
+            <p class="text-xs sm:text-sm text-emerald-700 font-bold mt-0.5">
+              小学四年级上学期 · 亲手转量角器、拼 15° 家族、拨钟面半点、拆解折纸双胞胎角！
+            </p>
+          </div>
+        </div>
+
+        <!-- 量角黄金口诀徽章 -->
+        <div class="flex flex-wrap items-center gap-2 bg-amber-50/90 px-4 py-2.5 rounded-2xl border border-amber-200 self-start lg:self-auto">
+          <span class="text-xs font-black bg-amber-400 text-white px-2.5 py-0.5 rounded-full">量角三步诀</span>
+          <span class="text-xs sm:text-sm font-extrabold text-amber-800">① 点对点</span>
+          <span class="text-amber-300 font-bold">·</span>
+          <span class="text-xs sm:text-sm font-extrabold text-emerald-700">② 线对边</span>
+          <span class="text-amber-300 font-bold">·</span>
+          <span class="text-xs sm:text-sm font-extrabold text-sky-700">③ 0 在哪圈看哪圈</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- ==================== 4 大主导航标签页 ==================== -->
+    <nav class="grid grid-cols-2 lg:grid-cols-4 gap-2.5 sm:gap-3 mb-6" role="tablist">
+      <button onclick="switchMainTab('protractor')" id="nav-protractor"
+        class="nav-btn flex items-center justify-center gap-1.5 py-3.5 px-2.5 rounded-2xl font-extrabold text-xs sm:text-base transition-all shadow-md border-2 bg-emerald-500 text-white border-emerald-500">
+        <span>📏</span><span>虚拟量角器实操</span>
+      </button>
+      <button onclick="switchMainTab('setsquare')" id="nav-setsquare"
+        class="nav-btn flex items-center justify-center gap-1.5 py-3.5 px-2.5 rounded-2xl font-extrabold text-xs sm:text-base transition-all shadow-sm border-2 bg-white text-stone-600 border-amber-200 hover:border-emerald-400">
+        <span>📐</span><span>双三角板拼角台</span>
+      </button>
+      <button onclick="switchMainTab('transforms')" id="nav-transforms"
+        class="nav-btn flex items-center justify-center gap-1.5 py-3.5 px-2.5 rounded-2xl font-extrabold text-xs sm:text-base transition-all shadow-sm border-2 bg-white text-stone-600 border-amber-200 hover:border-sky-400">
+        <span>🕰️</span><span>折纸角·钟面角·五类角</span>
+      </button>
+      <button onclick="switchMainTab('dojo')" id="nav-dojo"
+        class="nav-btn flex items-center justify-center gap-1.5 py-3.5 px-2.5 rounded-2xl font-extrabold text-xs sm:text-base transition-all shadow-sm border-2 bg-white text-stone-600 border-amber-200 hover:border-orange-400">
+        <span>🏆</span><span>分级闯关道场</span>
+      </button>
+    </nav>
+
+    <!-- ===================================================================== -->
+    <!-- 模块一：📏 虚拟量角器实操（彻底攻克内外圈看反与斜角不会量） -->
+    <!-- ===================================================================== -->
+    <section id="panel-protractor" class="main-panel space-y-5">
+      <!-- 预设角度选择器 -->
+      <div class="bg-white rounded-3xl shadow-md border-2 border-emerald-100 p-4 sm:p-5">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-3">
+          <div class="flex items-center gap-2">
+            <span class="bg-emerald-500 text-white text-xs font-black px-2.5 py-1 rounded-full">第 1 步：选角练习</span>
+            <h2 class="text-base sm:text-lg font-black text-stone-800">点击下方 6 大经典题型或随机出角</h2>
+          </div>
+          <button onclick="selectRandomAngle()"
+            class="self-start sm:self-auto px-4 py-2 rounded-xl text-xs sm:text-sm font-black bg-gradient-to-r from-amber-400 to-orange-500 text-white shadow-sm hover:opacity-95 transition active:scale-95">
+            🎲 随机出角挑战
+          </button>
+        </div>
+
+        <div id="protractor-presets-bar" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2">
+          <!-- JS 渲染 6 个精选角度按钮 -->
+        </div>
+      </div>
+
+      <!-- 主互动区：左侧 SVG 量角画布 + 右侧操控与读数核对 -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+        <!-- SVG 虚拟量角画布 -->
+        <div class="lg:col-span-8 bg-white rounded-3xl shadow-md border-2 border-amber-200/80 p-3 sm:p-4">
+          <!-- 顶部实时对齐状态灯 -->
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5 px-1">
+            <div class="flex flex-wrap items-center gap-2 text-xs font-extrabold">
+              <span id="status-vertex-pill" class="px-3 py-1 rounded-full border bg-stone-100 text-stone-500 border-stone-200">
+                ⚪ 点对点：拖动量角器中心对准顶点 O
+              </span>
+              <span id="status-ray-pill" class="px-3 py-1 rounded-full border bg-stone-100 text-stone-500 border-stone-200">
+                ⚪ 线对边：让 0° 刻度线对齐一条边
+              </span>
+            </div>
+            <span id="status-ring-pill" class="text-xs font-black px-3 py-1 rounded-full bg-amber-50 text-amber-800 border border-amber-200">
+              💡 提示：先完成“点对点、线对边”
+            </span>
+          </div>
+
+          <!-- SVG 画布 -->
+          <div class="relative rounded-2xl border-2 border-stone-100 bg-gradient-to-b from-amber-50/40 via-white to-emerald-50/30 overflow-hidden">
+            <svg id="protractor-svg" viewBox="0 0 680 400" class="w-full h-auto block protractor-touch">
+              <!-- 背景网格点缀 -->
+              <defs>
+                <pattern id="dot-grid" width="24" height="24" patternUnits="userSpaceOnUse">
+                  <circle cx="12" cy="12" r="1.1" fill="#e7e5e4" />
+                </pattern>
+              </defs>
+              <rect x="0" y="0" width="680" height="400" fill="url(#dot-grid)" />
+
+              <!-- 待测量的角图层 -->
+              <g id="target-angle-layer"></g>
+
+              <!-- 虚拟半透明量角器图层（支持拖拽平移 + 顶部手柄拖拽旋转） -->
+              <g id="virtual-protractor-layer"></g>
+            </svg>
+          </div>
+
+          <div class="mt-2.5 flex flex-wrap items-center justify-between gap-2 text-xs text-stone-500 font-bold px-1">
+            <span>👆 操作秘籍：直接按住<strong class="text-emerald-700">量角器半圆身体</strong>拖动位置；按住顶部<strong class="text-sky-700">🔄旋转球</strong>或用右侧滑块旋转角度！</span>
+            <span class="flex items-center gap-3">
+              <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-sky-600 inline-block"></span>外圈(左0°顺时针)</span>
+              <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-emerald-600 inline-block"></span>内圈(右0°逆时针)</span>
+            </span>
+          </div>
+        </div>
+
+        <!-- 右侧控制面板 & 读数提交 -->
+        <div class="lg:col-span-4 space-y-4">
+          <!-- 快捷对齐与旋转微调卡 -->
+          <div class="bg-white rounded-3xl shadow-md border-2 border-sky-100 p-4 sm:p-5 space-y-4">
+            <div class="flex items-center justify-between">
+              <h3 class="text-base font-black text-stone-800">🎛️ 量角器操控台</h3>
+              <button onclick="resetProtractorPos()"
+                class="text-xs font-extrabold text-stone-500 hover:text-stone-800 underline">
+                重置位置
+              </button>
+            </div>
+
+            <!-- 一键辅助按钮 -->
+            <div class="grid grid-cols-2 gap-2">
+              <button onclick="snapProtractorToVertex()"
+                class="py-2.5 px-3 rounded-2xl text-xs sm:text-sm font-black bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border-2 border-emerald-200 transition active:scale-95">
+                🧲 一键对准顶点
+              </button>
+              <button onclick="snapProtractorToRay()"
+                class="py-2.5 px-3 rounded-2xl text-xs sm:text-sm font-black bg-sky-50 hover:bg-sky-100 text-sky-800 border-2 border-sky-200 transition active:scale-95">
+                📐 一键对齐一条边
+              </button>
+            </div>
+
+            <!-- 旋转控制 -->
+            <div class="bg-stone-50 rounded-2xl p-3.5 border border-stone-200 space-y-2.5">
+              <div class="flex items-center justify-between text-xs font-extrabold">
+                <span class="text-stone-600">🔄 旋转量角器角度</span>
+                <span id="protractor-rot-label" class="text-sm font-black text-sky-700 bg-white px-2.5 py-0.5 rounded-lg border border-sky-200">0°</span>
+              </div>
+              <input type="range" id="protractor-rot-slider" min="-180" max="180" step="1" value="0"
+                class="sunny-slider w-full" />
+              <div class="grid grid-cols-4 gap-1.5 pt-1">
+                <button onclick="nudgeProtractorRot(-10)" class="py-1.5 rounded-xl bg-white hover:bg-amber-50 border border-stone-200 text-xs font-black text-stone-700 transition">-10°</button>
+                <button onclick="nudgeProtractorRot(-1)" class="py-1.5 rounded-xl bg-white hover:bg-amber-50 border border-stone-200 text-xs font-black text-stone-700 transition">-1°</button>
+                <button onclick="nudgeProtractorRot(1)" class="py-1.5 rounded-xl bg-white hover:bg-amber-50 border border-stone-200 text-xs font-black text-stone-700 transition">+1°</button>
+                <button onclick="nudgeProtractorRot(10)" class="py-1.5 rounded-xl bg-white hover:bg-amber-50 border border-stone-200 text-xs font-black text-stone-700 transition">+10°</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- 读数检验卡 -->
+          <div class="bg-white rounded-3xl shadow-md border-2 border-amber-200 p-4 sm:p-5 space-y-3">
+            <div>
+              <span class="text-xs font-black bg-amber-100 text-amber-800 px-2.5 py-0.5 rounded-full">第 2 步：读数检验</span>
+              <h3 id="current-angle-title" class="text-base font-black text-stone-800 mt-1.5">当前题目：开口向右锐角</h3>
+              <p id="current-angle-tip" class="text-xs text-stone-500 font-bold mt-0.5">对齐后观察荧光引导弧，读出正确的圈！</p>
+            </div>
+
+            <div class="flex items-center gap-2">
+              <div class="relative flex-1">
+                <input type="number" id="protractor-ans-input" min="0" max="180" placeholder="输入你量出的度数"
+                  onkeydown="if(event.key==='Enter') checkProtractorReading()"
+                  class="w-full px-3.5 py-2.5 rounded-2xl border-2 border-stone-200 focus:border-emerald-400 outline-none font-black text-stone-800 text-base pr-8" />
+                <span class="absolute right-3 top-2.5 font-black text-stone-400 text-lg">°</span>
+              </div>
+              <button onclick="checkProtractorReading()"
+                class="px-5 py-2.5 rounded-2xl bg-emerald-500 hover:bg-emerald-600 text-white font-black text-sm shadow-sm transition active:scale-95 shrink-0">
+                核对读数
+              </button>
+            </div>
+
+            <!-- 读数反馈横幅 -->
+            <div id="protractor-feedback" class="hidden rounded-2xl p-3.5 text-xs sm:text-sm font-bold leading-relaxed"></div>
+
+            <!-- 防坑锦囊 -->
+            <div class="bg-amber-50/80 rounded-2xl p-3 border border-amber-200 text-xs text-amber-900 space-y-1 leading-relaxed">
+              <div class="font-black">🛡️ 防看反终极口诀：</div>
+              <div>1. <strong>先估后量</strong>：开口比直角小必是<strong>锐角(&lt;90°)</strong>，比直角大必是<strong>钝角(&gt;90°)</strong>！</div>
+              <div>2. <strong>0 在哪圈看哪圈</strong>：边对准右边的内圈 0° 就顺着内圈数；对准左边的外圈 0° 就顺着外圈数！</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- 模块二：📐 双三角板拼角台（15° 家族全图鉴收集） -->
+    <!-- ===================================================================== -->
+    <section id="panel-setsquare" class="main-panel hidden space-y-5">
+      <!-- 认识一副三角板 -->
+      <div class="bg-white rounded-3xl shadow-md border-2 border-emerald-100 p-4 sm:p-5">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-3">
+          <div>
+            <h2 class="text-lg sm:text-xl font-black text-stone-800">📐 认识“一副三角板”的两位主角</h2>
+            <p class="text-xs sm:text-sm text-stone-600 font-bold mt-0.5">
+              注意审题：“<strong>一副</strong>三角板”里只有下面这两块不同的直角三角板，每块只能派一个角上场哦！
+            </p>
+          </div>
+          <div class="flex flex-wrap gap-2.5">
+            <div class="flex items-center gap-2 bg-emerald-50 border-2 border-emerald-200 px-3.5 py-2 rounded-2xl">
+              <span class="w-4 h-4 rounded bg-emerald-400/70 border border-emerald-600 inline-block"></span>
+              <span class="text-xs sm:text-sm font-black text-emerald-800">A 号细长三角板：30° · 60° · 90°</span>
+            </div>
+            <div class="flex items-center gap-2 bg-sky-50 border-2 border-sky-200 px-3.5 py-2 rounded-2xl">
+              <span class="w-4 h-4 rounded bg-sky-400/70 border border-sky-600 inline-block"></span>
+              <span class="text-xs sm:text-sm font-black text-sky-800">B 号等腰三角板：45° · 45° · 90°</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 拼角互动工作台 + 实时 SVG 舞台 -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+        <!-- 左侧选择器 -->
+        <div class="lg:col-span-5 bg-white rounded-3xl shadow-md border-2 border-amber-200/80 p-4 sm:p-5 space-y-4">
+          <h3 class="text-base sm:text-lg font-black text-stone-800">🛠️ 三步动手拼一拼</h3>
+
+          <!-- 选第 1 块角 -->
+          <div class="space-y-2">
+            <div class="text-xs font-black text-stone-500">① 选择第一块三角板的角：</div>
+            <div id="sq-first-choices" class="grid grid-cols-3 gap-2">
+              <!-- JS 渲染 A-30, A-60, A-90, B-45, B-90 -->
+            </div>
+          </div>
+
+          <!-- 选拼接魔法 -->
+          <div class="space-y-2">
+            <div class="text-xs font-black text-stone-500">② 选择拼接魔法（加一加 / 减一减）：</div>
+            <div class="grid grid-cols-2 gap-2">
+              <button onclick="setSqOp('add')" id="sq-op-add"
+                class="py-2.5 px-3 rounded-2xl font-black text-xs sm:text-sm border-2 transition bg-emerald-500 text-white border-emerald-500 shadow-sm">
+                ➕ 并排拼在一起（求和）
+              </button>
+              <button onclick="setSqOp('sub')" id="sq-op-sub"
+                class="py-2.5 px-3 rounded-2xl font-black text-xs sm:text-sm border-2 transition bg-white text-stone-600 border-stone-200 hover:border-rose-300">
+                ➖ 叠在一起比大小（求差）
+              </button>
+            </div>
+          </div>
+
+          <!-- 选第 2 块角（自动限制为另一块三角板） -->
+          <div class="space-y-2">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-black text-stone-500">③ 选择另一块三角板的角：</span>
+              <span id="sq-other-board-hint" class="text-[11px] font-extrabold text-sky-700 bg-sky-50 px-2 py-0.5 rounded-full">自动切换为 B 号板</span>
+            </div>
+            <div id="sq-second-choices" class="grid grid-cols-3 gap-2">
+              <!-- JS 动态渲染另一块可选角 -->
+            </div>
+          </div>
+
+          <!-- 当前算式结果大卡片 -->
+          <div id="sq-result-card" class="rounded-2xl p-4 bg-gradient-to-br from-amber-50 to-emerald-50 border-2 border-emerald-300 text-center space-y-1">
+            <div class="text-xs font-extrabold text-stone-500">当前拼出的角度算式</div>
+            <div id="sq-formula-display" class="text-2xl sm:text-3xl font-black text-emerald-700">30° + 45° = 75°</div>
+            <div id="sq-angle-type-badge" class="text-xs font-black text-amber-800">✨ 这是一个锐角，已点亮【75° 图鉴卡】！</div>
+          </div>
+        </div>
+
+        <!-- 右侧实时 SVG 双三角板舞台 -->
+        <div class="lg:col-span-7 bg-white rounded-3xl shadow-md border-2 border-sky-100 p-4 sm:p-5 flex flex-col justify-between">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+            <span class="text-sm font-black text-stone-800">🎬 真实三角板拼接透视舞台（公共顶点 O）</span>
+            <span id="sq-mode-caption" class="text-xs font-extrabold px-3 py-1 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200">
+              ➕ 并排紧贴：两个角合起来变大角
+            </span>
+          </div>
+
+          <div class="rounded-2xl border-2 border-stone-100 bg-gradient-to-b from-sky-50/30 via-white to-amber-50/30 overflow-hidden">
+            <svg id="setsquare-svg" viewBox="0 0 600 350" class="w-full h-auto block"></svg>
+          </div>
+
+          <p class="text-xs text-stone-500 font-bold mt-2">
+            💡 观察技巧：每块三角板的直角处都标有小方框 ∟；试着把下方的 <strong>7 张拼角图鉴卡</strong>全部点亮解锁彩带大奖吧！
+          </p>
+        </div>
+      </div>
+
+      <!-- 拼角图鉴收集墙 + 15° 倍数检验器 -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+        <!-- 收集墙 -->
+        <div class="lg:col-span-8 bg-white rounded-3xl shadow-md border-2 border-amber-200 p-4 sm:p-5 space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h3 class="text-base sm:text-lg font-black text-stone-800">🏆 15° 家族拼角图鉴收集墙</h3>
+              <p class="text-xs text-stone-500 font-bold">在上方工作台亲手拼出对应角度即可点亮卡片！（点击已点亮卡片可快速回放）</p>
+            </div>
+            <div class="bg-amber-50 border border-amber-200 px-3.5 py-1.5 rounded-2xl text-xs sm:text-sm font-black text-amber-800">
+              已收集：<span id="sq-collected-count" class="text-emerald-600 text-base">1</span> / 7
+            </div>
+          </div>
+
+          <!-- 4 个自带固有角 -->
+          <div class="bg-stone-50 rounded-2xl p-3 border border-stone-200">
+            <div class="text-xs font-black text-stone-500 mb-2">📌 单块自带固有角（无需拼接，直接就能画）：</div>
+            <div class="grid grid-cols-4 gap-2">
+              <div class="bg-white rounded-xl p-2 text-center border border-emerald-200">
+                <div class="text-base font-black text-emerald-700">30°</div>
+                <div class="text-[11px] font-bold text-stone-500">A板自带</div>
+              </div>
+              <div class="bg-white rounded-xl p-2 text-center border border-sky-200">
+                <div class="text-base font-black text-sky-700">45°</div>
+                <div class="text-[11px] font-bold text-stone-500">B板自带</div>
+              </div>
+              <div class="bg-white rounded-xl p-2 text-center border border-emerald-200">
+                <div class="text-base font-black text-emerald-700">60°</div>
+                <div class="text-[11px] font-bold text-stone-500">A板自带</div>
+              </div>
+              <div class="bg-white rounded-xl p-2 text-center border border-amber-200">
+                <div class="text-base font-black text-amber-700">90°</div>
+                <div class="text-[11px] font-bold text-stone-500">A/B板直角</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 7 个经典双板组合角卡片 -->
+          <div id="sq-collection-grid" class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+            <!-- JS 渲染 15, 75, 105, 120, 135, 150, 180 + 165进阶说明卡 -->
+          </div>
+        </div>
+
+        <!-- 考考你：15° 倍数黄金铁律检验器 -->
+        <div class="lg:col-span-4 bg-gradient-to-br from-amber-50 via-white to-emerald-50 rounded-3xl shadow-md border-2 border-emerald-200 p-4 sm:p-5 flex flex-col justify-between space-y-4">
+          <div class="space-y-3">
+            <div class="inline-block bg-emerald-600 text-white text-xs font-black px-3 py-1 rounded-full">
+              🌟 考场秒杀黄金铁律
+            </div>
+            <h3 class="text-base sm:text-lg font-black text-stone-800">
+              凡是能用一副三角板拼/画出来的角，一定都是 <span class="text-rose-600 underline">15° 的倍数</span>！
+            </h3>
+            <p class="text-xs text-stone-600 font-bold leading-relaxed">
+              因为三角板最小的差是 <code class="bg-white px-1.5 py-0.5 rounded border">45° - 30° = 15°</code>，所有固有角（30°、45°、60°、90°）也全都是 15° 的倍数（2倍、3倍、4倍、6倍）！
+            </p>
+
+            <!-- 互动验证小工具 -->
+            <div class="bg-white rounded-2xl p-3.5 border-2 border-amber-200 space-y-2.5">
+              <div class="text-xs font-black text-stone-700">🔍 考考你：输入任意角度测测能不能画出？</div>
+              <div class="flex gap-2">
+                <input type="number" id="sq-check-input" min="1" max="180" placeholder="如 85 或 105"
+                  onkeydown="if(event.key==='Enter') checkDivisibleBy15()"
+                  class="w-full px-3 py-2 rounded-xl border-2 border-stone-200 focus:border-emerald-400 outline-none font-black text-sm" />
+                <button onclick="checkDivisibleBy15()"
+                  class="px-3.5 py-2 rounded-xl bg-amber-500 hover:bg-amber-600 text-white font-black text-xs shrink-0 transition">
+                  立即鉴定
+                </button>
+              </div>
+              <div class="flex flex-wrap gap-1.5">
+                <button onclick="quickTest15(75)" class="px-2 py-1 rounded-lg bg-stone-100 hover:bg-amber-100 text-xs font-bold text-stone-700">测 75°</button>
+                <button onclick="quickTest15(85)" class="px-2 py-1 rounded-lg bg-stone-100 hover:bg-amber-100 text-xs font-bold text-stone-700">测 85°</button>
+                <button onclick="quickTest15(115)" class="px-2 py-1 rounded-lg bg-stone-100 hover:bg-amber-100 text-xs font-bold text-stone-700">测 115°</button>
+                <button onclick="quickTest15(135)" class="px-2 py-1 rounded-lg bg-stone-100 hover:bg-amber-100 text-xs font-bold text-stone-700">测 135°</button>
+                <button onclick="quickTest15(165)" class="px-2 py-1 rounded-lg bg-stone-100 hover:bg-amber-100 text-xs font-bold text-stone-700">测 165°</button>
+              </div>
+              <div id="sq-check-result" class="text-xs font-bold text-emerald-800 bg-emerald-50 rounded-xl p-2.5 border border-emerald-200">
+                👆 点上面的快捷度数或输入数字试试看！
+              </div>
+            </div>
+          </div>
+
+          <div class="text-xs font-bold text-amber-900 bg-amber-100/70 rounded-2xl p-3 border border-amber-200">
+            💡 <strong>特别提醒（165° 进阶画法）</strong>：两块板一次直接相加最大是 90°+90°=180°，中间跳过了 165°；但<strong>画图题</strong>可以先画一条平角（180°），再用 45°-30° 减掉 15°，就能画出 <strong>165°</strong> 啦！
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- 模块三：🕰️ 折纸角·钟面角·五类角（三大高频必考变形实验室） -->
+    <!-- ===================================================================== -->
+    <section id="panel-transforms" class="main-panel hidden space-y-5">
+      <!-- 子标签切换栏 -->
+      <div class="bg-white rounded-3xl shadow-md border-2 border-sky-100 p-3 sm:p-4">
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+          <button onclick="switchSubTab('fan')" id="subnav-fan"
+            class=" py-3 px-4 rounded-2xl font-black text-xs sm:text-sm border-2 transition bg-sky-500 text-white border-sky-500 shadow-sm">
+            🌀 1. 五类角旋转扇 &amp; 放大镜辟谣
+          </button>
+          <button onclick="switchSubTab('clock')" id="subnav-clock"
+            class="py-3 px-4 rounded-2xl font-black text-xs sm:text-sm border-2 transition bg-white text-stone-600 border-stone-200 hover:border-amber-400">
+            🕰️ 2. 钟面夹角（半点走动陷阱）
+          </button>
+          <button onclick="switchSubTab('fold')" id="subnav-fold"
+            class="py-3 px-4 rounded-2xl font-black text-xs sm:text-sm border-2 transition bg-white text-stone-600 border-stone-200 hover:border-rose-400">
+            📄 3. 长方形折纸“双胞胎角”
+          </button>
+        </div>
+      </div>
+
+      <!-- 子实验室 1：五类角旋转扇 + 放大镜看角辟谣实验 -->
+      <div id="subpanel-fan" class="space-y-5">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+          <!-- 五类角旋转扇 -->
+          <div class="lg:col-span-7 bg-white rounded-3xl shadow-md border-2 border-sky-100 p-4 sm:p-5 space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <h3 class="text-base sm:text-lg font-black text-stone-800">🌀 0° ~ 360° 五类角旋转折扇</h3>
+              <span id="fan-category-badge" class="text-xs sm:text-sm font-black px-3.5 py-1 rounded-full bg-emerald-100 text-emerald-800 border border-emerald-300">
+                锐角（小于 90°）
+              </span>
+            </div>
+
+            <div class="rounded-2xl border-2 border-stone-100 bg-stone-50/50 overflow-hidden">
+              <svg id="fan-svg" viewBox="0 0 520 300" class="w-full h-auto block"></svg>
+            </div>
+
+            <div class="space-y-2.5">
+              <div class="flex items-center justify-between text-xs sm:text-sm font-black">
+                <span class="text-stone-600">拖动滑块张开折扇：</span>
+                <span id="fan-deg-label" class="text-lg text-sky-700">60°</span>
+              </div>
+              <input type="range" id="fan-slider" min="0" max="360" step="1" value="60" class="sunny-slider w-full" />
+              <div class="flex flex-wrap gap-2 pt-1">
+                <button onclick="setFanDeg(45)" class="px-3 py-1.5 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border border-emerald-200 text-xs font-black">45° 锐角</button>
+                <button onclick="setFanDeg(90)" class="px-3 py-1.5 rounded-xl bg-sky-50 hover:bg-sky-100 text-sky-800 border border-sky-200 text-xs font-black">90° 直角 ∟</button>
+                <button onclick="setFanDeg(135)" class="px-3 py-1.5 rounded-xl bg-amber-50 hover:bg-amber-100 text-amber-800 border border-amber-200 text-xs font-black">135° 钝角</button>
+                <button onclick="setFanDeg(180)" class="px-3 py-1.5 rounded-xl bg-purple-50 hover:bg-purple-100 text-purple-800 border border-purple-200 text-xs font-black">180° 平角</button>
+                <button onclick="setFanDeg(360)" class="px-3 py-1.5 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-800 border border-rose-200 text-xs font-black">360° 周角</button>
+              </div>
+            </div>
+
+            <!-- 必背黄金换算公式 -->
+            <div class="bg-gradient-to-r from-amber-50 to-sky-50 rounded-2xl p-3.5 border-2 border-amber-200 text-xs sm:text-sm font-black text-stone-800 space-y-1">
+              <div>👑 必背换算公式：<span class="text-rose-600">1 周角(360°) = 2 平角(180°) = 4 直角(90°)</span></div>
+              <div class="text-xs font-bold text-stone-600">排队比大小：锐角 &lt; 直角(90°) &lt; 钝角 &lt; 平角(180°) &lt; 周角(360°)</div>
+            </div>
+          </div>
+
+          <!-- 放大镜看角辟谣实验 -->
+          <div class="lg:col-span-5 bg-white rounded-3xl shadow-md border-2 border-amber-200 p-4 sm:p-5 flex flex-col justify-between space-y-4">
+            <div class="space-y-2">
+              <span class="text-xs font-black bg-rose-100 text-rose-700 px-2.5 py-0.5 rounded-full">判断题头号杀手</span>
+              <h3 class="text-base sm:text-lg font-black text-stone-800">🔍 10 倍放大镜看 30° 角辟谣实验</h3>
+              <p class="text-xs text-stone-600 font-bold">
+                用 10 倍放大镜看一个 30° 的角，会变成 300° 吗？点下方按钮把放大镜移上去亲眼验证！
+              </p>
+            </div>
+
+            <div class="rounded-2xl border-2 border-amber-100 bg-amber-50/30 overflow-hidden">
+              <svg id="magnifier-svg" viewBox="0 0 380 250" class="w-full h-auto block"></svg>
+            </div>
+
+            <button onclick="toggleMagnifier()" id="btn-magnifier-toggle"
+              class="w-full py-3 rounded-2xl font-black text-sm bg-amber-500 hover:bg-amber-600 text-white shadow-sm transition active:scale-95">
+              🔍 移上 10 倍放大镜看看！
+            </button>
+
+            <div id="magnifier-conclusion" class="bg-emerald-50 border-2 border-emerald-200 rounded-2xl p-3.5 text-xs font-bold text-emerald-900 leading-relaxed">
+              ✨ <strong>实验真相</strong>：角的大小只与两条边<strong>“叉开（张开）的大小”</strong>有关，与边的<strong>长短、粗细无关</strong>！放大 10 倍后，边变粗变长了，但叉开的夹角依然是 <strong>30°（绝不是 300°）</strong>！
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 子实验室 2：钟面夹角实验室（半点时针走动陷阱！） -->
+      <div id="subpanel-clock" class="hidden space-y-5">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+          <!-- 左侧钟面 SVG -->
+          <div class="lg:col-span-6 bg-white rounded-3xl shadow-md border-2 border-amber-200 p-4 sm:p-5 flex flex-col items-center">
+            <div class="w-full flex items-center justify-between mb-2">
+              <span class="text-sm sm:text-base font-black text-stone-800">🕰️ 高清刻度透视钟面（1 大格 = 30°）</span>
+              <span id="clock-time-badge" class="text-sm font-black px-3 py-1 rounded-full bg-rose-100 text-rose-700 border border-rose-200">
+                当前时间 3:30
+              </span>
+            </div>
+
+            <svg id="clock-svg" viewBox="0 0 380 380" class="w-full max-w-[350px] h-auto block"></svg>
+
+            <div class="text-xs text-stone-500 font-bold mt-2 text-center">
+              🟠 橙色短针 = 时针 · 🔵 蓝色长针 = 分针 · 虚线针 = 整点时时针原本位置
+            </div>
+          </div>
+
+          <!-- 右侧预设与原理解析 -->
+          <div class="lg:col-span-6 bg-white rounded-3xl shadow-md border-2 border-sky-100 p-4 sm:p-5 space-y-4">
+            <div>
+              <span class="text-xs font-black bg-amber-400 text-white px-2.5 py-0.5 rounded-full">期末必考陷阱</span>
+              <h3 class="text-base sm:text-lg font-black text-stone-800 mt-1.5">点击经典时刻，揪出“偷偷走半格的时针”！</h3>
+            </div>
+
+            <!-- 5 大必考预设按钮 -->
+            <div class="grid grid-cols-2 sm:grid-cols-3 gap-2">
+              <button onclick="setClockTime(3, 0)" class="clock-preset-btn py-2.5 px-3 rounded-2xl text-xs font-black border-2 bg-stone-50 hover:bg-sky-50 border-stone-200 text-stone-700 transition">
+                🕒 3:00（90°直角）
+              </button>
+              <button onclick="setClockTime(4, 0)" class="clock-preset-btn py-2.5 px-3 rounded-2xl text-xs font-black border-2 bg-stone-50 hover:bg-sky-50 border-stone-200 text-stone-700 transition">
+                🕓 4:00（120°钝角）
+              </button>
+              <button onclick="setClockTime(6, 0)" class="clock-preset-btn py-2.5 px-3 rounded-2xl text-xs font-black border-2 bg-stone-50 hover:bg-sky-50 border-stone-200 text-stone-700 transition">
+                🕕 6:00（180°平角）
+              </button>
+              <button onclick="setClockTime(3, 30)" class="clock-preset-btn py-2.5 px-3 rounded-2xl text-xs font-black border-2 bg-rose-50 hover:bg-rose-100 border-rose-300 text-rose-700 transition">
+                🔥 3:30 = 75°（必考!）
+              </button>
+              <button onclick="setClockTime(9, 30)" class="clock-preset-btn py-2.5 px-3 rounded-2xl text-xs font-black border-2 bg-rose-50 hover:bg-rose-100 border-rose-300 text-rose-700 transition">
+                🔥 9:30 = 105°（必考!）
+              </button>
+              <button onclick="setClockTime(12, 30)" class="clock-preset-btn py-2.5 px-3 rounded-2xl text-xs font-black border-2 bg-amber-50 hover:bg-amber-100 border-amber-200 text-amber-800 transition">
+                🕧 12:30 = 165°
+              </button>
+            </div>
+
+            <!-- 自由拨钟选择器 -->
+            <div class="bg-stone-50 rounded-2xl p-3.5 border border-stone-200 flex flex-wrap items-center gap-3">
+              <span class="text-xs font-black text-stone-600">⚙️ 自由拨钟：</span>
+              <div class="flex items-center gap-1.5">
+                <select id="clock-hour-select" onchange="onCustomClockChange()"
+                  class="px-3 py-1.5 rounded-xl border-2 border-stone-200 font-black text-sm bg-white outline-none focus:border-emerald-400">
+                  <option value="1">1 点</option>
+                  <option value="2">2 点</option>
+                  <option value="3" selected>3 点</option>
+                  <option value="4">4 点</option>
+                  <option value="5">5 点</option>
+                  <option value="6">6 点</option>
+                  <option value="7">7 点</option>
+                  <option value="8">8 点</option>
+                  <option value="9">9 点</option>
+                  <option value="10">10 点</option>
+                  <option value="11">11 点</option>
+                  <option value="12">12 点</option>
+                </select>
+                <select id="clock-min-select" onchange="onCustomClockChange()"
+                  class="px-3 py-1.5 rounded-xl border-2 border-stone-200 font-black text-sm bg-white outline-none focus:border-emerald-400">
+                  <option value="0">00 分（整点）</option>
+                  <option value="30" selected>30 分（半点）</option>
+                </select>
+              </div>
+            </div>
+
+            <!-- 动态算术拆解卡片 -->
+            <div id="clock-explain-card" class="rounded-2xl p-4 bg-gradient-to-br from-amber-50 to-rose-50 border-2 border-amber-300 space-y-2">
+              <!-- JS 实时渲染分步算术推导 -->
+            </div>
+
+            <div class="bg-sky-50 rounded-2xl p-3.5 border border-sky-200 text-xs font-bold text-sky-900 space-y-1">
+              <div class="font-black">📌 钟面算角三步算术法：</div>
+              <div>① 整圈周角 360° 平均分成 12 大格，<strong>每 1 大格 = 360° ÷ 12 = 30°</strong>。</div>
+              <div>② <strong>半点（:30）时</strong>，分针指着 6，时针正处于两个数字正中间，多走了 <strong>半大格 = 30° ÷ 2 = 15°</strong>！</div>
+              <div>③ 数清两针之间隔了“几大格 + 半格”，就能稳拿满分！</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 子实验室 3：长方形折纸“双胞胎角”实验室（四上压轴高频题！） -->
+      <div id="subpanel-fold" class="hidden space-y-5">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+          <!-- 左侧折纸还原互动 SVG -->
+          <div class="lg:col-span-7 bg-white rounded-3xl shadow-md border-2 border-rose-200/80 p-4 sm:p-5 space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <h3 class="text-base sm:text-lg font-black text-stone-800">📄 动手拖动滑块：把折起的纸展开还原！</h3>
+              <span id="fold-mode-badge" class="text-xs font-black px-3 py-1 rounded-full bg-emerald-100 text-emerald-800 border border-emerald-300">
+                当前演示：题型① 已知折角 ∠1 = 35°
+              </span>
+            </div>
+
+            <!-- 切换两种经典考法演示 -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+              <button onclick="setFoldExamCase(1)" id="fold-case-btn-1"
+                class="py-2.5 px-3 rounded-2xl text-xs sm:text-sm font-black border-2 transition bg-emerald-500 text-white border-emerald-500 shadow-sm">
+                📘 题型①：已知折起 ∠1 = 35°，求 ∠2
+              </button>
+              <button onclick="setFoldExamCase(2)" id="fold-case-btn-2"
+                class="py-2.5 px-3 rounded-2xl text-xs sm:text-sm font-black border-2 transition bg-white text-stone-600 border-stone-200 hover:border-sky-400">
+                📙 题型②：已知露出 ∠2 = 50°，求 ∠1
+              </button>
+            </div>
+
+            <!-- SVG 折纸舞台 -->
+            <div class="rounded-2xl border-2 border-stone-100 bg-gradient-to-b from-amber-50/40 to-stone-50/40 overflow-hidden">
+              <svg id="fold-svg" viewBox="0 0 600 330" class="w-full h-auto block"></svg>
+            </div>
+
+            <!-- 折叠 ↔ 展开还原滑块 -->
+            <div class="bg-amber-50/80 rounded-2xl p-3.5 border-2 border-amber-200 space-y-2">
+              <div class="flex items-center justify-between text-xs sm:text-sm font-black">
+                <span class="text-amber-900">📥 折好状态 (0%)</span>
+                <span id="fold-slider-status" class="text-rose-600">拖动展开，揪出藏在下面的双胞胎角 ∠1' 👉</span>
+                <span class="text-emerald-800">📤 完全展开还原 (100%)</span>
+              </div>
+              <input type="range" id="fold-unfold-slider" min="0" max="100" step="1" value="0" class="sunny-slider w-full" />
+              <div class="flex justify-center gap-3 pt-1">
+                <button onclick="animateFoldSlider(100)" class="px-4 py-1.5 rounded-xl bg-emerald-500 hover:bg-emerald-600 text-white text-xs font-black shadow-sm transition">
+                  📤 慢动作展开揭秘
+                </button>
+                <button onclick="animateFoldSlider(0)" class="px-4 py-1.5 rounded-xl bg-amber-500 hover:bg-amber-600 text-white text-xs font-black shadow-sm transition">
+                  📥 重新折回去
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- 右侧两大必考题型并排对比精讲 -->
+          <div class="lg:col-span-5 space-y-4">
+            <div class="bg-white rounded-3xl shadow-md border-2 border-emerald-200 p-4 sm:p-5 space-y-2.5">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-black bg-emerald-500 text-white px-2.5 py-0.5 rounded-full">必考题型 ① · 顺着减两次</span>
+                <button onclick="setFoldExamCase(1)" class="text-xs font-extrabold text-emerald-700 underline">在左图演示</button>
+              </div>
+              <h4 class="text-sm sm:text-base font-black text-stone-800">已知折起的角 ∠1 = 35°，求剩下的 ∠2？</h4>
+              <div class="bg-rose-50 border border-rose-200 rounded-xl p-2.5 text-xs font-bold text-rose-700">
+                ❌ 常见错解：180° - 35° = 145°（漏掉了折起前底边空白处的双胞胎角 ∠1'！）
+              </div>
+              <div class="bg-emerald-50 border border-emerald-200 rounded-xl p-3 text-xs sm:text-sm font-bold text-emerald-900 space-y-1">
+                <div>✅ <strong>满分算术解法</strong>：</div>
+                <div>折上去的 ∠1 和原来空白处的 ∠1' 是同一张纸角，所以 <strong>∠1 = ∠1' = 35°</strong>！</div>
+                <div class="text-base font-black text-emerald-700 pt-0.5">∠2 = 180° - 35° × 2 = 110°</div>
+              </div>
+            </div>
+
+            <div class="bg-white rounded-3xl shadow-md border-2 border-sky-200 p-4 sm:p-5 space-y-2.5">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-black bg-sky-500 text-white px-2.5 py-0.5 rounded-full">必考题型 ② · 先减再平分</span>
+                <button onclick="setFoldExamCase(2)" class="text-xs font-extrabold text-sky-700 underline">在左图演示</button>
+              </div>
+              <h4 class="text-sm sm:text-base font-black text-stone-800">已知折好后露出的 ∠2 = 50°，求折起角 ∠1？</h4>
+              <div class="bg-rose-50 border border-rose-200 rounded-xl p-2.5 text-xs font-bold text-rose-700">
+                ❌ 常见错解：180° - 50° = 130°（忘了 130° 是两兄弟合起来的度数，还没除以 2！）
+              </div>
+              <div class="bg-sky-50 border border-sky-200 rounded-xl p-3 text-xs sm:text-sm font-bold text-sky-900 space-y-1">
+                <div>✅ <strong>满分算术解法</strong>：</div>
+                <div>平角 180° 拿走 ∠2（50°），剩下的 130° 由一对双胞胎角 ∠1 和 ∠1' 平分：</div>
+                <div class="text-base font-black text-sky-700 pt-0.5">∠1 = (180° - 50°) ÷ 2 = 65°</div>
+              </div>
+            </div>
+
+            <div class="bg-amber-100/80 border-2 border-amber-300 rounded-2xl p-3.5 text-xs font-black text-amber-900">
+              🧠 折纸黄金暗号：看到“直边折纸”，立刻在空白处标上虚线双胞胎角 <strong>∠1' = ∠1</strong>，记住三兄弟合起来是平角：<strong>∠1 + ∠1' + ∠2 = 180°</strong>！
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- 模块四：🏆 分级闯关道场（10 道精选真题：基础 3 + 巩固 4 + 挑战 3） -->
+    <!-- ===================================================================== -->
+    <section id="panel-dojo" class="main-panel hidden space-y-5">
+      <!-- 顶部段位与总进度仪表盘 -->
+      <div class="bg-white rounded-3xl shadow-md border-2 border-orange-200/80 p-4 sm:p-6">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-4">
+          <div>
+            <div class="flex items-center gap-2.5">
+              <h2 class="text-xl sm:text-2xl font-black text-stone-800">🏆 分级闯关道场</h2>
+              <span id="dojo-rank-badge" class="bg-gradient-to-r from-amber-400 to-orange-500 text-white text-xs sm:text-sm font-black px-3 py-1 rounded-full shadow-sm">
+                🌱 量角小学徒
+              </span>
+            </div>
+            <p class="text-xs sm:text-sm text-stone-500 font-bold mt-1">
+              囊括四年级上册期末 10 大高频真题与易错陷阱，纯算术几何推理通关！
+            </p>
+          </div>
+          <div class="flex items-center gap-4 bg-amber-50 px-4 py-2.5 rounded-2xl border border-amber-200 self-start md:self-auto">
+            <div class="text-center">
+              <div class="text-xs font-bold text-stone-500">已通关</div>
+              <div class="text-xl font-black text-emerald-600"><span id="dojo-solved-count">0</span> / 10</div>
+            </div>
+            <div class="h-8 w-px bg-amber-200"></div>
+            <div class="text-center">
+              <div class="text-xs font-bold text-stone-500">获得星星</div>
+              <div class="text-xl font-black text-amber-500">⭐ × <span id="dojo-star-count">0</span></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 闯关总进度条 -->
+        <div class="h-4 bg-stone-100 rounded-full overflow-hidden border border-stone-200 mb-4">
+          <div id="dojo-progress-bar" class="h-full bg-gradient-to-r from-emerald-400 via-amber-400 to-orange-500 transition-all duration-500 rounded-full" style="width: 0%;"></div>
+        </div>
+
+        <!-- 难度筛选标签 -->
+        <div class="flex flex-wrap gap-2">
+          <button onclick="filterDojo('all')" id="filter-all" class="dojo-filter px-4 py-2 rounded-xl text-xs sm:text-sm font-extrabold border-2 bg-stone-800 text-white border-stone-800 transition shadow-sm">
+            全部真题 (10)
+          </button>
+          <button onclick="filterDojo('basic')" id="filter-basic" class="dojo-filter px-4 py-2 rounded-xl text-xs sm:text-sm font-extrabold border-2 bg-white text-emerald-700 border-emerald-200 hover:bg-emerald-50 transition">
+            🟢 基础必拿分 (3)
+          </button>
+          <button onclick="filterDojo('medium')" id="filter-medium" class="dojo-filter px-4 py-2 rounded-xl text-xs sm:text-sm font-extrabold border-2 bg-white text-amber-700 border-amber-200 hover:bg-amber-50 transition">
+            🟡 巩固防坑题 (4)
+          </button>
+          <button onclick="filterDojo('hard')" id="filter-hard" class="dojo-filter px-4 py-2 rounded-xl text-xs sm:text-sm font-extrabold border-2 bg-white text-rose-700 border-rose-200 hover:bg-rose-50 transition">
+            🔴 压轴挑战题 (3)
+          </button>
+        </div>
+
+        <div id="dojo-tier-goal" class="mt-3 text-xs sm:text-sm font-bold text-stone-600 bg-stone-50 rounded-xl px-3.5 py-2 border border-stone-200">
+          🎯 闯关路线：🟢 基础题秒杀内外圈、放大镜与平周角 → 🟡 巩固题攻克断尺量角、最大钝角、半点钟面与相交角 → 🔴 挑战题拿下折纸双胞胎角、叠直角公共角与数角大招！
+        </div>
+      </div>
+
+      <!-- 10 道题目列表容器 -->
+      <div id="dojo-questions-list" class="space-y-4"></div>
+    </section>
+
+  </div>
+
+  <script>
+    // =========================================================================
+    // 通用数学与 SVG 几何工具函数（标准极坐标：0°向右，逆时针为正，y向下故 y = cy - r*sin）
+    // =========================================================================
+    const DEG2RAD = Math.PI / 180;
+
+    function norm360(deg) {
+      return ((deg % 360) + 360) % 360;
+    }
+
+    function norm180(deg) {
+      let d = ((deg + 180) % 360 + 360) % 360 - 180;
+      if (d === -180) d = 180;
+      return d;
+    }
+
+    function polarPt(cx, cy, r, mathDeg) {
+      return {
+        x: cx + r * Math.cos(mathDeg * DEG2RAD),
+        y: cy - r * Math.sin(mathDeg * DEG2RAD)
+      };
+    }
+
+    // 从 startMathDeg 逆时针旋转 ccwSpanDeg (0 < ccwSpanDeg < 360) 的圆弧路径
+    function describeMathArc(cx, cy, r, startMathDeg, ccwSpanDeg) {
+      if (ccwSpanDeg <= 0) return "";
+      const p1 = polarPt(cx, cy, r, startMathDeg);
+      const p2 = polarPt(cx, cy, r, startMathDeg + ccwSpanDeg);
+      const largeArc = ccwSpanDeg > 180 ? 1 : 0;
+      // 屏幕坐标下逆时针对应 sweep-flag = 0
+      return `M ${p1.x.toFixed(2)} ${p1.y.toFixed(2)} A ${r} ${r} 0 ${largeArc} 0 ${p2.x.toFixed(2)} ${p2.y.toFixed(2)}`;
+    }
+
+    function describeMathSector(cx, cy, r, startMathDeg, ccwSpanDeg) {
+      if (ccwSpanDeg <= 0) return "";
+      const p1 = polarPt(cx, cy, r, startMathDeg);
+      const p2 = polarPt(cx, cy, r, startMathDeg + ccwSpanDeg);
+      const largeArc = ccwSpanDeg > 180 ? 1 : 0;
+      return `M ${cx.toFixed(2)} ${cy.toFixed(2)} L ${p1.x.toFixed(2)} ${p1.y.toFixed(2)} A ${r} ${r} 0 ${largeArc} 0 ${p2.x.toFixed(2)} ${p2.y.toFixed(2)} Z`;
+    }
+
+    // 绘制直角小方框符号（从 startMathDeg 逆时针 90°）
+    function describeRightAngleBox(cx, cy, size, startMathDeg) {
+      const p1 = polarPt(cx, cy, size, startMathDeg);
+      const p3 = polarPt(cx, cy, size, startMathDeg + 90);
+      const p2 = {
+        x: p1.x + (p3.x - cx),
+        y: p1.y + (p3.y - cy)
+      };
+      return `M ${p1.x.toFixed(2)} ${p1.y.toFixed(2)} L ${p2.x.toFixed(2)} ${p2.y.toFixed(2)} L ${p3.x.toFixed(2)} ${p3.y.toFixed(2)}`;
+    }
+
+    function classifyAngleName(deg) {
+      if (deg === 0) return "零度角 (0°)";
+      if (deg < 90) return "锐角 (小于 90°)";
+      if (deg === 90) return "直角 (等于 90°)";
+      if (deg < 180) return "钝角 (大于 90° 且小于 180°)";
+      if (deg === 180) return "平角 (等于 180°)";
+      if (deg < 360) return "优角 (大于 180° 且小于 360°)";
+      return "周角 (等于 360°)";
+    }
+
+    // =========================================================================
+    // 主标签页切换
+    // =========================================================================
+    function switchMainTab(tab) {
+      const tabs = ["protractor", "setsquare", "transforms", "dojo"];
+      tabs.forEach((t) => {
+        const panel = document.getElementById(`panel-${t}`);
+        const btn = document.getElementById(`nav-${t}`);
+        if (t === tab) {
+          panel.classList.remove("hidden");
+          btn.className = "nav-btn flex items-center justify-center gap-1.5 py-3.5 px-2.5 rounded-2xl font-extrabold text-xs sm:text-base transition-all shadow-md border-2 bg-emerald-500 text-white border-emerald-500";
+        } else {
+          panel.classList.add("hidden");
+          btn.className = "nav-btn flex items-center justify-center gap-1.5 py-3.5 px-2.5 rounded-2xl font-extrabold text-xs sm:text-base transition-all shadow-sm border-2 bg-white text-stone-600 border-amber-200 hover:border-emerald-400";
+        }
+      });
+    }
+
+    // =========================================================================
+    // 模块一：📏 虚拟量角器实操
+    // =========================================================================
+    const PROTRACTOR_R = 166;
+    const R_OUTER_NUM = 142;
+    const R_INNER_NUM = 116;
+
+    const anglePresets = [
+      {
+        id: 1,
+        shortTitle: "① 开口向右锐角",
+        badge: "右0° · 内圈",
+        vx: 340,
+        vy: 315,
+        rayADeg: 0,
+        rayBDeg: 50,
+        ans: 50,
+        tip: "底边 OA 朝右：对准右边的内圈 0° 刻度线，顺着内圈逆时针往上读！"
+      },
+      {
+        id: 2,
+        shortTitle: "② 开口向左锐角",
+        badge: "左0° · 易错读120°!",
+        vx: 340,
+        vy: 315,
+        rayADeg: 180,
+        rayBDeg: 120,
+        ans: 60,
+        tip: "高频易错！底边 OA 朝左：对准左边的外圈 0° 刻度线，这是锐角，千万别读成内圈 120°！"
+      },
+      {
+        id: 3,
+        shortTitle: "③ 开口向左钝角",
+        badge: "外圈 · 易错读65°!",
+        vx: 340,
+        vy: 315,
+        rayADeg: 180,
+        rayBDeg: 65,
+        ans: 115,
+        tip: "底边 OA 朝左且开口比直角大（钝角）：顺着外圈 0° 往右读，别被内圈的锐角数字骗啦！"
+      },
+      {
+        id: 4,
+        shortTitle: "④ 开口向右钝角",
+        badge: "内圈 · 易错读40°!",
+        vx: 340,
+        vy: 315,
+        rayADeg: 0,
+        rayBDeg: 140,
+        ans: 140,
+        tip: "底边 OA 朝右且开口很大（钝角）：顺着右边内圈 0° 一直读过 90°，读数一定大于 90°！"
+      },
+      {
+        id: 5,
+        shortTitle: "⑤ 斜向开口角",
+        badge: "底边+25° · 需转量角器",
+        vx: 325,
+        vy: 315,
+        rayADeg: 25,
+        rayBDeg: 100,
+        ans: 75,
+        tip: "两条边都是斜的！先点对点，再【旋转量角器】把 0° 刻度线对齐其中一条斜边！"
+      },
+      {
+        id: 6,
+        shortTitle: "⑥ 倒置斜向角",
+        badge: "底边-30° · 倒转量角器",
+        vx: 340,
+        vy: 128,
+        rayADeg: -30,
+        rayBDeg: -135,
+        ans: 105,
+        tip: "角倒过来朝下开口啦！别慌，把量角器也旋转倒过来（如 +150° 或 -135°）照样轻松量！"
+      }
+    ];
+
+    let pState = {
+      presetId: 1,
+      title: anglePresets[0].shortTitle,
+      tip: anglePresets[0].tip,
+      vx: 340,
+      vy: 315,
+      rayADeg: 0,
+      rayBDeg: 50,
+      ans: 50,
+      // 量角器中心位置与逆时针旋转角 (-180 ~ 180)
+      px: 405,
+      py: 265,
+      pRot: 0,
+      solved: false,
+      dragMode: null, // 'move' | 'rotate' | null
+      dragOffsetX: 0,
+      dragOffsetY: 0,
+      dragRotOffset: 0
+    };
+
+    // 计算当前角度对应的两个合法对齐旋转角：
+    // 若逆时针从 u 到 v 的夹角等于 ans (0 < ans < 180)，则：
+    // - 右 0°(内圈) 对齐射线 u => pRot_inner = norm180(u)
+    // - 左 0°(外圈) 对齐射线 v => pRot_outer = norm180(v - 180)
+    function getValidAlignments() {
+      const a = norm360(pState.rayADeg);
+      const b = norm360(pState.rayBDeg);
+      const abCCW = norm360(b - a);
+      let u, v, uName, vName;
+      if (Math.abs(abCCW - pState.ans) < 0.5) {
+        u = a; v = b;
+        uName = "OA"; vName = "OB";
+      } else {
+        u = b; v = a;
+        uName = "OB"; vName = "OA";
+      }
+      return {
+        innerRot: norm180(u),
+        innerRayName: uName,
+        outerRot: norm180(v - 180),
+        outerRayName: vName
+      };
+    }
+
+    function renderPresetButtons() {
+      const bar = document.getElementById("protractor-presets-bar");
+      bar.innerHTML = anglePresets.map((p) => {
+        const active = pState.presetId === p.id;
+        const cls = active
+          ? "bg-emerald-500 text-white border-emerald-500 shadow-sm"
+          : "bg-stone-50 hover:bg-amber-50 text-stone-700 border-stone-200";
+        const badgeCls = active
+          ? "bg-white/25 text-white"
+          : "bg-amber-100 text-amber-800";
+        return `
+          <button onclick="loadAnglePreset(${p.id})"
+            class="flex items-center justify-between px-3.5 py-2.5 rounded-2xl border-2 font-extrabold text-xs sm:text-sm transition ${cls}">
+            <span>${p.shortTitle}</span>
+            <span class="text-[11px] font-black px-2 py-0.5 rounded-full ${badgeCls}">${p.badge}</span>
+          </button>
+        `;
+      }).join("");
+    }
+
+    function loadAnglePreset(id) {
+      const p = anglePresets.find((item) => item.id === id);
+      if (!p) return;
+      pState.presetId = p.id;
+      pState.title = p.shortTitle;
+      pState.tip = p.tip;
+      pState.vx = p.vx;
+      pState.vy = p.vy;
+      pState.rayADeg = p.rayADeg;
+      pState.rayBDeg = p.rayBDeg;
+      pState.ans = p.ans;
+      pState.solved = false;
+
+      // 初始将量角器放在顶点右上方偏离一点点，引导学生体验拖拽磁吸对准
+      pState.px = Math.min(500, p.vx + 68);
+      pState.py = p.vy > 220 ? p.vy - 48 : p.vy + 52;
+      pState.pRot = 0;
+
+      document.getElementById("protractor-ans-input").value = "";
+      document.getElementById("protractor-feedback").classList.add("hidden");
+      document.getElementById("current-angle-title").textContent = `当前题目：${p.shortTitle}`;
+      document.getElementById("current-angle-tip").textContent = p.tip;
+
+      renderPresetButtons();
+      syncProtractorUI();
+    }
+
+    function selectRandomAngle() {
+      // 随机生成 20° ~ 160° 中 5° 的倍数，且支持正放、左开、斜放、倒放
+      const possibleAns = [25, 35, 40, 45, 55, 65, 70, 80, 85, 95, 100, 110, 120, 125, 130, 135, 145, 150, 155];
+      const ans = possibleAns[Math.floor(Math.random() * possibleAns.length)];
+      const styleIdx = Math.floor(Math.random() * 4);
+      let rayA, rayB, vx = 340, vy = 310, styleLabel = "";
+
+      if (styleIdx === 0) {
+        // 开口向右
+        rayA = 0;
+        rayB = ans;
+        vy = 315;
+        styleLabel = "随机挑战（开口向右）";
+      } else if (styleIdx === 1) {
+        // 开口向左
+        rayA = 180;
+        rayB = 180 - ans;
+        vy = 315;
+        styleLabel = "随机挑战（开口向左）";
+      } else if (styleIdx === 2) {
+        // 向上斜放
+        const base = [15, 20, 30, -15, -20][Math.floor(Math.random() * 5)];
+        rayA = base;
+        rayB = base + ans;
+        vx = 335;
+        vy = 295;
+        styleLabel = `随机挑战（斜向底边 ${base > 0 ? "+" + base : base}°）`;
+      } else {
+        // 倒置斜向朝下
+        const base = [-15, -20, -25, 195, 205][Math.floor(Math.random() * 5)];
+        if (base < 0) {
+          rayA = base;
+          rayB = base - ans;
+        } else {
+          rayA = base;
+          rayB = base + ans;
+        }
+        vx = 340;
+        vy = 132;
+        styleLabel = "随机挑战（倒置斜角）";
+      }
+
+      pState.presetId = 0;
+      pState.title = `🎲 ${styleLabel}`;
+      pState.tip = "先拖动量角器中心对准顶点 O，再旋转让 0° 刻度线对齐一条边！";
+      pState.vx = vx;
+      pState.vy = vy;
+      pState.rayADeg = rayA;
+      pState.rayBDeg = rayB;
+      pState.ans = ans;
+      pState.solved = false;
+      pState.px = vx + 62;
+      pState.py = vy > 220 ? vy - 45 : vy + 48;
+      pState.pRot = 0;
+
+      document.getElementById("protractor-ans-input").value = "";
+      document.getElementById("protractor-feedback").classList.add("hidden");
+      document.getElementById("current-angle-title").textContent = `当前题目：${pState.title}`;
+      document.getElementById("current-angle-tip").textContent = pState.tip;
+
+      renderPresetButtons();
+      syncProtractorUI();
+    }
+
+    function resetProtractorPos() {
+      pState.px = Math.min(500, pState.vx + 68);
+      pState.py = pState.vy > 220 ? pState.vy - 48 : pState.vy + 52;
+      pState.pRot = 0;
+      syncProtractorUI();
+    }
+
+    function snapProtractorToVertex() {
+      pState.px = pState.vx;
+      pState.py = pState.vy;
+      syncProtractorUI();
+    }
+
+    function snapProtractorToRay() {
+      const aligns = getValidAlignments();
+      // 优先对齐底边 OA 对应的合法方向；如果已经对齐该方向，则切换到另一条边 OB 的合法方向
+      const primaryRot = aligns.innerRayName === "OA" ? aligns.innerRot : aligns.outerRot;
+      const secondaryRot = aligns.innerRayName === "OA" ? aligns.outerRot : aligns.innerRot;
+
+      if (Math.abs(norm180(pState.pRot - primaryRot)) <= 1.2) {
+        pState.pRot = secondaryRot;
+      } else {
+        pState.pRot = primaryRot;
+      }
+      syncProtractorUI();
+    }
+
+    function nudgeProtractorRot(delta) {
+      pState.pRot = norm180(pState.pRot + delta);
+      syncProtractorUI();
+    }
+
+    function getAlignmentState() {
+      const dist = Math.hypot(pState.px - pState.vx, pState.py - pState.vy);
+      const vertexAligned = dist <= 3.5;
+      const aligns = getValidAlignments();
+      const diffInner = Math.abs(norm180(pState.pRot - aligns.innerRot));
+      const diffOuter = Math.abs(norm180(pState.pRot - aligns.outerRot));
+
+      let activeRing = null; // 'inner' | 'outer' | null
+      let alignedRayName = "";
+      if (diffInner <= 1.5) {
+        activeRing = "inner";
+        alignedRayName = aligns.innerRayName;
+      } else if (diffOuter <= 1.5) {
+        activeRing = "outer";
+        alignedRayName = aligns.outerRayName;
+      }
+
+      return {
+        vertexAligned,
+        rayAligned: activeRing !== null,
+        activeRing: vertexAligned ? activeRing : null,
+        rawRingOnly: activeRing,
+        alignedRayName
+      };
+    }
+
+    // 构建静态刻度与数字（取决于当前激活圈状态动态高亮）
+    function buildProtractorInnerMarkup(activeRing) {
+      const R = PROTRACTOR_R;
+      const outerOpacity = activeRing === "inner" ? "0.18" : "1";
+      const innerOpacity = activeRing === "outer" ? "0.18" : "1";
+
+      let ticks = "";
+      for (let phi = 0; phi <= 180; phi += 1) {
+        const is10 = phi % 10 === 0;
+        const is5 = phi % 5 === 0;
+        const rStart = is10 ? R - 14 : (is5 ? R - 9 : R - 5);
+        const p1 = polarPt(0, 0, rStart, phi);
+        const p2 = polarPt(0, 0, R, phi);
+        const sw = is10 ? "1.6" : (is5 ? "1.1" : "0.7");
+        const col = is10 ? "#334155" : "#64748b";
+        ticks += `<line x1="${p1.x.toFixed(1)}" y1="${p1.y.toFixed(1)}" x2="${p2.x.toFixed(1)}" y2="${p2.y.toFixed(1)}" stroke="${col}" stroke-width="${sw}" />`;
+      }
+
+      let outerNums = "";
+      let innerNums = "";
+      for (let phi = 0; phi <= 180; phi += 10) {
+        const outerVal = 180 - phi; // 左0° -> 右180°
+        const innerVal = phi;       // 右0° -> 左180°
+        const rot = 90 - phi;
+
+        const po = polarPt(0, 0, R_OUTER_NUM, phi);
+        const isOuterZero = outerVal === 0;
+        outerNums += `
+          <text x="0" y="0"
+            transform="translate(${po.x.toFixed(1)}, ${po.y.toFixed(1)}) rotate(${rot})"
+            text-anchor="middle" dominant-baseline="central"
+            font-size="${isOuterZero ? "12" : "10"}" font-weight="900"
+            fill="${activeRing === "outer" ? "#0284c7" : "#0369a1"}">
+            ${outerVal}
+          </text>`;
+
+        const pi = polarPt(0, 0, R_INNER_NUM, phi);
+        const isInnerZero = innerVal === 0;
+        innerNums += `
+          <text x="0" y="0"
+            transform="translate(${pi.x.toFixed(1)}, ${pi.y.toFixed(1)}) rotate(${rot})"
+            text-anchor="middle" dominant-baseline="central"
+            font-size="${isInnerZero ? "12" : "10"}" font-weight="900"
+            fill="${activeRing === "inner" ? "#059669" : "#047857"}">
+            ${innerVal}
+          </text>`;
+      }
+
+      // 荧光引导弧（0 在哪圈看哪圈！）
+      let guideMarkup = "";
+      if (activeRing === "inner") {
+        const arcPath = describeMathArc(0, 0, R_INNER_NUM, 0, pState.ans);
+        const zeroPt = polarPt(0, 0, R_INNER_NUM, 0);
+        const targetPt = polarPt(0, 0, R_INNER_NUM, pState.ans);
+        const midPt = polarPt(0, 0, R_INNER_NUM - 24, pState.ans / 2);
+        guideMarkup = `
+          <path d="${arcPath}" fill="none" stroke="#34d399" stroke-width="14" stroke-linecap="round" opacity="0.38" class="glow-arc" />
+          <path d="${arcPath}" fill="none" stroke="#059669" stroke-width="4" stroke-dasharray="6 4" stroke-linecap="round" />
+          <circle cx="${zeroPt.x.toFixed(1)}" cy="${zeroPt.y.toFixed(1)}" r="8" fill="#10b981" stroke="#ffffff" stroke-width="2" />
+          <circle cx="${targetPt.x.toFixed(1)}" cy="${targetPt.y.toFixed(1)}" r="6" fill="#f59e0b" stroke="#ffffff" stroke-width="2" />
+          <g transform="translate(${midPt.x.toFixed(1)}, ${midPt.y.toFixed(1)}) rotate(${pState.pRot})">
+            <rect x="-48" y="-11" width="96" height="22" rx="11" fill="#059669" />
+            <text x="0" y="1" text-anchor="middle" dominant-baseline="central" font-size="10.5" font-weight="900" fill="#ffffff">
+              ${pState.solved ? `内圈读数 ${pState.ans}°` : "✨ 看内圈刻度!"}
+            </text>
+          </g>
+        `;
+      } else if (activeRing === "outer") {
+        const arcPath = describeMathArc(0, 0, R_OUTER_NUM, 180 - pState.ans, pState.ans);
+        const zeroPt = polarPt(0, 0, R_OUTER_NUM, 180);
+        const targetPt = polarPt(0, 0, R_OUTER_NUM, 180 - pState.ans);
+        const midPt = polarPt(0, 0, R_OUTER_NUM - 48, 180 - pState.ans / 2);
+        guideMarkup = `
+          <path d="${arcPath}" fill="none" stroke="#38bdf8" stroke-width="14" stroke-linecap="round" opacity="0.4" class="glow-arc" />
+          <path d="${arcPath}" fill="none" stroke="#0284c7" stroke-width="4" stroke-dasharray="6 4" stroke-linecap="round" />
+          <circle cx="${zeroPt.x.toFixed(1)}" cy="${zeroPt.y.toFixed(1)}" r="8" fill="#0284c7" stroke="#ffffff" stroke-width="2" />
+          <circle cx="${targetPt.x.toFixed(1)}" cy="${targetPt.y.toFixed(1)}" r="6" fill="#f59e0b" stroke="#ffffff" stroke-width="2" />
+          <g transform="translate(${midPt.x.toFixed(1)}, ${midPt.y.toFixed(1)}) rotate(${pState.pRot})">
+            <rect x="-48" y="-11" width="96" height="22" rx="11" fill="#0284c7" />
+            <text x="0" y="1" text-anchor="middle" dominant-baseline="central" font-size="10.5" font-weight="900" fill="#ffffff">
+              ${pState.solved ? `外圈读数 ${pState.ans}°` : "✨ 看外圈刻度!"}
+            </text>
+          </g>
+        `;
+      }
+
+      // 半透明塑料量角器外轮廓：半圆拱顶 + 底部直尺边 (y: 0..18) + 内部镂空半圆窗
+      const outerDome = `M ${-R} 0 A ${R} ${R} 0 0 1 ${R} 0 L ${R} 18 Q ${R} 22 ${R - 4} 22 L ${-R + 4} 22 Q ${-R} 22 ${-R} 18 Z`;
+      const innerCutout = `M -82 -10 A 82 82 0 0 1 82 -10 Z`;
+
+      return `
+        <g data-drag="move" class="cursor-grab active:cursor-grabbing">
+          <!-- 半透明量角器塑料本体 -->
+          <path d="${outerDome} ${innerCutout}" fill-rule="evenodd"
+            fill="rgba(240, 249, 255, 0.72)" stroke="#38bdf8" stroke-width="2" />
+
+          <!-- 外圈与内圈底色轨道弧 -->
+          <path d="M ${-R_OUTER_NUM} 0 A ${R_OUTER_NUM} ${R_OUTER_NUM} 0 0 1 ${R_OUTER_NUM} 0"
+            fill="none" stroke="#bae6fd" stroke-width="15" opacity="${outerOpacity}" />
+          <path d="M ${-R_INNER_NUM} 0 A ${R_INNER_NUM} ${R_INNER_NUM} 0 0 1 ${R_INNER_NUM} 0"
+            fill="none" stroke="#a7f3d0" stroke-width="15" opacity="${innerOpacity}" />
+
+          <!-- 0° 基准线与 90° 中垂线 -->
+          <line x1="${-R}" y1="0" x2="${R}" y2="0" stroke="#0f172a" stroke-width="1.6" />
+          <line x1="0" y1="0" x2="0" y2="${-R}" stroke="#64748b" stroke-width="1.1" stroke-dasharray="4 3" />
+
+          <!-- 刻度线 -->
+          <g>${ticks}</g>
+
+          <!-- 外圈刻度数字（左 0° -> 右 180°） -->
+          <g opacity="${outerOpacity}">${outerNums}</g>
+
+          <!-- 内圈刻度数字（右 0° -> 左 180°） -->
+          <g opacity="${innerOpacity}">${innerNums}</g>
+
+          <!-- 激活后的荧光引导弧 -->
+          ${guideMarkup}
+
+          <!-- 量角器中心十字准星 -->
+          <circle cx="0" cy="0" r="8" fill="rgba(251, 191, 36, 0.35)" stroke="#d97706" stroke-width="2" />
+          <line x1="-11" y1="0" x2="11" y2="0" stroke="#b45309" stroke-width="2" />
+          <line x1="0" y1="-11" x2="0" y2="11" stroke="#b45309" stroke-width="2" />
+        </g>
+
+        <!-- 顶部可拖拽旋转球手柄 -->
+        <g data-drag="rotate" transform="translate(0, ${-R - 18})" class="cursor-pointer">
+          <line x1="0" y1="4" x2="0" y2="18" stroke="#0284c7" stroke-width="2.5" />
+          <circle cx="0" cy="0" r="13" fill="#0ea5e9" stroke="#ffffff" stroke-width="2.5" />
+          <text x="0" y="1" text-anchor="middle" dominant-baseline="central" font-size="12" fill="#ffffff">🔄</text>
+        </g>
+      `;
+    }
+
+    function renderTargetAngleSVG() {
+      const layer = document.getElementById("target-angle-layer");
+      const { vx, vy, rayADeg, rayBDeg, ans } = pState;
+      const rayLen = 206;
+      const pA = polarPt(vx, vy, rayLen, rayADeg);
+      const pB = polarPt(vx, vy, rayLen, rayBDeg);
+
+      const labelA = polarPt(vx, vy, rayLen + 18, rayADeg);
+      const labelB = polarPt(vx, vy, rayLen + 18, rayBDeg);
+
+      // 小夹角标记弧
+      const aNorm = norm360(rayADeg);
+      const bNorm = norm360(rayBDeg);
+      const startDeg = Math.abs(norm360(bNorm - aNorm) - ans) < 0.5 ? aNorm : bNorm;
+      const smallArc = describeMathArc(vx, vy, 34, startDeg, ans);
+      const midDeg = startDeg + ans / 2;
+      const vertexLabelPt = polarPt(vx, vy, -22, midDeg);
+
+      layer.innerHTML = `
+        <!-- 待测角两条射线 -->
+        <path d="${smallArc}" fill="none" stroke="#f59e0b" stroke-width="3" />
+        <line x1="${vx}" y1="${vy}" x2="${pA.x.toFixed(1)}" y2="${pA.y.toFixed(1)}"
+          stroke="#1c1917" stroke-width="4" stroke-linecap="round" />
+        <line x1="${vx}" y1="${vy}" x2="${pB.x.toFixed(1)}" y2="${pB.y.toFixed(1)}"
+          stroke="#1c1917" stroke-width="4" stroke-linecap="round" />
+
+        <!-- 射线箭头与字母 -->
+        <circle cx="${pA.x.toFixed(1)}" cy="${pA.y.toFixed(1)}" r="4" fill="#1c1917" />
+        <circle cx="${pB.x.toFixed(1)}" cy="${pB.y.toFixed(1)}" r="4" fill="#1c1917" />
+        <text x="${labelA.x.toFixed(1)}" y="${labelA.y.toFixed(1)}" text-anchor="middle" dominant-baseline="central"
+          font-size="15" font-weight="900" fill="#ea580c">A</text>
+        <text x="${labelB.x.toFixed(1)}" y="${labelB.y.toFixed(1)}" text-anchor="middle" dominant-baseline="central"
+          font-size="15" font-weight="900" fill="#ea580c">B</text>
+
+        <!-- 顶点 O -->
+        <circle cx="${vx}" cy="${vy}" r="6" fill="#ef4444" stroke="#ffffff" stroke-width="2" />
+        <text x="${vertexLabelPt.x.toFixed(1)}" y="${vertexLabelPt.y.toFixed(1)}"
+          text-anchor="middle" dominant-baseline="central" font-size="16" font-weight="900" fill="#dc2626">O</text>
+      `;
+    }
+
+    function syncProtractorUI() {
+      renderTargetAngleSVG();
+      const align = getAlignmentState();
+
+      // 更新滑块与角度标签
+      const rotRounded = Math.round(pState.pRot);
+      document.getElementById("protractor-rot-slider").value = rotRounded;
+      document.getElementById("protractor-rot-label").textContent = `${rotRounded > 0 ? "+" + rotRounded : rotRounded}°`;
+
+      // 更新顶部三个对齐状态指示胶囊
+      const vPill = document.getElementById("status-vertex-pill");
+      const rPill = document.getElementById("status-ray-pill");
+      const ringPill = document.getElementById("status-ring-pill");
+
+      if (align.vertexAligned) {
+        vPill.className = "px-3 py-1 rounded-full border bg-emerald-100 text-emerald-800 border-emerald-300";
+        vPill.textContent = "✅ 点对点：中心已吸住顶点 O";
+      } else {
+        vPill.className = "px-3 py-1 rounded-full border bg-stone-100 text-stone-500 border-stone-200";
+        vPill.textContent = "⚪ 点对点：拖动量角器中心对准顶点 O";
+      }
+
+      if (align.rayAligned) {
+        rPill.className = "px-3 py-1 rounded-full border bg-emerald-100 text-emerald-800 border-emerald-300";
+        rPill.textContent = `✅ 线对边：0° 线已对齐边 ${align.alignedRayName}`;
+      } else {
+        rPill.className = "px-3 py-1 rounded-full border bg-stone-100 text-stone-500 border-stone-200";
+        rPill.textContent = "⚪ 线对边：旋转让 0° 刻度线对齐一条边";
+      }
+
+      if (align.activeRing === "inner") {
+        ringPill.className = "text-xs font-black px-3 py-1 rounded-full bg-emerald-500 text-white shadow-sm animate-pop";
+        ringPill.textContent = "🟢 内圈刻度已激活！（顺着右 0° 逆时针读）";
+      } else if (align.activeRing === "outer") {
+        ringPill.className = "text-xs font-black px-3 py-1 rounded-full bg-sky-500 text-white shadow-sm animate-pop";
+        ringPill.textContent = "🔵 外圈刻度已激活！（顺着左 0° 顺时针读）";
+      } else {
+        ringPill.className = "text-xs font-black px-3 py-1 rounded-full bg-amber-50 text-amber-800 border border-amber-200";
+        ringPill.textContent = "💡 提示：同时完成“点对点 + 线对边”点亮引导弧";
+      }
+
+      // 渲染量角器 SVG 图层（SVG rotate 正方向为顺时针，故传入 -pState.pRot）
+      const pLayer = document.getElementById("virtual-protractor-layer");
+      pLayer.setAttribute("transform", `translate(${pState.px.toFixed(1)}, ${pState.py.toFixed(1)}) rotate(${(-pState.pRot).toFixed(1)})`);
+      pLayer.innerHTML = buildProtractorInnerMarkup(align.activeRing);
+    }
+
+    // 绑定量角器旋转滑块（含 ±2° 磁吸对齐）
+    document.getElementById("protractor-rot-slider").addEventListener("input", (e) => {
+      let val = parseFloat(e.target.value);
+      const aligns = getValidAlignments();
+      if (Math.abs(norm180(val - aligns.innerRot)) <= 2) {
+        val = aligns.innerRot;
+      } else if (Math.abs(norm180(val - aligns.outerRot)) <= 2) {
+        val = aligns.outerRot;
+      }
+      pState.pRot = val;
+      syncProtractorUI();
+    });
+
+    // SVG 指针交互（鼠标 + 触屏统一支持平移与旋转）
+    function clientToSVGPoint(svgEl, clientX, clientY) {
+      const pt = svgEl.createSVGPoint();
+      pt.x = clientX;
+      pt.y = clientY;
+      const ctm = svgEl.getScreenCTM();
+      if (!ctm) return { x: 0, y: 0 };
+      return pt.matrixTransform(ctm.inverse());
+    }
+
+    function initProtractorPointerEvents() {
+      const svgEl = document.getElementById("protractor-svg");
+
+      svgEl.addEventListener("pointerdown", (e) => {
+        const rotateTarget = e.target.closest('[data-drag="rotate"]');
+        const moveTarget = e.target.closest('[data-drag="move"]');
+        if (!rotateTarget && !moveTarget) return;
+
+        e.preventDefault();
+        svgEl.setPointerCapture(e.pointerId);
+        const pt = clientToSVGPoint(svgEl, e.clientX, e.clientY);
+
+        if (rotateTarget) {
+          pState.dragMode = "rotate";
+          const curAngle = Math.atan2(pState.py - pt.y, pt.x - pState.px) / DEG2RAD;
+          pState.dragRotOffset = norm180(pState.pRot - curAngle);
+        } else {
+          pState.dragMode = "move";
+          pState.dragOffsetX = pt.x - pState.px;
+          pState.dragOffsetY = pt.y - pState.py;
+        }
+      });
+
+      svgEl.addEventListener("pointermove", (e) => {
+        if (!pState.dragMode) return;
+        e.preventDefault();
+        const pt = clientToSVGPoint(svgEl, e.clientX, e.clientY);
+
+        if (pState.dragMode === "move") {
+          let nx = Math.max(70, Math.min(610, pt.x - pState.dragOffsetX));
+          let ny = Math.max(60, Math.min(365, pt.y - pState.dragOffsetY));
+          // 18px 磁吸顶点 O
+          if (Math.hypot(nx - pState.vx, ny - pState.vy) <= 18) {
+            nx = pState.vx;
+            ny = pState.vy;
+          }
+          pState.px = nx;
+          pState.py = ny;
+          syncProtractorUI();
+        } else if (pState.dragMode === "rotate") {
+          if (Math.hypot(pt.x - pState.px, pt.y - pState.py) < 15) return;
+          const pointerDeg = Math.atan2(pState.py - pt.y, pt.x - pState.px) / DEG2RAD;
+          let nextRot = norm180(pointerDeg + pState.dragRotOffset);
+          // ±2° 磁吸对齐任意一条边
+          const aligns = getValidAlignments();
+          if (Math.abs(norm180(nextRot - aligns.innerRot)) <= 2) {
+            nextRot = aligns.innerRot;
+          } else if (Math.abs(norm180(nextRot - aligns.outerRot)) <= 2) {
+            nextRot = aligns.outerRot;
+          }
+          pState.pRot = nextRot;
+          syncProtractorUI();
+        }
+      });
+
+      const endDrag = (e) => {
+        if (!pState.dragMode) return;
+        pState.dragMode = null;
+        try {
+          svgEl.releasePointerCapture(e.pointerId);
+        } catch (_) {}
+      };
+      svgEl.addEventListener("pointerup", endDrag);
+      svgEl.addEventListener("pointercancel", endDrag);
+    }
+
+    // 核对学生输入的测量度数
+    function checkProtractorReading() {
+      const raw = document.getElementById("protractor-ans-input").value.trim();
+      const val = parseInt(raw, 10);
+      const fb = document.getElementById("protractor-feedback");
+      fb.classList.remove("hidden");
+
+      if (isNaN(val)) {
+        fb.className = "rounded-2xl p-3.5 text-xs sm:text-sm font-bold leading-relaxed bg-amber-50 text-amber-800 border border-amber-200";
+        fb.textContent = "✏️ 请先在输入框里填上你读出的度数哦！";
+        return;
+      }
+
+      const ans = pState.ans;
+      const diff = Math.abs(val - ans);
+      const complement = 180 - ans;
+
+      if (diff === 0) {
+        pState.solved = true;
+        syncProtractorUI();
+        fb.className = "rounded-2xl p-3.5 text-xs sm:text-sm font-extrabold leading-relaxed bg-emerald-50 text-emerald-800 border-2 border-emerald-300 animate-pop";
+        fb.textContent = `🎉 太准啦！这个角正是 ${ans}°，属于【${classifyAngleName(ans)}】！你完美掌握了“0 在哪圈看哪圈”！`;
+        launchConfetti();
+        return;
+      }
+
+      if (diff === 1) {
+        pState.solved = true;
+        syncProtractorUI();
+        fb.className = "rounded-2xl p-3.5 text-xs sm:text-sm font-extrabold leading-relaxed bg-emerald-50 text-emerald-800 border-2 border-emerald-300 animate-pop";
+        fb.textContent = `🎉 眼力超棒！你量的 ${val}° 在 ±1° 允许误差内，标准精确度数是 ${ans}°（${classifyAngleName(ans)}）！`;
+        launchConfetti();
+        return;
+      }
+
+      // 捕获内外圈看反（180 - ans）
+      if (ans !== 90 && Math.abs(val - complement) <= 1) {
+        fb.className = "rounded-2xl p-3.5 text-xs sm:text-sm font-extrabold leading-relaxed bg-rose-50 text-rose-700 border-2 border-rose-300 animate-pop";
+        fb.textContent = `🚨 抓到内外圈陷阱啦！角的一条边对准的是这边的 0° 刻度线，要顺着 0° 往张开方向数，你读成另一圈的互补刻度（180° - ${ans}° = ${complement}°）啦！`;
+        return;
+      }
+
+      const align = getAlignmentState();
+      if (!align.vertexAligned || !align.rayAligned) {
+        fb.className = "rounded-2xl p-3.5 text-xs sm:text-sm font-bold leading-relaxed bg-amber-50 text-amber-900 border border-amber-300";
+        fb.textContent = `🤔 读数偏差较大（你填了 ${val}°）。注意你的量角器还没完全对准哦！可以点击“🧲 一键对准顶点”和“📐 一键对齐一条边”再仔细读刻度！`;
+        return;
+      }
+
+      fb.className = "rounded-2xl p-3.5 text-xs sm:text-sm font-bold leading-relaxed bg-rose-50 text-rose-700 border border-rose-200";
+      fb.textContent = `💪 再仔细数一数小格！顺着已点亮的荧光弧从 0° 往另一条边数，每大格是 10°，中间半格是 5°（你填的 ${val}° 比准确值${val > ans ? "大" : "小"}了哦）。`;
+    }
+
+    // =========================================================================
+    // 模块二：📐 双三角板拼角台（15° 家族全图鉴收集）
+    // =========================================================================
+    const firstPieceOptions = [
+      { key: "A-30", board: "A", angle: 30, label: "A板 30°" },
+      { key: "A-60", board: "A", angle: 60, label: "A板 60°" },
+      { key: "A-90", board: "A", angle: 90, label: "A板 90°" },
+      { key: "B-45", board: "B", angle: 45, label: "B板 45°" },
+      { key: "B-90", board: "B", angle: 90, label: "B板 90°" }
+    ];
+
+    const sqCollectTargets = [
+      { deg: 15, ways: "45° - 30° 或 60° - 45°", preset: ["B-45", "sub", "A-30"] },
+      { deg: 75, ways: "30° + 45°", preset: ["A-30", "add", "B-45"] },
+      { deg: 105, ways: "60° + 45°", preset: ["A-60", "add", "B-45"] },
+      { deg: 120, ways: "30° + 90°", preset: ["A-30", "add", "B-90"] },
+      { deg: 135, ways: "90° + 45°", preset: ["A-90", "add", "B-45"] },
+      { deg: 150, ways: "60° + 90°", preset: ["A-60", "add", "B-90"] },
+      { deg: 180, ways: "90° + 90°（平角）", preset: ["A-90", "add", "B-90"] }
+    ];
+
+    let sqState = {
+      firstKey: "A-30",
+      op: "add", // 'add' | 'sub'
+      secondKey: "B-45",
+      collected: new Set([75]),
+      allCelebrated: false
+    };
+
+    function getPieceInfo(key) {
+      return firstPieceOptions.find((p) => p.key === key);
+    }
+
+    function selectSqFirst(key) {
+      const p1 = getPieceInfo(key);
+      const p2 = getPieceInfo(sqState.secondKey);
+      sqState.firstKey = key;
+      // 自动限制第二块必须来自另一块三角板
+      if (p1.board === p2.board) {
+        sqState.secondKey = p1.board === "A" ? "B-45" : "A-30";
+      }
+      updateSetSquareWorkbench();
+    }
+
+    function selectSqSecond(key) {
+      sqState.secondKey = key;
+      updateSetSquareWorkbench();
+    }
+
+    function setSqOp(op) {
+      sqState.op = op;
+      updateSetSquareWorkbench();
+    }
+
+    function replaySqCombo(firstKey, op, secondKey) {
+      sqState.firstKey = firstKey;
+      sqState.op = op;
+      sqState.secondKey = secondKey;
+      updateSetSquareWorkbench();
+    }
+
+    // 计算真实比例三角板的 3 个顶点（使选定角顶点位于 (ox, oy)，两条夹边精确落在 startDeg 与 startDeg + angle）
+    function buildSetSquarePolygonSVG(ox, oy, board, cornerAngle, startDeg, opacity = 0.72) {
+      let v1, v2, rightCornerIdx; // rightCornerIdx: 0=O处直角, 1=v1处直角
+      let rightStartDeg = 0;
+
+      if (board === "B") {
+        // 45-45-90 等腰直角三角板
+        if (cornerAngle === 90) {
+          const leg = 158;
+          v1 = polarPt(ox, oy, leg, startDeg);
+          v2 = polarPt(ox, oy, leg, startDeg + 90);
+          rightCornerIdx = 0;
+          rightStartDeg = startDeg;
+        } else {
+          // 45° 角在顶点 O：一条边为直角边 leg，另一条为斜边 leg * √2，直角在 v1
+          const leg = 150;
+          v1 = polarPt(ox, oy, leg, startDeg);
+          v2 = polarPt(ox, oy, leg * Math.SQRT2, startDeg + 45);
+          rightCornerIdx = 1;
+          // 在 v1 处两条直角边方向分别为 startDeg+180 (指向O) 和 startDeg+90 (指向v2)
+          rightStartDeg = startDeg + 90;
+        }
+      } else {
+        // A板：30-60-90 细长直角三角板
+        if (cornerAngle === 90) {
+          const longLeg = 186;
+          const shortLeg = 107.4;
+          v1 = polarPt(ox, oy, longLeg, startDeg);
+          v2 = polarPt(ox, oy, shortLeg, startDeg + 90);
+          rightCornerIdx = 0;
+          rightStartDeg = startDeg;
+        } else if (cornerAngle === 30) {
+          const longLeg = 182;
+          const hyp = longLeg / Math.cos(30 * DEG2RAD);
+          v1 = polarPt(ox, oy, longLeg, startDeg);
+          v2 = polarPt(ox, oy, hyp, startDeg + 30);
+          rightCornerIdx = 1;
+          rightStartDeg = startDeg + 90;
+        } else {
+          // 60°
+          const shortLeg = 108;
+          const hyp = shortLeg * 2;
+          v1 = polarPt(ox, oy, shortLeg, startDeg);
+          v2 = polarPt(ox, oy, hyp, startDeg + 60);
+          rightCornerIdx = 1;
+          rightStartDeg = startDeg + 90;
+        }
+      }
+
+      // 内部三角镂空孔（向重心收缩）
+      const cx = (ox + v1.x + v2.x) / 3;
+      const cy = (oy + v1.y + v2.y) / 3;
+      const shrink = 0.36;
+      const h0 = { x: cx + (ox - cx) * shrink, y: cy + (oy - cy) * shrink };
+      const h1 = { x: cx + (v1.x - cx) * shrink, y: cy + (v1.y - cy) * shrink };
+      const h2 = { x: cx + (v2.x - cx) * shrink, y: cy + (v2.y - cy) * shrink };
+
+      const fillCol = board === "A" ? `rgba(52, 211, 153, ${opacity})` : `rgba(56, 189, 248, ${opacity})`;
+      const strokeCol = board === "A" ? "#059669" : "#0284c7";
+      const textCol = board === "A" ? "#065f46" : "#075985";
+
+      const outerPath = `M ${ox.toFixed(1)} ${oy.toFixed(1)} L ${v1.x.toFixed(1)} ${v1.y.toFixed(1)} L ${v2.x.toFixed(1)} ${v2.y.toFixed(1)} Z`;
+      const holePath = `M ${h0.x.toFixed(1)} ${h0.y.toFixed(1)} L ${h1.x.toFixed(1)} ${h1.y.toFixed(1)} L ${h2.x.toFixed(1)} ${h2.y.toFixed(1)} Z`;
+
+      const rOrigin = rightCornerIdx === 0 ? { x: ox, y: oy } : v1;
+      const rightBox = describeRightAngleBox(rOrigin.x, rOrigin.y, 13, rightStartDeg);
+
+      const labelPt = polarPt(ox, oy, 52, startDeg + cornerAngle / 2);
+
+      return `
+        <g>
+          <path d="${outerPath} ${holePath}" fill-rule="evenodd" fill="${fillCol}" stroke="${strokeCol}" stroke-width="2.5" stroke-linejoin="round" />
+          <path d="${rightBox}" fill="none" stroke="${strokeCol}" stroke-width="1.8" />
+          <text x="${labelPt.x.toFixed(1)}" y="${labelPt.y.toFixed(1)}" text-anchor="middle" dominant-baseline="central"
+            font-size="13" font-weight="900" fill="${textCol}">${board}板 ${cornerAngle}°</text>
+        </g>
+      `;
+    }
+
+    function updateSetSquareWorkbench() {
+      const p1 = getPieceInfo(sqState.firstKey);
+      const p2 = getPieceInfo(sqState.secondKey);
+
+      // 渲染第 1 块选择按钮
+      document.getElementById("sq-first-choices").innerHTML = firstPieceOptions.map((opt) => {
+        const active = opt.key === sqState.firstKey;
+        const boardTone = opt.board === "A"
+          ? (active ? "bg-emerald-500 text-white border-emerald-500 shadow-sm" : "bg-emerald-50/70 text-emerald-800 border-emerald-200 hover:border-emerald-400")
+          : (active ? "bg-sky-500 text-white border-sky-500 shadow-sm" : "bg-sky-50/70 text-sky-800 border-sky-200 hover:border-sky-400");
+        return `
+          <button onclick="selectSqFirst('${opt.key}')"
+            class="py-2 px-2 rounded-xl font-black text-xs sm:text-sm border-2 transition ${boardTone}">
+            ${opt.label}
+          </button>
+        `;
+      }).join("");
+
+      // 渲染拼接方式按钮
+      const addBtn = document.getElementById("sq-op-add");
+      const subBtn = document.getElementById("sq-op-sub");
+      if (sqState.op === "add") {
+        addBtn.className = "py-2.5 px-3 rounded-2xl font-black text-xs sm:text-sm border-2 transition bg-emerald-500 text-white border-emerald-500 shadow-sm";
+        subBtn.className = "py-2.5 px-3 rounded-2xl font-black text-xs sm:text-sm border-2 transition bg-white text-stone-600 border-stone-200 hover:border-rose-300";
+      } else {
+        subBtn.className = "py-2.5 px-3 rounded-2xl font-black text-xs sm:text-sm border-2 transition bg-rose-500 text-white border-rose-500 shadow-sm";
+        addBtn.className = "py-2.5 px-3 rounded-2xl font-black text-xs sm:text-sm border-2 transition bg-white text-stone-600 border-stone-200 hover:border-emerald-300";
+      }
+
+      // 渲染第 2 块选择按钮（自动限制为另一块板）
+      const otherBoard = p1.board === "A" ? "B" : "A";
+      document.getElementById("sq-other-board-hint").textContent = `仅限 ${otherBoard} 号板（一副只有两块）`;
+      document.getElementById("sq-second-choices").innerHTML = firstPieceOptions
+        .filter((opt) => opt.board === otherBoard)
+        .map((opt) => {
+          const active = opt.key === sqState.secondKey;
+          const boardTone = opt.board === "A"
+            ? (active ? "bg-emerald-500 text-white border-emerald-500 shadow-sm" : "bg-emerald-50/70 text-emerald-800 border-emerald-200 hover:border-emerald-400")
+            : (active ? "bg-sky-500 text-white border-sky-500 shadow-sm" : "bg-sky-50/70 text-sky-800 border-sky-200 hover:border-sky-400");
+          return `
+            <button onclick="selectSqSecond('${opt.key}')"
+              class="py-2 px-2 rounded-xl font-black text-xs sm:text-sm border-2 transition ${boardTone}">
+              ${opt.label}
+            </button>
+          `;
+        }).join("");
+
+      // 计算结果度数
+      const resultDeg = sqState.op === "add" ? (p1.angle + p2.angle) : Math.abs(p1.angle - p2.angle);
+      const formulaStr = sqState.op === "add"
+        ? `${p1.angle}° + ${p2.angle}° = ${resultDeg}°`
+        : `${Math.max(p1.angle, p2.angle)}° - ${Math.min(p1.angle, p2.angle)}° = ${resultDeg}°`;
+
+      document.getElementById("sq-formula-display").textContent = formulaStr;
+
+      // 判断是否解锁了新的收集卡
+      const isTarget = sqCollectTargets.some((t) => t.deg === resultDeg);
+      let newlyUnlocked = false;
+      if (isTarget && !sqState.collected.has(resultDeg)) {
+        sqState.collected.add(resultDeg);
+        newlyUnlocked = true;
+      }
+
+      const badgeEl = document.getElementById("sq-angle-type-badge");
+      if (resultDeg === 0) {
+        badgeEl.textContent = "😮 两个 90° 直角完全重合，相差 0°！换个不同度数叠一叠吧~";
+      } else if (isTarget) {
+        badgeEl.textContent = `${newlyUnlocked ? "🎉 新解锁图鉴卡！" : "✨ 已收录图鉴："}【${resultDeg}° · ${classifyAngleName(resultDeg)}】`;
+      } else {
+        badgeEl.textContent = `📌 得到 ${resultDeg}°（${classifyAngleName(resultDeg)}，等于单块自带固有角）`;
+      }
+
+      if (sqState.collected.size === sqCollectTargets.length && !sqState.allCelebrated) {
+        sqState.allCelebrated = true;
+        launchConfetti();
+      } else if (newlyUnlocked) {
+        launchConfetti();
+      }
+
+      // 绘制实时 SVG 舞台
+      renderSetSquareStageSVG(p1, p2, resultDeg);
+      renderSqCollectionWall(resultDeg);
+    }
+
+    function renderSetSquareStageSVG(p1, p2, resultDeg) {
+      const svg = document.getElementById("setsquare-svg");
+      const ox = 300;
+      const oy = 290;
+      const caption = document.getElementById("sq-mode-caption");
+
+      let trianglesMarkup = "";
+      let resultArcMarkup = "";
+
+      if (sqState.op === "add") {
+        caption.textContent = `➕ 并排拼接：${p1.label} 与 ${p2.label} 顶点重合、一条边紧贴`;
+        caption.className = "text-xs font-extrabold px-3 py-1 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200";
+
+        // 第一块从 0° 到 α，第二块从 α 到 α + β
+        trianglesMarkup += buildSetSquarePolygonSVG(ox, oy, p1.board, p1.angle, 0, 0.72);
+        trianglesMarkup += buildSetSquarePolygonSVG(ox, oy, p2.board, p2.angle, p1.angle, 0.72);
+
+        const arcPath = describeMathArc(ox, oy, 88, 0, resultDeg);
+        const rayStart = polarPt(ox, oy, 222, 0);
+        const rayEnd = polarPt(ox, oy, 222, resultDeg);
+        const badgePt = polarPt(ox, oy, 112, resultDeg / 2);
+
+        resultArcMarkup = `
+          <line x1="${ox}" y1="${oy}" x2="${rayStart.x.toFixed(1)}" y2="${rayStart.y.toFixed(1)}" stroke="#e11d48" stroke-width="3" stroke-dasharray="6 4" />
+          <line x1="${ox}" y1="${oy}" x2="${rayEnd.x.toFixed(1)}" y2="${rayEnd.y.toFixed(1)}" stroke="#e11d48" stroke-width="3" stroke-dasharray="6 4" />
+          <path d="${arcPath}" fill="none" stroke="#e11d48" stroke-width="4.5" stroke-linecap="round" />
+          <g transform="translate(${badgePt.x.toFixed(1)}, ${badgePt.y.toFixed(1)})">
+            <rect x="-42" y="-14" width="84" height="28" rx="14" fill="#e11d48" />
+            <text x="0" y="1" text-anchor="middle" dominant-baseline="central" font-size="13" font-weight="900" fill="#ffffff">合为 ${resultDeg}°</text>
+          </g>
+        `;
+      } else {
+        caption.textContent = `➖ 重叠求差：大角在下、小角叠在上面，露出的缝隙就是差角！`;
+        caption.className = "text-xs font-extrabold px-3 py-1 rounded-full bg-rose-50 text-rose-700 border border-rose-200";
+
+        const big = p1.angle >= p2.angle ? p1 : p2;
+        const small = p1.angle >= p2.angle ? p2 : p1;
+
+        // 大角在下 (0° .. big.angle)，小角叠在上 (0° .. small.angle)，露出的差角为 (small.angle .. big.angle)
+        trianglesMarkup += buildSetSquarePolygonSVG(ox, oy, big.board, big.angle, 0, 0.55);
+        trianglesMarkup += buildSetSquarePolygonSVG(ox, oy, small.board, small.angle, 0, 0.78);
+
+        if (resultDeg > 0) {
+          const gapSector = describeMathSector(ox, oy, 195, small.angle, resultDeg);
+          const arcPath = describeMathArc(ox, oy, 98, small.angle, resultDeg);
+          const ray1 = polarPt(ox, oy, 222, small.angle);
+          const ray2 = polarPt(ox, oy, 222, big.angle);
+          const badgePt = polarPt(ox, oy, 134, small.angle + resultDeg / 2);
+
+          resultArcMarkup = `
+            <path d="${gapSector}" fill="rgba(244, 63, 94, 0.22)" />
+            <line x1="${ox}" y1="${oy}" x2="${ray1.x.toFixed(1)}" y2="${ray1.y.toFixed(1)}" stroke="#e11d48" stroke-width="3.2" stroke-dasharray="6 4" />
+            <line x1="${ox}" y1="${oy}" x2="${ray2.x.toFixed(1)}" y2="${ray2.y.toFixed(1)}" stroke="#e11d48" stroke-width="3.2" stroke-dasharray="6 4" />
+            <path d="${arcPath}" fill="none" stroke="#e11d48" stroke-width="4.5" stroke-linecap="round" />
+            <g transform="translate(${badgePt.x.toFixed(1)}, ${badgePt.y.toFixed(1)})">
+              <rect x="-42" y="-14" width="84" height="28" rx="14" fill="#e11d48" />
+              <text x="0" y="1" text-anchor="middle" dominant-baseline="central" font-size="13" font-weight="900" fill="#ffffff">差为 ${resultDeg}°</text>
+            </g>
+          `;
+        }
+      }
+
+      svg.innerHTML = `
+        <line x1="40" y1="${oy}" x2="560" y2="${oy}" stroke="#e7e5e4" stroke-width="2" />
+        ${trianglesMarkup}
+        ${resultArcMarkup}
+        <circle cx="${ox}" cy="${oy}" r="6" fill="#dc2626" stroke="#ffffff" stroke-width="2" />
+        <text x="${ox}" y="${oy + 22}" text-anchor="middle" font-size="14" font-weight="900" fill="#dc2626">公共顶点 O</text>
+      `;
+    }
+
+    function renderSqCollectionWall(currentDeg) {
+      document.getElementById("sq-collected-count").textContent = sqState.collected.size;
+      const grid = document.getElementById("sq-collection-grid");
+
+      const cardsHTML = sqCollectTargets.map((t) => {
+        const unlocked = sqState.collected.has(t.deg);
+        const isCurrent = currentDeg === t.deg;
+        if (unlocked) {
+          const ringCls = isCurrent ? "ring-4 ring-amber-300 border-emerald-400" : "border-emerald-300 hover:border-emerald-500";
+          return `
+            <button onclick="replaySqCombo('${t.preset[0]}', '${t.preset[1]}', '${t.preset[2]}')"
+              class="text-left rounded-2xl p-3 bg-gradient-to-br from-emerald-50 to-amber-50 border-2 ${ringCls} transition shadow-sm cursor-pointer">
+              <div class="flex items-center justify-between">
+                <span class="text-lg font-black text-emerald-700">${t.deg}°</span>
+                <span class="text-xs font-black text-amber-600">⭐ 已点亮</span>
+              </div>
+              <div class="text-[11px] font-extrabold text-stone-600 mt-1">${t.ways}</div>
+            </button>
+          `;
+        }
+        return `
+          <div class="rounded-2xl p-3 bg-stone-50 border-2 border-dashed border-stone-200 text-stone-400">
+            <div class="flex items-center justify-between">
+              <span class="text-lg font-black">${t.deg}°</span>
+              <span class="text-xs font-bold">🔒 待拼出</span>
+            </div>
+            <div class="text-[11px] font-bold mt-1">试试用两块板凑出来！</div>
+          </div>
+        `;
+      }).join("");
+
+      // 第 8 格放 165° 进阶画法图鉴卡
+      const extra165 = `
+        <div class="rounded-2xl p-3 bg-sky-50/80 border-2 border-sky-200">
+          <div class="flex items-center justify-between">
+            <span class="text-lg font-black text-sky-700">165°</span>
+            <span class="text-[11px] font-black bg-sky-200 text-sky-900 px-2 py-0.5 rounded-full">进阶分步画</span>
+          </div>
+          <div class="text-[11px] font-bold text-sky-900 mt-1">180° - 15° 或 90°+45°+30°</div>
+        </div>
+      `;
+
+      grid.innerHTML = cardsHTML + extra165;
+    }
+
+    // 15° 倍数鉴定器
+    function quickTest15(deg) {
+      document.getElementById("sq-check-input").value = deg;
+      checkDivisibleBy15();
+    }
+
+    function checkDivisibleBy15() {
+      const val = parseInt(document.getElementById("sq-check-input").value, 10);
+      const box = document.getElementById("sq-check-result");
+
+      if (isNaN(val) || val <= 0 || val > 180) {
+        box.className = "text-xs font-bold text-amber-800 bg-amber-50 rounded-xl p-2.5 border border-amber-200";
+        box.textContent = "✏️ 请输入 1° ~ 180° 之间的整数角度哦！";
+        return;
+      }
+
+      const howMap = {
+        15: "45° - 30° = 15°（或 60° - 45° = 15°）",
+        30: "A 号三角板自带 30° 角",
+        45: "B 号三角板自带 45° 角",
+        60: "A 号三角板自带 60° 角",
+        75: "30° + 45° = 75°",
+        90: "三角板自带 90° 直角",
+        105: "60° + 45° = 105°",
+        120: "30° + 90° = 120°",
+        135: "90° + 45° = 135°",
+        150: "60° + 90° = 150°",
+        165: "先画平角 180°，再叠减 15°（45°-30°）得到 165°（分两步画，不能两块板一次直接相加）",
+        180: "90° + 90° = 180°（平角）"
+      };
+
+      if (val % 15 === 0) {
+        const k = val / 15;
+        box.className = "text-xs font-extrabold text-emerald-800 bg-emerald-50 rounded-xl p-2.5 border-2 border-emerald-300 animate-pop";
+        box.textContent = `✅ 能画出来！因为 ${val}° ÷ 15° = ${k}（正好是 15° 的 ${k} 倍）！方法：${howMap[val]}`;
+      } else {
+        const q = Math.floor(val / 15);
+        const rem = val % 15;
+        box.className = "text-xs font-extrabold text-rose-700 bg-rose-50 rounded-xl p-2.5 border-2 border-rose-200 animate-pop";
+        box.textContent = `❌ 拼不出来！因为 ${val}° ÷ 15° = ${q} …… 余 ${rem}°，不是 15° 的倍数，一副三角板绝对拼不出 ${val}°！`;
+      }
+    }
+
+    // =========================================================================
+    // 模块三：🕰️ 折纸角·钟面角·五类角
+    // =========================================================================
+    function switchSubTab(sub) {
+      const subs = ["fan", "clock", "fold"];
+      subs.forEach((s) => {
+        const p = document.getElementById(`subpanel-${s}`);
+        const b = document.getElementById(`subnav-${s}`);
+        if (s === sub) {
+          p.classList.remove("hidden");
+          b.className = "py-3 px-4 rounded-2xl font-black text-xs sm:text-sm border-2 transition bg-sky-500 text-white border-sky-500 shadow-sm";
+        } else {
+          p.classList.add("hidden");
+          b.className = "py-3 px-4 rounded-2xl font-black text-xs sm:text-sm border-2 transition bg-white text-stone-600 border-stone-200 hover:border-sky-300";
+        }
+      });
+    }
+
+    // ---------- 3.1 五类角旋转扇 & 放大镜辟谣 ----------
+    let fanDeg = 60;
+    let magnifierOn = false;
+
+    function setFanDeg(deg) {
+      fanDeg = deg;
+      document.getElementById("fan-slider").value = deg;
+      renderFanSVG();
+    }
+
+    document.getElementById("fan-slider").addEventListener("input", (e) => {
+      fanDeg = parseInt(e.target.value, 10);
+      renderFanSVG();
+    });
+
+    function renderFanSVG() {
+      const svg = document.getElementById("fan-svg");
+      const cx = 260, cy = 175, r = 112;
+      const deg = fanDeg;
+
+      document.getElementById("fan-deg-label").textContent = `${deg}°`;
+      const badge = document.getElementById("fan-category-badge");
+      badge.textContent = classifyAngleName(deg);
+
+      let color = "#10b981";
+      let fillRgba = "rgba(16, 185, 129, 0.2)";
+      if (deg === 90) {
+        color = "#0284c7"; fillRgba = "rgba(2, 132, 199, 0.2)";
+        badge.className = "text-xs sm:text-sm font-black px-3.5 py-1 rounded-full bg-sky-100 text-sky-800 border border-sky-300";
+      } else if (deg > 90 && deg < 180) {
+        color = "#d97706"; fillRgba = "rgba(245, 158, 11, 0.22)";
+        badge.className = "text-xs sm:text-sm font-black px-3.5 py-1 rounded-full bg-amber-100 text-amber-800 border border-amber-300";
+      } else if (deg === 180) {
+        color = "#7c3aed"; fillRgba = "rgba(124, 58, 237, 0.2)";
+        badge.className = "text-xs sm:text-sm font-black px-3.5 py-1 rounded-full bg-purple-100 text-purple-800 border border-purple-300";
+      } else if (deg === 360) {
+        color = "#e11d48"; fillRgba = "rgba(225, 29, 72, 0.2)";
+        badge.className = "text-xs sm:text-sm font-black px-3.5 py-1 rounded-full bg-rose-100 text-rose-800 border border-rose-300";
+      } else {
+        badge.className = "text-xs sm:text-sm font-black px-3.5 py-1 rounded-full bg-emerald-100 text-emerald-800 border border-emerald-300";
+      }
+
+      let sectorMarkup = "";
+      if (deg === 360) {
+        sectorMarkup = `
+          <circle cx="${cx}" cy="${cy}" r="${r}" fill="${fillRgba}" stroke="${color}" stroke-width="2.5" stroke-dasharray="6 4" />
+          <circle cx="${cx}" cy="${cy}" r="42" fill="none" stroke="${color}" stroke-width="3.5" />
+        `;
+      } else if (deg > 0) {
+        const sec = describeMathSector(cx, cy, r, 0, deg);
+        const arc = describeMathArc(cx, cy, 42, 0, deg);
+        sectorMarkup = `
+          <path d="${sec}" fill="${fillRgba}" />
+          ${deg === 90 ? `<path d="${describeRightAngleBox(cx, cy, 24, 0)}" fill="none" stroke="${color}" stroke-width="3" />` : `<path d="${arc}" fill="none" stroke="${color}" stroke-width="3.5" />`}
+        `;
+      }
+
+      // 扇骨辅助线
+      let ribs = "";
+      for (let a = 15; a < deg; a += 15) {
+        const rp = polarPt(cx, cy, r, a);
+        ribs += `<line x1="${cx}" y1="${cy}" x2="${rp.x.toFixed(1)}" y2="${rp.y.toFixed(1)}" stroke="${color}" stroke-width="1" opacity="0.28" />`;
+      }
+
+      const pBase = polarPt(cx, cy, r + 16, 0);
+      const pRot = polarPt(cx, cy, r + 16, deg);
+
+      let note = "";
+      if (deg === 180) note = "平角 = 2 个直角 (两条边成一直线，顶点在中间)";
+      else if (deg === 360) note = "周角 = 2 个平角 = 4 个直角 (旋转一周两射线重合)";
+      else if (deg === 90) note = "直角 = 90° (一定要标直角方框符号 ∟ 哦！)";
+
+      svg.innerHTML = `
+        ${sectorMarkup}
+        ${ribs}
+        <line x1="${cx}" y1="${cy}" x2="${pBase.x.toFixed(1)}" y2="${pBase.y.toFixed(1)}" stroke="#1c1917" stroke-width="4" stroke-linecap="round" />
+        <line x1="${cx}" y1="${cy}" x2="${pRot.x.toFixed(1)}" y2="${pRot.y.toFixed(1)}" stroke="${color}" stroke-width="4.5" stroke-linecap="round" />
+        <circle cx="${cx}" cy="${cy}" r="6" fill="#1c1917" />
+        <text x="${cx}" y="30" text-anchor="middle" font-size="16" font-weight="900" fill="${color}">${deg}° · ${classifyAngleName(deg)}</text>
+        ${note ? `<text x="${cx}" y="286" text-anchor="middle" font-size="12" font-weight="800" fill="#57534e">${note}</text>` : ""}
+      `;
+    }
+
+    function toggleMagnifier() {
+      magnifierOn = !magnifierOn;
+      const btn = document.getElementById("btn-magnifier-toggle");
+      btn.textContent = magnifierOn ? "👀 移开 10 倍放大镜（对比原图）" : "🔍 移上 10 倍放大镜看看！";
+      renderMagnifierSVG();
+    }
+
+    function renderMagnifierSVG() {
+      const svg = document.getElementById("magnifier-svg");
+      const vx = 110, vy = 185;
+      const pA = polarPt(vx, vy, 185, 0);
+      const pB = polarPt(vx, vy, 185, 30);
+      const arc30 = describeMathArc(vx, vy, 48, 0, 30);
+
+      if (!magnifierOn) {
+        svg.innerHTML = `
+          <text x="190" y="28" text-anchor="middle" font-size="13" font-weight="900" fill="#57534e">纸上原本的 30° 角</text>
+          <path d="${arc30}" fill="none" stroke="#10b981" stroke-width="3" />
+          <line x1="${vx}" y1="${vy}" x2="${pA.x.toFixed(1)}" y2="${pA.y.toFixed(1)}" stroke="#292524" stroke-width="2.5" stroke-linecap="round" />
+          <line x1="${vx}" y1="${vy}" x2="${pB.x.toFixed(1)}" y2="${pB.y.toFixed(1)}" stroke="#292524" stroke-width="2.5" stroke-linecap="round" />
+          <circle cx="${vx}" cy="${vy}" r="4" fill="#ef4444" />
+          <text x="${vx + 68}" y="${vy - 14}" font-size="15" font-weight="900" fill="#059669">30°</text>
+        `;
+      } else {
+        // 移上放大镜：镜内射线变粗、顶点变大，但角度完全与原射线重合，仍是 30°！
+        const pALong = polarPt(vx, vy, 235, 0);
+        const pBLong = polarPt(vx, vy, 235, 30);
+        const arcBig = describeMathArc(vx, vy, 82, 0, 30);
+        svg.innerHTML = `
+          <defs>
+            <clipPath id="lens-clip">
+              <circle cx="175" cy="145" r="88" />
+            </clipPath>
+          </defs>
+          <!-- 镜外底图 -->
+          <line x1="${vx}" y1="${vy}" x2="${pA.x.toFixed(1)}" y2="${pA.y.toFixed(1)}" stroke="#a8a29e" stroke-width="2" />
+          <line x1="${vx}" y1="${vy}" x2="${pB.x.toFixed(1)}" y2="${pB.y.toFixed(1)}" stroke="#a8a29e" stroke-width="2" />
+
+          <!-- 10倍放大镜镜片内部：边变粗了，但斜率(张口角度)分毫不差！ -->
+          <g clip-path="url(#lens-clip)">
+            <circle cx="175" cy="145" r="88" fill="#fefce8" />
+            <path d="${arcBig}" fill="none" stroke="#10b981" stroke-width="6" />
+            <line x1="${vx}" y1="${vy}" x2="${pALong.x.toFixed(1)}" y2="${pALong.y.toFixed(1)}" stroke="#1c1917" stroke-width="9" stroke-linecap="round" />
+            <line x1="${vx}" y1="${vy}" x2="${pBLong.x.toFixed(1)}" y2="${pBLong.y.toFixed(1)}" stroke="#1c1917" stroke-width="9" stroke-linecap="round" />
+            <circle cx="${vx}" cy="${vy}" r="10" fill="#ef4444" />
+            <text x="${vx + 96}" y="${vy - 20}" font-size="20" font-weight="900" fill="#059669">还是 30°！</text>
+          </g>
+
+          <!-- 放大镜框与手柄 -->
+          <circle cx="175" cy="145" r="88" fill="none" stroke="#f59e0b" stroke-width="7" />
+          <line x1="240" y1="206" x2="296" y2="242" stroke="#b45309" stroke-width="12" stroke-linecap="round" />
+          <rect x="86" y="14" width="208" height="24" rx="12" fill="#dc2626" />
+          <text x="190" y="26" text-anchor="middle" dominant-baseline="central" font-size="12" font-weight="900" fill="#ffffff">
+            边变粗变长了，张口依然是 30°（≠300°）！
+          </text>
+        `;
+      }
+    }
+
+    // ---------- 3.2 钟面夹角实验室（含半点时针走动陷阱） ----------
+    let clockState = { hour: 3, min: 30 };
+
+    function setClockTime(h, m) {
+      clockState.hour = h;
+      clockState.min = m;
+      document.getElementById("clock-hour-select").value = String(h);
+      document.getElementById("clock-min-select").value = String(m);
+      renderClockLab();
+    }
+
+    function onCustomClockChange() {
+      const h = parseInt(document.getElementById("clock-hour-select").value, 10);
+      const m = parseInt(document.getElementById("clock-min-select").value, 10);
+      setClockTime(h, m);
+    }
+
+    // 钟表顺时针角度 (12点为0°) 转为我们的标准逆时针极坐标角度 (3点为0°)
+    function clockToMathDeg(cwFrom12) {
+      return norm360(90 - cwFrom12);
+    }
+
+    function renderClockLab() {
+      const { hour, min } = clockState;
+      const timeStr = `${hour}:${min === 0 ? "00" : "30"}`;
+      document.getElementById("clock-time-badge").textContent = `当前时间 ${timeStr}`;
+
+      const minCW = min === 0 ? 0 : 180;
+      const hourBaseCW = (hour % 12) * 30;
+      const hourCW = hourBaseCW + (min === 30 ? 15 : 0);
+
+      const rawDiff = Math.abs(hourCW - minCW);
+      const includedDeg = rawDiff > 180 ? 360 - rawDiff : rawDiff;
+      const grids = includedDeg / 30;
+
+      const cx = 190, cy = 190, R = 152;
+
+      // 12 个大格刻度与数字
+      let dialMarkup = "";
+      for (let i = 1; i <= 12; i++) {
+        const mDeg = clockToMathDeg(i * 30);
+        const p1 = polarPt(cx, cy, R - 12, mDeg);
+        const p2 = polarPt(cx, cy, R, mDeg);
+        const pNum = polarPt(cx, cy, R - 30, mDeg);
+        // 半格小刻度（每 15°）
+        const halfDeg = clockToMathDeg(i * 30 - 15);
+        const hp1 = polarPt(cx, cy, R - 6, halfDeg);
+        const hp2 = polarPt(cx, cy, R, halfDeg);
+
+        dialMarkup += `
+          <line x1="${cx}" y1="${cy}" x2="${p2.x.toFixed(1)}" y2="${p2.y.toFixed(1)}" stroke="#f5f5f4" stroke-width="1" />
+          <line x1="${p1.x.toFixed(1)}" y1="${p1.y.toFixed(1)}" x2="${p2.x.toFixed(1)}" y2="${p2.y.toFixed(1)}" stroke="#44403c" stroke-width="3" stroke-linecap="round" />
+          <line x1="${hp1.x.toFixed(1)}" y1="${hp1.y.toFixed(1)}" x2="${hp2.x.toFixed(1)}" y2="${hp2.y.toFixed(1)}" stroke="#a8a29e" stroke-width="1.5" />
+          <text x="${pNum.x.toFixed(1)}" y="${pNum.y.toFixed(1)}" text-anchor="middle" dominant-baseline="central"
+            font-size="16" font-weight="900" fill="#292524">${i}</text>
+        `;
+      }
+
+      // 计算两针之间较小夹角的扇形弧（在标准逆时针角下从 startM 旋转 includedDeg）
+      const mHour = clockToMathDeg(hourCW);
+      const mMin = clockToMathDeg(minCW);
+      let arcStart = mHour;
+      if (Math.abs(norm360(mMin - mHour) - includedDeg) > 0.5) {
+        arcStart = mMin;
+      }
+
+      let sectorMarkup = "";
+      if (includedDeg > 0) {
+        const sec = describeMathSector(cx, cy, 86, arcStart, includedDeg);
+        const arc = describeMathArc(cx, cy, 86, arcStart, includedDeg);
+        const labelPt = polarPt(cx, cy, 56, arcStart + includedDeg / 2);
+        sectorMarkup = `
+          <path d="${sec}" fill="rgba(251, 191, 36, 0.28)" />
+          ${includedDeg === 90
+            ? `<path d="${describeRightAngleBox(cx, cy, 24, arcStart)}" fill="none" stroke="#d97706" stroke-width="3" />`
+            : `<path d="${arc}" fill="none" stroke="#d97706" stroke-width="3.5" />`}
+          <text x="${labelPt.x.toFixed(1)}" y="${labelPt.y.toFixed(1)}" text-anchor="middle" dominant-baseline="central"
+            font-size="15" font-weight="900" fill="#b45309">${includedDeg}°</text>
+        `;
+      }
+
+      // 半点时画出“整点原位虚线时针”与 15° 半格走动提示弧！
+      let halfStepGhost = "";
+      if (min === 30) {
+        const mGhost = clockToMathDeg(hourBaseCW);
+        const ghostEnd = polarPt(cx, cy, 92, mGhost);
+        // 时针顺时针走 15°，即逆时针从 mHour 到 mGhost 为 15°
+        const walkArc = describeMathArc(cx, cy, 102, mHour, 15);
+        halfStepGhost = `
+          <line x1="${cx}" y1="${cy}" x2="${ghostEnd.x.toFixed(1)}" y2="${ghostEnd.y.toFixed(1)}"
+            stroke="#fb7185" stroke-width="3" stroke-dasharray="5 4" stroke-linecap="round" />
+          <path d="${walkArc}" fill="none" stroke="#e11d48" stroke-width="4" />
+        `;
+      }
+
+      const hourTip = polarPt(cx, cy, 90, mHour);
+      const minTip = polarPt(cx, cy, 122, mMin);
+
+      document.getElementById("clock-svg").innerHTML = `
+        <circle cx="${cx}" cy="${cy}" r="${R + 8}" fill="#fef3c7" stroke="#f59e0b" stroke-width="5" />
+        <circle cx="${cx}" cy="${cy}" r="${R}" fill="#ffffff" />
+        ${sectorMarkup}
+        ${dialMarkup}
+        ${halfStepGhost}
+        <!-- 分针 -->
+        <line x1="${cx}" y1="${cy}" x2="${minTip.x.toFixed(1)}" y2="${minTip.y.toFixed(1)}"
+          stroke="#0284c7" stroke-width="5" stroke-linecap="round" />
+        <!-- 时针 -->
+        <line x1="${cx}" y1="${cy}" x2="${hourTip.x.toFixed(1)}" y2="${hourTip.y.toFixed(1)}"
+          stroke="#ea580c" stroke-width="7" stroke-linecap="round" />
+        <circle cx="${cx}" cy="${cy}" r="7" fill="#292524" stroke="#ffffff" stroke-width="2" />
+      `;
+
+      // 右侧算术详解卡片
+      const explainCard = document.getElementById("clock-explain-card");
+      if (min === 0) {
+        explainCard.innerHTML = `
+          <div class="text-xs font-black text-amber-800">✅ 整点时刻（时针稳稳指在数字 ${hour} 上）</div>
+          <div class="text-xl sm:text-2xl font-black text-stone-800">
+            相隔 ${grids} 大格 × 30° = <span class="text-emerald-600">${includedDeg}°</span>
+          </div>
+          <div class="text-xs font-bold text-stone-600">
+            分针指着 12，时针指着 ${hour}，两针之间正好有 ${grids} 个大格，属于【${classifyAngleName(includedDeg)}】。
+          </div>
+        `;
+      } else {
+        const nextH = hour === 12 ? 1 : hour + 1;
+        const fullGrids = Math.floor(grids);
+        let trapNote = "";
+        if (hour === 3) {
+          trapNote = `<div class="bg-rose-100 border border-rose-300 text-rose-800 rounded-xl p-2 text-xs font-black">🚨 必考防坑：3:30 绝不是 90° 直角！因为时针向 4 走了半格(15°)，90° - 15° = 75°（锐角）！</div>`;
+        } else if (hour === 9) {
+          trapNote = `<div class="bg-rose-100 border border-rose-300 text-rose-800 rounded-xl p-2 text-xs font-black">🚨 必考防坑：9:30 绝不是 90° 直角！因为时针向 10 走了半格(15°)，离 6 更远了：90° + 15° = 105°（钝角）！</div>`;
+        }
+        explainCard.innerHTML = `
+          <div class="text-xs font-black text-rose-700">🔥 半点时刻（时针已从 ${hour} 往 ${nextH} 走了半大格 = 15°！）</div>
+          <div class="text-xl sm:text-2xl font-black text-stone-800">
+            ${fullGrids} 大格×30° + 半格15° = <span class="text-rose-600">${includedDeg}°</span>
+          </div>
+          <div class="text-xs font-bold text-stone-700">
+            分针指着 6，时针在 ${hour} 和 ${nextH} 的正中间（看图中粉红虚线与实线时针之间的 15° 小弧），两针共隔 ${grids} 大格，属于【${classifyAngleName(includedDeg)}】！
+          </div>
+          ${trapNote}
+        `;
+      }
+    }
+
+    // ---------- 3.3 长方形折纸“双胞胎角”实验室 ----------
+    let foldState = {
+      examCase: 1, // 1: 已知 ∠1=35° 求 ∠2=110° | 2: 已知 ∠2=50° 求 ∠1=65°
+      unfoldPct: 0, // 0% = 折好, 100% = 完全展开还原
+      animTimer: null
+    };
+
+    function setFoldExamCase(c) {
+      clearInterval(foldState.animTimer);
+      foldState.examCase = c;
+      foldState.unfoldPct = 0;
+      document.getElementById("fold-unfold-slider").value = 0;
+
+      const b1 = document.getElementById("fold-case-btn-1");
+      const b2 = document.getElementById("fold-case-btn-2");
+      const badge = document.getElementById("fold-mode-badge");
+      if (c === 1) {
+        b1.className = "py-2.5 px-3 rounded-2xl text-xs sm:text-sm font-black border-2 transition bg-emerald-500 text-white border-emerald-500 shadow-sm";
+        b2.className = "py-2.5 px-3 rounded-2xl text-xs sm:text-sm font-black border-2 transition bg-white text-stone-600 border-stone-200 hover:border-sky-400";
+        badge.textContent = "当前演示：题型① 已知折角 ∠1 = 35°，求 ∠2";
+      } else {
+        b2.className = "py-2.5 px-3 rounded-2xl text-xs sm:text-sm font-black border-2 transition bg-sky-500 text-white border-sky-500 shadow-sm";
+        b1.className = "py-2.5 px-3 rounded-2xl text-xs sm:text-sm font-black border-2 transition bg-white text-stone-600 border-stone-200 hover:border-emerald-400";
+        badge.textContent = "当前演示：题型② 已知露出 ∠2 = 50°，求 ∠1";
+      }
+      renderFoldSVG();
+    }
+
+    document.getElementById("fold-unfold-slider").addEventListener("input", (e) => {
+      clearInterval(foldState.animTimer);
+      foldState.unfoldPct = parseInt(e.target.value, 10);
+      renderFoldSVG();
+    });
+
+    function animateFoldSlider(targetPct) {
+      clearInterval(foldState.animTimer);
+      foldState.animTimer = setInterval(() => {
+        if (foldState.unfoldPct === targetPct) {
+          clearInterval(foldState.animTimer);
+          return;
+        }
+        const step = targetPct > foldState.unfoldPct ? 4 : -4;
+        let next = foldState.unfoldPct + step;
+        if ((step > 0 && next > targetPct) || (step < 0 && next < targetPct)) next = targetPct;
+        foldState.unfoldPct = next;
+        document.getElementById("fold-unfold-slider").value = next;
+        renderFoldSVG();
+      }, 28);
+    }
+
+    // 绕过 O 点、方向角为 creaseDeg 的折痕轴做 3D 翻折正交投影：
+    // t=0 为完全折上去 (法向分量乘 -1)，t=1 为完全展开回原位 (法向分量乘 +1)
+    function projectFoldPoint(ox, oy, px, py, creaseDeg, t) {
+      const ux = Math.cos(creaseDeg * DEG2RAD);
+      const uy = -Math.sin(creaseDeg * DEG2RAD);
+      // 垂直折痕指向原右下底边的单位向量
+      const nx = Math.sin(creaseDeg * DEG2RAD);
+      const ny = Math.cos(creaseDeg * DEG2RAD);
+
+      const dx = px - ox;
+      const dy = py - oy;
+      const s = dx * ux + dy * uy;
+      const d = dx * nx + dy * ny;
+      const factor = Math.cos((1 - t) * Math.PI); // t=0 -> -1, t=1 -> +1
+
+      return {
+        x: ox + s * ux + factor * d * nx,
+        y: oy + s * uy + factor * d * ny
+      };
+    }
+
+    function renderFoldSVG() {
+      const svg = document.getElementById("fold-svg");
+      const alpha = foldState.examCase === 1 ? 35 : 65; // ∠1
+      const angle2 = 180 - 2 * alpha;                   // ∠2
+      const t = foldState.unfoldPct / 100;
+
+      const statusEl = document.getElementById("fold-slider-status");
+      if (foldState.unfoldPct < 15) {
+        statusEl.textContent = `当前折好：折上去的 ∠1 = ${alpha}°，空白处藏着双胞胎 ∠1'！`;
+      } else if (foldState.unfoldPct > 85) {
+        statusEl.textContent = `🎉 已展开还原！看，折上去的 ∠1 严丝合缝盖回空白 ∠1'（都是 ${alpha}°）！`;
+      } else {
+        statusEl.textContent = `正在翻折展开中 (${foldState.unfoldPct}%)……`;
+      }
+
+      // 纸张尺寸：左边界 x=90，右边界 x=450，顶边 y=80，底边直边 y=275，折点 O=(315, 275)
+      const left = 90, right = 450, top = 80, bottom = 275;
+      const ox = 315, oy = 275;
+      const wRight = right - ox; // 135
+      const hPaper = bottom - top; // 195
+
+      // 求折痕射线 (从 O 沿逆时针 alpha 角) 与长方形右边界或顶边界的交点 M
+      const tanA = Math.tan(alpha * DEG2RAD);
+      const dyAtRight = wRight * tanA;
+      let mx, my;
+      let basePolyPts = []; // 未被折动的主纸面多边形
+      let flapOrigPts = []; // 被折起的右下纸角原位置多边形
+
+      if (dyAtRight <= hPaper) {
+        // 折痕交于右边界 (right, oy - dyAtRight)
+        mx = right;
+        my = oy - dyAtRight;
+        basePolyPts = [
+          { x: left, y: bottom },
+          { x: ox, y: oy },
+          { x: mx, y: my },
+          { x: right, y: top },
+          { x: left, y: top }
+        ];
+        flapOrigPts = [
+          { x: ox, y: oy },
+          { x: right, y: bottom },
+          { x: mx, y: my }
+        ];
+      } else {
+        // 折痕交于顶边界 (ox + hPaper / tanA, top)
+        mx = ox + hPaper / tanA;
+        my = top;
+        basePolyPts = [
+          { x: left, y: bottom },
+          { x: ox, y: oy },
+          { x: mx, y: my },
+          { x: left, y: top }
+        ];
+        flapOrigPts = [
+          { x: ox, y: oy },
+          { x: right, y: bottom },
+          { x: right, y: top },
+          { x: mx, y: my }
+        ];
+      }
+
+      const toPointsAttr = (pts) => pts.map((p) => `${p.x.toFixed(1)},${p.y.toFixed(1)}`).join(" ");
+      const flapMovedPts = flapOrigPts.map((p) => projectFoldPoint(ox, oy, p.x, p.y, alpha, t));
+
+      // 三个关键角的扇形弧：
+      // 1) 0° .. alpha : 原底边空白双胞胎角 ∠1'
+      // 2) alpha .. 2*alpha : 折上去的角 ∠1
+      // 3) 2*alpha .. 180° : 左边露出的角 ∠2
+      const arcTwin = describeMathArc(ox, oy, 54, 0, alpha);
+      const secTwin = describeMathSector(ox, oy, 54, 0, alpha);
+      const arcFolded = describeMathArc(ox, oy, 62, alpha, alpha);
+      const secFolded = describeMathSector(ox, oy, 62, alpha, alpha);
+      const arcRem = describeMathArc(ox, oy, 50, 2 * alpha, angle2);
+      const secRem = describeMathSector(ox, oy, 50, 2 * alpha, angle2);
+
+      const lblTwin = polarPt(ox, oy, 78, alpha / 2);
+      const lblFolded = polarPt(ox, oy, 86, alpha * 1.5);
+      const lblRem = polarPt(ox, oy, 74, 2 * alpha + angle2 / 2);
+
+      // 折好后(t接近0)清晰显示 ∠1 扇形，展开后突出显示 ∠1'=∠1
+      const foldedArcOpacity = Math.max(0.18, 1 - t * 0.85).toFixed(2);
+      const flapFill = t < 0.5 ? "rgba(251, 191, 36, 0.82)" : "rgba(254, 243, 199, 0.92)";
+
+      svg.innerHTML = `
+        <!-- 底部平角 180° 基准直线 -->
+        <line x1="45" y1="${oy}" x2="545" y2="${oy}" stroke="#d6d3d1" stroke-width="2" />
+
+        <!-- 原来右下角未折前的虚线轮廓 -->
+        <polygon points="${toPointsAttr(flapOrigPts)}"
+          fill="rgba(254, 226, 226, 0.35)" stroke="#f43f5e" stroke-width="2" stroke-dasharray="6 4" />
+
+        <!-- 未折动的主长方形纸面 -->
+        <polygon points="${toPointsAttr(basePolyPts)}"
+          fill="#fffbeb" stroke="#d97706" stroke-width="2.5" stroke-linejoin="round" />
+
+        <!-- 左边露出的 ∠2 扇形标记 -->
+        <path d="${secRem}" fill="rgba(14, 165, 233, 0.22)" />
+        <path d="${arcRem}" fill="none" stroke="#0284c7" stroke-width="3" />
+        <text x="${lblRem.x.toFixed(1)}" y="${lblRem.y.toFixed(1)}" text-anchor="middle" dominant-baseline="central"
+          font-size="13" font-weight="900" fill="#0369a1">
+          ${foldState.examCase === 1 ? `∠2=${angle2}°?` : `∠2=${angle2}°`}
+        </text>
+
+        <!-- 空白处的双胞胎角 ∠1' -->
+        <path d="${secTwin}" fill="rgba(244, 63, 94, 0.2)" />
+        <path d="${arcTwin}" fill="none" stroke="#e11d48" stroke-width="2.8" stroke-dasharray="4 3" />
+        <text x="${lblTwin.x.toFixed(1)}" y="${lblTwin.y.toFixed(1)}" text-anchor="middle" dominant-baseline="central"
+          font-size="12.5" font-weight="900" fill="#be123c">
+          ∠1'(${alpha}°)
+        </text>
+
+        <!-- 动态翻折中的纸角 -->
+        <polygon points="${toPointsAttr(flapMovedPts)}"
+          fill="${flapFill}" stroke="#b45309" stroke-width="2.6" stroke-linejoin="round" />
+
+        <!-- 折上去的 ∠1 标记 -->
+        <g opacity="${foldedArcOpacity}">
+          <path d="${secFolded}" fill="rgba(16, 185, 129, 0.28)" />
+          <path d="${arcFolded}" fill="none" stroke="#059669" stroke-width="3.2" />
+          <text x="${lblFolded.x.toFixed(1)}" y="${lblFolded.y.toFixed(1)}" text-anchor="middle" dominant-baseline="central"
+            font-size="13" font-weight="900" fill="#065f46">
+            ${foldState.examCase === 1 ? `∠1=${alpha}°` : `∠1=${alpha}°?`}
+          </text>
+        </g>
+
+        <!-- 红色折痕线 OM -->
+        <line x1="${ox}" y1="${oy}" x2="${mx.toFixed(1)}" y2="${my.toFixed(1)}"
+          stroke="#dc2626" stroke-width="3" stroke-dasharray="7 4" />
+
+        <!-- 顶点 O -->
+        <circle cx="${ox}" cy="${oy}" r="5.5" fill="#dc2626" stroke="#ffffff" stroke-width="2" />
+        <text x="${ox}" y="${oy + 22}" text-anchor="middle" font-size="14" font-weight="900" fill="#292524">
+          折点 O（整条直边组成平角 180°：${alpha}° + ${alpha}° + ${angle2}° = 180°）
+        </text>
+      `;
+    }
+
+    // =========================================================================
+    // 模块四：🏆 分级闯关道场（10 道精选真题：基础 3 + 巩固 4 + 挑战 3）
+    // =========================================================================
+    const dojoQuestions = [
+      {
+        id: 1,
+        tier: "basic",
+        tierLabel: "🟢 基础必拿分",
+        tag: "内外圈读数陷阱",
+        text: "小轩用量角器量一个【钝角】，他把角的一条边对准了【左边外圈的 0° 刻度线】，看到另一条边正好指着内圈 55°（同时也是外圈 125°）的位置。请问这个钝角是多少度？",
+        fields: [{ label: "钝角度数（°）", ans: 125 }],
+        hints: [
+          "第一步：记住口诀“0 在哪圈看哪圈”！一条边对准的是左边【外圈 0°】，应该读哪一圈？",
+          "第二步：再用“先估后量”双重保险：题目明确说了这是一个【钝角】（大于 90°），55° 和 125° 哪个才是钝角？"
+        ],
+        solution: [
+          "1️⃣ 找准零刻度：角的一条边对准的是左边外圈 0° 刻度线，必须顺着外圈刻度往右读，对应外圈 125°。",
+          "2️⃣ 钝角验算：钝角大于 90° 且小于 180°，55° 是锐角肯定不对，125° 才是钝角！",
+          "✅ 答：这个钝角是 125°。"
+        ],
+        tip: "量角读数前先看一眼是锐角还是钝角，永远不会掉进互补刻度（180° - 度数）的坑里！",
+        customCheck: (vals) => {
+          if (vals[0] === 55) {
+            return "🚨 掉进内外圈陷阱啦！角的一条边对准的是左边【外圈 0°】，要看外圈刻度；而且题目说了是【钝角】（大于 90°），55° 可是锐角哦！";
+          }
+          return null;
+        }
+      },
+      {
+        id: 2,
+        tier: "basic",
+        tierLabel: "🟢 基础必拿分",
+        tag: "放大镜看角陷阱",
+        text: "科学课上，朵朵拿一个【放大 10 倍】的放大镜去观察练习本上一个 25° 的角。她在放大镜里看到的这个角是多少度？",
+        fields: [{ label: "看到的度数（°）", ans: 25 }],
+        hints: [
+          "第一步：想一想我们在第三关做过的“放大镜看角实验”，放大镜把角的边变粗变长了，有没有改变两条边叉开的张口方向？",
+          "第二步：角的大小只与两条边【叉开的大小】有关，与边的长短、粗细无关！"
+        ],
+        solution: [
+          "1️⃣ 放大镜虽然把角的两条射线放大变粗、视野里的边变长了，但两条边叉开的张口角度一丁点儿也没有改变。",
+          "2️⃣ 角的大小只与两边叉开的大小有关，与边的长短无关，所以度数保持不变，依然是 25°！",
+          "✅ 答：看到的角还是 25°。"
+        ],
+        tip: "不管放大 10 倍还是 100 倍，也不管把角的两边画长 10 米，角的度数永远不变！",
+        customCheck: (vals) => {
+          if (vals[0] === 250) {
+            return "🚨 经典放大镜陷阱！25° × 10 = 250° 是错的哦！角的大小只与两边叉开的大小有关，与边的长短、粗细无关，放大镜改变不了角度！";
+          }
+          if (vals[0] === 35) {
+            return "🤔 放大 10 倍可不是加 10° 哦！再想想放大镜能不能改变两条边叉开的大小？";
+          }
+          return null;
+        }
+      },
+      {
+        id: 3,
+        tier: "basic",
+        tierLabel: "🟢 基础必拿分",
+        tag: "平角·周角·直角换算",
+        text: "把一个【周角】平均分成 4 份，每份是多少度？如果从一个【平角】里剪去一个 65° 的角，剩下的角是多少度？",
+        fields: [
+          { label: "周角平分4份（°）", ans: 90 },
+          { label: "平角剪去65°剩（°）", ans: 115 }
+        ],
+        hints: [
+          "第一步：回忆必背公式：1 周角 = 360°，1 平角 = 180°。",
+          "第二步：第一空算 360° ÷ 4；第二空算 180° - 65°。"
+        ],
+        solution: [
+          "1️⃣ 1 个周角是 360°，平均分成 4 份：360° ÷ 4 = 90°（正好是 1 个直角！）。",
+          "2️⃣ 1 个平角是 180°，剪去 65° 后剩下：180° - 65° = 115°（是一个钝角）。",
+          "✅ 答：每份是 90°，剩下的是 115°。"
+        ],
+        tip: "牢记：1 周角(360°) = 2 平角(180°) = 4 直角(90°)！",
+        customCheck: (vals) => {
+          if (vals[0] === 45) {
+            return "🤔 第一空你是不是拿 180° ÷ 4 啦？180° 是平角，【周角】是 360° 哦！";
+          }
+          if (vals[1] === 25) {
+            return "🤔 第二空注意是从【平角 180°】里剪去 65°，不是从直角 90° 里剪哦！";
+          }
+          return null;
+        }
+      },
+      {
+        id: 4,
+        tier: "medium",
+        tierLabel: "🟡 巩固防坑题",
+        tag: "破损量角器测角",
+        text: "一个磨损的旧量角器看不清 0° 刻度线了，小萝卜灵机一动，把角的一条边对准外圈【35° 刻度线】，看到另一条边正好指着同一圈（外圈）的【120° 刻度线】。请问这个角实际是多少度？",
+        fields: [{ label: "实际度数（°）", ans: 85 }],
+        hints: [
+          "第一步：这就像用断了 0 刻度的尺子量铅笔长度！起点不是 0°，而是从 35° 开始数的。",
+          "第二步：用同一圈的【终点刻度 - 起点刻度】：120° - 35° 就能算出中间包含了多少个 1°！"
+        ],
+        solution: [
+          "1️⃣ 量角的本质是数两条边之间包含了多少个 1° 的小格。",
+          "2️⃣ 从同一圈的 35° 走到 120°，中间跨过的度数为：120° - 35° = 85°。",
+          "✅ 答：这个角实际是 85°。"
+        ],
+        tip: "破损量角器测角公式（同一圈刻度）：实际度数 = 大刻度 - 小刻度！",
+        customCheck: (vals) => {
+          if (vals[0] === 120) {
+            return "🚨 不能直接读 120° 哦！因为第一条边对准的不是 0°，而是 35° 刻度线，要减去起点刻度：120° - 35°！";
+          }
+          if (vals[0] === 155) {
+            return "🤔 求 35° 到 120° 之间的间隔要用【减法】，不能相加哦！";
+          }
+          if (vals[0] === 95) {
+            return "🧮 思路全对，但退位减法算错一点点啦！再算算 120 - 35 = ？";
+          }
+          return null;
+        }
+      },
+      {
+        id: 5,
+        tier: "medium",
+        tierLabel: "🟡 巩固防坑题",
+        tag: "一副三角板极值陷阱",
+        text: "用【一副三角板（两块）】并排拼在一起，能拼出的【最大钝角】是多少度？如果把它们叠在一起比大小，能叠出的【最小锐角】又是多少度？",
+        fields: [
+          { label: "最大钝角（°）", ans: 150 },
+          { label: "最小锐角（°）", ans: 15 }
+        ],
+        hints: [
+          "第一步：超级小心第一空的审题陷阱！两块直角 90° + 90° = 180° 是【平角】，不是钝角！钝角必须小于 180°！",
+          "第二步：要拼小于 180° 的最大钝角，拿一块板的 90° 去加另一块板仅次于 90° 的大角（60°）；要叠出最小锐角，找两个最接近的不同角相减（45° - 30°）！"
+        ],
+        solution: [
+          "1️⃣ 一副三角板的角分别是 A 板(30°、60°、90°) 和 B 板(45°、45°、90°)。",
+          "2️⃣ 求最大钝角：90° + 90° = 180° 是平角（淘汰！），退一步选 B 板 90° + A 板 60° = 150°，是小于 180° 的最大钝角！",
+          "3️⃣ 求最小锐角：把 B 板 45° 和 A 板 30° 叠在一起求差：45° - 30° = 15°（或 60° - 45° = 15°）。",
+          "✅ 答：最大钝角是 150°，最小锐角是 15°。"
+        ],
+        tip: "期末填空题看到“最大钝角”四个字立刻拉响警报：180° 是平角不是钝角，最大钝角是 150°！",
+        customCheck: (vals) => {
+          if (vals[0] === 180) {
+            return "🚨 中招啦！90° + 90° = 180° 是【平角】，不是【钝角】（钝角必须小于 180°）！退一步找最大钝角：90° + 60° = 150°！";
+          }
+          if (vals[0] === 135) {
+            return "🤔 90° + 45° = 135° 虽然是钝角，但还不是最大的！试试用 B 板的 90° 去拼 A 板的 60° 看看！";
+          }
+          if (vals[1] === 30) {
+            return "🤔 第二空：30° 是单块板自带的角，如果把 45° 和 30° 叠在一起求差（45° - 30°），能叠出更小的锐角哦！";
+          }
+          return null;
+        }
+      },
+      {
+        id: 6,
+        tier: "medium",
+        tierLabel: "🟡 巩固防坑题",
+        tag: "钟面半点走动陷阱",
+        text: "下午【3:30】时，钟面上时针和分针组成的较小夹角是多少度？晚上【9:30】时，钟面上时针和分针组成的较小夹角又是多少度？",
+        fields: [
+          { label: "3:30 夹角（°）", ans: 75 },
+          { label: "9:30 夹角（°）", ans: 105 }
+        ],
+        hints: [
+          "第一步：钟面一圈 360° 分 12 大格，每 1 大格 = 360° ÷ 12 = 30°。半点(:30)时分针指着 6，时针也会往前走【半大格 = 15°】！",
+          "第二步：3:30 时针在 3 和 4 正中间，离 6 有 2 大格半（2×30° + 15°）；9:30 时针在 9 和 10 正中间，离 6 有 3 大格半（3×30° + 15°）！"
+        ],
+        solution: [
+          "1️⃣ 算每大格度数：360° ÷ 12 = 30°，半大格就是 30° ÷ 2 = 15°。",
+          "2️⃣ 3:30 时：分针指 6，时针从 3 往 4 走了半格，与 6 相隔 2 大格 + 半格：30° × 2 + 15° = 75°（锐角）。",
+          "3️⃣ 9:30 时：分针指 6，时针从 9 往 10 走了半格（离 6 更远了！），与 6 相隔 3 大格 + 半格：30° × 3 + 15° = 105°（钝角）。",
+          "✅ 答：3:30 夹角是 75°，9:30 夹角是 105°。"
+        ],
+        tip: "整点 3:00 和 9:00 才是 90° 直角；半点 3:30 是 75° 锐角，9:30 是 105° 钝角！",
+        customCheck: (vals) => {
+          if (vals[0] === 90 || vals[1] === 90) {
+            return "🚨 掉进钟面半点陷阱啦！分针走半圈到 6 时，时针不会停在 3 或 9 不动，时针已经顺时针走了【半大格 = 15°】！一个比 90° 少 15°，一个比 90° 多 15° 哦！";
+          }
+          return null;
+        }
+      },
+      {
+        id: 7,
+        tier: "medium",
+        tierLabel: "🟡 巩固防坑题",
+        tag: "相交直线对顶角与邻角",
+        text: "两条直线相交组成 4 个角（按顺时针依次标为 ∠1、∠2、∠3、∠4）。已知 ∠1 = 42°，那么与 ∠1 相邻拼成一条直线的 ∠2 是多少度？与 ∠1 面对面相对的 ∠3 又是多少度？",
+        fields: [
+          { label: "相邻的 ∠2（°）", ans: 138 },
+          { label: "相对的 ∠3（°）", ans: 42 }
+        ],
+        hints: [
+          "第一步：∠1 和相邻的 ∠2 合起来正好是一条直线（平角 180°），所以 ∠2 = 180° - 42°。",
+          "第二步：同理 ∠2 和 ∠3 合起来也是平角 180°，算一算 180° - ∠2 你会发现相对的两个角有什么神奇规律！"
+        ],
+        solution: [
+          "1️⃣ ∠1 与相邻的 ∠2 拼成一个平角（180°），所以 ∠2 = 180° - 42° = 138°。",
+          "2️⃣ ∠2 与相邻的 ∠3 也拼成一个平角（180°），所以 ∠3 = 180° - 138° = 42°。",
+          "✅ 答：∠2 = 138°，∠3 = 42°（神奇规律：两条直线相交，面对面的对顶角永远相等！）。"
+        ],
+        tip: "两条直线相交：相邻两角之和 = 180°（平角），相对两角永远相等！",
+        customCheck: (vals) => {
+          if (vals[0] === 48) {
+            return "🤔 相邻两角拼成的是一条直线【平角 180°】，不是直角 90° 哦！应该用 180° - 42°。";
+          }
+          return null;
+        }
+      },
+      {
+        id: 8,
+        tier: "hard",
+        tierLabel: "🔴 压轴挑战题",
+        tag: "折纸题型一 · 已知折角求余角",
+        text: "把一张长方形纸的一角向上斜折（折痕顶点 O 在长方形底边直线上），已知折上去盖住的那个角 ∠1 = 38°。请问底边直线上旁边没被盖住、露在外面的 ∠2 是多少度？",
+        fields: [{ label: "露出的 ∠2（°）", ans: 104 }],
+        hints: [
+          "第一步：召唤第三关的“折纸双胞胎角”！把折上去的 ∠1(38°) 展开回原来的右下空白处，那个空白角 ∠1' 也是多少度？",
+          "第二步：整条底边是一个平角 180°，它由【空白角 38° + 折起角 38° + 露出的 ∠2】三个角拼成，所以要从 180° 里减几次 38°？"
+        ],
+        solution: [
+          "1️⃣ 找双胞胎角：折上去的 ∠1 和折起前底边空白处的角是同一张纸角，所以两个角相等，都是 38°。",
+          "2️⃣ 平角减两次：底边平角是 180°，减去两个 38°：180° - 38° - 38° = 104°。",
+          "✅ 答：露在外面的 ∠2 是 104°。"
+        ],
+        tip: "已知折起角求余下角：余角 = 180° - 折角 × 2（千万别只减一次）！",
+        customCheck: (vals) => {
+          if (vals[0] === 142) {
+            return "🚨 折纸头号陷阱！你算成了 180° - 38° = 142°，漏减了原来底边折上去留下的那个“隐形双胞胎角”（也是 38°）！要减两次 38° 哦！";
+          }
+          return null;
+        }
+      },
+      {
+        id: 9,
+        tier: "hard",
+        tierLabel: "🔴 压轴挑战题",
+        tag: "折纸题型二 · 已知余角反求折角",
+        text: "把一张长方形纸沿一条斜折痕向上折起（折点 O 在底边直线上），折好后量得底边旁边露在外面的角 ∠2 = 44°。请问被折上去的那个角 ∠1 是多少度？",
+        fields: [{ label: "折起角 ∠1（°）", ans: 68 }],
+        hints: [
+          "第一步：整条底边平角是 180°，先拿走露在外面的 ∠2 = 44°，剩下的度数是多少？",
+          "第二步：剩下的 180° - 44° = 136° 是【折上去的 ∠1】和【原来空白处的双胞胎角 ∠1'】两兄弟合起来的总和！平分给两兄弟要除以几？"
+        ],
+        solution: [
+          "1️⃣ 先算一对双胞胎角的总和：底边平角 180° 减去露出的 44°，得到 180° - 44° = 136°。",
+          "2️⃣ 再平分给双胞胎两兄弟：因为折起角 ∠1 与原空白角完全相等，所以 ∠1 = 136° ÷ 2 = 68°。",
+          "✅ 答：被折起来的角 ∠1 是 68°。"
+        ],
+        tip: "已知露出余角反求折起角：折角 = (180° - 余角) ÷ 2！",
+        customCheck: (vals) => {
+          if (vals[0] === 136) {
+            return "🚨 只差最后一步啦！180° - 44° = 136° 是“折上去的 ∠1 + 原空白双胞胎角”两个角的总和，别忘了还要【除以 2】哦！";
+          }
+          return null;
+        }
+      },
+      {
+        id: 10,
+        tier: "hard",
+        tierLabel: "🔴 压轴挑战题",
+        tag: "叠直角公共角 & 数角大招",
+        text: "终极双连击：① 把两块直角三角板的【直角顶点】重合叠放在一起，中间重叠的公共小角是 35°，那么整个外围大角 ∠AOB（包含两块直角）是多少度？ ② 从同一个顶点 O 引出【5 条射线】，一共能组成多少个角？",
+        fields: [
+          { label: "① 大角 ∠AOB（°）", ans: 145 },
+          { label: "② 角的总个数", ans: 10 }
+        ],
+        hints: [
+          "第一步（算第①问）：两块直角加起来是 90° + 90° = 180°，但中间重叠的 35° 在左直角算了一次、右直角又算了一次！多算的那一次该怎么办？",
+          "第二步（算第②问）：5 条射线之间夹着 4 个基础单角。按“4 个单角 + 3 个双拼角 + 2 个三拼角 + 1 个四拼大角”加起来是多少？"
+        ],
+        solution: [
+          "1️⃣ 第①问（去重原理）：两块直角总和 90° + 90° = 180°，中间重叠的 35° 公共角被重复算了 2 次，减去多算的 1 次：90° + 90° - 35° = 145°。（也可先算不重叠部分 90° - 35° = 55°，再加另一块 90°：55° + 90° = 145°！）",
+          "2️⃣ 第②问（有序数角大招）：5 条射线形成 4 个相邻基础小角，共有 4（单个角）+ 3（两合一）+ 2（三合一）+ 1（四合一）= 10 个角！",
+          "✅ 答：外围大角 ∠AOB 是 145°，5 条射线一共能组成 10 个角。"
+        ],
+        tip: "两大奥数锦囊：① 重叠图形总角度 = 两角之和 - 重叠公共角；② n 条射线数角公式 = (n-1) + (n-2) + … + 1！",
+        customCheck: (vals) => {
+          if (vals[0] === 180) {
+            return "🚨 第①空注意：两块 90° 直角中间重叠了 35°！重叠部分被算了两次，要用 90° + 90° - 35° 减掉多算的一次哦！";
+          }
+          if (vals[0] === 110) {
+            return "🤔 第①空：110° 是两边不重叠的部分（55° + 55°），整个大角 ∠AOB 还包含中间那块 35° 公共角哦（55° + 35° + 55° = 145°）！";
+          }
+          if (vals[1] === 4 || vals[1] === 5) {
+            return "🚨 第②空只数了单个的小角哦！两个小角拼一起、三个拼一起、四个拼一起也是角！试试 4 + 3 + 2 + 1 = ？";
+          }
+          if (vals[1] === 15) {
+            return "🤔 第②空：5 + 4 + 3 + 2 + 1 = 15 是 6 条射线的情况哦！5 条射线之间只有 4 个基础间隔，应该从 4 开始倒着加：4 + 3 + 2 + 1！";
+          }
+          return null;
+        }
+      }
+    ];
+
+    let dojoFilter = "all";
+    let dojoSolvedSet = new Set();
+    let dojoHintLevel = {};
+
+    function filterDojo(tier) {
+      dojoFilter = tier;
+      const tiers = ["all", "basic", "medium", "hard"];
+      const goalMap = {
+        all: "🎯 闯关路线：🟢 基础题秒杀内外圈、放大镜与平周角 → 🟡 巩固题攻克断尺量角、最大钝角、半点钟面与相交角 → 🔴 挑战题拿下折纸双胞胎角、叠直角公共角与数角大招！",
+        basic: "🟢 基础必拿分（3题）：夯实“0在哪圈看哪圈”、放大镜角不变、1周角=2平角=4直角三大核心概念。",
+        medium: "🟡 巩固防坑题（4题）：专治期末四大丢分重灾区——磨损量角器减起点、180°不是钝角、3:30与9:30时针走半格、对顶角相等。",
+        hard: "🔴 压轴挑战题（3题）：四年级上册附加题王牌——折纸双胞胎角顺推与逆推、两直角重叠去重、射线有序数角大招！"
+      };
+      document.getElementById("dojo-tier-goal").textContent = goalMap[tier];
+
+      tiers.forEach((t) => {
+        const btn = document.getElementById(`filter-${t}`);
+        if (t === tier) {
+          btn.className = "dojo-filter px-4 py-2 rounded-xl text-xs sm:text-sm font-extrabold border-2 bg-stone-800 text-white border-stone-800 transition shadow-sm";
+        } else {
+          btn.className = "dojo-filter px-4 py-2 rounded-xl text-xs sm:text-sm font-extrabold border-2 bg-white text-stone-600 border-stone-200 hover:bg-stone-50 transition";
+        }
+      });
+      renderDojoList();
+    }
+
+    function renderDojoList() {
+      const container = document.getElementById("dojo-questions-list");
+      const list = dojoFilter === "all" ? dojoQuestions : dojoQuestions.filter((q) => q.tier === dojoFilter);
+
+      container.innerHTML = list.map((q) => {
+        const isSolved = dojoSolvedSet.has(q.id);
+        const badgeStyle = q.tier === "basic"
+          ? "bg-emerald-100 text-emerald-800 border-emerald-200"
+          : (q.tier === "medium" ? "bg-amber-100 text-amber-800 border-amber-200" : "bg-rose-100 text-rose-800 border-rose-200");
+
+        return `
+          <div class="bg-white rounded-3xl shadow-md border-2 ${isSolved ? "border-emerald-300" : "border-amber-100"} p-4 sm:p-6 transition">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="text-xs font-black px-3 py-1 rounded-full border ${badgeStyle}">${q.tierLabel} · 第 ${q.id} 关</span>
+                <span class="text-xs font-bold px-2.5 py-1 rounded-full bg-stone-100 text-stone-600">${q.tag}</span>
+              </div>
+              <span id="dojo-status-${q.id}" class="text-sm font-black ${isSolved ? "text-emerald-600" : "text-stone-400"}">
+                ${isSolved ? "⭐ 已通关" : "待挑战"}
+              </span>
+            </div>
+
+            <p class="text-sm sm:text-base text-stone-700 font-bold leading-relaxed mb-4">${q.text}</p>
+
+            <!-- 输入框与操作按钮 -->
+            <div class="flex flex-wrap items-end gap-3 mb-3">
+              ${q.fields.map((f, idx) => `
+                <div>
+                  <label class="block text-xs font-extrabold text-stone-500 mb-1">${f.label}</label>
+                  <input type="number" id="dojo-in-${q.id}-${idx}"
+                    onkeydown="if(event.key==='Enter') checkDojoAnswer(${q.id})"
+                    class="w-32 px-3 py-2 rounded-xl border-2 border-stone-200 focus:border-emerald-400 outline-none font-black text-stone-800"
+                    placeholder="填数字" />
+                </div>
+              `).join("")}
+
+              <button onclick="checkDojoAnswer(${q.id})"
+                class="px-5 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-600 text-white font-extrabold text-sm shadow-sm transition active:scale-95">
+                提交核对
+              </button>
+              <button onclick="showNextHint(${q.id})"
+                class="px-4 py-2.5 rounded-xl bg-amber-50 hover:bg-amber-100 text-amber-800 border border-amber-200 font-extrabold text-sm transition">
+                💡 阶梯提示
+              </button>
+              <button onclick="toggleSolution(${q.id})"
+                class="px-4 py-2.5 rounded-xl bg-sky-50 hover:bg-sky-100 text-sky-800 border border-sky-200 font-extrabold text-sm transition">
+                📖 查看完整算术解析
+              </button>
+            </div>
+
+            <!-- 反馈区 -->
+            <div id="dojo-fb-${q.id}" class="hidden text-sm font-bold rounded-2xl p-3.5 mt-2"></div>
+
+            <!-- 阶梯提示区 -->
+            <div id="dojo-hint-box-${q.id}" class="hidden text-sm text-amber-900 bg-amber-50 border border-amber-200 rounded-2xl p-3.5 mt-2 space-y-1.5 leading-relaxed"></div>
+
+            <!-- 完整算术解析区 -->
+            <div id="dojo-sol-box-${q.id}" class="hidden text-sm text-stone-700 bg-sky-50/80 border-2 border-sky-200 rounded-2xl p-4 mt-3 space-y-1.5">
+              <div class="font-black text-sky-800 mb-1">📖 纯算术几何分步解析（不设方程）：</div>
+              ${q.solution.map((line) => `<div class="font-medium">${line}</div>`).join("")}
+              <div class="mt-2 pt-2 border-t border-sky-200 font-black text-emerald-700">✨ 满分思维锦囊：${q.tip}</div>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function checkDojoAnswer(id) {
+      const q = dojoQuestions.find((item) => item.id === id);
+      const vals = q.fields.map((_, idx) => parseInt(document.getElementById(`dojo-in-${id}-${idx}`).value, 10));
+      const fb = document.getElementById(`dojo-fb-${id}`);
+      fb.classList.remove("hidden");
+
+      if (vals.some((v) => isNaN(v))) {
+        fb.className = "text-sm font-bold rounded-2xl p-3.5 mt-2 bg-amber-50 text-amber-800 border border-amber-200";
+        fb.textContent = "✏️ 请把所有空格都填上数字再提交哦！";
+        return;
+      }
+
+      const allCorrect = q.fields.every((f, idx) => vals[idx] === f.ans);
+      if (allCorrect) {
+        fb.className = "text-sm font-extrabold rounded-2xl p-3.5 mt-2 bg-emerald-50 text-emerald-700 border-2 border-emerald-300 animate-pop";
+        fb.textContent = "🎉 完全正确！思路超清晰，成功点亮本关小星星 ⭐！";
+        if (!dojoSolvedSet.has(id)) {
+          dojoSolvedSet.add(id);
+          updateDojoProgress();
+          launchConfetti();
+        }
+        const statusEl = document.getElementById(`dojo-status-${id}`);
+        if (statusEl) {
+          statusEl.textContent = "⭐ 已通关";
+          statusEl.className = "text-sm font-black text-emerald-600";
+        }
+        return;
+      }
+
+      // 专属错因诊断
+      fb.className = "text-sm font-bold rounded-2xl p-3.5 mt-2 bg-rose-50 text-rose-700 border border-rose-200";
+      if (q.customCheck) {
+        const msg = q.customCheck(vals);
+        if (msg) {
+          fb.textContent = msg;
+          return;
+        }
+      }
+      if (q.fields.length === 2 && vals[0] === q.fields[1].ans && vals[1] === q.fields[0].ans) {
+        fb.textContent = "🤔 两个数字都算对啦，但是你把第一空和第二空的顺序填反咯！再核对一下！";
+        return;
+      }
+      fb.textContent = "💪 差一点点！点一下“💡 阶梯提示”看看第一步突破口，再重新算算看！";
+    }
+
+    function showNextHint(id) {
+      const q = dojoQuestions.find((item) => item.id === id);
+      const box = document.getElementById(`dojo-hint-box-${id}`);
+      const cur = dojoHintLevel[id] || 0;
+      const next = Math.min(q.hints.length, cur + 1);
+      dojoHintLevel[id] = next;
+      box.classList.remove("hidden");
+      box.innerHTML = q.hints.slice(0, next).map((h) => `<div>💡 ${h}</div>`).join("");
+    }
+
+    function toggleSolution(id) {
+      document.getElementById(`dojo-sol-box-${id}`).classList.toggle("hidden");
+    }
+
+    function updateDojoProgress() {
+      const count = dojoSolvedSet.size;
+      document.getElementById("dojo-solved-count").textContent = count;
+      document.getElementById("dojo-star-count").textContent = count;
+      document.getElementById("dojo-progress-bar").style.width = `${(count / 10) * 100}%`;
+
+      const badge = document.getElementById("dojo-rank-badge");
+      if (count <= 2) {
+        badge.textContent = "🌱 量角小学徒";
+      } else if (count <= 5) {
+        badge.textContent = "📐 拼角小能手";
+      } else if (count <= 8) {
+        badge.textContent = "🔥 几何破壁人";
+      } else if (count === 9) {
+        badge.textContent = "🌟 准满分大师";
+      } else {
+        badge.textContent = "👑 角度几何大宗师！";
+      }
+    }
+
+    // =========================================================================
+    // 彩带庆祝动画
+    // =========================================================================
+    function launchConfetti() {
+      const canvas = document.getElementById("confetti-canvas");
+      const ctx = canvas.getContext("2d");
+      canvas.classList.remove("hidden");
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+
+      const colors = ["#34d399", "#fbbf24", "#38bdf8", "#fb7185", "#a78bfa"];
+      const particles = Array.from({ length: 85 }, () => ({
+        x: Math.random() * canvas.width,
+        y: -20 - Math.random() * 180,
+        w: 8 + Math.random() * 6,
+        h: 6 + Math.random() * 6,
+        vx: (Math.random() - 0.5) * 4,
+        vy: 3 + Math.random() * 4,
+        rot: Math.random() * 360,
+        vrot: (Math.random() - 0.5) * 10,
+        color: colors[Math.floor(Math.random() * colors.length)]
+      }));
+
+      let frames = 0;
+      function draw() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        particles.forEach((p) => {
+          p.x += p.vx;
+          p.y += p.vy;
+          p.rot += p.vrot;
+          ctx.save();
+          ctx.translate(p.x, p.y);
+          ctx.rotate((p.rot * Math.PI) / 180);
+          ctx.fillStyle = p.color;
+          ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+          ctx.restore();
+        });
+        frames++;
+        if (frames < 120) {
+          requestAnimationFrame(draw);
+        } else {
+          canvas.classList.add("hidden");
+        }
+      }
+      draw();
+    }
+
+    // =========================================================================
+    // 初始化所有模块
+    // =========================================================================
+    window.onload = function () {
+      initProtractorPointerEvents();
+      loadAnglePreset(1);
+      updateSetSquareWorkbench();
+      renderFanSVG();
+      renderMagnifierSVG();
+      renderClockLab();
+      renderFoldSVG();
+      renderDojoList();
+    };
+  </script>
+  <!-- Cloudflare Web Analytics --><script>(function(){var h=String(location&&location.hostname||'').toLowerCase();if(["luojinping.com","www.luojinping.com"].indexOf(h)===-1)return;try{var p=new URLSearchParams(location.search||'').get('debug_no_track');if(p==='1')localStorage.setItem("ai_daily_no_track",'1');else if(p==='0')localStorage.removeItem("ai_daily_no_track");if(localStorage.getItem("ai_daily_no_track")==='1'||localStorage.getItem("ai_daily_no_track")==='true')return;}catch(_){}var s=document.createElement('script');s.defer=true;s.src='https://static.cloudflareinsights.com/beacon.min.js';s.setAttribute('data-cf-beacon','{"token":"e8b65008306a4e0da3c280747b56211c"}');(document.body||document.head||document.documentElement).appendChild(s);})();</script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>

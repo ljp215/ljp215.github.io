@@ -1,0 +1,2491 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta http-equiv="Content-Security-Policy" content="upgrade-insecure-requests; block-all-mixed-content" />
+  <title>🚄 行程问题实验室：相遇·追及·火车过桥 - 小学四年级趣味数学</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    body {
+      font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Helvetica Neue", Arial, sans-serif;
+      background: linear-gradient(160deg, #fffdf5 0%, #fef7e6 45%, #f0fdf4 100%);
+      min-height: 100vh;
+      color: #292524;
+    }
+
+    /* 活力轨道自定义滑块 */
+    input[type="range"].motion-slider {
+      -webkit-appearance: none;
+      appearance: none;
+      height: 14px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #38bdf8 0%, #fbbf24 50%, #34d399 100%);
+      outline: none;
+    }
+    input[type="range"].motion-slider::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      background: #ffffff;
+      border: 4px solid #f59e0b;
+      box-shadow: 0 4px 10px rgba(245, 158, 11, 0.35);
+      cursor: pointer;
+      transition: transform 0.15s ease;
+    }
+    input[type="range"].motion-slider::-webkit-slider-thumb:hover {
+      transform: scale(1.15);
+    }
+
+    /* 动画效果 */
+    @keyframes popBounce {
+      0% { transform: scale(0.75); opacity: 0.4; }
+      60% { transform: scale(1.08); }
+      100% { transform: scale(1); opacity: 1; }
+    }
+    .animate-pop {
+      animation: popBounce 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    @keyframes pulseGlow {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.55; }
+    }
+    .pulse-gap {
+      animation: pulseGlow 1.1s ease-in-out infinite;
+    }
+
+    #confetti-canvas {
+      pointer-events: none;
+    }
+  </style>
+</head>
+<body class="pb-16">
+  <!-- 彩带庆祝画布 -->
+  <canvas id="confetti-canvas" class="fixed inset-0 z-50 w-full h-full hidden"></canvas>
+
+  <div class="max-w-6xl mx-auto px-3 sm:px-6 pt-4 sm:pt-6">
+
+    <!-- ==================== 顶部面包屑导航 ==================== -->
+    <nav class="mb-3 text-xs sm:text-sm font-bold text-stone-500 flex flex-wrap items-center gap-2">
+      <a href="/kids-edu/" class="hover:text-emerald-700 transition">🚀 趣味探索乐园</a>
+      <span>/</span>
+      <a href="/kids-edu/math/" class="hover:text-emerald-700 transition">🧮 数学思维实验室</a>
+      <span>/</span>
+      <span class="text-stone-800">🚄 行程问题实验室</span>
+    </nav>
+
+    <!-- ==================== 顶部阳光实验室标题栏 ==================== -->
+    <header class="bg-white/95 backdrop-blur rounded-3xl shadow-md border-2 border-amber-200/80 p-4 sm:p-6 mb-5">
+      <div class="flex flex-col xl:flex-row xl:items-center justify-between gap-4">
+        <div class="flex items-center gap-3.5">
+          <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-sky-400 via-emerald-400 to-amber-300 flex items-center justify-center text-3xl shadow-sm shrink-0 border-2 border-white">
+            🚄
+          </div>
+          <div>
+            <h1 class="text-2xl sm:text-3xl font-black text-stone-800 tracking-tight">
+              🚄 行程问题实验室：相遇·追及·火车过桥
+            </h1>
+            <p class="text-xs sm:text-sm text-emerald-700 font-bold mt-0.5">
+              不列 x、y 方程！用动态沙盘 + 同步线段图，一眼看穿四年级所有行程变形题！
+            </p>
+          </div>
+        </div>
+
+        <!-- 四大黄金口诀徽章 -->
+        <div class="flex flex-wrap items-center gap-2 bg-amber-50/90 px-3.5 py-2.5 rounded-2xl border border-amber-200 text-xs sm:text-sm font-extrabold">
+          <span class="text-stone-800 bg-white px-2.5 py-1 rounded-xl border border-amber-200">路程 = 速度 × 时间</span>
+          <span class="text-amber-300 hidden sm:inline">|</span>
+          <span class="text-rose-700">相遇看“速度和”</span>
+          <span class="text-amber-300">|</span>
+          <span class="text-sky-700">追及看“速度差”</span>
+          <span class="text-amber-300">|</span>
+          <span class="text-emerald-700">过桥盯紧“车头红旗”</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- ==================== 4 大主导航标签页 ==================== -->
+    <nav class="grid grid-cols-2 lg:grid-cols-4 gap-2.5 sm:gap-3 mb-6" role="tablist">
+      <button onclick="switchMainTab('meet')" id="nav-meet"
+        class="nav-btn flex items-center justify-center gap-2 py-3.5 px-3 rounded-2xl font-extrabold text-sm sm:text-base transition-all shadow-md border-2 bg-emerald-500 text-white border-emerald-500">
+        <span>🤝</span><span>相遇与变形沙盘</span>
+      </button>
+      <button onclick="switchMainTab('chase')" id="nav-chase"
+        class="nav-btn flex items-center justify-center gap-2 py-3.5 px-3 rounded-2xl font-extrabold text-sm sm:text-base transition-all shadow-sm border-2 bg-white text-stone-600 border-amber-200 hover:border-sky-400">
+        <span>🐆</span><span>同向追及与环形套圈</span>
+      </button>
+      <button onclick="switchMainTab('train')" id="nav-train"
+        class="nav-btn flex items-center justify-center gap-2 py-3.5 px-3 rounded-2xl font-extrabold text-sm sm:text-base transition-all shadow-sm border-2 bg-white text-stone-600 border-amber-200 hover:border-amber-400">
+        <span>🚄</span><span>火车过桥与错车透视镜</span>
+      </button>
+      <button onclick="switchMainTab('dojo')" id="nav-dojo"
+        class="nav-btn flex items-center justify-center gap-2 py-3.5 px-3 rounded-2xl font-extrabold text-sm sm:text-base transition-all shadow-sm border-2 bg-white text-stone-600 border-amber-200 hover:border-orange-400">
+        <span>🏆</span><span>分级闯关道场</span>
+      </button>
+    </nav>
+
+    <!-- ===================================================================== -->
+    <!-- 模块一：🤝 相遇与变形沙盘（覆盖 4 大高频考法） -->
+    <!-- ===================================================================== -->
+    <section id="panel-meet" class="main-panel space-y-5">
+      <div class="bg-white rounded-3xl shadow-md border-2 border-emerald-100 p-4 sm:p-6">
+        <!-- 顶部模式切换器 -->
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3 mb-4">
+          <div>
+            <h2 class="text-lg sm:text-xl font-black text-stone-800">🤝 相遇与变形沙盘（动态双车道 + 同步标准线段图）</h2>
+            <p class="text-xs sm:text-sm text-stone-500 font-bold mt-0.5">
+              切换 4 种四年级最常考的相遇情境，拖动时间滑块观察红蓝轨迹怎么拼接或重叠！
+            </p>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5 mb-5">
+          <button onclick="setMeetMode(1)" id="meet-mode-1"
+            class="px-3.5 py-2.5 rounded-2xl text-left font-extrabold text-xs sm:text-sm border-2 transition bg-emerald-500 text-white border-emerald-500 shadow-sm">
+            <div class="text-[11px] opacity-90">模式 1 · 基础母题</div>
+            <div>🚗 标准相向相遇</div>
+          </button>
+          <button onclick="setMeetMode(2)" id="meet-mode-2"
+            class="px-3.5 py-2.5 rounded-2xl text-left font-extrabold text-xs sm:text-sm border-2 transition bg-white text-stone-700 border-stone-200 hover:border-amber-400">
+            <div class="text-[11px] text-amber-600">模式 2 · 缺口变形</div>
+            <div>📏 还未相遇·相距 d</div>
+          </button>
+          <button onclick="setMeetMode(3)" id="meet-mode-3"
+            class="px-3.5 py-2.5 rounded-2xl text-left font-extrabold text-xs sm:text-sm border-2 transition bg-white text-stone-700 border-stone-200 hover:border-purple-400">
+            <div class="text-[11px] text-purple-600">模式 3 · 高频易错</div>
+            <div>⚡ 交叉而过·又相距 d</div>
+          </button>
+          <button onclick="setMeetMode(4)" id="meet-mode-4"
+            class="px-3.5 py-2.5 rounded-2xl text-left font-extrabold text-xs sm:text-sm border-2 transition bg-white text-stone-700 border-stone-200 hover:border-rose-400">
+            <div class="text-[11px] text-rose-600">模式 4 · 四年级杀手题</div>
+            <div>🔥 距中点 d 米处相遇</div>
+          </button>
+        </div>
+
+        <!-- 当前情境题干横幅 -->
+        <div id="meet-story-box" class="bg-emerald-50 border-2 border-emerald-200 rounded-2xl p-3.5 sm:p-4 mb-4 text-sm sm:text-base font-bold text-stone-700 leading-relaxed">
+        </div>
+
+        <!-- SVG 动态轨道 + 同步线段图舞台 -->
+        <div class="bg-gradient-to-b from-sky-50/70 via-white to-amber-50/50 rounded-2xl border-2 border-stone-200 p-2 sm:p-4 mb-4 overflow-hidden">
+          <svg id="meet-svg" viewBox="0 0 860 350" class="w-full h-auto select-none"></svg>
+        </div>
+
+        <!-- 播放控制栏与时间滑块 -->
+        <div class="bg-amber-50/80 border border-amber-200 rounded-2xl p-3.5 sm:p-4 mb-5">
+          <div class="flex flex-wrap items-center justify-between gap-3 mb-3">
+            <div class="flex flex-wrap items-center gap-2">
+              <button onclick="toggleMeetPlay()" id="meet-play-btn"
+                class="px-4 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-600 text-white font-extrabold text-sm shadow-sm transition active:scale-95">
+                ▶ 播放动画
+              </button>
+              <button onclick="resetMeet()"
+                class="px-3.5 py-2 rounded-xl bg-white hover:bg-stone-100 text-stone-700 border border-stone-300 font-extrabold text-sm transition">
+                🔄 重置 (0分)
+              </button>
+              <button onclick="jumpMeetEnd()" id="meet-jump-btn"
+                class="px-3.5 py-2 rounded-xl bg-amber-200/80 hover:bg-amber-300 text-amber-900 font-extrabold text-sm transition">
+                ⏭️ 直达关键时刻
+              </button>
+            </div>
+
+            <div class="flex items-center gap-3 text-sm sm:text-base font-black">
+              <span class="bg-white px-3.5 py-1.5 rounded-xl border border-amber-200 text-stone-800">
+                ⏱️ 已出发：<span id="meet-time-val" class="text-emerald-600 text-lg">0.0</span> 分钟
+              </span>
+            </div>
+          </div>
+
+          <div class="flex items-center gap-3">
+            <span class="text-xs font-extrabold text-stone-500 shrink-0">0 分</span>
+            <input type="range" id="meet-slider" min="0" max="5" step="0.05" value="0" class="motion-slider w-full" />
+            <span id="meet-max-label" class="text-xs font-extrabold text-emerald-700 shrink-0">5 分</span>
+          </div>
+        </div>
+
+        <!-- 实时数据仪表盘 + 纯算术分步揭秘 -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
+          <div id="meet-stats-cards" class="lg:col-span-5 grid grid-cols-2 gap-2.5">
+          </div>
+          <div id="meet-formula-card" class="lg:col-span-7 bg-gradient-to-br from-amber-50 to-orange-50 border-2 border-amber-300 rounded-2xl p-4 sm:p-5">
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- 模块二：🐆 同向追及与环形套圈（3 大追及场景可视化） -->
+    <!-- ===================================================================== -->
+    <section id="panel-chase" class="main-panel hidden space-y-5">
+      <div class="bg-white rounded-3xl shadow-md border-2 border-sky-200/80 p-4 sm:p-6">
+        <div class="mb-4">
+          <h2 class="text-lg sm:text-xl font-black text-stone-800">🐆 同向追及与环形套圈（紧盯“路程差”怎么被追平！）</h2>
+          <p class="text-xs sm:text-sm text-stone-500 font-bold mt-0.5">
+            追及问题不神秘：先看慢者领先了多少米（初始路程差），再看快者每秒/每分能追近多少米（速度差）！
+          </p>
+        </div>
+
+        <!-- 3 大追及场景切换 -->
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 mb-4">
+          <button onclick="setChaseMode(1)" id="chase-mode-1"
+            class="px-4 py-2.5 rounded-2xl text-left font-extrabold text-xs sm:text-sm border-2 transition bg-sky-500 text-white border-sky-500 shadow-sm">
+            <div class="text-[11px] opacity-90">模式 1 · 经典追及</div>
+            <div>🐆 异地同时追及（猎豹追羚羊）</div>
+          </button>
+          <button onclick="setChaseMode(2)" id="chase-mode-2"
+            class="px-4 py-2.5 rounded-2xl text-left font-extrabold text-xs sm:text-sm border-2 transition bg-white text-stone-700 border-stone-200 hover:border-sky-400">
+            <div class="text-[11px] text-sky-600">模式 2 · 两阶段变形</div>
+            <div>🚴 同地先后出发（先走再追）</div>
+          </button>
+          <button onclick="setChaseMode(3)" id="chase-mode-3"
+            class="px-4 py-2.5 rounded-2xl text-left font-extrabold text-xs sm:text-sm border-2 transition bg-white text-stone-700 border-stone-200 hover:border-emerald-400">
+            <div class="text-[11px] text-emerald-600">模式 3 · 环形操场必考</div>
+            <div>🏟️ 环形跑道（背向相遇 vs 同向套圈）</div>
+          </button>
+        </div>
+
+        <!-- 模式 3 专属子开关：背向而行 vs 同向套圈 -->
+        <div id="ring-sub-bar" class="hidden flex flex-wrap items-center gap-2.5 bg-emerald-50 border-2 border-emerald-200 rounded-2xl p-3 mb-4">
+          <span class="text-xs sm:text-sm font-black text-emerald-900">🏟️ 选择环形跑道方向对比：</span>
+          <button onclick="setRingDir('opposite')" id="ring-btn-opposite"
+            class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-extrabold border-2 transition bg-emerald-600 text-white border-emerald-600 shadow-sm">
+            🔄 背向而行（首次相遇 = 合跑 1 圈 40秒）
+          </button>
+          <button onclick="setRingDir('same')" id="ring-btn-same"
+            class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-extrabold border-2 transition bg-white text-stone-700 border-emerald-200 hover:border-emerald-400">
+            🏃 同向而行（首次追上/套圈 = 快者多跑 1 圈 200秒）
+          </button>
+        </div>
+
+        <!-- 题干说明框 -->
+        <div id="chase-story-box" class="bg-sky-50 border-2 border-sky-200 rounded-2xl p-3.5 sm:p-4 mb-4 text-sm sm:text-base font-bold text-stone-700 leading-relaxed">
+        </div>
+
+        <!-- 📏 实时领先距离条（核心视觉组件） -->
+        <div class="bg-stone-50 border-2 border-stone-200 rounded-2xl p-3.5 sm:p-4 mb-4">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+            <span id="chase-gap-title" class="text-xs sm:text-sm font-black text-stone-700">📏 实时领先距离条（待追平路程差）</span>
+            <span id="chase-gap-badge" class="text-xs sm:text-sm font-black px-3 py-0.5 rounded-full bg-orange-100 text-orange-700">
+              还差 80.0 米追上
+            </span>
+          </div>
+          <div class="h-5 bg-stone-200 rounded-full overflow-hidden border border-stone-300 relative">
+            <div id="chase-gap-bar" class="h-full bg-gradient-to-r from-orange-400 via-amber-400 to-rose-400 transition-all duration-75 rounded-full" style="width: 100%;"></div>
+          </div>
+          <div id="chase-gap-sub" class="flex justify-between text-[11px] sm:text-xs font-bold text-stone-500 mt-1.5">
+            <span>0 米（成功追上！）</span>
+            <span>初始差距：80 米</span>
+          </div>
+        </div>
+
+        <!-- SVG 舞台 -->
+        <div class="bg-gradient-to-b from-sky-50/60 via-white to-emerald-50/50 rounded-2xl border-2 border-stone-200 p-2 sm:p-4 mb-4 overflow-hidden">
+          <svg id="chase-svg" viewBox="0 0 860 340" class="w-full h-auto select-none"></svg>
+        </div>
+
+        <!-- 播放控制栏与时间滑块 -->
+        <div class="bg-sky-50/70 border border-sky-200 rounded-2xl p-3.5 sm:p-4 mb-5">
+          <div class="flex flex-wrap items-center justify-between gap-3 mb-3">
+            <div class="flex flex-wrap items-center gap-2">
+              <button onclick="toggleChasePlay()" id="chase-play-btn"
+                class="px-4 py-2 rounded-xl bg-sky-500 hover:bg-sky-600 text-white font-extrabold text-sm shadow-sm transition active:scale-95">
+                ▶ 播放动画
+              </button>
+              <button onclick="resetChase()"
+                class="px-3.5 py-2 rounded-xl bg-white hover:bg-stone-100 text-stone-700 border border-stone-300 font-extrabold text-sm transition">
+                🔄 重置
+              </button>
+              <button onclick="jumpChasePhase1()" id="chase-phase1-btn"
+                class="hidden px-3.5 py-2 rounded-xl bg-amber-100 hover:bg-amber-200 text-amber-900 border border-amber-300 font-extrabold text-sm transition">
+                ⏸️ 跳到哥哥出发时刻 (6分)
+              </button>
+              <button onclick="jumpChaseEnd()"
+                class="px-3.5 py-2 rounded-xl bg-emerald-100 hover:bg-emerald-200 text-emerald-900 border border-emerald-300 font-extrabold text-sm transition">
+                🎯 直达追上/相遇时刻
+              </button>
+            </div>
+
+            <div class="bg-white px-3.5 py-1.5 rounded-xl border border-sky-200 text-sm sm:text-base font-black text-stone-800">
+              ⏱️ <span id="chase-time-label">用时</span>：<span id="chase-time-val" class="text-sky-600 text-lg">0.0</span> <span id="chase-time-unit">秒</span>
+            </div>
+          </div>
+
+          <div class="flex items-center gap-3">
+            <span class="text-xs font-extrabold text-stone-500 shrink-0">0</span>
+            <input type="range" id="chase-slider" min="0" max="8" step="0.05" value="0" class="motion-slider w-full" />
+            <span id="chase-max-label" class="text-xs font-extrabold text-sky-700 shrink-0">8 秒</span>
+          </div>
+        </div>
+
+        <!-- 数据卡片与算式拆解 -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
+          <div id="chase-stats-cards" class="lg:col-span-5 grid grid-cols-2 gap-2.5">
+          </div>
+          <div id="chase-formula-card" class="lg:col-span-7 bg-gradient-to-br from-sky-50 to-emerald-50 border-2 border-sky-300 rounded-2xl p-4 sm:p-5">
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- 模块三：🚄 火车过桥与错车透视镜（🚩车头红旗 + 🏁车尾蓝旗） -->
+    <!-- ===================================================================== -->
+    <section id="panel-train" class="main-panel hidden space-y-5">
+      <div class="bg-white rounded-3xl shadow-md border-2 border-amber-200/80 p-4 sm:p-6">
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3 mb-4">
+          <div>
+            <h2 class="text-lg sm:text-xl font-black text-stone-800">🚄 火车过桥与错车透视镜（紧盯 🚩车头红旗 + 🏁车尾蓝旗！）</h2>
+            <p class="text-xs sm:text-sm text-stone-500 font-bold mt-0.5">
+              火车有长度容易看花眼？秘诀：在车头插一面 🚩红旗，对照虚线起点残影，量一量 🚩红旗到底走了多远！
+            </p>
+          </div>
+          <div class="flex items-center gap-3 bg-amber-50 px-3.5 py-2 rounded-2xl border border-amber-200 text-xs font-extrabold shrink-0">
+            <span class="text-rose-600">🚩 车头红旗（测距基准点）</span>
+            <span class="text-amber-300">|</span>
+            <span class="text-sky-600">🏁 车尾蓝旗（判断进出桥）</span>
+          </div>
+        </div>
+
+        <!-- 4 大火车必考场景按钮 -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5 mb-4">
+          <button onclick="setTrainMode(1)" id="train-mode-1"
+            class="px-3.5 py-2.5 rounded-2xl text-left font-extrabold text-xs sm:text-sm border-2 transition bg-amber-500 text-white border-amber-500 shadow-sm">
+            <div class="text-[11px] opacity-90">场景 1 · 过单点</div>
+            <div>⚡ 火车过电线杆 / 行人</div>
+          </button>
+          <button onclick="setTrainMode(2)" id="train-mode-2"
+            class="px-3.5 py-2.5 rounded-2xl text-left font-extrabold text-xs sm:text-sm border-2 transition bg-white text-stone-700 border-stone-200 hover:border-amber-400">
+            <div class="text-[11px] text-emerald-600">场景 2 · 必考标准题</div>
+            <div>🌉 “完全通过”大桥/隧道</div>
+          </button>
+          <button onclick="setTrainMode(3)" id="train-mode-3"
+            class="px-3.5 py-2.5 rounded-2xl text-left font-extrabold text-xs sm:text-sm border-2 transition bg-white text-stone-700 border-stone-200 hover:border-rose-400">
+            <div class="text-[11px] text-rose-600">场景 3 · 高频对比坑题</div>
+            <div>⚠️ “完全在桥上 / 隧道内”</div>
+          </button>
+          <button onclick="setTrainMode(4)" id="train-mode-4"
+            class="px-3.5 py-2.5 rounded-2xl text-left font-extrabold text-xs sm:text-sm border-2 transition bg-white text-stone-700 border-stone-200 hover:border-sky-400">
+            <div class="text-[11px] text-sky-600">场景 4 · 双车进阶</div>
+            <div>🚄 两列火车迎面错车</div>
+          </button>
+        </div>
+
+        <!-- 场景题干与计时起止规则 -->
+        <div id="train-story-box" class="bg-amber-50 border-2 border-amber-200 rounded-2xl p-3.5 sm:p-4 mb-4 text-sm sm:text-base font-bold text-stone-700 leading-relaxed">
+        </div>
+
+        <!-- 场景 2 & 3 专属并排防坑对比徽章 -->
+        <div id="train-compare-banner" class="hidden grid grid-cols-1 md:grid-cols-2 gap-3 mb-4">
+          <div id="compare-card-pass" class="rounded-2xl p-3.5 border-2 bg-emerald-50 border-emerald-300">
+            <div class="text-xs font-black text-emerald-800 mb-1">🟢 “完全通过大桥”（车头上桥 → 车尾离桥）</div>
+            <div class="text-sm sm:text-base font-black text-stone-800">🚩红旗路程 = 桥长 <span class="text-emerald-600">+ 车长</span> = 440 + 160 = 600 米（30秒）</div>
+          </div>
+          <div id="compare-card-inside" class="rounded-2xl p-3.5 border-2 bg-rose-50 border-rose-300">
+            <div class="text-xs font-black text-rose-800 mb-1">🟠 “完全在桥上”（车尾全上桥 → 车头刚到桥头）</div>
+            <div class="text-sm sm:text-base font-black text-stone-800">🚩红旗路程 = 桥长 <span class="text-rose-600">- 车长</span> = 440 - 160 = 280 米（14秒）</div>
+          </div>
+        </div>
+
+        <!-- SVG 铁路透视舞台 -->
+        <div class="bg-gradient-to-b from-sky-50/80 via-white to-stone-100/80 rounded-2xl border-2 border-stone-200 p-2 sm:p-4 mb-4 overflow-hidden">
+          <svg id="train-svg" viewBox="0 0 880 340" class="w-full h-auto select-none"></svg>
+        </div>
+
+        <!-- 播放控制栏与时间滑块 -->
+        <div class="bg-amber-50/80 border border-amber-200 rounded-2xl p-3.5 sm:p-4 mb-5">
+          <div class="flex flex-wrap items-center justify-between gap-3 mb-3">
+            <div class="flex flex-wrap items-center gap-2">
+              <button onclick="toggleTrainPlay()" id="train-play-btn"
+                class="px-4 py-2 rounded-xl bg-amber-500 hover:bg-amber-600 text-white font-extrabold text-sm shadow-sm transition active:scale-95">
+                ▶ 播放过桥动画
+              </button>
+              <button onclick="resetTrain()"
+                class="px-3.5 py-2 rounded-xl bg-white hover:bg-stone-100 text-stone-700 border border-stone-300 font-extrabold text-sm transition">
+                🔄 回到计时起点 (0秒)
+              </button>
+              <button onclick="jumpTrainEnd()"
+                class="px-3.5 py-2 rounded-xl bg-emerald-100 hover:bg-emerald-200 text-emerald-900 border border-emerald-300 font-extrabold text-sm transition">
+                🏁 跳到计时终点
+              </button>
+            </div>
+
+            <div class="bg-white px-3.5 py-1.5 rounded-xl border border-amber-200 text-sm sm:text-base font-black text-stone-800">
+              ⏱️ 计时器：<span id="train-time-val" class="text-amber-600 text-lg">0.0</span> 秒
+            </div>
+          </div>
+
+          <div class="flex items-center gap-3">
+            <span class="text-xs font-extrabold text-stone-500 shrink-0">0 秒</span>
+            <input type="range" id="train-slider" min="0" max="8" step="0.05" value="0" class="motion-slider w-full" />
+            <span id="train-max-label" class="text-xs font-extrabold text-amber-700 shrink-0">8 秒</span>
+          </div>
+        </div>
+
+        <!-- 数据卡片与算术公式 -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
+          <div id="train-stats-cards" class="lg:col-span-5 grid grid-cols-2 gap-2.5">
+          </div>
+          <div id="train-formula-card" class="lg:col-span-7 bg-gradient-to-br from-amber-50 to-emerald-50 border-2 border-amber-300 rounded-2xl p-4 sm:p-5">
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- 模块四：🏆 分级闯关道场（10 道多题型精选真题：基础 3 + 巩固 4 + 挑战 3） -->
+    <!-- ===================================================================== -->
+    <section id="panel-dojo" class="main-panel hidden space-y-5">
+      <!-- 顶部段位与总进度仪表盘 -->
+      <div class="bg-white rounded-3xl shadow-md border-2 border-orange-200/80 p-4 sm:p-6">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-4">
+          <div>
+            <div class="flex items-center gap-2.5">
+              <h2 class="text-xl sm:text-2xl font-black text-stone-800">🏆 行程分级闯关道场</h2>
+              <span id="dojo-rank-badge" class="bg-gradient-to-r from-amber-400 to-orange-500 text-white text-xs sm:text-sm font-black px-3 py-1 rounded-full shadow-sm">
+                🌱 见习乘务员
+              </span>
+            </div>
+            <p class="text-xs sm:text-sm text-stone-500 font-medium mt-1">
+              精选 10 道四年级必考与拔高题型，不用方程，全凭线段图与算术思维夺取满星！
+            </p>
+          </div>
+          <div class="flex items-center gap-4 bg-amber-50 px-4 py-2.5 rounded-2xl border border-amber-200">
+            <div class="text-center">
+              <div class="text-xs font-bold text-stone-500">已通关</div>
+              <div class="text-xl font-black text-emerald-600"><span id="dojo-solved-count">0</span> / 10</div>
+            </div>
+            <div class="h-8 w-px bg-amber-200"></div>
+            <div class="text-center">
+              <div class="text-xs font-bold text-stone-500">获得星星</div>
+              <div class="text-xl font-black text-amber-500">⭐ × <span id="dojo-star-count">0</span></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 闯关总进度条 -->
+        <div class="h-4 bg-stone-100 rounded-full overflow-hidden border border-stone-200 mb-4">
+          <div id="dojo-progress-bar" class="h-full bg-gradient-to-r from-emerald-400 via-amber-400 to-orange-500 transition-all duration-500 rounded-full" style="width: 0%;"></div>
+        </div>
+
+        <!-- 难度筛选标签 -->
+        <div class="flex flex-wrap gap-2">
+          <button onclick="filterDojo('all')" id="filter-all" class="dojo-filter px-4 py-2 rounded-xl text-xs sm:text-sm font-extrabold border-2 bg-stone-800 text-white border-stone-800 transition">
+            全部题目 (10)
+          </button>
+          <button onclick="filterDojo('basic')" id="filter-basic" class="dojo-filter px-4 py-2 rounded-xl text-xs sm:text-sm font-extrabold border-2 bg-white text-emerald-700 border-emerald-200 hover:bg-emerald-50 transition">
+            🟢 基础题 (3)
+          </button>
+          <button onclick="filterDojo('medium')" id="filter-medium" class="dojo-filter px-4 py-2 rounded-xl text-xs sm:text-sm font-extrabold border-2 bg-white text-amber-700 border-amber-200 hover:bg-amber-50 transition">
+            🟡 巩固题 (4)
+          </button>
+          <button onclick="filterDojo('hard')" id="filter-hard" class="dojo-filter px-4 py-2 rounded-xl text-xs sm:text-sm font-extrabold border-2 bg-white text-rose-700 border-rose-200 hover:bg-rose-50 transition">
+            🔴 挑战题 (3)
+          </button>
+        </div>
+
+        <!-- 当前梯度考察目标说明 -->
+        <div id="dojo-tier-goal" class="mt-3 text-xs sm:text-sm font-bold text-stone-600 bg-stone-50 rounded-xl px-3.5 py-2 border border-stone-200">
+          🎯 梯度指南：🟢 基础题掌握相遇、往返平均速度与火车过桥 → 🟡 巩固题攻克未相遇/交叉、先后追及、环形套圈与完全在隧道内 → 🔴 挑战题秒杀距中点相遇、双桥求车长与小狗折返跑！
+        </div>
+      </div>
+
+      <!-- 题目列表容器 -->
+      <div id="dojo-questions-list" class="space-y-4">
+      </div>
+    </section>
+
+  </div>
+
+  <script>
+    // =========================================================================
+    // 0. 全局标签页切换与动画清理
+    // =========================================================================
+    function stopAllAnimations() {
+      stopMeetPlay();
+      stopChasePlay();
+      stopTrainPlay();
+    }
+
+    function switchMainTab(tab) {
+      stopAllAnimations();
+      const tabs = ["meet", "chase", "train", "dojo"];
+      const activeStyles = {
+        meet: "bg-emerald-500 text-white border-emerald-500 shadow-md",
+        chase: "bg-sky-500 text-white border-sky-500 shadow-md",
+        train: "bg-amber-500 text-white border-amber-500 shadow-md",
+        dojo: "bg-orange-500 text-white border-orange-500 shadow-md"
+      };
+      tabs.forEach((t) => {
+        const panel = document.getElementById(`panel-${t}`);
+        const nav = document.getElementById(`nav-${t}`);
+        if (t === tab) {
+          panel.classList.remove("hidden");
+          nav.className = `nav-btn flex items-center justify-center gap-2 py-3.5 px-3 rounded-2xl font-extrabold text-sm sm:text-base transition-all border-2 ${activeStyles[t]}`;
+        } else {
+          panel.classList.add("hidden");
+          nav.className = "nav-btn flex items-center justify-center gap-2 py-3.5 px-3 rounded-2xl font-extrabold text-sm sm:text-base transition-all shadow-sm border-2 bg-white text-stone-600 border-amber-200 hover:border-emerald-400";
+        }
+      });
+    }
+
+    // 小汽车 SVG 组件（dir = 1 向右, -1 向左）
+    function drawCarSVG(x, y, color, label, dir) {
+      const flip = dir === -1 ? "scale(-1,1)" : "";
+      return `
+        <g transform="translate(${x}, ${y})">
+          <g transform="${flip}">
+            <rect x="-24" y="-11" width="48" height="16" rx="6" fill="${color}" stroke="#ffffff" stroke-width="2"/>
+            <path d="M -13 -11 L -6 -21 L 11 -21 L 17 -11 Z" fill="${color}" stroke="#ffffff" stroke-width="1.8"/>
+            <rect x="-5" y="-18" width="13" height="6" rx="2" fill="#e0f2fe"/>
+            <circle cx="-13" cy="6" r="5" fill="#1c1917" stroke="#ffffff" stroke-width="1.5"/>
+            <circle cx="13" cy="6" r="5" fill="#1c1917" stroke="#ffffff" stroke-width="1.5"/>
+            <circle cx="22" cy="-3" r="2.5" fill="#fef08a"/>
+          </g>
+          <text x="0" y="-26" text-anchor="middle" font-size="12" font-weight="900" fill="${color}">${label}</text>
+        </g>
+      `;
+    }
+
+    // =========================================================================
+    // 1. 模块一：🤝 相遇与变形沙盘（4 大高频考法）
+    // =========================================================================
+    const meetConfigs = {
+      1: {
+        vA: 60, vB: 40, totalDist: 500, maxT: 5, simSpeed: 1.4,
+        story: "🟢 <span class='text-emerald-700 font-black'>模式 1（标准相向相遇）</span>：甲、乙两车从相距 <span class='text-stone-900 font-black'>500 米</span> 的 A、B 两地同时相向开出。甲车每分钟行 <span class='text-rose-600 font-black'>60 米</span>，乙车每分钟行 <span class='text-sky-600 font-black'>40 米</span>。每过 1 分钟两车合走 <span class='text-emerald-700 font-black'>60 + 40 = 100 米</span>，经过 <span class='text-orange-600 font-black'>5 分钟</span> 红蓝轨迹刚好拼满 500 米相遇！",
+        jumpText: "⏭️ 直达相遇 (5分)"
+      },
+      2: {
+        vA: 60, vB: 40, totalDist: 500, maxT: 3, simSpeed: 1.1,
+        story: "🟡 <span class='text-amber-700 font-black'>模式 2（还未相遇·相距 d）</span>：总路程 <span class='text-stone-900 font-black'>500 米</span>，甲（<span class='text-rose-600 font-black'>60 米/分</span>）和乙（<span class='text-sky-600 font-black'>40 米/分</span>）相向走 <span class='text-orange-600 font-black'>3 分钟</span> 后停下：红迹 180 米 + 蓝迹 120 米 = <span class='text-emerald-700 font-black'>300 米</span>，中间还亮着 <span class='bg-amber-200 px-1.5 py-0.5 rounded text-amber-900 font-black'>相距 200 米</span> 没走完！",
+        jumpText: "⏭️ 走到3分钟停下"
+      },
+      3: {
+        vA: 60, vB: 40, totalDist: 500, maxT: 6, simSpeed: 1.5,
+        story: "🟣 <span class='text-purple-700 font-black'>模式 3（相遇后交叉而过·又相距 d）</span>：总路程 <span class='text-stone-900 font-black'>500 米</span>，两车在第 5 分钟相遇后<strong>不停车继续往前开</strong>！到第 <span class='text-orange-600 font-black'>6 分钟</span> 时，红迹 360 米 + 蓝迹 240 米 = <span class='text-purple-700 font-black'>600 米</span>，中间重叠的 <span class='bg-purple-200 px-1.5 py-0.5 rounded text-purple-900 font-black'>100 米被两车各走了一遍</span>！",
+        jumpText: "⏭️ 跳到交叉6分钟"
+      },
+      4: {
+        vA: 70, vB: 50, totalDist: 720, maxT: 6, simSpeed: 1.5,
+        story: "🔥 <span class='text-rose-700 font-black'>模式 4（距中点 d 米处相遇 · 头号杀手题！）</span>：甲车 <span class='text-rose-600 font-black'>70 米/分</span>，乙车 <span class='text-sky-600 font-black'>50 米/分</span>，两车在<strong>距离正中央“中点旗” <span class='underline'>60 米</span></strong> 处相遇！仔细看下方对比条：甲跨过中点多走 <span class='text-rose-600 font-black'>+60 米</span>，乙离中点还差 <span class='text-sky-600 font-black'>-60 米</span>，<strong>甲比乙多走了 60 × 2 = 120 米（绝不是 60 米！）</strong>",
+        jumpText: "⏭️ 直达距中点相遇 (6分)"
+      }
+    };
+
+    let meetState = {
+      mode: 1,
+      t: 0,
+      playing: false,
+      rafId: null,
+      lastTs: null,
+      celebrated: false
+    };
+
+    function setMeetMode(mode) {
+      stopMeetPlay();
+      meetState.mode = mode;
+      meetState.t = 0;
+      meetState.celebrated = false;
+
+      const activeMap = {
+        1: "bg-emerald-500 text-white border-emerald-500 shadow-sm",
+        2: "bg-amber-500 text-white border-amber-500 shadow-sm",
+        3: "bg-purple-600 text-white border-purple-600 shadow-sm",
+        4: "bg-rose-500 text-white border-rose-500 shadow-sm"
+      };
+
+      [1, 2, 3, 4].forEach((m) => {
+        const btn = document.getElementById(`meet-mode-${m}`);
+        if (m === mode) {
+          btn.className = `px-3.5 py-2.5 rounded-2xl text-left font-extrabold text-xs sm:text-sm border-2 transition ${activeMap[m]}`;
+        } else {
+          btn.className = "px-3.5 py-2.5 rounded-2xl text-left font-extrabold text-xs sm:text-sm border-2 transition bg-white text-stone-700 border-stone-200 hover:border-emerald-400";
+        }
+      });
+
+      const cfg = meetConfigs[mode];
+      document.getElementById("meet-story-box").innerHTML = cfg.story;
+      document.getElementById("meet-jump-btn").textContent = cfg.jumpText;
+      const slider = document.getElementById("meet-slider");
+      slider.max = cfg.maxT;
+      slider.value = 0;
+      document.getElementById("meet-max-label").textContent = `${cfg.maxT} 分`;
+
+      renderMeet();
+    }
+
+    function toggleMeetPlay() {
+      if (meetState.playing) {
+        stopMeetPlay();
+        return;
+      }
+      const cfg = meetConfigs[meetState.mode];
+      if (meetState.t >= cfg.maxT - 0.01) {
+        meetState.t = 0;
+        meetState.celebrated = false;
+      }
+      meetState.playing = true;
+      meetState.lastTs = null;
+      document.getElementById("meet-play-btn").textContent = "⏸ 暂停";
+
+      function step(ts) {
+        if (!meetState.playing) return;
+        if (meetState.lastTs !== null) {
+          const dt = (ts - meetState.lastTs) / 1000;
+          meetState.t = Math.min(cfg.maxT, meetState.t + dt * cfg.simSpeed);
+        }
+        meetState.lastTs = ts;
+        document.getElementById("meet-slider").value = meetState.t;
+        renderMeet();
+
+        if (meetState.t >= cfg.maxT) {
+          stopMeetPlay();
+          if (!meetState.celebrated) {
+            meetState.celebrated = true;
+            launchConfetti();
+          }
+          return;
+        }
+        meetState.rafId = requestAnimationFrame(step);
+      }
+      meetState.rafId = requestAnimationFrame(step);
+    }
+
+    function stopMeetPlay() {
+      meetState.playing = false;
+      meetState.lastTs = null;
+      if (meetState.rafId) cancelAnimationFrame(meetState.rafId);
+      const btn = document.getElementById("meet-play-btn");
+      if (btn) btn.textContent = "▶ 播放动画";
+    }
+
+    function resetMeet() {
+      stopMeetPlay();
+      meetState.t = 0;
+      meetState.celebrated = false;
+      document.getElementById("meet-slider").value = 0;
+      renderMeet();
+    }
+
+    function jumpMeetEnd() {
+      stopMeetPlay();
+      const cfg = meetConfigs[meetState.mode];
+      meetState.t = cfg.maxT;
+      document.getElementById("meet-slider").value = cfg.maxT;
+      renderMeet();
+    }
+
+    document.getElementById("meet-slider").addEventListener("input", (e) => {
+      stopMeetPlay();
+      meetState.t = parseFloat(e.target.value);
+      renderMeet();
+    });
+
+    function renderMeet() {
+      const mode = meetState.mode;
+      const cfg = meetConfigs[mode];
+      const t = meetState.t;
+      const dA = Math.round(cfg.vA * t * 10) / 10;
+      const dB = Math.round(cfg.vB * t * 10) / 10;
+      const sumDist = Math.round((dA + dB) * 10) / 10;
+      const total = cfg.totalDist;
+
+      document.getElementById("meet-time-val").textContent = t.toFixed(1);
+
+      // SVG 坐标映射
+      const xL = 75, xR = 785, W = xR - xL;
+      const m2x = (m) => xL + (m / total) * W;
+      const xA = m2x(dA);
+      const xB = m2x(total - dB);
+      const xMid = m2x(total / 2);
+
+      let roadExtras = "";
+      let segSVG = "";
+
+      // 中点旗帜（模式 4 重点突出，其他模式淡色辅助）
+      if (mode === 4) {
+        roadExtras += `
+          <line x1="${xMid}" y1="22" x2="${xMid}" y2="330" stroke="#e11d48" stroke-width="2.5" stroke-dasharray="6,4"/>
+          <rect x="${xMid - 46}" y="8" width="92" height="22" rx="11" fill="#ffe4e6" stroke="#f43f5e" stroke-width="1.5"/>
+          <text x="${xMid}" y="23" text-anchor="middle" font-size="12" font-weight="900" fill="#be123c">🏳️ 正中点 (360m)</text>
+        `;
+      }
+
+      // 模式 1：标准相遇
+      if (mode === 1) {
+        const met = t >= 4.98;
+        if (met) {
+          roadExtras += `
+            <circle cx="${xA}" cy="92" r="22" fill="#fef08a" opacity="0.85"/>
+            <text x="${xA}" y="97" text-anchor="middle" font-size="15" font-weight="900" fill="#b45309">💥相遇!</text>
+          `;
+        }
+        segSVG = `
+          <text x="${xL}" y="192" font-size="13" font-weight="900" fill="#44403c">📐 同步标准线段图（合走拼满全程）：</text>
+          <!-- 全程底槽 -->
+          <line x1="${xL}" y1="228" x2="${xR}" y2="228" stroke="#d6d3d1" stroke-width="12" stroke-linecap="round"/>
+          <!-- 甲红段 -->
+          <line x1="${xL}" y1="228" x2="${xA}" y2="228" stroke="#f43f5e" stroke-width="12" stroke-linecap="round"/>
+          <!-- 乙蓝段 -->
+          <line x1="${xR}" y1="228" x2="${xB}" y2="228" stroke="#0284c7" stroke-width="12" stroke-linecap="round"/>
+          <!-- 端点刻度 -->
+          <line x1="${xL}" y1="212" x2="${xL}" y2="244" stroke="#57534e" stroke-width="2.5"/>
+          <line x1="${xR}" y1="212" x2="${xR}" y2="244" stroke="#57534e" stroke-width="2.5"/>
+          ${dA > 25 ? `<text x="${(xL + xA) / 2}" y="216" text-anchor="middle" font-size="13" font-weight="900" fill="#e11d48">甲走 ${dA.toFixed(0)}米</text>` : ""}
+          ${dB > 25 ? `<text x="${(xR + xB) / 2}" y="216" text-anchor="middle" font-size="13" font-weight="900" fill="#0369a1">乙走 ${dB.toFixed(0)}米</text>` : ""}
+          ${(total - sumDist) > 25 ? `<text x="${(xA + xB) / 2}" y="252" text-anchor="middle" font-size="12" font-weight="800" fill="#78716c">还剩 ${(total - sumDist).toFixed(0)} 米</text>` : ""}
+          <!-- 总括弧 -->
+          <path d="M ${xL} 272 L ${xL} 284 L ${xR} 284 L ${xR} 272" fill="none" stroke="#44403c" stroke-width="2"/>
+          <text x="${(xL + xR) / 2}" y="306" text-anchor="middle" font-size="14" font-weight="900" fill="#1c1917">
+            总路程 500 米 ${met ? "＝ 甲 300 米 ＋ 乙 200 米（严丝合缝拼满！）" : `（当前合走 ${sumDist.toFixed(0)} 米）`}
+          </text>
+        `;
+      }
+
+      // 模式 2：还未相遇·相距 d
+      if (mode === 2) {
+        const gap = Math.max(0, total - sumDist);
+        if (t >= 2.95) {
+          roadExtras += `
+            <rect x="${xA}" y="58" width="${xB - xA}" height="68" rx="8" fill="#fef08a" opacity="0.45" stroke="#f59e0b" stroke-width="2" stroke-dasharray="6,4"/>
+            <text x="${(xA + xB) / 2}" y="97" text-anchor="middle" font-size="14" font-weight="900" fill="#b45309">⚠️ 还差 200 米未相遇</text>
+          `;
+        }
+        segSVG = `
+          <text x="${xL}" y="192" font-size="13" font-weight="900" fill="#44403c">📐 同步线段图（总距离 500米 ＝ 甲走 ＋ 中间缺口 ＋ 乙走）：</text>
+          <!-- 中间黄色缺口高亮 -->
+          <rect x="${xA}" y="220" width="${Math.max(0, xB - xA)}" height="16" rx="4" fill="#fde047" stroke="#eab308" stroke-width="2"/>
+          <line x1="${xL}" y1="228" x2="${xA}" y2="228" stroke="#f43f5e" stroke-width="12" stroke-linecap="round"/>
+          <line x1="${xR}" y1="228" x2="${xB}" y2="228" stroke="#0284c7" stroke-width="12" stroke-linecap="round"/>
+          <line x1="${xL}" y1="212" x2="${xL}" y2="244" stroke="#57534e" stroke-width="2.5"/>
+          <line x1="${xR}" y1="212" x2="${xR}" y2="244" stroke="#57534e" stroke-width="2.5"/>
+          ${dA > 20 ? `<text x="${(xL + xA) / 2}" y="213" text-anchor="middle" font-size="13" font-weight="900" fill="#e11d48">甲 ${dA.toFixed(0)}m</text>` : ""}
+          ${dB > 20 ? `<text x="${(xR + xB) / 2}" y="213" text-anchor="middle" font-size="13" font-weight="900" fill="#0369a1">乙 ${dB.toFixed(0)}m</text>` : ""}
+          <text x="${(xA + xB) / 2}" y="258" text-anchor="middle" font-size="13" font-weight="900" fill="#b45309">
+            📏 相距 ${gap.toFixed(0)} 米（没人走过的缺口）
+          </text>
+          <path d="M ${xL} 274 L ${xL} 286 L ${xR} 286 L ${xR} 274" fill="none" stroke="#44403c" stroke-width="2"/>
+          <text x="${(xL + xR) / 2}" y="308" text-anchor="middle" font-size="14" font-weight="900" fill="#1c1917">
+            已走路程和 ＝ 全程 500 米 － 相距 ${gap.toFixed(0)} 米 ＝ ${sumDist.toFixed(0)} 米
+          </text>
+        `;
+      }
+
+      // 模式 3：相遇后交叉而过·又相距 d
+      if (mode === 3) {
+        const crossed = sumDist > total;
+        const overlap = Math.max(0, sumDist - total);
+        if (crossed) {
+          roadExtras += `
+            <rect x="${xB}" y="56" width="${xA - xB}" height="72" rx="8" fill="#e9d5ff" opacity="0.55" stroke="#9333ea" stroke-width="2.5" stroke-dasharray="6,4"/>
+            <text x="${(xA + xB) / 2}" y="96" text-anchor="middle" font-size="13" font-weight="900" fill="#6b21a8">⚡ 重叠 ${overlap.toFixed(0)}m</text>
+          `;
+        }
+        segSVG = `
+          <text x="${xL}" y="190" font-size="13" font-weight="900" fill="#44403c">📐 双层线段透视（注意看超过 5 分钟后中间重叠的部分！）：</text>
+          <!-- 重叠阴影框 -->
+          ${crossed ? `<rect x="${xB}" y="206" width="${xA - xB}" height="52" rx="6" fill="#f3e8ff" stroke="#a855f7" stroke-width="2"/>` : ""}
+          <!-- 上层：甲红线 -->
+          <line x1="${xL}" y1="218" x2="${xA}" y2="218" stroke="#f43f5e" stroke-width="10" stroke-linecap="round"/>
+          <!-- 下层：乙蓝线 -->
+          <line x1="${xR}" y1="244" x2="${xB}" y2="244" stroke="#0284c7" stroke-width="10" stroke-linecap="round"/>
+          <line x1="${xL}" y1="204" x2="${xL}" y2="258" stroke="#57534e" stroke-width="2.5"/>
+          <line x1="${xR}" y1="204" x2="${xR}" y2="258" stroke="#57534e" stroke-width="2.5"/>
+          ${dA > 30 ? `<text x="${(xL + xA) / 2}" y="209" text-anchor="middle" font-size="12" font-weight="900" fill="#e11d48">甲走 ${dA.toFixed(0)} 米 →</text>` : ""}
+          ${dB > 30 ? `<text x="${(xR + xB) / 2}" y="263" text-anchor="middle" font-size="12" font-weight="900" fill="#0369a1">← 乙走 ${dB.toFixed(0)} 米</text>` : ""}
+          ${crossed ? `<text x="${(xA + xB) / 2}" y="280" text-anchor="middle" font-size="13" font-weight="900" fill="#7e22ce">⚡ 这 ${overlap.toFixed(0)} 米被甲、乙各走1遍（共走了2遍）！</text>` : `<text x="${(xL + xR) / 2}" y="280" text-anchor="middle" font-size="12" font-weight="800" fill="#78716c">第 5 分钟相遇，继续往右拖滑块看交叉重叠！</text>`}
+          <path d="M ${xL} 288 L ${xL} 298 L ${xR} 298 L ${xR} 288" fill="none" stroke="#44403c" stroke-width="2"/>
+          <text x="${(xL + xR) / 2}" y="318" text-anchor="middle" font-size="14" font-weight="900" fill="#1c1917">
+            ${crossed ? `合走路程和 ＝ 全程 500 米 ＋ 交叉相距 ${overlap.toFixed(0)} 米 ＝ ${sumDist.toFixed(0)} 米` : `当前合走路程和：${sumDist.toFixed(0)} 米（全程 500 米）`}
+          </text>
+        `;
+      }
+
+      // 模式 4：🔥 距中点 60 米处相遇（上下翻折对齐对比条！）
+      if (mode === 4) {
+        const xBfold = m2x(dB); // 把乙走的距离翻折到左端与甲对齐比较！
+        const overMid = Math.max(0, dA - 360);
+        segSVG = `
+          <text x="${xL}" y="190" font-size="13" font-weight="900" fill="#be123c">🔥 破题神技：把乙走的路程翻到左边跟甲上下对齐，一眼看出甲比乙多走多少！</text>
+          <!-- 甲路程条（上） -->
+          <text x="${xL - 8}" y="220" text-anchor="end" font-size="12" font-weight="900" fill="#e11d48">甲车</text>
+          <rect x="${xL}" y="208" width="${Math.max(4, xA - xL)}" height="16" rx="6" fill="#f43f5e"/>
+          <text x="${xL + (xA - xL) / 2}" y="220" text-anchor="middle" font-size="11" font-weight="900" fill="#ffffff">${dA >= 70 ? `甲走 ${dA.toFixed(0)}m` : ""}</text>
+
+          <!-- 乙路程翻折对比条（下） -->
+          <text x="${xL - 8}" y="248" text-anchor="end" font-size="12" font-weight="900" fill="#0369a1">乙车</text>
+          <rect x="${xL}" y="236" width="${Math.max(4, xBfold - xL)}" height="16" rx="6" fill="#0284c7"/>
+          <text x="${xL + (xBfold - xL) / 2}" y="248" text-anchor="middle" font-size="11" font-weight="900" fill="#ffffff">${dB >= 60 ? `乙走 ${dB.toFixed(0)}m` : ""}</text>
+
+          <!-- 当接近或到达 t=6 时，高亮两段 60m 组成的 120m 路程差！ -->
+          ${t >= 5.2 ? `
+            <!-- 乙差中点的 60m -->
+            <rect x="${xBfold}" y="236" width="${xMid - xBfold}" height="16" rx="4" fill="#bae6fd" stroke="#0284c7" stroke-width="1.5" stroke-dasharray="4,2"/>
+            <text x="${(xBfold + xMid) / 2}" y="267" text-anchor="middle" font-size="12" font-weight="900" fill="#0369a1">乙差中点 ${(360 - dB).toFixed(0)}m</text>
+            <!-- 甲过中点的 60m -->
+            <rect x="${xMid}" y="236" width="${Math.max(0, xA - xMid)}" height="16" rx="4" fill="#fecdd3" stroke="#e11d48" stroke-width="1.5" stroke-dasharray="4,2"/>
+            <text x="${(xMid + xA) / 2}" y="202" text-anchor="middle" font-size="12" font-weight="900" fill="#e11d48">甲过中点 +${overMid.toFixed(0)}m</text>
+            <!-- 路程差大括弧 = 120m -->
+            <path d="M ${xBfold} 274 L ${xBfold} 286 L ${xA} 286 L ${xA} 274" fill="none" stroke="#be123c" stroke-width="2.5"/>
+            <rect x="${(xBfold + xA) / 2 - 145}" y="293" width="290" height="28" rx="14" fill="#ffe4e6" stroke="#f43f5e" stroke-width="2"/>
+            <text x="${(xBfold + xA) / 2}" y="312" text-anchor="middle" font-size="13.5" font-weight="900" fill="#be123c">
+              🚨 甲比乙多走 = ${(360 - dB).toFixed(0)} + ${overMid.toFixed(0)} = ${(dA - dB).toFixed(0)} 米（60×2！）
+            </text>
+          ` : `
+            <text x="${(xL + xR) / 2}" y="295" text-anchor="middle" font-size="13" font-weight="800" fill="#78716c">
+              点击“▶ 播放动画”或拖到 6 分钟，看甲车跨过中点旗帜后神奇的“两段 60 米”！
+            </text>
+          `}
+        `;
+      }
+
+      // 组装完整 SVG
+      const svg = document.getElementById("meet-svg");
+      svg.innerHTML = `
+        <!-- 公路背景 -->
+        <rect x="${xL - 25}" y="52" width="${W + 50}" height="80" rx="16" fill="#e7e5e4" stroke="#d6d3d1" stroke-width="2"/>
+        <line x1="${xL}" y1="92" x2="${xR}" y2="92" stroke="#ffffff" stroke-width="2.5" stroke-dasharray="12,10"/>
+
+        <!-- 左右车站地标 -->
+        <line x1="${xL}" y1="42" x2="${xL}" y2="142" stroke="#e11d48" stroke-width="3"/>
+        <text x="${xL}" y="35" text-anchor="middle" font-size="13" font-weight="900" fill="#be123c">🚩 A地 (甲 ${cfg.vA}米/分 →)</text>
+        <line x1="${xR}" y1="42" x2="${xR}" y2="142" stroke="#0284c7" stroke-width="3"/>
+        <text x="${xR}" y="35" text-anchor="middle" font-size="13" font-weight="900" fill="#0369a1">🏁 B地 (← 乙 ${cfg.vB}米/分)</text>
+
+        <!-- 红蓝行驶尾迹条 -->
+        <line x1="${xL}" y1="74" x2="${xA}" y2="74" stroke="#fb7185" stroke-width="8" stroke-linecap="round" opacity="0.75"/>
+        <line x1="${xR}" y1="112" x2="${xB}" y2="112" stroke="#38bdf8" stroke-width="8" stroke-linecap="round" opacity="0.75"/>
+
+        ${roadExtras}
+
+        <!-- 甲车（上车道右行） & 乙车（下车道左行） -->
+        ${drawCarSVG(xA, 72, "#e11d48", `甲 ${dA.toFixed(0)}m`, 1)}
+        ${drawCarSVG(xB, 118, "#0284c7", `乙 ${dB.toFixed(0)}m`, -1)}
+
+        <!-- 分隔虚线 -->
+        <line x1="30" y1="166" x2="830" y2="166" stroke="#e7e5e4" stroke-width="1.5"/>
+
+        <!-- 下半部分：同步标准线段图 -->
+        ${segSVG}
+      `;
+
+      // 更新左侧实时数据卡片
+      const statsEl = document.getElementById("meet-stats-cards");
+      const thirdLabel = mode === 4 ? "甲比乙多走（路程差）" : "两车合走路程和";
+      const thirdVal = mode === 4 ? `${(dA - dB).toFixed(0)} 米` : `${sumDist.toFixed(0)} 米`;
+      const fourthLabel = mode === 4 ? "全程距离" : (mode === 3 && sumDist > total ? "交叉后相距" : "当前两车相距");
+      const fourthVal = mode === 4 ? (t >= 5.95 ? "720 米" : "待揭晓 (?米)") : `${Math.abs(total - sumDist).toFixed(0)} 米`;
+
+      statsEl.innerHTML = `
+        <div class="bg-rose-50 border border-rose-200 rounded-2xl p-3 text-center">
+          <div class="text-xs font-bold text-rose-700">🚗 甲车已走</div>
+          <div class="text-xl font-black text-rose-600 mt-0.5">${dA.toFixed(0)} 米</div>
+          <div class="text-[11px] font-bold text-stone-500">${cfg.vA} × ${t.toFixed(1)}</div>
+        </div>
+        <div class="bg-sky-50 border border-sky-200 rounded-2xl p-3 text-center">
+          <div class="text-xs font-bold text-sky-700">🚙 乙车已走</div>
+          <div class="text-xl font-black text-sky-600 mt-0.5">${dB.toFixed(0)} 米</div>
+          <div class="text-[11px] font-bold text-stone-500">${cfg.vB} × ${t.toFixed(1)}</div>
+        </div>
+        <div class="bg-emerald-50 border border-emerald-200 rounded-2xl p-3 text-center">
+          <div class="text-xs font-bold text-emerald-800">${thirdLabel}</div>
+          <div class="text-xl font-black text-emerald-700 mt-0.5">${thirdVal}</div>
+          <div class="text-[11px] font-bold text-stone-500">${mode === 4 ? `每分多走 ${cfg.vA - cfg.vB} 米` : `速度和 ${cfg.vA + cfg.vB} 米/分`}</div>
+        </div>
+        <div class="bg-amber-50 border border-amber-200 rounded-2xl p-3 text-center">
+          <div class="text-xs font-bold text-amber-800">${fourthLabel}</div>
+          <div class="text-xl font-black text-amber-700 mt-0.5">${fourthVal}</div>
+          <div class="text-[11px] font-bold text-stone-500">${mode === 4 ? "中点在 360 米处" : `总距离 ${total} 米`}</div>
+        </div>
+      `;
+
+      // 更新右侧算术核心公式框
+      const formulaMap = {
+        1: `
+          <div class="text-sm sm:text-base font-black text-amber-900 mb-2">✨ 核心公式：总路程 ＝ 速度和 × 相遇时间</div>
+          <div class="space-y-1.5 text-xs sm:text-sm font-bold text-stone-700">
+            <div>① <strong>先算速度和</strong>（每分钟两人凑近多少米）：<span class="text-emerald-700 font-black">60 + 40 = 100（米/分）</span></div>
+            <div>② <strong>再算相遇时间</strong>（500米里有几个100米）：<span class="text-orange-600 font-black">500 ÷ 100 = 5（分钟）</span></div>
+            <div>③ <strong>验算</strong>：甲走 60×5=300米，乙走 40×5=200米，300 + 200 = 500米！</div>
+          </div>
+        `,
+        2: `
+          <div class="text-sm sm:text-base font-black text-amber-900 mb-2">✨ 未相遇变形公式：已走路程和 ＝ 总距离 － 相距距离</div>
+          <div class="space-y-1.5 text-xs sm:text-sm font-bold text-stone-700">
+            <div>① <strong>扣掉没走的黄色缺口</strong>：<span class="text-amber-700 font-black">500 - 200 = 300（米）</span>（这才是两人真正合走的！）</div>
+            <div>② <strong>算出速度和</strong>：<span class="text-emerald-700 font-black">60 + 40 = 100（米/分）</span></div>
+            <div>③ <strong>求出行走时间</strong>：<span class="text-orange-600 font-black">300 ÷ 100 = 3（分钟）</span></div>
+          </div>
+        `,
+        3: `
+          <div class="text-sm sm:text-base font-black text-purple-900 mb-2">⚡ 交叉而过变形公式：合走路程和 ＝ 总距离 ＋ 交叉相距距离</div>
+          <div class="space-y-1.5 text-xs sm:text-sm font-bold text-stone-700">
+            <div>① <strong>加上走了2遍的重叠段</strong>：<span class="text-purple-700 font-black">500 + 100 = 600（米）</span>（易错：擦肩而过一定要加！）</div>
+            <div>② <strong>算出速度和</strong>：<span class="text-emerald-700 font-black">60 + 40 = 100（米/分）</span></div>
+            <div>③ <strong>求出行走时间</strong>：<span class="text-orange-600 font-black">600 ÷ 100 = 6（分钟）</span></div>
+          </div>
+        `,
+        4: `
+          <div class="text-sm sm:text-base font-black text-rose-900 mb-2">🔥 距中点 d 米相遇三步秒杀法（记住：路程差 = d × 2！）</div>
+          <div class="space-y-1.5 text-xs sm:text-sm font-bold text-stone-700">
+            <div>① <strong>找隐藏路程差</strong>：甲过中点 60米、乙差中点 60米 → 甲比乙多走 <span class="text-rose-600 font-black">60 × 2 = 120（米）</span></div>
+            <div>② <strong>用路程差÷速度差求时间</strong>：<span class="text-sky-700 font-black">120 ÷ (70 - 50) = 120 ÷ 20 = 6（分钟）</span></div>
+            <div>③ <strong>用速度和×时间求全程</strong>：<span class="text-emerald-700 font-black">(70 + 50) × 6 = 120 × 6 = 720（米）</span>！</div>
+          </div>
+        `
+      };
+      document.getElementById("meet-formula-card").innerHTML = formulaMap[mode];
+    }
+
+    // =========================================================================
+    // 2. 模块二：🐆 同向追及与环形套圈（3 大追及场景可视化）
+    // =========================================================================
+    let chaseState = {
+      mode: 1,         // 1: 异地同时追及 | 2: 同地先后出发 | 3: 环形跑道
+      ringDir: "opposite", // 'opposite' | 'same'
+      t: 0,
+      playing: false,
+      rafId: null,
+      lastTs: null,
+      celebrated: false
+    };
+
+    function getChaseConfig() {
+      if (chaseState.mode === 1) {
+        return {
+          maxT: 8, unit: "秒", label: "追击时间", simSpeed: 2.0,
+          story: "🐆 <span class='text-sky-700 font-black'>模式 1（异地同时追及）</span>：猎豹（<span class='text-rose-600 font-black'>25 米/秒</span>）发现前方 <span class='text-amber-700 font-black'>80 米</span> 处有一只羚羊（<span class='text-emerald-700 font-black'>15 米/秒</span>），两者同时同向奔跑！猎豹每秒比羚羊多跑 <span class='text-sky-700 font-black'>25 - 15 = 10 米</span>，只需 <span class='text-orange-600 font-black'>80 ÷ 10 = 8 秒</span> 就能把 80 米差距追成 0 米！"
+        };
+      }
+      if (chaseState.mode === 2) {
+        return {
+          maxT: 9, unit: "分钟", label: "总时间", simSpeed: 2.2,
+          story: "🚴 <span class='text-sky-700 font-black'>模式 2（同地先后出发）</span>：妹妹以 <span class='text-emerald-700 font-black'>50 米/分</span> 从家步行先走 <span class='text-amber-700 font-black'>6 分钟</span>（攒出 <span class='underline'>50×6=300 米</span> 初始差距）；随后哥哥骑车 <span class='text-rose-600 font-black'>150 米/分</span> 从家出发去追！哥哥每分追近 <span class='text-sky-700 font-black'>150 - 50 = 100 米</span>，出发后 <span class='text-orange-600 font-black'>300 ÷ 100 = 3 分钟</span> 追上！"
+        };
+      }
+      if (chaseState.ringDir === "opposite") {
+        return {
+          maxT: 40, unit: "秒", label: "跑步时间", simSpeed: 10.0,
+          story: "🏟️ <span class='text-emerald-700 font-black'>环形跑道 · 背向而行</span>：跑道一圈 <span class='text-stone-900 font-black'>400 米</span>。甲（<span class='text-rose-600 font-black'>6 米/秒</span>，顺时针）和乙（<span class='text-sky-600 font-black'>4 米/秒</span>，逆时针）从同一起点同时背向起跑 → <strong>首次相遇 ＝ 两人合跑完 1 整圈（400米）</strong>，用时 <span class='text-orange-600 font-black'>400 ÷ (6 + 4) = 40 秒</span>！"
+        };
+      }
+      return {
+        maxT: 200, unit: "秒", label: "跑步时间", simSpeed: 42.0,
+        story: "🏃 <span class='text-rose-700 font-black'>环形跑道 · 同向套圈</span>：跑道一圈 <span class='text-stone-900 font-black'>400 米</span>。甲（<span class='text-rose-600 font-black'>6 米/秒</span>）和乙（<span class='text-sky-600 font-black'>4 米/秒</span>）从同一起点<strong>同向顺时针</strong>起跑 → <strong>首次追上（套圈）＝ 快者比慢者整整多跑 1 圈（400米）</strong>，用时 <span class='text-orange-600 font-black'>400 ÷ (6 - 4) = 200 秒</span>（甲跑3圈、乙跑2圈）！"
+      };
+    }
+
+    function setChaseMode(mode) {
+      stopChasePlay();
+      chaseState.mode = mode;
+      chaseState.t = 0;
+      chaseState.celebrated = false;
+
+      [1, 2, 3].forEach((m) => {
+        const btn = document.getElementById(`chase-mode-${m}`);
+        if (m === mode) {
+          btn.className = "px-4 py-2.5 rounded-2xl text-left font-extrabold text-xs sm:text-sm border-2 transition bg-sky-500 text-white border-sky-500 shadow-sm";
+        } else {
+          btn.className = "px-4 py-2.5 rounded-2xl text-left font-extrabold text-xs sm:text-sm border-2 transition bg-white text-stone-700 border-stone-200 hover:border-sky-400";
+        }
+      });
+
+      document.getElementById("ring-sub-bar").classList.toggle("hidden", mode !== 3);
+      document.getElementById("chase-phase1-btn").classList.toggle("hidden", mode !== 2);
+
+      syncChaseControls();
+      renderChase();
+    }
+
+    function setRingDir(dir) {
+      stopChasePlay();
+      chaseState.ringDir = dir;
+      chaseState.t = 0;
+      chaseState.celebrated = false;
+
+      const btnOpp = document.getElementById("ring-btn-opposite");
+      const btnSame = document.getElementById("ring-btn-same");
+      if (dir === "opposite") {
+        btnOpp.className = "px-3.5 py-2 rounded-xl text-xs sm:text-sm font-extrabold border-2 transition bg-emerald-600 text-white border-emerald-600 shadow-sm";
+        btnSame.className = "px-3.5 py-2 rounded-xl text-xs sm:text-sm font-extrabold border-2 transition bg-white text-stone-700 border-emerald-200 hover:border-emerald-400";
+      } else {
+        btnSame.className = "px-3.5 py-2 rounded-xl text-xs sm:text-sm font-extrabold border-2 transition bg-rose-500 text-white border-rose-500 shadow-sm";
+        btnOpp.className = "px-3.5 py-2 rounded-xl text-xs sm:text-sm font-extrabold border-2 transition bg-white text-stone-700 border-emerald-200 hover:border-emerald-400";
+      }
+
+      syncChaseControls();
+      renderChase();
+    }
+
+    function syncChaseControls() {
+      const cfg = getChaseConfig();
+      document.getElementById("chase-story-box").innerHTML = cfg.story;
+      document.getElementById("chase-time-label").textContent = cfg.label;
+      document.getElementById("chase-time-unit").textContent = cfg.unit;
+      document.getElementById("chase-max-label").textContent = `${cfg.maxT} ${cfg.unit}`;
+      const slider = document.getElementById("chase-slider");
+      slider.max = cfg.maxT;
+      slider.step = cfg.maxT >= 100 ? "0.5" : "0.05";
+      slider.value = chaseState.t;
+    }
+
+    function toggleChasePlay() {
+      if (chaseState.playing) {
+        stopChasePlay();
+        return;
+      }
+      const cfg = getChaseConfig();
+      if (chaseState.t >= cfg.maxT - 0.02) {
+        chaseState.t = 0;
+        chaseState.celebrated = false;
+      }
+      chaseState.playing = true;
+      chaseState.lastTs = null;
+      document.getElementById("chase-play-btn").textContent = "⏸ 暂停";
+
+      function step(ts) {
+        if (!chaseState.playing) return;
+        if (chaseState.lastTs !== null) {
+          const dt = (ts - chaseState.lastTs) / 1000;
+          chaseState.t = Math.min(cfg.maxT, chaseState.t + dt * cfg.simSpeed);
+        }
+        chaseState.lastTs = ts;
+        document.getElementById("chase-slider").value = chaseState.t;
+        renderChase();
+
+        if (chaseState.t >= cfg.maxT) {
+          stopChasePlay();
+          if (!chaseState.celebrated) {
+            chaseState.celebrated = true;
+            launchConfetti();
+          }
+          return;
+        }
+        chaseState.rafId = requestAnimationFrame(step);
+      }
+      chaseState.rafId = requestAnimationFrame(step);
+    }
+
+    function stopChasePlay() {
+      chaseState.playing = false;
+      chaseState.lastTs = null;
+      if (chaseState.rafId) cancelAnimationFrame(chaseState.rafId);
+      const btn = document.getElementById("chase-play-btn");
+      if (btn) btn.textContent = "▶ 播放动画";
+    }
+
+    function resetChase() {
+      stopChasePlay();
+      chaseState.t = 0;
+      chaseState.celebrated = false;
+      document.getElementById("chase-slider").value = 0;
+      renderChase();
+    }
+
+    function jumpChasePhase1() {
+      stopChasePlay();
+      chaseState.t = 6;
+      document.getElementById("chase-slider").value = 6;
+      renderChase();
+    }
+
+    function jumpChaseEnd() {
+      stopChasePlay();
+      const cfg = getChaseConfig();
+      chaseState.t = cfg.maxT;
+      document.getElementById("chase-slider").value = cfg.maxT;
+      renderChase();
+    }
+
+    document.getElementById("chase-slider").addEventListener("input", (e) => {
+      stopChasePlay();
+      chaseState.t = parseFloat(e.target.value);
+      renderChase();
+    });
+
+    // 400米标准环形跑道精确弧长坐标参数化（起点在正上方 (250, 90)，顺时针）
+    function getStadiumPoint(meterPos, rOffset = 0) {
+      const Ls = 130;
+      const R = 76 + rOffset;
+      const cxL = 185, cxR = 315, cy = 175;
+      const P = 2 * Ls + 2 * Math.PI * R;
+      const u = (((meterPos % 400) + 400) % 400) / 400;
+      const p = u * P;
+
+      if (p < Ls / 2) {
+        return { x: 250 + p, y: cy - R };
+      }
+      if (p < Ls / 2 + Math.PI * R) {
+        const theta = -Math.PI / 2 + (p - Ls / 2) / R;
+        return { x: cxR + R * Math.cos(theta), y: cy + R * Math.sin(theta) };
+      }
+      if (p < Ls / 2 + Math.PI * R + Ls) {
+        const s = p - (Ls / 2 + Math.PI * R);
+        return { x: cxR - s, y: cy + R };
+      }
+      if (p < Ls / 2 + 2 * Math.PI * R + Ls) {
+        const theta = Math.PI / 2 + (p - (Ls / 2 + Math.PI * R + Ls)) / R;
+        return { x: cxL + R * Math.cos(theta), y: cy + R * Math.sin(theta) };
+      }
+      const s = p - (Ls / 2 + 2 * Math.PI * R + Ls);
+      return { x: cxL + s, y: cy - R };
+    }
+
+    function renderChase() {
+      const mode = chaseState.mode;
+      const t = chaseState.t;
+      const svg = document.getElementById("chase-svg");
+      const gapTitle = document.getElementById("chase-gap-title");
+      const gapBadge = document.getElementById("chase-gap-badge");
+      const gapBar = document.getElementById("chase-gap-bar");
+      const gapSub = document.getElementById("chase-gap-sub");
+
+      document.getElementById("chase-time-val").textContent = t.toFixed(1);
+
+      // ---------- 模式 1：猎豹追羚羊 ----------
+      if (mode === 1) {
+        const dFast = 25 * t;        // 0..200
+        const posSlow = 80 + 15 * t; // 80..200
+        const dSlow = 15 * t;        // 0..120
+        const gap = Math.max(0, 80 - 10 * t);
+
+        gapTitle.textContent = "📏 实时领先距离条（羚羊领先猎豹的距离）";
+        gapBar.style.width = `${(gap / 80) * 100}%`;
+        gapSub.innerHTML = `<span>0 米（🎯 成功追上！）</span><span>初始领先距离：80 米（每秒追近 10 米）</span>`;
+        if (gap <= 0.2) {
+          gapBadge.textContent = "🎉 距离 0 米 · 成功追上！";
+          gapBadge.className = "text-xs sm:text-sm font-black px-3 py-0.5 rounded-full bg-emerald-100 text-emerald-700";
+        } else {
+          gapBadge.textContent = `羚羊还领先 ${gap.toFixed(1)} 米`;
+          gapBadge.className = "text-xs sm:text-sm font-black px-3 py-0.5 rounded-full bg-orange-100 text-orange-700";
+        }
+
+        const xL = 75, xR = 785, W = xR - xL;
+        const m2x = (m) => xL + (m / 210) * W;
+        const xFast = m2x(dFast);
+        const xStartSlow = m2x(80);
+        const xSlow = m2x(posSlow);
+
+        svg.innerHTML = `
+          <!-- 草原跑道 -->
+          <rect x="${xL - 25}" y="48" width="${W + 50}" height="86" rx="16" fill="#ecfccb" stroke="#bef264" stroke-width="2"/>
+          <line x1="${xL}" y1="91" x2="${xR}" y2="91" stroke="#a3e635" stroke-width="2" stroke-dasharray="10,8"/>
+
+          <!-- 0m 与 80m 起跑线 -->
+          <line x1="${xL}" y1="40" x2="${xL}" y2="142" stroke="#e11d48" stroke-width="2.5"/>
+          <text x="${xL}" y="32" text-anchor="middle" font-size="12.5" font-weight="900" fill="#be123c">🚩 猎豹起点(0m)</text>
+          <line x1="${xStartSlow}" y1="40" x2="${xStartSlow}" y2="142" stroke="#d97706" stroke-width="2" stroke-dasharray="5,4"/>
+          <text x="${xStartSlow}" y="32" text-anchor="middle" font-size="12.5" font-weight="900" fill="#b45309">🦌 羚羊起点(80m)</text>
+
+          <!-- 实时领先距离双箭头 -->
+          ${gap > 3 ? `
+            <rect x="${xFast}" y="80" width="${xSlow - xFast}" height="22" rx="6" fill="#fef08a" opacity="0.85" stroke="#f59e0b" stroke-width="1.5"/>
+            <text x="${(xFast + xSlow) / 2}" y="95" text-anchor="middle" font-size="12" font-weight="900" fill="#b45309">差 ${gap.toFixed(0)}m</text>
+          ` : `
+            <circle cx="${xFast}" cy="90" r="24" fill="#bbf7d0" opacity="0.9"/>
+            <text x="${xFast}" y="95" text-anchor="middle" font-size="13" font-weight="900" fill="#15803d">🎯200m追上!</text>
+          `}
+
+          <!-- 猎豹与羚羊图标 -->
+          <g transform="translate(${xFast}, 68)">
+            <circle cx="0" cy="0" r="16" fill="#ffe4e6" stroke="#f43f5e" stroke-width="2"/>
+            <text x="0" y="6" text-anchor="middle" font-size="18">🐆</text>
+          </g>
+          <g transform="translate(${xSlow}, 115)">
+            <circle cx="0" cy="0" r="16" fill="#d1fae5" stroke="#10b981" stroke-width="2"/>
+            <text x="0" y="6" text-anchor="middle" font-size="18">🦌</text>
+          </g>
+
+          <!-- 下方同步追及线段对比图 -->
+          <text x="${xL}" y="182" font-size="13" font-weight="900" fill="#44403c">📐 追及线段对比图（快者路程 － 慢者路程 ＝ 初始路程差 80 米）：</text>
+          <!-- 猎豹总路程（上） -->
+          <text x="${xL - 8}" y="218" text-anchor="end" font-size="12" font-weight="900" fill="#e11d48">猎豹</text>
+          <rect x="${xL}" y="205" width="${Math.max(4, xFast - xL)}" height="18" rx="6" fill="#f43f5e"/>
+          ${dFast >= 30 ? `<text x="${(xL + xFast) / 2}" y="218" text-anchor="middle" font-size="11.5" font-weight="900" fill="#ffffff">猎豹跑了 ${dFast.toFixed(0)} 米</text>` : ""}
+
+          <!-- 初始差距 80m + 羚羊路程（下） -->
+          <text x="${xL - 8}" y="254" text-anchor="end" font-size="12" font-weight="900" fill="#059669">羚羊</text>
+          <rect x="${xL}" y="241" width="${xStartSlow - xL}" height="18" rx="6" fill="#fde68a" stroke="#f59e0b" stroke-width="2" stroke-dasharray="5,3"/>
+          <text x="${(xL + xStartSlow) / 2}" y="254" text-anchor="middle" font-size="11.5" font-weight="900" fill="#92400e">初始领先 80 米</text>
+          <rect x="${xStartSlow}" y="241" width="${Math.max(2, xSlow - xStartSlow)}" height="18" rx="6" fill="#10b981"/>
+          ${dSlow >= 25 ? `<text x="${(xStartSlow + xSlow) / 2}" y="254" text-anchor="middle" font-size="11.5" font-weight="900" fill="#ffffff">羚羊跑 ${dSlow.toFixed(0)} 米</text>` : ""}
+
+          <text x="${(xL + xR) / 2}" y="302" text-anchor="middle" font-size="14" font-weight="900" fill="#1c1917">
+            猎豹路程 (${dFast.toFixed(0)}m) － 羚羊路程 (${dSlow.toFixed(0)}m) ＝ 已追回 ${(dFast - dSlow).toFixed(0)} 米（共需追回 80 米）
+          </text>
+        `;
+
+        document.getElementById("chase-stats-cards").innerHTML = `
+          <div class="bg-rose-50 border border-rose-200 rounded-2xl p-3 text-center">
+            <div class="text-xs font-bold text-rose-700">🐆 猎豹已跑</div>
+            <div class="text-xl font-black text-rose-600 mt-0.5">${dFast.toFixed(0)} 米</div>
+            <div class="text-[11px] font-bold text-stone-500">速度 25 米/秒</div>
+          </div>
+          <div class="bg-emerald-50 border border-emerald-200 rounded-2xl p-3 text-center">
+            <div class="text-xs font-bold text-emerald-700">🦌 羚羊已跑</div>
+            <div class="text-xl font-black text-emerald-600 mt-0.5">${dSlow.toFixed(0)} 米</div>
+            <div class="text-[11px] font-bold text-stone-500">速度 15 米/秒</div>
+          </div>
+          <div class="bg-sky-50 border border-sky-200 rounded-2xl p-3 text-center">
+            <div class="text-xs font-bold text-sky-700">⚡ 每秒追近（速度差）</div>
+            <div class="text-xl font-black text-sky-600 mt-0.5">10 米/秒</div>
+            <div class="text-[11px] font-bold text-stone-500">25 - 15 = 10</div>
+          </div>
+          <div class="bg-amber-50 border border-amber-200 rounded-2xl p-3 text-center">
+            <div class="text-xs font-bold text-amber-800">📏 剩余差距</div>
+            <div class="text-xl font-black text-amber-700 mt-0.5">${gap.toFixed(0)} 米</div>
+            <div class="text-[11px] font-bold text-stone-500">初始差距 80 米</div>
+          </div>
+        `;
+
+        document.getElementById("chase-formula-card").innerHTML = `
+          <div class="text-sm sm:text-base font-black text-sky-900 mb-2">✨ 追及黄金公式：追及时间 ＝ 追及路程差 ÷ 速度差</div>
+          <div class="space-y-1.5 text-xs sm:text-sm font-bold text-stone-700">
+            <div>① <strong>确定路程差</strong>：猎豹需要比羚羊多跑 <span class="text-amber-700 font-black">80 米</span> 才能追上</div>
+            <div>② <strong>算出速度差</strong>（每秒追近多少米）：<span class="text-sky-700 font-black">25 - 15 = 10（米/秒）</span></div>
+            <div>③ <strong>求出追及时间</strong>：<span class="text-emerald-700 font-black">80 ÷ 10 = 8（秒）</span>（验算：200 - 120 = 80米！）</div>
+          </div>
+        `;
+        return;
+      }
+
+      // ---------- 模式 2：同地先后出发（妹妹先走6分钟，哥哥骑车追3分钟） ----------
+      if (mode === 2) {
+        const dSister = 50 * t;                         // 0..450
+        const tBro = Math.max(0, t - 6);                // 0..3
+        const dBro = 150 * tBro;                        // 0..450
+        const gap = Math.max(0, dSister - dBro);        // 0->300 (t=6) -> 0 (t=9)
+        const inPhase1 = t < 6;
+
+        gapTitle.textContent = inPhase1
+          ? "📏 第 1 阶段（0~6分）：妹妹先走，正在拉开初始路程差…"
+          : "📏 第 2 阶段（哥哥已出发）：正在飞速追回 300 米路程差！";
+        gapBar.style.width = `${(gap / 300) * 100}%`;
+        gapSub.innerHTML = `<span>0 米（离家 450 米处追上！）</span><span>第6分钟最大初始差距：300 米</span>`;
+
+        if (t >= 8.98) {
+          gapBadge.textContent = "🎉 哥哥出发 3 分钟成功追上！";
+          gapBadge.className = "text-xs sm:text-sm font-black px-3 py-0.5 rounded-full bg-emerald-100 text-emerald-700";
+        } else if (inPhase1) {
+          gapBadge.textContent = `妹妹已先走 ${gap.toFixed(0)} 米（哥哥准备中）`;
+          gapBadge.className = "text-xs sm:text-sm font-black px-3 py-0.5 rounded-full bg-amber-100 text-amber-800";
+        } else {
+          gapBadge.textContent = `哥哥出发 ${tBro.toFixed(1)} 分 · 还差 ${gap.toFixed(0)} 米`;
+          gapBadge.className = "text-xs sm:text-sm font-black px-3 py-0.5 rounded-full bg-sky-100 text-sky-800";
+        }
+
+        const xL = 75, xR = 785, W = xR - xL;
+        const m2x = (m) => xL + (m / 470) * W;
+        const xSis = m2x(dSister);
+        const xBro = m2x(dBro);
+        const x300 = m2x(300);
+        const xSisPre = m2x(Math.min(300, dSister));
+
+        svg.innerHTML = `
+          <rect x="${xL - 25}" y="48" width="${W + 50}" height="86" rx="16" fill="#f0f9ff" stroke="#bae6fd" stroke-width="2"/>
+          <line x1="${xL}" y1="91" x2="${xR}" y2="91" stroke="#7dd3fc" stroke-width="2" stroke-dasharray="10,8"/>
+
+          <line x1="${xL}" y1="40" x2="${xL}" y2="142" stroke="#e11d48" stroke-width="2.5"/>
+          <text x="${xL}" y="32" text-anchor="middle" font-size="12.5" font-weight="900" fill="#be123c">🏠 家 (0m)</text>
+
+          <line x1="${x300}" y1="40" x2="${x300}" y2="142" stroke="#d97706" stroke-width="2" stroke-dasharray="5,4"/>
+          <text x="${x300}" y="32" text-anchor="middle" font-size="12" font-weight="900" fill="#b45309">📍 6分钟标记(300m)</text>
+
+          <!-- 哥哥与妹妹 -->
+          <g transform="translate(${xBro}, 68)">
+            <circle cx="0" cy="0" r="16" fill="#ffe4e6" stroke="#f43f5e" stroke-width="2"/>
+            <text x="0" y="6" text-anchor="middle" font-size="17">🚴</text>
+          </g>
+          <g transform="translate(${xSis}, 115)">
+            <circle cx="0" cy="0" r="16" fill="#d1fae5" stroke="#10b981" stroke-width="2"/>
+            <text x="0" y="6" text-anchor="middle" font-size="17">👧</text>
+          </g>
+
+          <!-- 下方两阶段线段拆解 -->
+          <text x="${xL}" y="182" font-size="13" font-weight="900" fill="#44403c">📐 两阶段线段图（先把妹妹“先走的 300 米”算出来，就变回普通追及啦！）：</text>
+          <text x="${xL - 8}" y="218" text-anchor="end" font-size="12" font-weight="900" fill="#e11d48">哥哥</text>
+          <rect x="${xL}" y="205" width="${Math.max(4, xBro - xL)}" height="18" rx="6" fill="#f43f5e"/>
+          ${dBro >= 50 ? `<text x="${(xL + xBro) / 2}" y="218" text-anchor="middle" font-size="11.5" font-weight="900" fill="#ffffff">哥哥骑行 ${dBro.toFixed(0)}m (${tBro.toFixed(1)}分)</text>` : `<text x="${xL + 16}" y="218" font-size="11.5" font-weight="800" fill="#9f1239">前6分钟哥哥还在家准备</text>`}
+
+          <text x="${xL - 8}" y="254" text-anchor="end" font-size="12" font-weight="900" fill="#059669">妹妹</text>
+          <!-- 妹妹前6分钟黄段 -->
+          <rect x="${xL}" y="241" width="${Math.max(4, xSisPre - xL)}" height="18" rx="6" fill="#fbbf24"/>
+          ${dSister >= 60 ? `<text x="${(xL + xSisPre) / 2}" y="254" text-anchor="middle" font-size="11.5" font-weight="900" fill="#78350f">先走6分=${Math.min(300, dSister).toFixed(0)}m</text>` : ""}
+          <!-- 妹妹后3分钟绿段 -->
+          ${dSister > 300 ? `
+            <rect x="${x300}" y="241" width="${xSis - x300}" height="18" rx="6" fill="#10b981"/>
+            <text x="${(x300 + xSis) / 2}" y="254" text-anchor="middle" font-size="11" font-weight="900" fill="#ffffff">后走 ${(dSister - 300).toFixed(0)}m</text>
+          ` : ""}
+
+          <text x="${(xL + xR) / 2}" y="302" text-anchor="middle" font-size="14" font-weight="900" fill="#1c1917">
+            ${inPhase1 ? `第1阶段：妹妹先走 ${t.toFixed(1)} 分钟，拉开 ${dSister.toFixed(0)} 米差距` : `第2阶段：哥哥出发 ${tBro.toFixed(1)} 分钟，追回 ${(dBro - (dSister - 300)).toFixed(0)} / 300 米！`}
+          </text>
+        `;
+
+        document.getElementById("chase-stats-cards").innerHTML = `
+          <div class="bg-amber-50 border border-amber-200 rounded-2xl p-3 text-center">
+            <div class="text-xs font-bold text-amber-800">1️⃣ 初始路程差</div>
+            <div class="text-xl font-black text-amber-700 mt-0.5">300 米</div>
+            <div class="text-[11px] font-bold text-stone-500">妹妹先走 50×6</div>
+          </div>
+          <div class="bg-rose-50 border border-rose-200 rounded-2xl p-3 text-center">
+            <div class="text-xs font-bold text-rose-700">🚴 哥哥骑行</div>
+            <div class="text-xl font-black text-rose-600 mt-0.5">${dBro.toFixed(0)} 米</div>
+            <div class="text-[11px] font-bold text-stone-500">出发 ${tBro.toFixed(1)} 分钟</div>
+          </div>
+          <div class="bg-emerald-50 border border-emerald-200 rounded-2xl p-3 text-center">
+            <div class="text-xs font-bold text-emerald-700">👧 妹妹总路程</div>
+            <div class="text-xl font-black text-emerald-600 mt-0.5">${dSister.toFixed(0)} 米</div>
+            <div class="text-[11px] font-bold text-stone-500">共走 ${t.toFixed(1)} 分钟</div>
+          </div>
+          <div class="bg-sky-50 border border-sky-200 rounded-2xl p-3 text-center">
+            <div class="text-xs font-bold text-sky-700">⚡ 每分追近</div>
+            <div class="text-xl font-black text-sky-600 mt-0.5">100 米/分</div>
+            <div class="text-[11px] font-bold text-stone-500">150 - 50 = 100</div>
+          </div>
+        `;
+
+        document.getElementById("chase-formula-card").innerHTML = `
+          <div class="text-sm sm:text-base font-black text-sky-900 mb-2">✨ 同地先后出发两步曲：先算“先走路程”，再除以“速度差”！</div>
+          <div class="space-y-1.5 text-xs sm:text-sm font-bold text-stone-700">
+            <div>① <strong>算初始追及路程差</strong>：妹妹先走 6 分钟 → <span class="text-amber-700 font-black">50 × 6 = 300（米）</span></div>
+            <div>② <strong>算两人速度差</strong>：哥哥每分钟追近 → <span class="text-sky-700 font-black">150 - 50 = 100（米/分）</span></div>
+            <div>③ <strong>算哥哥追上时间</strong>：<span class="text-emerald-700 font-black">300 ÷ 100 = 3（分钟）</span>（注意：不是除以 150+50 哦！）</div>
+          </div>
+        `;
+        return;
+      }
+
+      // ---------- 模式 3：🏟️ 环形跑道（背向相遇 vs 同向套圈） ----------
+      const isOpp = chaseState.ringDir === "opposite";
+      const dA = 6 * t; // 甲顺时针路程
+      const dB = 4 * t; // 乙路程
+      const posA = dA % 400;
+      const posB = isOpp ? (400 - (dB % 400)) % 400 : (dB % 400);
+
+      const ptA = getStadiumPoint(posA, -6);
+      const ptB = getStadiumPoint(posB, isOpp ? -6 : 8);
+
+      const rem = isOpp ? Math.max(0, 400 - (dA + dB)) : Math.max(0, 400 - (dA - dB));
+      gapTitle.textContent = isOpp
+        ? "📏 环形跑道剩余未合跑距离（合跑满 400 米即相遇）"
+        : "📏 距离完成套圈还差多少米（甲需比乙多跑满 1 圈 400 米）";
+      gapBar.style.width = `${(rem / 400) * 100}%`;
+      gapSub.innerHTML = isOpp
+        ? `<span>0 米（🔄 合跑1圈相遇！）</span><span>一圈总长：400 米（每秒合跑 10 米）</span>`
+        : `<span>0 米（🏃 多跑1圈成功套圈！）</span><span>需多跑1圈：400 米（每秒多跑 2 米）</span>`;
+
+      if (rem <= 0.5) {
+        gapBadge.textContent = isOpp ? "🎉 合跑 400 米 · 首次相遇！" : "🎉 甲多跑 400 米（3圈追2圈）· 套圈成功！";
+        gapBadge.className = "text-xs sm:text-sm font-black px-3 py-0.5 rounded-full bg-emerald-100 text-emerald-700";
+      } else {
+        gapBadge.textContent = isOpp ? `距相遇还差 ${rem.toFixed(0)} 米` : `甲已多跑 ${(dA - dB).toFixed(0)} 米 · 还差 ${rem.toFixed(0)} 米套圈`;
+        gapBadge.className = "text-xs sm:text-sm font-black px-3 py-0.5 rounded-full bg-orange-100 text-orange-700";
+      }
+
+      // 右侧拉直线段对比区坐标
+      const sx = 505, sw = 320;
+      const maxBarM = isOpp ? 400 : 1200;
+      const barW = (m) => Math.max(3, (m / maxBarM) * sw);
+
+      svg.innerHTML = `
+        <!-- 左侧：400米标准环形体育场 (x: 35..465) -->
+        <!-- 塑胶跑道外圈与草坪内场 -->
+        <rect x="93" y="83" width="314" height="184" rx="92" fill="#fed7aa" stroke="#fb923c" stroke-width="3"/>
+        <rect x="109" y="99" width="282" height="152" rx="76" fill="none" stroke="#f97316" stroke-width="2" stroke-dasharray="8,6"/>
+        <rect x="125" y="115" width="250" height="120" rx="60" fill="#bbf7d0" stroke="#4ade80" stroke-width="2"/>
+
+        <text x="250" y="168" text-anchor="middle" font-size="14" font-weight="900" fill="#166534">🏟️ 环形跑道 (1圈=400米)</text>
+        <text x="250" y="190" text-anchor="middle" font-size="12" font-weight="800" fill="#15803d">
+          ${isOpp ? "🔄 背向：甲顺时针 · 乙逆时针" : "🏃 同向：甲、乙均顺时针"}
+        </text>
+
+        <!-- 0m/100m/200m/300m 刻度 -->
+        <line x1="250" y1="76" x2="250" y2="116" stroke="#be123c" stroke-width="3"/>
+        <text x="250" y="66" text-anchor="middle" font-size="12" font-weight="900" fill="#be123c">🚩 起点 0m</text>
+        <text x="424" y="179" text-anchor="start" font-size="11" font-weight="800" fill="#78716c">100m</text>
+        <text x="250" y="286" text-anchor="middle" font-size="11" font-weight="800" fill="#78716c">200m</text>
+        <text x="76" y="179" text-anchor="end" font-size="11" font-weight="800" fill="#78716c">300m</text>
+
+        <!-- 跑者乙 (蓝) & 跑者甲 (红) -->
+        <g transform="translate(${ptB.x}, ${ptB.y})">
+          <circle cx="0" cy="0" r="14" fill="#0284c7" stroke="#ffffff" stroke-width="2.5"/>
+          <text x="0" y="4.5" text-anchor="middle" font-size="11" font-weight="900" fill="#ffffff">乙</text>
+        </g>
+        <g transform="translate(${ptA.x}, ${ptA.y})">
+          <circle cx="0" cy="0" r="14" fill="#e11d48" stroke="#ffffff" stroke-width="2.5"/>
+          <text x="0" y="4.5" text-anchor="middle" font-size="11" font-weight="900" fill="#ffffff">甲</text>
+        </g>
+
+        <!-- 右侧：把环形跑道“剪开拉直”的线段图与圈数计分牌 -->
+        <rect x="485" y="38" width="358" height="270" rx="18" fill="#fafaf9" stroke="#e7e5e4" stroke-width="2"/>
+        <text x="505" y="68" font-size="13.5" font-weight="900" fill="#292524">
+          ✂️ 把圆圈剪开拉直看本质：
+        </text>
+
+        ${isOpp ? `
+          <text x="505" y="96" font-size="12" font-weight="800" fill="#57534e">1 整圈跑道拉直 = 400 米：</text>
+          <rect x="${sx}" y="114" width="${sw}" height="20" rx="8" fill="#e7e5e4"/>
+          <rect x="${sx}" y="114" width="${(dA / 400) * sw}" height="20" rx="8" fill="#f43f5e"/>
+          <rect x="${sx + sw - (dB / 400) * sw}" y="114" width="${(dB / 400) * sw}" height="20" rx="8" fill="#0284c7"/>
+          <text x="${sx}" y="154" font-size="12" font-weight="900" fill="#e11d48">甲顺时针：${dA.toFixed(0)} 米</text>
+          <text x="${sx + sw}" y="154" text-anchor="end" font-size="12" font-weight="900" fill="#0284c7">乙逆时针：${dB.toFixed(0)} 米</text>
+
+          <rect x="505" y="182" width="318" height="104" rx="14" fill="#ecfdf5" stroke="#6ee7b7" stroke-width="1.5"/>
+          <text x="664" y="210" text-anchor="middle" font-size="13" font-weight="900" fill="#065f46">🔄 背向首次相遇 ＝ 合跑 1 圈</text>
+          <text x="664" y="236" text-anchor="middle" font-size="13" font-weight="800" fill="#1c1917">合跑路程：${(dA + dB).toFixed(0)} / 400 米</text>
+          <text x="664" y="264" text-anchor="middle" font-size="14" font-weight="900" fill="#047857">400 ÷ (6 + 4) = 40 秒！</text>
+        ` : `
+          <!-- 圈数刻度辅助线 400m / 800m / 1200m -->
+          <line x1="${sx + sw / 3}" y1="88" x2="${sx + sw / 3}" y2="188" stroke="#d6d3d1" stroke-width="1.5" stroke-dasharray="4,3"/>
+          <line x1="${sx + (2 * sw) / 3}" y1="88" x2="${sx + (2 * sw) / 3}" y2="188" stroke="#d6d3d1" stroke-width="1.5" stroke-dasharray="4,3"/>
+          <line x1="${sx + sw}" y1="88" x2="${sx + sw}" y2="188" stroke="#d6d3d1" stroke-width="1.5" stroke-dasharray="4,3"/>
+          <text x="${sx + sw / 3}" y="84" text-anchor="middle" font-size="10.5" font-weight="800" fill="#78716c">1圈(400m)</text>
+          <text x="${sx + (2 * sw) / 3}" y="84" text-anchor="middle" font-size="10.5" font-weight="800" fill="#78716c">2圈(800m)</text>
+          <text x="${sx + sw}" y="84" text-anchor="end" font-size="10.5" font-weight="800" fill="#78716c">3圈(1200m)</text>
+
+          <!-- 甲累计路程条 -->
+          <rect x="${sx}" y="98" width="${barW(dA)}" height="18" rx="6" fill="#f43f5e"/>
+          <text x="${sx}" y="131" font-size="12" font-weight="900" fill="#e11d48">甲跑：${dA.toFixed(0)} 米（${(dA / 400).toFixed(2)} 圈）</text>
+
+          <!-- 乙累计路程条 -->
+          <rect x="${sx}" y="142" width="${barW(dB)}" height="18" rx="6" fill="#0284c7"/>
+          <text x="${sx}" y="175" font-size="12" font-weight="900" fill="#0284c7">乙跑：${dB.toFixed(0)} 米（${(dB / 400).toFixed(2)} 圈）</text>
+
+          <rect x="505" y="192" width="318" height="98" rx="14" fill="#fff1f2" stroke="#fda4af" stroke-width="1.5"/>
+          <text x="664" y="218" text-anchor="middle" font-size="13" font-weight="900" fill="#9f1239">🏃 同向首次套圈 ＝ 多跑 1 圈</text>
+          <text x="664" y="244" text-anchor="middle" font-size="13" font-weight="800" fill="#1c1917">甲比乙多跑：${(dA - dB).toFixed(0)} / 400 米</text>
+          <text x="664" y="272" text-anchor="middle" font-size="14" font-weight="900" fill="#be123c">400 ÷ (6 - 4) = 200 秒！</text>
+        `}
+      `;
+
+      document.getElementById("chase-stats-cards").innerHTML = `
+        <div class="bg-rose-50 border border-rose-200 rounded-2xl p-3 text-center">
+          <div class="text-xs font-bold text-rose-700">🏃‍♂️ 甲累计路程</div>
+          <div class="text-xl font-black text-rose-600 mt-0.5">${dA.toFixed(0)} 米</div>
+          <div class="text-[11px] font-bold text-stone-500">已跑 ${(dA / 400).toFixed(2)} 圈</div>
+        </div>
+        <div class="bg-sky-50 border border-sky-200 rounded-2xl p-3 text-center">
+          <div class="text-xs font-bold text-sky-700">🏃‍♀️ 乙累计路程</div>
+          <div class="text-xl font-black text-sky-600 mt-0.5">${dB.toFixed(0)} 米</div>
+          <div class="text-[11px] font-bold text-stone-500">已跑 ${(dB / 400).toFixed(2)} 圈</div>
+        </div>
+        <div class="bg-emerald-50 border border-emerald-200 rounded-2xl p-3 text-center">
+          <div class="text-xs font-bold text-emerald-800">${isOpp ? "合跑速度和" : "追圈速度差"}</div>
+          <div class="text-xl font-black text-emerald-700 mt-0.5">${isOpp ? "10 米/秒" : "2 米/秒"}</div>
+          <div class="text-[11px] font-bold text-stone-500">${isOpp ? "6 + 4 = 10" : "6 - 4 = 2"}</div>
+        </div>
+        <div class="bg-amber-50 border border-amber-200 rounded-2xl p-3 text-center">
+          <div class="text-xs font-bold text-amber-800">${isOpp ? "合跑总路程" : "甲比乙多跑"}</div>
+          <div class="text-xl font-black text-amber-700 mt-0.5">${isOpp ? `${(dA + dB).toFixed(0)} 米` : `${(dA - dB).toFixed(0)} 米`}</div>
+          <div class="text-[11px] font-bold text-stone-500">目标：1圈 (400米)</div>
+        </div>
+      `;
+
+      document.getElementById("chase-formula-card").innerHTML = `
+        <div class="text-sm sm:text-base font-black text-emerald-900 mb-2">🏟️ 环形跑道同起点两大口诀（对比记忆永不混！）：</div>
+        <div class="space-y-1.5 text-xs sm:text-sm font-bold text-stone-700">
+          <div>🔄 <strong>背向而行（相遇）</strong>：每相遇 1 次 ＝ 两人<strong>合跑 1 圈</strong> → <span class="text-emerald-700 font-black">1圈长 ÷ 速度和 = 400 ÷ (6+4) = 40 秒</span></div>
+          <div>🏃 <strong>同向而行（套圈）</strong>：每追上 1 次 ＝ 快者比慢者<strong>多跑 1 圈</strong> → <span class="text-rose-600 font-black">1圈长 ÷ 速度差 = 400 ÷ (6-4) = 200 秒</span></div>
+          <div>💡 拓展：如果问<strong>第 2 次</strong>相遇或套圈？同起点出发只需把时间<strong>乘 2</strong>（合跑 2 圈 / 多跑 2 圈）！</div>
+        </div>
+      `;
+    }
+
+    // =========================================================================
+    // 3. 模块三：🚄 火车过桥与错车透视镜（🚩车头红旗 + 🏁车尾蓝旗）
+    // =========================================================================
+    const trainConfigs = {
+      1: {
+        maxT: 8, simSpeed: 2.2,
+        story: "⚡ <span class='text-amber-700 font-black'>场景 1（火车过电线杆 / 站立行人）</span>：火车车身长 <span class='text-stone-900 font-black'>160 米</span>，车速 <span class='text-emerald-700 font-black'>20 米/秒</span>。从 <strong>🚩车头红旗刚碰到电线杆</strong> 开始计时，到 <strong>🏁车尾蓝旗刚离开电线杆</strong> 停表 → 对照虚线残影看：🚩红旗刚好走了 <span class='text-rose-600 font-black'>1 个车身长 = 160 米</span>，用时 <span class='text-orange-600 font-black'>160 ÷ 20 = 8 秒</span>！"
+      },
+      2: {
+        maxT: 30, simSpeed: 6.8,
+        story: "🌉 <span class='text-emerald-700 font-black'>场景 2（火车“完全通过”大桥/隧道）</span>：大桥长 <span class='text-stone-900 font-black'>440 米</span>，车长 <span class='text-stone-900 font-black'>160 米</span>，车速 <span class='text-emerald-700 font-black'>20 米/秒</span>。从 <strong>🚩车头刚上左桥头</strong> 开始计时，到 <strong>🏁车尾刚离开右桥头</strong> 停表 → 🚩红旗不仅走完了整座桥，还要把车身拉出桥，共走 <span class='text-rose-600 font-black'>桥长 + 车长 = 440 + 160 = 600 米</span>，用时 <span class='text-orange-600 font-black'>30 秒</span>！"
+      },
+      3: {
+        maxT: 14, simSpeed: 3.5,
+        story: "⚠️ <span class='text-rose-700 font-black'>场景 3（火车“完全在桥上 / 完全在隧道内” · 高频坑题！）</span>：大桥长 <span class='text-stone-900 font-black'>440 米</span>，车长 <span class='text-stone-900 font-black'>160 米</span>，车速 <span class='text-emerald-700 font-black'>20 米/秒</span>。注意看虚线起点：<strong>🏁车尾全部上桥</strong>才开始计时（此时🚩车头已经在桥内 160 米处！），<strong>🚩车头刚到右桥头</strong>就停表！🚩红旗只走了 <span class='text-rose-600 font-black'>桥长 - 车长 = 440 - 160 = 280 米</span>，用时 <span class='text-orange-600 font-black'>14 秒</span>！"
+      },
+      4: {
+        maxT: 8, simSpeed: 2.2,
+        story: "🚄 <span class='text-sky-700 font-black'>场景 4（两列火车迎面错车）</span>：高铁甲长 <span class='text-rose-600 font-black'>220 米</span>、速 <span class='text-rose-600 font-black'>30 米/秒</span>；动车乙长 <span class='text-sky-600 font-black'>180 米</span>、速 <span class='text-sky-600 font-black'>20 米/秒</span>。从 <strong>两车头相遇</strong> 到 <strong>两车尾分开</strong>，两车合走的总路程等于 <span class='text-emerald-700 font-black'>甲车长 + 乙车长 = 220 + 180 = 400 米</span>，错车时间 = <span class='text-orange-600 font-black'>400 ÷ (30 + 20) = 8 秒</span>！"
+      }
+    };
+
+    let trainState = {
+      mode: 1,
+      t: 0,
+      playing: false,
+      rafId: null,
+      lastTs: null,
+      celebrated: false
+    };
+
+    function setTrainMode(mode) {
+      stopTrainPlay();
+      trainState.mode = mode;
+      trainState.t = 0;
+      trainState.celebrated = false;
+
+      const activeStyles = {
+        1: "bg-amber-500 text-white border-amber-500 shadow-sm",
+        2: "bg-emerald-500 text-white border-emerald-500 shadow-sm",
+        3: "bg-rose-500 text-white border-rose-500 shadow-sm",
+        4: "bg-sky-500 text-white border-sky-500 shadow-sm"
+      };
+
+      [1, 2, 3, 4].forEach((m) => {
+        const btn = document.getElementById(`train-mode-${m}`);
+        if (m === mode) {
+          btn.className = `px-3.5 py-2.5 rounded-2xl text-left font-extrabold text-xs sm:text-sm border-2 transition ${activeStyles[m]}`;
+        } else {
+          btn.className = "px-3.5 py-2.5 rounded-2xl text-left font-extrabold text-xs sm:text-sm border-2 transition bg-white text-stone-700 border-stone-200 hover:border-amber-400";
+        }
+      });
+
+      // 场景 2 和 3 显示并排防坑对比徽章
+      const compareBanner = document.getElementById("train-compare-banner");
+      compareBanner.classList.toggle("hidden", !(mode === 2 || mode === 3));
+      if (mode === 2 || mode === 3) {
+        document.getElementById("compare-card-pass").className = mode === 2
+          ? "rounded-2xl p-3.5 border-2 bg-emerald-100 border-emerald-500 shadow-sm"
+          : "rounded-2xl p-3.5 border-2 bg-emerald-50/60 border-emerald-200 opacity-80";
+        document.getElementById("compare-card-inside").className = mode === 3
+          ? "rounded-2xl p-3.5 border-2 bg-rose-100 border-rose-500 shadow-sm"
+          : "rounded-2xl p-3.5 border-2 bg-rose-50/60 border-rose-200 opacity-80";
+      }
+
+      const cfg = trainConfigs[mode];
+      document.getElementById("train-story-box").innerHTML = cfg.story;
+      const slider = document.getElementById("train-slider");
+      slider.max = cfg.maxT;
+      slider.value = 0;
+      document.getElementById("train-max-label").textContent = `${cfg.maxT} 秒`;
+
+      renderTrain();
+    }
+
+    function toggleTrainPlay() {
+      if (trainState.playing) {
+        stopTrainPlay();
+        return;
+      }
+      const cfg = trainConfigs[trainState.mode];
+      if (trainState.t >= cfg.maxT - 0.02) {
+        trainState.t = 0;
+        trainState.celebrated = false;
+      }
+      trainState.playing = true;
+      trainState.lastTs = null;
+      document.getElementById("train-play-btn").textContent = "⏸ 暂停";
+
+      function step(ts) {
+        if (!trainState.playing) return;
+        if (trainState.lastTs !== null) {
+          const dt = (ts - trainState.lastTs) / 1000;
+          trainState.t = Math.min(cfg.maxT, trainState.t + dt * cfg.simSpeed);
+        }
+        trainState.lastTs = ts;
+        document.getElementById("train-slider").value = trainState.t;
+        renderTrain();
+
+        if (trainState.t >= cfg.maxT) {
+          stopTrainPlay();
+          if (!trainState.celebrated) {
+            trainState.celebrated = true;
+            launchConfetti();
+          }
+          return;
+        }
+        trainState.rafId = requestAnimationFrame(step);
+      }
+      trainState.rafId = requestAnimationFrame(step);
+    }
+
+    function stopTrainPlay() {
+      trainState.playing = false;
+      trainState.lastTs = null;
+      if (trainState.rafId) cancelAnimationFrame(trainState.rafId);
+      const btn = document.getElementById("train-play-btn");
+      if (btn) btn.textContent = "▶ 播放过桥动画";
+    }
+
+    function resetTrain() {
+      stopTrainPlay();
+      trainState.t = 0;
+      trainState.celebrated = false;
+      document.getElementById("train-slider").value = 0;
+      renderTrain();
+    }
+
+    function jumpTrainEnd() {
+      stopTrainPlay();
+      const cfg = trainConfigs[trainState.mode];
+      trainState.t = cfg.maxT;
+      document.getElementById("train-slider").value = cfg.maxT;
+      renderTrain();
+    }
+
+    document.getElementById("train-slider").addEventListener("input", (e) => {
+      stopTrainPlay();
+      trainState.t = parseFloat(e.target.value);
+      renderTrain();
+    });
+
+    // 绘制带 🚩车头红旗 与 🏁车尾蓝旗 的火车（dir=1 向右行驶，车头在 xNose > xTail；dir=-1 向左行驶，车头在 xNose < xTail）
+    function drawTrainBodySVG(xTail, xNose, yTrack, opts) {
+      const { ghost = false, bodyColor = "#f59e0b", dir = 1, label = "车长 160m" } = opts;
+      const xMin = Math.min(xTail, xNose);
+      const w = Math.abs(xNose - xTail);
+      const yTop = yTrack - 30;
+      const opacity = ghost ? "0.32" : "1";
+      const dash = ghost ? 'stroke-dasharray="6,4"' : "";
+
+      // 车窗装饰
+      const winCount = Math.max(2, Math.floor((w - 28) / 24));
+      let windows = "";
+      if (!ghost) {
+        for (let i = 0; i < winCount; i++) {
+          const wx = xMin + 14 + i * ((w - 28) / winCount);
+          windows += `<rect x="${wx}" y="${yTop + 7}" width="13" height="9" rx="2.5" fill="#e0f2fe"/>`;
+        }
+      }
+
+      // 🚩车头红旗（插在 xNose 处） & 🏁车尾蓝旗（插在 xTail 处）
+      const flagDir = dir === 1 ? -1 : 1;
+      return `
+        <g opacity="${opacity}">
+          <!-- 车身 -->
+          <rect x="${xMin}" y="${yTop}" width="${w}" height="26" rx="8"
+            fill="${ghost ? "#e7e5e4" : bodyColor}" stroke="${ghost ? "#57534e" : "#ffffff"}" stroke-width="2" ${dash}/>
+          ${windows}
+          <text x="${xMin + w / 2}" y="${yTop + 21}" text-anchor="middle" font-size="11" font-weight="900" fill="${ghost ? "#44403c" : "#ffffff"}">
+            ${ghost ? `t=0 起点残影 (${label})` : label}
+          </text>
+
+          <!-- 车头 🚩红旗 -->
+          <line x1="${xNose}" y1="${yTop - 24}" x2="${xNose}" y2="${yTrack}" stroke="#e11d48" stroke-width="2.8"/>
+          <polygon points="${xNose},${yTop - 24} ${xNose + flagDir * 18},${yTop - 17} ${xNose},${yTop - 10}" fill="#e11d48"/>
+          ${!ghost ? `<text x="${xNose}" y="${yTop - 29}" text-anchor="middle" font-size="11.5" font-weight="900" fill="#be123c">🚩车头</text>` : ""}
+
+          <!-- 车尾 🏁蓝旗 -->
+          <line x1="${xTail}" y1="${yTop - 22}" x2="${xTail}" y2="${yTrack}" stroke="#0284c7" stroke-width="2.5"/>
+          <polygon points="${xTail},${yTop - 22} ${xTail - flagDir * 16},${yTop - 16} ${xTail},${yTop - 10}" fill="#0284c7"/>
+          ${!ghost ? `<text x="${xTail}" y="${yTop - 27}" text-anchor="middle" font-size="11" font-weight="900" fill="#0369a1">🏁车尾</text>` : ""}
+        </g>
+      `;
+    }
+
+    function renderTrain() {
+      const mode = trainState.mode;
+      const t = trainState.t;
+      const svg = document.getElementById("train-svg");
+      document.getElementById("train-time-val").textContent = t.toFixed(1);
+
+      const pxL = 65, pxR = 815, PW = pxR - pxL;
+
+      // ---------- 场景 1：火车过电线杆 (车长160m, 速20m/s, 8s) ----------
+      if (mode === 1) {
+        const m2x = (m) => pxL + ((m + 180) / 360) * PW; // [-180m, +180m]
+        const dist = 20 * t; // 0..160
+        const xPole = m2x(0);
+        const yRail = 195;
+
+        svg.innerHTML = `
+          <!-- 铁轨枕木 -->
+          <line x1="${pxL - 20}" y1="${yRail}" x2="${pxR + 20}" y2="${yRail}" stroke="#57534e" stroke-width="4"/>
+          <line x1="${pxL - 20}" y1="${yRail + 6}" x2="${pxR + 20}" y2="${yRail + 6}" stroke="#a8a29e" stroke-width="3" stroke-dasharray="6,10"/>
+
+          <!-- 电线杆 (0m) -->
+          <line x1="${xPole}" y1="55" x2="${xPole}" y2="${yRail + 12}" stroke="#44403c" stroke-width="5"/>
+          <line x1="${xPole - 14}" y1="68" x2="${xPole + 14}" y2="68" stroke="#44403c" stroke-width="3"/>
+          <text x="${xPole}" y="44" text-anchor="middle" font-size="13" font-weight="900" fill="#292524">⚡ 电线杆 (基准点)</text>
+
+          <!-- t=0 起点残影 [-160, 0] -->
+          ${drawTrainBodySVG(m2x(-160), m2x(0), yRail, { ghost: true, dir: 1, label: "车长 160m" })}
+
+          <!-- 当前火车 [-160+dist, dist] -->
+          ${drawTrainBodySVG(m2x(-160 + dist), m2x(dist), yRail, { ghost: false, bodyColor: "#f59e0b", dir: 1, label: "小火车 160m" })}
+
+          <!-- 🚩红旗测距标尺 -->
+          <line x1="${m2x(0)}" y1="246" x2="${m2x(dist)}" y2="246" stroke="#e11d48" stroke-width="6" stroke-linecap="round"/>
+          <line x1="${m2x(0)}" y1="234" x2="${m2x(0)}" y2="258" stroke="#be123c" stroke-width="2.5"/>
+          <line x1="${m2x(dist)}" y1="234" x2="${m2x(dist)}" y2="258" stroke="#be123c" stroke-width="2.5"/>
+          <text x="${(m2x(0) + m2x(dist)) / 2}" y="282" text-anchor="middle" font-size="14" font-weight="900" fill="#be123c">
+            🚩 车头红旗走过的路程：${dist.toFixed(0)} 米 ${t >= 7.95 ? "（＝ 1 个车身长 160 米！）" : ""}
+          </text>
+          <text x="440" y="314" text-anchor="middle" font-size="12.5" font-weight="800" fill="#57534e">
+            计时起点：🚩车头碰电线杆 (0秒)  ──→  计时终点：🏁车尾离开电线杆 (8秒)
+          </text>
+        `;
+
+        document.getElementById("train-stats-cards").innerHTML = `
+          <div class="bg-amber-50 border border-amber-200 rounded-2xl p-3 text-center">
+            <div class="text-xs font-bold text-amber-800">🚄 火车车身长</div>
+            <div class="text-xl font-black text-amber-700 mt-0.5">160 米</div>
+            <div class="text-[11px] font-bold text-stone-500">电线杆宽度为 0</div>
+          </div>
+          <div class="bg-emerald-50 border border-emerald-200 rounded-2xl p-3 text-center">
+            <div class="text-xs font-bold text-emerald-700">⚡ 行驶速度</div>
+            <div class="text-xl font-black text-emerald-600 mt-0.5">20 米/秒</div>
+            <div class="text-[11px] font-bold text-stone-500">匀速前进</div>
+          </div>
+          <div class="bg-rose-50 border border-rose-200 rounded-2xl p-3 text-center">
+            <div class="text-xs font-bold text-rose-700">🚩 红旗已走路程</div>
+            <div class="text-xl font-black text-rose-600 mt-0.5">${dist.toFixed(0)} 米</div>
+            <div class="text-[11px] font-bold text-stone-500">目标：160 米</div>
+          </div>
+          <div class="bg-sky-50 border border-sky-200 rounded-2xl p-3 text-center">
+            <div class="text-xs font-bold text-sky-700">⏱️ 过杆总用时</div>
+            <div class="text-xl font-black text-sky-600 mt-0.5">8 秒</div>
+            <div class="text-[11px] font-bold text-stone-500">160 ÷ 20 = 8</div>
+          </div>
+        `;
+
+        document.getElementById("train-formula-card").innerHTML = `
+          <div class="text-sm sm:text-base font-black text-amber-900 mb-2">⚡ 火车过杆/过站立行人公式：路程 ＝ 1 个车身长</div>
+          <div class="space-y-1.5 text-xs sm:text-sm font-bold text-stone-700">
+            <div>① <strong>为什么走1个车长？</strong>车头碰杆时车尾还在后面 160 米，车尾离杆时车头必须再往前拉 160 米！</div>
+            <div>② <strong>算式</strong>：<span class="text-emerald-700 font-black">过杆时间 = 车身长 ÷ 火车速度 = 160 ÷ 20 = 8（秒）</span></div>
+          </div>
+        `;
+        return;
+      }
+
+      // ---------- 场景 2：火车“完全通过”大桥 (桥长440m, 车长160m, 速20m/s, 30s) ----------
+      if (mode === 2) {
+        const m2x = (m) => pxL + ((m + 170) / 790) * PW; // [-170m, +620m]
+        const dist = 20 * t; // 0..600
+        const yRail = 185;
+        const xB0 = m2x(0), xB1 = m2x(440);
+
+        svg.innerHTML = `
+          <!-- 大桥桥拱与桥墩 -->
+          <rect x="${xB0}" y="${yRail + 4}" width="${xB1 - xB0}" height="20" rx="4" fill="#bae6fd" stroke="#0284c7" stroke-width="2"/>
+          <rect x="${xB0 + 18}" y="${yRail + 24}" width="16" height="28" fill="#94a3b8"/>
+          <rect x="${(xB0 + xB1) / 2 - 8}" y="${yRail + 24}" width="16" height="28" fill="#94a3b8"/>
+          <rect x="${xB1 - 34}" y="${yRail + 24}" width="16" height="28" fill="#94a3b8"/>
+          <text x="${(xB0 + xB1) / 2}" y="${yRail + 19}" text-anchor="middle" font-size="12" font-weight="900" fill="#0369a1">🌉 大桥长 440 米</text>
+
+          <!-- 桥头起止虚线 -->
+          <line x1="${xB0}" y1="45" x2="${xB0}" y2="${yRail + 30}" stroke="#0284c7" stroke-width="2" stroke-dasharray="5,4"/>
+          <text x="${xB0}" y="36" text-anchor="middle" font-size="12" font-weight="900" fill="#0369a1">左桥头(0m)</text>
+          <line x1="${xB1}" y1="45" x2="${xB1}" y2="${yRail + 30}" stroke="#0284c7" stroke-width="2" stroke-dasharray="5,4"/>
+          <text x="${xB1}" y="36" text-anchor="middle" font-size="12" font-weight="900" fill="#0369a1">右桥头(440m)</text>
+
+          <!-- 铁轨 -->
+          <line x1="${pxL - 20}" y1="${yRail}" x2="${pxR + 20}" y2="${yRail}" stroke="#57534e" stroke-width="4"/>
+
+          <!-- t=0 残影 [-160, 0] -->
+          ${drawTrainBodySVG(m2x(-160), m2x(0), yRail, { ghost: true, dir: 1, label: "160m" })}
+          <!-- 实时火车 [-160+dist, dist] -->
+          ${drawTrainBodySVG(m2x(-160 + dist), m2x(dist), yRail, { ghost: false, bodyColor: "#10b981", dir: 1, label: "160m" })}
+
+          <!-- 🚩红旗走过的总路程分段尺 (桥长440 + 车长160) -->
+          <line x1="${xB0}" y1="268" x2="${m2x(Math.min(440, dist))}" y2="268" stroke="#0284c7" stroke-width="7" stroke-linecap="round"/>
+          ${dist > 440 ? `<line x1="${xB1}" y1="268" x2="${m2x(dist)}" y2="268" stroke="#e11d48" stroke-width="7" stroke-linecap="round"/>` : ""}
+          <line x1="${xB0}" y1="256" x2="${xB0}" y2="280" stroke="#1c1917" stroke-width="2.5"/>
+          <line x1="${m2x(dist)}" y1="256" x2="${m2x(dist)}" y2="280" stroke="#be123c" stroke-width="2.5"/>
+
+          <text x="440" y="302" text-anchor="middle" font-size="14" font-weight="900" fill="#be123c">
+            🚩 车头红旗走过：${dist.toFixed(0)} 米 ${dist > 440 ? `＝ 桥长 440 米 ＋ 出桥车身 ${(dist - 440).toFixed(0)} 米` : ""}
+          </text>
+          <text x="440" y="325" text-anchor="middle" font-size="12" font-weight="800" fill="#57534e">
+            完全通过 ＝ 🚩车头上桥 (0秒) 开始 ──→ 🏁车尾离桥 (30秒) 结束，总路程 = 440 + 160 = 600 米！
+          </text>
+        `;
+
+        document.getElementById("train-stats-cards").innerHTML = `
+          <div class="bg-sky-50 border border-sky-200 rounded-2xl p-3 text-center">
+            <div class="text-xs font-bold text-sky-700">🌉 大桥长度</div>
+            <div class="text-xl font-black text-sky-600 mt-0.5">440 米</div>
+            <div class="text-[11px] font-bold text-stone-500">车身长 160 米</div>
+          </div>
+          <div class="bg-rose-50 border border-rose-200 rounded-2xl p-3 text-center">
+            <div class="text-xs font-bold text-rose-700">🚩 红旗已走</div>
+            <div class="text-xl font-black text-rose-600 mt-0.5">${dist.toFixed(0)} 米</div>
+            <div class="text-[11px] font-bold text-stone-500">全程需走 600 米</div>
+          </div>
+          <div class="bg-emerald-50 border border-emerald-200 rounded-2xl p-3 text-center">
+            <div class="text-xs font-bold text-emerald-700">⚡ 火车速度</div>
+            <div class="text-xl font-black text-emerald-600 mt-0.5">20 米/秒</div>
+            <div class="text-[11px] font-bold text-stone-500">匀速过桥</div>
+          </div>
+          <div class="bg-amber-50 border border-amber-200 rounded-2xl p-3 text-center">
+            <div class="text-xs font-bold text-amber-800">⏱️ 完全通过用时</div>
+            <div class="text-xl font-black text-amber-700 mt-0.5">30 秒</div>
+            <div class="text-[11px] font-bold text-stone-500">600 ÷ 20 = 30</div>
+          </div>
+        `;
+
+        document.getElementById("train-formula-card").innerHTML = `
+          <div class="text-sm sm:text-base font-black text-emerald-900 mb-2">🌉 火车“完全通过”大桥公式：总路程 ＝ 桥长 ＋ 车长</div>
+          <div class="space-y-1.5 text-xs sm:text-sm font-bold text-stone-700">
+            <div>① <strong>算车头红旗总路程</strong>：<span class="text-rose-600 font-black">440 + 160 = 600（米）</span>（千万别漏加车身长！）</div>
+            <div>② <strong>算完全过桥时间</strong>：<span class="text-emerald-700 font-black">600 ÷ 20 = 30（秒）</span></div>
+            <div>💡 记忆口诀：“车头上、车尾离，桥长<strong>加</strong>车长”！</div>
+          </div>
+        `;
+        return;
+      }
+
+      // ---------- 场景 3：⚠️ 火车“完全在桥上” (桥长440m, 车长160m, 速20m/s, 14s) ----------
+      if (mode === 3) {
+        const m2x = (m) => pxL + ((m + 30) / 500) * PW; // [-30m, +470m] 放大显示桥内细节！
+        const dist = 20 * t; // 0..280
+        const yRail = 185;
+        const xB0 = m2x(0), xB1 = m2x(440), xStartNose = m2x(160);
+
+        svg.innerHTML = `
+          <!-- 大桥 -->
+          <rect x="${xB0}" y="${yRail + 4}" width="${xB1 - xB0}" height="20" rx="4" fill="#ffe4e6" stroke="#f43f5e" stroke-width="2"/>
+          <rect x="${xB0 + 24}" y="${yRail + 24}" width="16" height="28" fill="#94a3b8"/>
+          <rect x="${(xB0 + xB1) / 2 - 8}" y="${yRail + 24}" width="16" height="28" fill="#94a3b8"/>
+          <rect x="${xB1 - 40}" y="${yRail + 24}" width="16" height="28" fill="#94a3b8"/>
+          <text x="${(xB0 + xB1) / 2}" y="${yRail + 19}" text-anchor="middle" font-size="12" font-weight="900" fill="#be123c">🌉 大桥总长 440 米</text>
+
+          <line x1="${xB0}" y1="45" x2="${xB0}" y2="${yRail + 30}" stroke="#0284c7" stroke-width="2" stroke-dasharray="5,4"/>
+          <text x="${xB0}" y="36" text-anchor="middle" font-size="12" font-weight="900" fill="#0369a1">左桥头(0m·车尾全上桥才计时!)</text>
+          <line x1="${xB1}" y1="45" x2="${xB1}" y2="${yRail + 30}" stroke="#e11d48" stroke-width="2" stroke-dasharray="5,4"/>
+          <text x="${xB1}" y="36" text-anchor="middle" font-size="12" font-weight="900" fill="#be123c">右桥头(440m·车头刚到就停表!)</text>
+
+          <!-- 铁轨 -->
+          <line x1="${pxL - 20}" y1="${yRail}" x2="${pxR + 20}" y2="${yRail}" stroke="#57534e" stroke-width="4"/>
+
+          <!-- t=0 残影已在桥上 [0, 160]！ -->
+          ${drawTrainBodySVG(m2x(0), m2x(160), yRail, { ghost: true, dir: 1, label: "已占 160m" })}
+          <!-- 实时火车 [dist, 160+dist] -->
+          ${drawTrainBodySVG(m2x(dist), m2x(160 + dist), yRail, { ghost: false, bodyColor: "#f43f5e", dir: 1, label: "整车在桥上 160m" })}
+
+          <!-- 下方清晰对比：已占160m + 红旗实际走280m = 440m -->
+          <rect x="${xB0}" y="260" width="${xStartNose - xB0}" height="14" rx="4" fill="#e7e5e4" stroke="#a8a29e" stroke-width="1.5"/>
+          <text x="${(xB0 + xStartNose) / 2}" y="253" text-anchor="middle" font-size="11.5" font-weight="900" fill="#57534e">起点车身已占 160m</text>
+
+          <line x1="${xStartNose}" y1="267" x2="${m2x(160 + dist)}" y2="267" stroke="#e11d48" stroke-width="8" stroke-linecap="round"/>
+          <line x1="${xStartNose}" y1="254" x2="${xStartNose}" y2="280" stroke="#be123c" stroke-width="2.5"/>
+          <line x1="${m2x(160 + dist)}" y1="254" x2="${m2x(160 + dist)}" y2="280" stroke="#be123c" stroke-width="2.5"/>
+
+          <text x="440" y="303" text-anchor="middle" font-size="14" font-weight="900" fill="#be123c">
+            🚩 红旗实际只走了：${dist.toFixed(0)} 米（最终 ＝ 桥长 440 － 车长 160 ＝ 280 米！）
+          </text>
+          <text x="440" y="325" text-anchor="middle" font-size="12" font-weight="800" fill="#57534e">
+            ⚠️ 易错提醒：再多走 1 厘米车头就出桥啦，所以“完全在桥上”必须用 桥长 － 车长！
+          </text>
+        `;
+
+        document.getElementById("train-stats-cards").innerHTML = `
+          <div class="bg-stone-100 border border-stone-300 rounded-2xl p-3 text-center">
+            <div class="text-xs font-bold text-stone-600">扣掉起点车身</div>
+            <div class="text-xl font-black text-stone-800 mt-0.5">- 160 米</div>
+            <div class="text-[11px] font-bold text-stone-500">车尾上桥时已占</div>
+          </div>
+          <div class="bg-rose-50 border border-rose-200 rounded-2xl p-3 text-center">
+            <div class="text-xs font-bold text-rose-700">🚩 红旗实际路程</div>
+            <div class="text-xl font-black text-rose-600 mt-0.5">${dist.toFixed(0)} 米</div>
+            <div class="text-[11px] font-bold text-stone-500">440 - 160 = 280 米</div>
+          </div>
+          <div class="bg-emerald-50 border border-emerald-200 rounded-2xl p-3 text-center">
+            <div class="text-xs font-bold text-emerald-700">⚡ 火车速度</div>
+            <div class="text-xl font-black text-emerald-600 mt-0.5">20 米/秒</div>
+            <div class="text-[11px] font-bold text-stone-500">匀速行驶</div>
+          </div>
+          <div class="bg-amber-50 border border-amber-200 rounded-2xl p-3 text-center">
+            <div class="text-xs font-bold text-amber-800">⏱️ 完全在桥时间</div>
+            <div class="text-xl font-black text-amber-700 mt-0.5">14 秒</div>
+            <div class="text-[11px] font-bold text-stone-500">280 ÷ 20 = 14</div>
+          </div>
+        `;
+
+        document.getElementById("train-formula-card").innerHTML = `
+          <div class="text-sm sm:text-base font-black text-rose-900 mb-2">⚠️ 火车“完全在桥上 / 隧道内”公式：路程 ＝ 桥长 － 车长</div>
+          <div class="space-y-1.5 text-xs sm:text-sm font-bold text-stone-700">
+            <div>① <strong>为什么是减车长？</strong>等🏁车尾进桥才按秒表，此时🚩车头已经在桥里 160 米了！</div>
+            <div>② <strong>算有效路程</strong>：<span class="text-rose-600 font-black">440 - 160 = 280（米）</span> → <strong>时间</strong>：<span class="text-emerald-700 font-black">280 ÷ 20 = 14（秒）</span></div>
+            <div>💡 记忆口诀：“整车进、车头到，桥长<strong>减</strong>车长”！</div>
+          </div>
+        `;
+        return;
+      }
+
+      // ---------- 场景 4：两列火车迎面错车 (甲长220m 速30m/s; 乙长180m 速20m/s; 8s) ----------
+      const m2x = (m) => pxL + ((m + 240) / 500) * PW; // [-240m, +260m]
+      const dA = 30 * t; // 0..240
+      const dB = 20 * t; // 0..160
+      const yUpper = 128, yLower = 224;
+      const xMeet = m2x(0);
+      const xSep = m2x(20);
+
+      svg.innerHTML = `
+        <!-- 相遇基准线 x=0 -->
+        <line x1="${xMeet}" y1="35" x2="${xMeet}" y2="250" stroke="#f59e0b" stroke-width="2" stroke-dasharray="6,4"/>
+        <text x="${xMeet}" y="26" text-anchor="middle" font-size="12" font-weight="900" fill="#b45309">⚡ t=0 两车头相遇线</text>
+
+        <!-- 上轨（高铁甲 220m，30m/s →） -->
+        <line x1="${pxL - 20}" y1="${yUpper}" x2="${pxR + 20}" y2="${yUpper}" stroke="#57534e" stroke-width="3.5"/>
+        ${drawTrainBodySVG(m2x(-220), m2x(0), yUpper, { ghost: true, dir: 1, label: "甲 220m" })}
+        ${drawTrainBodySVG(m2x(-220 + dA), m2x(dA), yUpper, { ghost: false, bodyColor: "#e11d48", dir: 1, label: "高铁甲 220m (30m/s→)" })}
+
+        <!-- 下轨（动车乙 180m，← 20m/s） -->
+        <line x1="${pxL - 20}" y1="${yLower}" x2="${pxR + 20}" y2="${yLower}" stroke="#57534e" stroke-width="3.5"/>
+        ${drawTrainBodySVG(m2x(180), m2x(0), yLower, { ghost: true, dir: -1, label: "乙 180m" })}
+        ${drawTrainBodySVG(m2x(180 - dB), m2x(-dB), yLower, { ghost: false, bodyColor: "#0284c7", dir: -1, label: "(←20m/s) 动车乙 180m" })}
+
+        <!-- t=8s 两车尾刚好在 +20m 对齐分开提示 -->
+        ${t >= 7.95 ? `
+          <line x1="${xSep}" y1="75" x2="${xSep}" y2="245" stroke="#10b981" stroke-width="3" stroke-dasharray="5,3"/>
+          <rect x="${xSep - 78}" y="143" width="156" height="24" rx="12" fill="#d1fae5" stroke="#10b981" stroke-width="1.5"/>
+          <text x="${xSep}" y="159" text-anchor="middle" font-size="11.5" font-weight="900" fill="#065f46">🏁 8秒两车尾刚好分开!</text>
+        ` : ""}
+
+        <!-- 合走路程标尺：乙头向左 dB + 甲头向右 dA = 400m -->
+        <line x1="${m2x(-dB)}" y1="272" x2="${xMeet}" y2="272" stroke="#0284c7" stroke-width="7" stroke-linecap="round"/>
+        <line x1="${xMeet}" y1="272" x2="${m2x(dA)}" y2="272" stroke="#e11d48" stroke-width="7" stroke-linecap="round"/>
+        <text x="440" y="302" text-anchor="middle" font-size="13.5" font-weight="900" fill="#1c1917">
+          两车头拉开总路程 ＝ 甲走 ${dA.toFixed(0)}m ＋ 乙走 ${dB.toFixed(0)}m ＝ ${(dA + dB).toFixed(0)} 米 ${t >= 7.95 ? "（＝ 甲车长220 ＋ 乙车长180！）" : ""}
+        </text>
+        <text x="440" y="325" text-anchor="middle" font-size="12" font-weight="800" fill="#57534e">
+          迎面错车时间 ＝ (甲车长 + 乙车长) ÷ 速度和 ＝ (220 + 180) ÷ (30 + 20) ＝ 400 ÷ 50 ＝ 8 秒！
+        </text>
+      `;
+
+      document.getElementById("train-stats-cards").innerHTML = `
+        <div class="bg-rose-50 border border-rose-200 rounded-2xl p-3 text-center">
+          <div class="text-xs font-bold text-rose-700">🚄 两车车长和</div>
+          <div class="text-xl font-black text-rose-600 mt-0.5">400 米</div>
+          <div class="text-[11px] font-bold text-stone-500">220 + 180 = 400</div>
+        </div>
+        <div class="bg-sky-50 border border-sky-200 rounded-2xl p-3 text-center">
+          <div class="text-xs font-bold text-sky-700">⚡ 迎面速度和</div>
+          <div class="text-xl font-black text-sky-600 mt-0.5">50 米/秒</div>
+          <div class="text-[11px] font-bold text-stone-500">30 + 20 = 50</div>
+        </div>
+        <div class="bg-emerald-50 border border-emerald-200 rounded-2xl p-3 text-center">
+          <div class="text-xs font-bold text-emerald-700">📏 当前合走路程</div>
+          <div class="text-xl font-black text-emerald-600 mt-0.5">${(dA + dB).toFixed(0)} 米</div>
+          <div class="text-[11px] font-bold text-stone-500">甲${dA.toFixed(0)} + 乙${dB.toFixed(0)}</div>
+        </div>
+        <div class="bg-amber-50 border border-amber-200 rounded-2xl p-3 text-center">
+          <div class="text-xs font-bold text-amber-800">⏱️ 错车总时间</div>
+          <div class="text-xl font-black text-amber-700 mt-0.5">8 秒</div>
+          <div class="text-[11px] font-bold text-stone-500">400 ÷ 50 = 8</div>
+        </div>
+      `;
+
+      document.getElementById("train-formula-card").innerHTML = `
+        <div class="text-sm sm:text-base font-black text-sky-900 mb-2">🚄 双车错车与同向超车公式（路程都是“两车车长之和”！）：</div>
+        <div class="space-y-1.5 text-xs sm:text-sm font-bold text-stone-700">
+          <div>① <strong>迎面错车</strong>（头相遇 → 尾分开）：<span class="text-emerald-700 font-black">错车时间 = (甲车长 + 乙车长) ÷ (甲速 + 乙速) = 400 ÷ 50 = 8（秒）</span></div>
+          <div class="bg-white/90 border border-sky-200 rounded-xl p-2.5 text-sky-900">
+            💡 <strong>同向超车拓展提示</strong>：如果快车从后面追上慢车并完全超过（快车头追上慢车尾 → 快车尾离开慢车头），路程差同样是<strong>两车车长之和</strong>，公式变成：<span class="text-rose-600 font-black">(甲车长 + 乙车长) ÷ (快车速 - 慢车速)</span>！
+          </div>
+        </div>
+      `;
+    }
+
+    // =========================================================================
+    // 4. 模块四：🏆 分级闯关道场（10 道多题型精选真题）
+    // =========================================================================
+    const dojoQuestions = [
+      // 🟢 基础题 (1-3)
+      {
+        id: 1,
+        tier: "basic",
+        tierLabel: "🟢 基础题",
+        tag: "标准相向相遇",
+        text: "甲、乙两车同时从两地相对开出，甲车每小时行 <span class='text-rose-600 font-black'>65</span> 千米，乙车每小时行 <span class='text-sky-700 font-black'>55</span> 千米，经过 <span class='text-emerald-700 font-black'>4</span> 小时两车相遇。两地相距多少千米？",
+        fields: [{ label: "两地距离（千米）", ans: 480 }],
+        hints: [
+          "思路 1：两车相对开出（迎面而行），先算 1 小时两车一共凑近多少千米（速度和）！",
+          "思路 2：速度和 = 65 + 55 = 120（千米/时），走了 4 小时相遇，总路程 = 速度和 × 相遇时间！"
+        ],
+        solution: [
+          "① 先算两车每小时合走的速度和：65 + 55 = 120（千米/时）",
+          "② 再算 4 小时合走的总路程：120 × 4 = 480（千米）",
+          "✓ 也可以分开算再相加：65 × 4 + 55 × 4 = 260 + 220 = 480（千米）"
+        ],
+        tip: "相向相遇认准“速度和”：总路程 = (甲速 + 乙速) × 相遇时间！",
+        customCheck: (vals) => {
+          if (vals[0] === 120) return "🤔 120 千米只是两车 1 小时合走的“速度和”，别忘了还要乘相遇时间 4 小时哦！";
+          if (vals[0] === 40) return "🚨 相对开出是迎面靠近，要用“速度和 (65+55)”乘 4，不是用“速度差 (65-55)”哦！";
+          if (vals[0] === 260 || vals[0] === 220) return "🤔 这只是其中一辆车走的路程，两地距离要把甲、乙两车走的路程加起来哦！";
+          return null;
+        }
+      },
+      {
+        id: 2,
+        tier: "basic",
+        tierLabel: "🟢 基础题",
+        tag: "往返平均速度·高频陷阱",
+        text: "萝卜去爬山，上山山路长 <span class='text-emerald-700 font-black'>12</span> 千米，上山用了 <span class='text-amber-700 font-black'>4</span> 小时（每小时行 3 千米）；沿原路下山只用了 <span class='text-sky-700 font-black'>2</span> 小时（每小时行 6 千米）。请问萝卜<strong>上下山往返的平均速度</strong>是每小时多少千米？",
+        fields: [{ label: "往返平均速度（千米/时）", ans: 4 }],
+        hints: [
+          "思路 1：千万别用 (3 + 6) ÷ 2！求平均速度唯一正确的公式是：往返总路程 ÷ 往返总时间！",
+          "思路 2：上下山走了 2 个 12 千米，往返总路程 = 12 × 2 = 24（千米）；往返总时间 = 4 + 2 = 6（小时）！"
+        ],
+        solution: [
+          "① 先算上下山往返总路程：12 × 2 = 24（千米）",
+          "② 再算上下山往返总时间：4 + 2 = 6（小时）",
+          "③ 往返平均速度 = 总路程 ÷ 总时间 = 24 ÷ 6 = 4（千米/时）",
+          "⚠️ 避坑：绝不能算 (3 + 6) ÷ 2 = 4.5，因为上山慢、花的时间比下山长得多！"
+        ],
+        tip: "平均速度铁律：平均速度 = 总路程 ÷ 总时间，永远不能直接把两个速度加起来除以 2！",
+        customCheck: (vals) => {
+          if (vals[0] === 4.5 || vals[0] === 5 || vals[0] === 9) {
+            return "🚨 掉进头号陷阱啦！平均速度绝不能用“(上山速度 3 + 下山速度 6) ÷ 2”！必须用“往返总路程 (12×2) ÷ 往返总时间 (4+2)”来算！";
+          }
+          if (vals[0] === 2) return "🤔 你是不是忘了下山也要走 12 千米？上下山往返总路程是 12 × 2 = 24 千米哦！";
+          return null;
+        }
+      },
+      {
+        id: 3,
+        tier: "basic",
+        tierLabel: "🟢 基础题",
+        tag: "火车完全过大桥",
+        text: "一列小火车车身长 <span class='text-rose-600 font-black'>180</span> 米，每秒行驶 <span class='text-emerald-700 font-black'>25</span> 米。它要<strong>完全通过</strong>一座长 <span class='text-sky-700 font-black'>570</span> 米的大桥，需要多少秒？",
+        fields: [{ label: "完全过桥时间（秒）", ans: 30 }],
+        hints: [
+          "思路 1：盯紧车头红旗🚩！从车头上桥到车尾离桥，车头红旗一共要走“桥长 + 车身长”！",
+          "思路 2：总路程 = 570 + 180 = 750（米），再除以火车速度 25 米/秒！"
+        ],
+        solution: [
+          "① 车头走过的总路程 = 大桥长 + 车身长 = 570 + 180 = 750（米）",
+          "② 完全通过大桥时间 = 750 ÷ 25 = 30（秒）"
+        ],
+        tip: "火车“完全通过”大桥：车头上、车尾离，总路程 = 桥长 + 车长！",
+        customCheck: (vals) => {
+          if (vals[0] === 23 || vals[0] === 22.8 || vals[0] === 22) {
+            return "🚩 漏加车身长啦！车头刚到桥对岸时，180 米的车身还在桥上呢！总路程要用 570 + 180 哦！";
+          }
+          if (vals[0] === 15 || vals[0] === 15.6) {
+            return "🤔 你用了 570 - 180，那是“完全在桥上”的算法；本题问“完全通过大桥”，要用 570 + 180 哦！";
+          }
+          if (vals[0] === 750) return "✏️ 750 米是总路程，别忘了再除以速度 25 米/秒求出时间哦！";
+          return null;
+        }
+      },
+
+      // 🟡 巩固题 (4-7)
+      {
+        id: 4,
+        tier: "medium",
+        tierLabel: "🟡 巩固题",
+        tag: "未相遇 vs 交叉而过双情境",
+        text: "A、B 两镇相距 <span class='text-stone-900 font-black'>800</span> 米，小宇（每分钟走 <span class='text-rose-600 font-black'>70</span> 米）和小美（每分钟走 <span class='text-sky-700 font-black'>50</span> 米）同时从两镇相向出发。<br/>① 出发后经过几分钟，两人<strong>还未相遇且相距 <span class='text-amber-700 font-black'>200</span> 米</strong>？<br/>② 出发后经过几分钟，两人<strong>相遇后擦肩而过又相距 <span class='text-purple-700 font-black'>160</span> 米</strong>？",
+        fields: [
+          { label: "① 未相遇相距200米（分）", ans: 5 },
+          { label: "② 交叉后相距160米（分）", ans: 8 }
+        ],
+        hints: [
+          "思路 1：两人速度和 = 70 + 50 = 120（米/分）。第 ① 问还没相遇，中间留了 200 米缺口没走，合走路程 = 800 - 200！",
+          "思路 2：第 ② 问擦肩而过又相距 160 米，中间重叠 160 米被走了 2 遍，合走路程 = 800 + 160 = 960（米）！"
+        ],
+        solution: [
+          "【先算速度和】70 + 50 = 120（米/分）",
+          "① 还未相遇相距 200 米：合走了 800 - 200 = 600（米），时间 = 600 ÷ 120 = 5（分钟）",
+          "② 相遇后擦肩又相距 160 米：合走了 800 + 160 = 960（米），时间 = 960 ÷ 120 = 8（分钟）"
+        ],
+        tip: "相向两口诀：还没相遇“总距减相距”，擦肩而过“总距加相距”！",
+        customCheck: (vals) => {
+          if (vals[0] === 5 && vals[1] !== 8) {
+            return "👍 第 ① 空（5分钟）完全正确！再看第 ② 空：相遇后擦肩而过又相距 160 米，合走路程要用 800 + 160 = 960 米，再除以速度和 120 哦！";
+          }
+          if (vals[1] === 8 && vals[0] !== 5) {
+            return "👍 第 ② 空（8分钟）完全正确！再看第 ① 空：还未相遇相距 200 米，合走路程是 800 - 200 = 600 米，再除以 120 试试！";
+          }
+          return null;
+        }
+      },
+      {
+        id: 5,
+        tier: "medium",
+        tierLabel: "🟡 巩固题",
+        tag: "同地先后出发追及",
+        text: "弟弟以每分钟 <span class='text-emerald-700 font-black'>60</span> 米的速度步行去少年宫，走了 <span class='text-amber-700 font-black'>8</span> 分钟后发现忘带水杯，哥哥立刻骑自行车以每分钟 <span class='text-rose-600 font-black'>180</span> 米的速度从家出发去追。哥哥出发后几分钟能追上弟弟？",
+        fields: [{ label: "哥哥追上用时（分钟）", ans: 4 }],
+        hints: [
+          "思路 1：先算哥哥出发时，弟弟已经先走出多远（初始追及路程差）：60 × 8 = 480（米）！",
+          "思路 2：哥哥每分钟比弟弟快 180 - 60 = 120（米），用路程差 480 ÷ 速度差 120 就追上啦！"
+        ],
+        solution: [
+          "① 弟弟先走 8 分钟拉开的初始差距：60 × 8 = 480（米）",
+          "② 哥哥每分钟追近的速度差：180 - 60 = 120（米/分）",
+          "③ 哥哥追上所需时间：480 ÷ 120 = 4（分钟）",
+          "✓ 验算：弟弟共走 60×(8+4)=720米，哥哥骑行 180×4=720米，刚好追上！"
+        ],
+        tip: "先后出发追及题：先用“慢速 × 先走时间”算出初始差距，再除以“速度差”！",
+        customCheck: (vals) => {
+          if (vals[0] === 2) return "🚨 你是不是除以了“速度和 (180+60=240)”？同向追及要用初始差距 480 除以“速度差 (180-60=120)”哦！";
+          if (vals[0] === 12) return "🤔 4 分钟就追上啦！题目问的是“哥哥出发后几分钟”，不用把弟弟先走的 8 分钟加进去哦！";
+          if (vals[0] === 480) return "✏️ 480 米是弟弟先走拉开的差距，再除以两人的速度差 (180 - 60) 就能得到时间啦！";
+          return null;
+        }
+      },
+      {
+        id: 6,
+        tier: "medium",
+        tierLabel: "🟡 巩固题",
+        tag: "环形跑道相遇与套圈",
+        text: "学校环形跑道一圈长 <span class='text-stone-900 font-black'>400</span> 米。甲每秒跑 <span class='text-rose-600 font-black'>6</span> 米，乙每秒跑 <span class='text-sky-700 font-black'>4</span> 米，两人从同一起点同时出发：<br/>① 如果<strong>背向</strong>而行，多少秒首次相遇？<br/>② 如果<strong>同向</strong>而行，多少秒甲首次<strong>追上（套圈）</strong>乙？",
+        fields: [
+          { label: "① 背向首次相遇（秒）", ans: 40 },
+          { label: "② 同向首次套圈（秒）", ans: 200 }
+        ],
+        hints: [
+          "思路 1：同起点背向而行，首次相遇 = 两人合跑完 1 整圈（400米），用 400 ÷ 速度和！",
+          "思路 2：同起点同向而行，首次套圈 = 快者比慢者多跑 1 整圈（400米），用 400 ÷ 速度差！"
+        ],
+        solution: [
+          "① 背向首次相遇（合跑 1 圈）：400 ÷ (6 + 4) = 400 ÷ 10 = 40（秒）",
+          "② 同向首次套圈（多跑 1 圈）：400 ÷ (6 - 4) = 400 ÷ 2 = 200（秒）"
+        ],
+        tip: "环形同起点：背向相遇是“1圈 ÷ 速度和”，同向套圈是“1圈 ÷ 速度差”！"
+      },
+      {
+        id: 7,
+        tier: "medium",
+        tierLabel: "🟡 巩固题",
+        tag: "火车“完全在隧道内”陷阱",
+        text: "一列动车长 <span class='text-rose-600 font-black'>200</span> 米，以每秒 <span class='text-emerald-700 font-black'>30</span> 米的速度穿过一条长 <span class='text-sky-700 font-black'>1100</span> 米的隧道。请问从动车<strong>整列进入隧道</strong>到<strong>车头刚到达隧道出口</strong>（即动车完全在隧道内的时间），一共是多少秒？",
+        fields: [{ label: "完全在隧道内时间（秒）", ans: 30 }],
+        hints: [
+          "思路 1：看清关键词“完全在隧道内”！车尾全进隧道才开始计时（此时车头已在隧道里 200 米），车头刚到出口就结束计时！",
+          "思路 2：车头走过的路程 = 隧道长 - 动车长 = 1100 - 200 = 900（米），再除以车速 30 米/秒！"
+        ],
+        solution: [
+          "① “完全在隧道内”有效路程 = 隧道长 - 车长 = 1100 - 200 = 900（米）",
+          "② 完全在隧道内的时间 = 900 ÷ 30 = 30（秒）"
+        ],
+        tip: "对比必记：“完全通过”是 桥长 + 车长，“完全在桥上/隧道内”是 桥长 - 车长！",
+        customCheck: (vals) => {
+          if (vals[0] === 43 || vals[0] === 43.3 || vals[0] === 44) {
+            return "⚠️ 掉进文字陷阱啦！“完全在隧道内”是 隧道长 - 车长 (1100 - 200 = 900米)，不是 + 车长 哦！";
+          }
+          if (vals[0] === 36 || vals[0] === 37 || vals[0] === 36.7) {
+            return "🤔 当车尾刚进隧道开始计时时，200 米长的车身已经在隧道里面了，所以车头只需再走 1100 - 200 = 900 米！";
+          }
+          return null;
+        }
+      },
+
+      // 🔴 挑战题 (8-10)
+      {
+        id: 8,
+        tier: "hard",
+        tierLabel: "🔴 挑战题",
+        tag: "距中点相遇·必考压轴",
+        text: "甲、乙两车同时从东、西两城相向开出，甲车每小时行 <span class='text-rose-600 font-black'>85</span> 千米，乙车每小时行 <span class='text-sky-700 font-black'>65</span> 千米，结果两车在<strong>距离中点 <span class='text-orange-600 font-black'>30</span> 千米</strong>的地方相遇。东、西两城全程相距多少千米？",
+        fields: [{ label: "两城全程（千米）", ans: 450 }],
+        hints: [
+          "思路 1：画一条中点竖线！甲车快，跨过中点多走了 30 千米；乙车慢，离中点还差 30 千米。想想看：甲车一共比乙车多行了多少千米？",
+          "思路 2：甲比乙多行了 30 × 2 = 60（千米）！每小时甲比乙多行 85 - 65 = 20（千米），所以相遇时间 = 60 ÷ 20 = 3（小时）！"
+        ],
+        solution: [
+          "① 找隐藏路程差：甲超过中点 30 千米，乙离中点还差 30 千米，所以甲比乙多行了 30 × 2 = 60（千米）",
+          "② 求相遇时间：路程差 ÷ 速度差 = 60 ÷ (85 - 65) = 60 ÷ 20 = 3（小时）",
+          "③ 求两城全程：速度和 × 相遇时间 = (85 + 65) × 3 = 150 × 3 = 450（千米）",
+          "✓ 验算：全程中点是 225 千米；甲行 85×3=255（过中点30），乙行 65×3=195（差中点30）！"
+        ],
+        tip: "距中点 d 米相遇头号铁律：快车比慢车多走的路程差 = d × 2（一来一回是两倍）！",
+        customCheck: (vals) => {
+          if (vals[0] === 225) {
+            return "🚨 最经典的易错点被抓到啦！你是不是只算了 30 ÷ 20，忘了把 30 千米乘 2？快车过中点 30、慢车差中点 30，路程差是 30 × 2 = 60 千米！";
+          }
+          if (vals[0] === 3) {
+            return "👍 3 小时是相遇时间，算得太棒了！最后一步别忘了用“速度和 (85+65) × 3”算出全程距离哦！";
+          }
+          return null;
+        }
+      },
+      {
+        id: 9,
+        tier: "hard",
+        tierLabel: "🔴 挑战题",
+        tag: "火车过双桥对比求车速与车长",
+        text: "一列匀速行驶的火车，完全通过一座长 <span class='text-sky-700 font-black'>320</span> 米的大桥用了 <span class='text-amber-700 font-black'>24</span> 秒；以同样速度完全通过一条长 <span class='text-purple-700 font-black'>680</span> 米的隧道用了 <span class='text-amber-700 font-black'>42</span> 秒。这列火车的速度是每秒多少米？车身长多少米？",
+        fields: [
+          { label: "火车速度（米/秒）", ans: 20 },
+          { label: "车身长度（米）", ans: 160 }
+        ],
+        hints: [
+          "思路 1（对比消去车长）：过 320米大桥走的是“320 + 车长”（24秒）；过 680米隧道走的是“680 + 车长”（42秒）。为什么第二次多用了 42 - 24 = 18 秒？",
+          "思路 2：因为隧道比大桥长了 680 - 320 = 360（米）！多走 360 米多花 18 秒，车速 = 360 ÷ 18 = 20（米/秒）！再代回第一次求车长！"
+        ],
+        solution: [
+          "① 对比两次过桥：第二次比第一次多走的路程 = 680 - 320 = 360（米）（两个“+车长”刚好抵消！）",
+          "② 第二次比第一次多花的时间 = 42 - 24 = 18（秒）",
+          "③ 求出火车速度：360 ÷ 18 = 20（米/秒）",
+          "④ 代回大桥求车身长：24 秒共走 20 × 24 = 480（米），车身长 = 480 - 320 = 160（米）",
+          "✓ 验算隧道：(680 + 160) ÷ 20 = 840 ÷ 20 = 42（秒），完全吻合！"
+        ],
+        tip: "火车过双桥对比法：用“两桥长度差 ÷ 两次时间差”，不用设未知数直接秒杀车速！",
+        customCheck: (vals) => {
+          if (vals[0] === 20 && vals[1] === 480) {
+            return "👍 火车速度 20 米/秒算对啦！不过 480 米是 24 秒走的“桥长 + 车长”，还要减去大桥长 320 米才是车身长哦！";
+          }
+          if (vals[0] === 20 && vals[1] !== 160) {
+            return "👍 火车速度 20 米/秒完全正确！再用 20 × 24 算出过大桥的总路程，减去桥长 320 米就是车身长啦！";
+          }
+          return null;
+        }
+      },
+      {
+        id: 10,
+        tier: "hard",
+        tierLabel: "🔴 挑战题",
+        tag: "小狗往返折返跑·整体思维",
+        text: "小刚（每分钟走 <span class='text-rose-600 font-black'>55</span> 米）和小强（每分钟走 <span class='text-sky-700 font-black'>45</span> 米）从相距 <span class='text-stone-900 font-black'>900</span> 米的两地同时相向而行。小刚带的小狗同时以每分钟 <span class='text-orange-600 font-black'>160</span> 米的速度向小强奔去，遇到小强立刻掉头奔向小刚，遇到小刚又掉头奔向小强……这样不断往返，直到两人相遇为止。请问小狗一共跑了多少米？",
+        fields: [{ label: "小狗跑的总路程（米）", ans: 1440 }],
+        hints: [
+          "思路 1（整体思维）：千万别一段一段算小狗每次掉头跑多远！已知小狗速度一直是 160 米/分，只要知道“小狗一共跑了几分钟”就能算出来！",
+          "思路 2：小狗从两人出发开始跑，到两人相遇才停下，所以小狗奔跑的总时间 ＝ 小刚和小强的相遇时间 = 900 ÷ (55 + 45)！"
+        ],
+        solution: [
+          "① 跳出折返迷宫看整体：小狗一刻不停跑的时间，正好等于小刚和小强从出发到相遇的时间！",
+          "② 算两人相遇时间：900 ÷ (55 + 45) = 900 ÷ 100 = 9（分钟）",
+          "③ 算小狗奔跑总路程：小狗速度 × 奔跑时间 = 160 × 9 = 1440（米）！"
+        ],
+        tip: "数学家冯·诺依曼经典名题：遇到无限折返跑，不看曲折路线，直接抓“总时间相等”一步秒杀！",
+        customCheck: (vals) => {
+          if (vals[0] === 9) return "👍 9 分钟是两人相遇时间（也是小狗跑的总时间），再用小狗速度 160 × 9 就算出总路程啦！";
+          return "🐶 别一段一段去算折返距离哦！小狗跑的总时间正好等于小刚和小强从出发到相遇的时间，先算两人几分钟相遇吧！";
+        }
+      }
+    ];
+
+    let dojoFilter = "all";
+    const dojoSolvedSet = new Set();
+    const dojoHintLevel = {};
+
+    function filterDojo(tier) {
+      dojoFilter = tier;
+      const tiers = ["all", "basic", "medium", "hard"];
+      const goalMap = {
+        all: "🎯 梯度指南：🟢 基础题掌握相遇、往返平均速度与火车过桥 → 🟡 巩固题攻克未相遇/交叉、先后追及、环形套圈与完全在隧道内 → 🔴 挑战题秒杀距中点相遇、双桥求车长与小狗折返跑！",
+        basic: "🟢 基础题目标：夯实速度和公式、破除“往返平均速度=(v1+v2)÷2”的直觉陷阱、掌握火车完全过桥路程。",
+        medium: "🟡 巩固题目标：区分未相遇(-d)与交叉而过(+d)、两阶段先后追及、环形跑道背向vs同向、火车“完全在隧道内(-车长)”。",
+        hard: "🔴 挑战题目标：四年级压轴满星！吃透距中点相遇(路程差=2d)、火车过双桥消元对比法、小狗折返跑整体时间思维。"
+      };
+      document.getElementById("dojo-tier-goal").textContent = goalMap[tier];
+
+      tiers.forEach((t) => {
+        const btn = document.getElementById(`filter-${t}`);
+        if (t === tier) {
+          btn.className = "dojo-filter px-4 py-2 rounded-xl text-xs sm:text-sm font-extrabold border-2 bg-stone-800 text-white border-stone-800 transition shadow-sm";
+        } else {
+          btn.className = "dojo-filter px-4 py-2 rounded-xl text-xs sm:text-sm font-extrabold border-2 bg-white text-stone-600 border-stone-200 hover:bg-stone-50 transition";
+        }
+      });
+      renderDojoList();
+    }
+
+    function renderDojoList() {
+      const container = document.getElementById("dojo-questions-list");
+      const list = dojoFilter === "all" ? dojoQuestions : dojoQuestions.filter((q) => q.tier === dojoFilter);
+
+      container.innerHTML = list.map((q) => {
+        const isSolved = dojoSolvedSet.has(q.id);
+        const badgeStyle = q.tier === "basic"
+          ? "bg-emerald-100 text-emerald-800 border-emerald-200"
+          : (q.tier === "medium" ? "bg-amber-100 text-amber-800 border-amber-200" : "bg-rose-100 text-rose-800 border-rose-200");
+        return `
+          <div class="bg-white rounded-3xl shadow-md border-2 ${isSolved ? "border-emerald-300" : "border-amber-100"} p-4 sm:p-6 transition">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="text-xs font-black px-3 py-1 rounded-full border ${badgeStyle}">${q.tierLabel} · 第 ${q.id} 题</span>
+                <span class="text-xs font-bold px-2.5 py-1 rounded-full bg-stone-100 text-stone-600">${q.tag}</span>
+              </div>
+              <span id="dojo-status-${q.id}" class="text-sm font-black ${isSolved ? "text-emerald-600" : "text-stone-400"}">
+                ${isSolved ? "⭐ 已通关" : "待挑战"}
+              </span>
+            </div>
+
+            <p class="text-sm sm:text-base text-stone-700 font-bold leading-relaxed mb-4">${q.text}</p>
+
+            <!-- 输入框与操作按钮 -->
+            <div class="flex flex-wrap items-end gap-3 mb-3">
+              ${q.fields.map((f, idx) => `
+                <div>
+                  <label class="block text-xs font-extrabold text-stone-500 mb-1">${f.label}</label>
+                  <input type="number" step="any" id="dojo-in-${q.id}-${idx}"
+                    class="w-36 px-3 py-2 rounded-xl border-2 border-stone-200 focus:border-emerald-400 outline-none font-black text-stone-800"
+                    placeholder="填数字" />
+                </div>
+              `).join("")}
+
+              <button onclick="checkDojoAnswer(${q.id})"
+                class="px-5 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-600 text-white font-extrabold text-sm shadow-sm transition active:scale-95">
+                提交核对
+              </button>
+              <button onclick="showNextHint(${q.id})"
+                class="px-4 py-2.5 rounded-xl bg-amber-50 hover:bg-amber-100 text-amber-800 border border-amber-200 font-extrabold text-sm transition">
+                💡 阶梯提示
+              </button>
+              <button onclick="toggleSolution(${q.id})"
+                class="px-4 py-2.5 rounded-xl bg-sky-50 hover:bg-sky-100 text-sky-800 border border-sky-200 font-extrabold text-sm transition">
+                📖 查看完整算术解析
+              </button>
+            </div>
+
+            <!-- 反馈区 -->
+            <div id="dojo-fb-${q.id}" class="hidden text-sm font-bold rounded-2xl p-3.5 mt-2"></div>
+
+            <!-- 阶梯提示区 -->
+            <div id="dojo-hint-box-${q.id}" class="hidden text-sm text-amber-900 bg-amber-50 border border-amber-200 rounded-2xl p-3.5 mt-2 space-y-1.5 leading-relaxed"></div>
+
+            <!-- 完整算术解析区 -->
+            <div id="dojo-sol-box-${q.id}" class="hidden text-sm text-stone-700 bg-sky-50/80 border-2 border-sky-200 rounded-2xl p-4 mt-3 space-y-1.5">
+              <div class="font-black text-sky-800 mb-1">📖 纯算术分步解析（无方程 x、y）：</div>
+              ${q.solution.map((line) => `<div class="font-medium">${line}</div>`).join("")}
+              <div class="mt-2 pt-2 border-t border-sky-200 font-black text-emerald-700">✨ 核心思维锦囊：${q.tip}</div>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function checkDojoAnswer(id) {
+      const q = dojoQuestions.find((item) => item.id === id);
+      const vals = q.fields.map((_, idx) => {
+        const raw = document.getElementById(`dojo-in-${id}-${idx}`).value.trim();
+        return raw === "" ? NaN : Number(raw);
+      });
+      const fb = document.getElementById(`dojo-fb-${id}`);
+      fb.classList.remove("hidden");
+
+      if (vals.some((v) => Number.isNaN(v))) {
+        fb.className = "text-sm font-bold rounded-2xl p-3.5 mt-2 bg-amber-50 text-amber-800 border border-amber-200";
+        fb.textContent = "✏️ 请把所有空格都填上数字再提交哦！";
+        return;
+      }
+
+      const allCorrect = q.fields.every((f, idx) => vals[idx] === f.ans);
+      if (allCorrect) {
+        fb.className = "text-sm font-extrabold rounded-2xl p-3.5 mt-2 bg-emerald-50 text-emerald-700 border-2 border-emerald-300 animate-pop";
+        fb.textContent = "🎉 完全正确！思路超清晰，获得一颗智慧星星 ⭐！";
+        if (!dojoSolvedSet.has(id)) {
+          dojoSolvedSet.add(id);
+          updateDojoProgress();
+          launchConfetti();
+        }
+        const statusEl = document.getElementById(`dojo-status-${id}`);
+        if (statusEl) {
+          statusEl.textContent = "⭐ 已通关";
+          statusEl.className = "text-sm font-black text-emerald-600";
+        }
+        return;
+      }
+
+      // 智能错因诊断
+      fb.className = "text-sm font-bold rounded-2xl p-3.5 mt-2 bg-rose-50 text-rose-700 border border-rose-200";
+      if (q.fields.length === 2 && vals[0] === q.fields[1].ans && vals[1] === q.fields[0].ans) {
+        fb.textContent = "🤔 哎呀，两个数字都算对啦，但你把第 1 空和第 2 空填反咯！换过来就通关啦！";
+        return;
+      }
+      if (q.customCheck) {
+        const customMsg = q.customCheck(vals);
+        if (customMsg) {
+          fb.textContent = customMsg;
+          return;
+        }
+      }
+      fb.textContent = "💪 差一点点！可以点一下“💡 阶梯提示”理清线段关系，再重新算算看！";
+    }
+
+    function showNextHint(id) {
+      const q = dojoQuestions.find((item) => item.id === id);
+      const box = document.getElementById(`dojo-hint-box-${id}`);
+      const cur = dojoHintLevel[id] || 0;
+      const next = Math.min(q.hints.length, cur + 1);
+      dojoHintLevel[id] = next;
+      box.classList.remove("hidden");
+      box.innerHTML = q.hints.slice(0, next).map((h) => `<div>💡 ${h}</div>`).join("");
+    }
+
+    function toggleSolution(id) {
+      document.getElementById(`dojo-sol-box-${id}`).classList.toggle("hidden");
+    }
+
+    function updateDojoProgress() {
+      const count = dojoSolvedSet.size;
+      document.getElementById("dojo-solved-count").textContent = count;
+      document.getElementById("dojo-star-count").textContent = count;
+      document.getElementById("dojo-progress-bar").style.width = `${(count / 10) * 100}%`;
+
+      const badge = document.getElementById("dojo-rank-badge");
+      if (count <= 2) {
+        badge.textContent = "🌱 见习乘务员";
+      } else if (count <= 5) {
+        badge.textContent = "🚄 动车副驾驶";
+      } else if (count <= 8) {
+        badge.textContent = "🔥 高铁机长";
+      } else if (count === 9) {
+        badge.textContent = "🌟 王牌调度长";
+      } else {
+        badge.textContent = "👑 行程问题大宗师！";
+      }
+    }
+
+    // =========================================================================
+    // 5. 轻量级彩带庆祝动画
+    // =========================================================================
+    function launchConfetti() {
+      const canvas = document.getElementById("confetti-canvas");
+      const ctx = canvas.getContext("2d");
+      canvas.classList.remove("hidden");
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+
+      const colors = ["#34d399", "#fbbf24", "#38bdf8", "#fb7185", "#a78bfa"];
+      const particles = Array.from({ length: 85 }, () => ({
+        x: Math.random() * canvas.width,
+        y: -20 - Math.random() * 180,
+        w: 8 + Math.random() * 6,
+        h: 6 + Math.random() * 6,
+        vx: (Math.random() - 0.5) * 4,
+        vy: 3 + Math.random() * 4,
+        rot: Math.random() * 360,
+        vrot: (Math.random() - 0.5) * 10,
+        color: colors[Math.floor(Math.random() * colors.length)]
+      }));
+
+      let frames = 0;
+      function draw() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        particles.forEach((p) => {
+          p.x += p.vx;
+          p.y += p.vy;
+          p.rot += p.vrot;
+          ctx.save();
+          ctx.translate(p.x, p.y);
+          ctx.rotate((p.rot * Math.PI) / 180);
+          ctx.fillStyle = p.color;
+          ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+          ctx.restore();
+        });
+        frames++;
+        if (frames < 120) {
+          requestAnimationFrame(draw);
+        } else {
+          canvas.classList.add("hidden");
+        }
+      }
+      draw();
+    }
+
+    // 页面加载完成后初始化所有模块
+    window.onload = function () {
+      setMeetMode(1);
+      setChaseMode(1);
+      setTrainMode(1);
+      renderDojoList();
+    };
+  </script>
+  <!-- Cloudflare Web Analytics --><script>(function(){var h=String(location&&location.hostname||'').toLowerCase();if(["luojinping.com","www.luojinping.com"].indexOf(h)===-1)return;try{var p=new URLSearchParams(location.search||'').get('debug_no_track');if(p==='1')localStorage.setItem("ai_daily_no_track",'1');else if(p==='0')localStorage.removeItem("ai_daily_no_track");if(localStorage.getItem("ai_daily_no_track")==='1'||localStorage.getItem("ai_daily_no_track")==='true')return;}catch(_){}var s=document.createElement('script');s.defer=true;s.src='https://static.cloudflareinsights.com/beacon.min.js';s.setAttribute('data-cf-beacon','{"token":"e8b65008306a4e0da3c280747b56211c"}');(document.body||document.head||document.documentElement).appendChild(s);})();</script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>
