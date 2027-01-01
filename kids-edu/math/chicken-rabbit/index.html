@@ -1,0 +1,1568 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta http-equiv="Content-Security-Policy" content="upgrade-insecure-requests; block-all-mixed-content" />
+  <title>🐔🐰 鸡兔同笼大探险 - 小学四年级趣味数学</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    body {
+      font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Helvetica Neue", Arial, sans-serif;
+      background: linear-gradient(160deg, #fffdf5 0%, #fef7e6 45%, #f0fdf4 100%);
+      min-height: 100vh;
+      color: #292524;
+    }
+
+    /* 阳光农场自定义滑块 */
+    input[type="range"].farm-slider {
+      -webkit-appearance: none;
+      appearance: none;
+      height: 14px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #fbbf24 0%, #34d399 100%);
+      outline: none;
+    }
+    input[type="range"].farm-slider::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      background: #ffffff;
+      border: 4px solid #f59e0b;
+      box-shadow: 0 4px 10px rgba(245, 158, 11, 0.35);
+      cursor: pointer;
+      transition: transform 0.15s ease;
+    }
+    input[type="range"].farm-slider::-webkit-slider-thumb:hover {
+      transform: scale(1.15);
+    }
+
+    /* 动画效果 */
+    @keyframes popBounce {
+      0% { transform: scale(0.65); opacity: 0.4; }
+      60% { transform: scale(1.14); }
+      100% { transform: scale(1); opacity: 1; }
+    }
+    .animate-pop {
+      animation: popBounce 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    @keyframes whistleShake {
+      0%, 100% { transform: rotate(0deg) scale(1); }
+      20% { transform: rotate(-18deg) scale(1.18); }
+      40% { transform: rotate(18deg) scale(1.18); }
+      60% { transform: rotate(-12deg) scale(1.1); }
+      80% { transform: rotate(12deg) scale(1.1); }
+    }
+    .animate-whistle {
+      animation: whistleShake 0.6s ease-in-out;
+    }
+
+    /* 练习本横线纸 */
+    .notebook-paper {
+      background-image: linear-gradient(transparent 94%, #e5e7eb 94%);
+      background-size: 100% 2.3rem;
+      line-height: 2.3rem;
+    }
+
+    #confetti-canvas {
+      pointer-events: none;
+    }
+  </style>
+</head>
+<body class="pb-14">
+  <!-- 彩带庆祝画布 -->
+  <canvas id="confetti-canvas" class="fixed inset-0 z-50 w-full h-full hidden"></canvas>
+
+  <div class="max-w-6xl mx-auto px-3 sm:px-6 pt-4 sm:pt-6">
+
+    <!-- ==================== 顶部阳光农场标题栏 ==================== -->
+    <header class="bg-white/95 backdrop-blur rounded-3xl shadow-md border-2 border-amber-200/80 p-4 sm:p-6 mb-5">
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+        <div class="flex items-center gap-3.5">
+          <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-amber-300 via-orange-300 to-emerald-400 flex items-center justify-center text-3xl shadow-sm shrink-0 border-2 border-white">
+            🌾
+          </div>
+          <div>
+            <h1 class="text-2xl sm:text-3xl font-black text-stone-800 tracking-tight">
+              🐔🐰 鸡兔同笼大探险
+            </h1>
+            <p class="text-xs sm:text-sm text-emerald-700 font-bold mt-0.5">
+              不设 x、y，用画图、假设与魔法轻松通关！
+            </p>
+          </div>
+        </div>
+
+        <!-- 动物图例徽章 -->
+        <div class="flex items-center gap-3 bg-amber-50/90 px-4 py-2.5 rounded-2xl border border-amber-200 self-start md:self-auto">
+          <div class="flex items-center gap-2">
+            <span class="inline-block w-8 h-8" id="legend-chicken"></span>
+            <span class="text-xs sm:text-sm font-extrabold text-amber-700">1只鸡 = 2只脚</span>
+          </div>
+          <span class="text-amber-300 font-bold">|</span>
+          <div class="flex items-center gap-2">
+            <span class="inline-block w-8 h-8" id="legend-rabbit"></span>
+            <span class="text-xs sm:text-sm font-extrabold text-sky-700">1只兔 = 4只脚</span>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- ==================== 4 大主导航标签页 ==================== -->
+    <nav class="grid grid-cols-2 lg:grid-cols-4 gap-2.5 sm:gap-3 mb-6" role="tablist">
+      <button onclick="switchMainTab('farm')" id="nav-farm"
+        class="nav-btn flex items-center justify-center gap-2 py-3.5 px-3 rounded-2xl font-extrabold text-sm sm:text-base transition-all shadow-md border-2 bg-emerald-500 text-white border-emerald-500">
+        <span>✋</span><span>农场试一试</span>
+      </button>
+      <button onclick="switchMainTab('assume')" id="nav-assume"
+        class="nav-btn flex items-center justify-center gap-2 py-3.5 px-3 rounded-2xl font-extrabold text-sm sm:text-base transition-all shadow-sm border-2 bg-white text-stone-600 border-amber-200 hover:border-emerald-400">
+        <span>🪄</span><span>魔法假设法</span>
+      </button>
+      <button onclick="switchMainTab('lift')" id="nav-lift"
+        class="nav-btn flex items-center justify-center gap-2 py-3.5 px-3 rounded-2xl font-extrabold text-sm sm:text-base transition-all shadow-sm border-2 bg-white text-stone-600 border-amber-200 hover:border-sky-400">
+        <span>📣</span><span>神奇抬脚法</span>
+      </button>
+      <button onclick="switchMainTab('dojo')" id="nav-dojo"
+        class="nav-btn flex items-center justify-center gap-2 py-3.5 px-3 rounded-2xl font-extrabold text-sm sm:text-base transition-all shadow-sm border-2 bg-white text-stone-600 border-amber-200 hover:border-orange-400">
+        <span>🏆</span><span>分级闯关道场</span>
+      </button>
+    </nav>
+
+    <!-- ===================================================================== -->
+    <!-- 模块一：✋ 农场试一试（动手探索规律） -->
+    <!-- ===================================================================== -->
+    <section id="panel-farm" class="main-panel space-y-5">
+      <!-- 题目与快捷切换栏 -->
+      <div class="bg-white rounded-3xl shadow-md border-2 border-emerald-100 p-4 sm:p-5">
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3 mb-4">
+          <div class="bg-emerald-50 border border-emerald-200 rounded-2xl px-4 py-2.5 text-sm sm:text-base font-bold text-stone-700">
+            <span class="inline-block bg-emerald-500 text-white text-xs px-2.5 py-0.5 rounded-full mr-2">当前任务</span>
+            笼子里有鸡和兔共 <span id="farm-q-heads" class="text-emerald-700 font-black text-lg">20</span> 只，数一数一共有
+            <span id="farm-q-feet" class="text-orange-600 font-black text-lg">54</span> 只脚。鸡和兔各有多少只？
+          </div>
+
+          <div class="flex flex-wrap items-center gap-2">
+            <button onclick="setFarmPreset(20, 54)" id="preset-20"
+              class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-extrabold bg-emerald-500 text-white shadow-sm transition hover:bg-emerald-600">
+              标准体验：20头 54脚
+            </button>
+            <button onclick="setFarmPreset(10, 28)" id="preset-10"
+              class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-extrabold bg-amber-100 text-amber-800 border border-amber-200 transition hover:bg-amber-200">
+              迷你热身：10头 28脚
+            </button>
+            <button onclick="toggleCustomPanel()"
+              class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-extrabold bg-sky-50 text-sky-700 border border-sky-200 transition hover:bg-sky-100">
+              ⚙️ 自定义题目
+            </button>
+          </div>
+        </div>
+
+        <!-- 自定义头数脚数折叠面板 -->
+        <div id="farm-custom-panel" class="hidden mb-4 bg-sky-50/80 border border-sky-200 rounded-2xl p-3.5 flex flex-wrap items-end gap-3">
+          <div>
+            <label class="block text-xs font-bold text-sky-800 mb-1">总头数 (6~24)</label>
+            <input type="number" id="custom-heads" min="6" max="24" value="12"
+              class="w-24 px-3 py-1.5 rounded-xl border-2 border-sky-200 font-bold text-stone-800 outline-none focus:border-sky-400" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-sky-800 mb-1">目标总脚数 (偶数)</label>
+            <input type="number" id="custom-feet" min="12" max="96" step="2" value="34"
+              class="w-28 px-3 py-1.5 rounded-xl border-2 border-sky-200 font-bold text-stone-800 outline-none focus:border-sky-400" />
+          </div>
+          <button onclick="applyCustomFarm()"
+            class="px-4 py-2 rounded-xl bg-sky-500 hover:bg-sky-600 text-white font-extrabold text-sm shadow-sm transition">
+            生成农场
+          </button>
+          <span id="custom-error" class="text-xs font-bold text-rose-600 hidden"></span>
+        </div>
+
+        <!-- 实时仪表盘 -->
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 mb-4">
+          <div class="bg-stone-50 rounded-2xl p-3 border border-stone-200 text-center">
+            <div class="text-xs font-bold text-stone-500">总头数（恒定）</div>
+            <div class="text-2xl sm:text-3xl font-black text-stone-800 mt-0.5"><span id="dash-heads">20</span> <span class="text-sm font-bold text-stone-500">只</span></div>
+          </div>
+          <div class="bg-amber-50 rounded-2xl p-3 border border-amber-200 text-center">
+            <div class="text-xs font-bold text-amber-700">🐔 当前鸡（2脚/只）</div>
+            <div class="text-2xl sm:text-3xl font-black text-amber-600 mt-0.5"><span id="dash-chickens">20</span> <span class="text-sm font-bold">只</span></div>
+            <div class="text-xs font-bold text-amber-600/80">鸡脚：<span id="dash-chicken-feet">40</span> 只</div>
+          </div>
+          <div class="bg-sky-50 rounded-2xl p-3 border border-sky-200 text-center">
+            <div class="text-xs font-bold text-sky-700">🐰 当前兔（4脚/只）</div>
+            <div class="text-2xl sm:text-3xl font-black text-sky-600 mt-0.5"><span id="dash-rabbits">0</span> <span class="text-sm font-bold">只</span></div>
+            <div class="text-xs font-bold text-sky-600/80">兔脚：<span id="dash-rabbit-feet">0</span> 只</div>
+          </div>
+          <div id="dash-status-box" class="bg-orange-50 rounded-2xl p-3 border-2 border-orange-200 text-center transition-all">
+            <div class="text-xs font-bold text-stone-500">当前总脚 / 目标脚</div>
+            <div class="text-2xl sm:text-3xl font-black text-orange-600 mt-0.5">
+              <span id="dash-total-feet">40</span><span class="text-base text-stone-400"> / </span><span id="dash-target-feet" class="text-emerald-600">54</span>
+            </div>
+            <div id="dash-diff-text" class="text-xs font-extrabold text-orange-600 mt-0.5">还差 14 只脚</div>
+          </div>
+        </div>
+
+        <!-- 可视化脚数进度条 -->
+        <div class="mb-2">
+          <div class="flex justify-between text-xs font-bold text-stone-500 mb-1 px-1">
+            <span id="bar-min-label">全鸡：40只脚</span>
+            <span class="text-emerald-600 font-extrabold" id="bar-target-label">🎯 目标：54只脚</span>
+            <span id="bar-max-label">全兔：80只脚</span>
+          </div>
+          <div class="relative h-6 bg-stone-100 rounded-full overflow-hidden border border-stone-200">
+            <div id="farm-progress-fill" class="h-full bg-gradient-to-r from-amber-400 via-emerald-400 to-sky-400 transition-all duration-300 rounded-full" style="width: 0%;"></div>
+            <div id="farm-target-marker" class="absolute top-0 bottom-0 w-1.5 bg-rose-500 z-10" style="left: 35%;"></div>
+          </div>
+        </div>
+
+        <!-- 匹配成功横幅 -->
+        <div id="farm-success-banner" class="hidden mt-4 bg-gradient-to-r from-emerald-500 to-teal-500 text-white rounded-2xl p-4 flex flex-col sm:flex-row items-center justify-between gap-3 shadow-lg animate-pop">
+          <div class="flex items-center gap-3">
+            <span class="text-3xl">🎉</span>
+            <div>
+              <div class="font-black text-lg" id="farm-success-title">太棒了！你成功凑出了 54 只脚！</div>
+              <div class="text-sm text-emerald-50 font-medium" id="farm-success-detail">答案就是：13 只鸡 + 7 只兔</div>
+            </div>
+          </div>
+          <button onclick="switchMainTab('assume')" class="bg-white text-emerald-700 font-extrabold px-4 py-2 rounded-xl text-sm hover:bg-emerald-50 transition shrink-0 shadow">
+            去学“魔法假设法” →
+          </button>
+        </div>
+      </div>
+
+      <!-- 农场小动物卡片网格 + 底部控制台 -->
+      <div class="bg-white rounded-3xl shadow-md border-2 border-emerald-100 p-4 sm:p-6">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+          <h2 class="font-extrabold text-stone-700 text-base sm:text-lg flex items-center gap-2">
+            <span>🏡</span> 阳光农场动物笼（点击任意小动物，一键 鸡 ↔ 兔 变身！）
+          </h2>
+          <span class="text-xs font-bold bg-amber-100 text-amber-800 px-3 py-1 rounded-full">
+            已变身探索 <span id="farm-click-count">0</span> 次
+          </span>
+        </div>
+
+        <!-- 动物卡片网格 -->
+        <div id="farm-grid" class="grid grid-cols-4 sm:grid-cols-5 md:grid-cols-10 gap-2 sm:gap-2.5 p-3 bg-gradient-to-b from-emerald-50/60 to-amber-50/40 rounded-2xl border border-emerald-100 mb-5">
+          <!-- JS 动态渲染 -->
+        </div>
+
+        <!-- 快捷按钮与滑块 -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-center">
+          <div class="lg:col-span-7 space-y-3">
+            <div class="flex items-center gap-3">
+              <span class="text-xs font-extrabold text-amber-700 shrink-0">全鸡</span>
+              <input type="range" id="farm-slider" min="0" max="20" value="0" class="farm-slider flex-1" />
+              <span class="text-xs font-extrabold text-sky-700 shrink-0">全兔</span>
+            </div>
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
+              <button onclick="setFarmRabbits(0)" class="py-2.5 px-2 rounded-xl bg-amber-100 hover:bg-amber-200 text-amber-900 font-extrabold text-xs sm:text-sm transition active:scale-95">
+                🐔 全变成鸡
+              </button>
+              <button onclick="setFarmRabbits(farmState.heads)" class="py-2.5 px-2 rounded-xl bg-sky-100 hover:bg-sky-200 text-sky-900 font-extrabold text-xs sm:text-sm transition active:scale-95">
+                🐰 全变成兔
+              </button>
+              <button onclick="adjustFarmRabbits(1)" class="py-2.5 px-2 rounded-xl bg-emerald-500 hover:bg-emerald-600 text-white font-extrabold text-xs sm:text-sm shadow-sm transition active:scale-95">
+                +1只兔 (-1只鸡)
+              </button>
+              <button onclick="adjustFarmRabbits(-1)" class="py-2.5 px-2 rounded-xl bg-orange-400 hover:bg-orange-500 text-white font-extrabold text-xs sm:text-sm shadow-sm transition active:scale-95">
+                +1只鸡 (-1只兔)
+              </button>
+            </div>
+          </div>
+
+          <!-- 核心规律发现卡片 -->
+          <div id="farm-law-card" class="lg:col-span-5 rounded-2xl p-4 border-2 transition-all duration-300 bg-amber-50/70 border-amber-200">
+            <div class="flex items-center gap-2 mb-1.5">
+              <span class="inline-block bg-amber-500 text-white text-xs font-extrabold px-2.5 py-0.5 rounded-full">💡 核心规律发现</span>
+              <span id="farm-law-badge" class="hidden text-xs font-black text-rose-600 animate-pulse">✨ 你发现了秘密！</span>
+            </div>
+            <p class="text-sm text-stone-700 font-bold leading-relaxed">
+              总头数不变，每把 <span class="text-amber-700">1只鸡</span> 换成 <span class="text-sky-700">1只兔</span>，总脚数就会增加
+              <span class="inline-block bg-rose-100 text-rose-600 px-1.5 rounded font-black">4 - 2 = 2 只</span>！
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- 模块二：🪄 魔法假设法（动画分步精讲） -->
+    <!-- ===================================================================== -->
+    <section id="panel-assume" class="main-panel hidden space-y-5">
+      <!-- 顶部子标签与步骤控制 -->
+      <div class="bg-white rounded-3xl shadow-md border-2 border-amber-200/80 p-4 sm:p-5">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
+          <div class="flex flex-wrap gap-2">
+            <button onclick="setAssumeMode('chicken')" id="assume-tab-chicken"
+              class="px-4 py-2.5 rounded-2xl font-extrabold text-sm transition border-2 bg-amber-500 text-white border-amber-500 shadow-sm">
+              思路 A：假设全是鸡（脚少了，换兔补脚）
+            </button>
+            <button onclick="setAssumeMode('rabbit')" id="assume-tab-rabbit"
+              class="px-4 py-2.5 rounded-2xl font-extrabold text-sm transition border-2 bg-white text-stone-600 border-stone-200 hover:border-sky-300">
+              思路 B：假设全是兔（脚多了，换鸡减脚）
+            </button>
+          </div>
+          <div class="text-xs sm:text-sm font-bold text-stone-500 bg-stone-50 px-3 py-1.5 rounded-xl border border-stone-200">
+            例题：20 个头，54 只脚
+          </div>
+        </div>
+
+        <!-- 4步进度条 -->
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 mb-4">
+          <button onclick="goAssumeStep(1)" id="assume-step-btn-1" class="py-2 px-2 rounded-xl text-xs sm:text-sm font-extrabold transition bg-emerald-500 text-white">1. 全部变身</button>
+          <button onclick="goAssumeStep(2)" id="assume-step-btn-2" class="py-2 px-2 rounded-xl text-xs sm:text-sm font-extrabold transition bg-stone-100 text-stone-500">2. 寻找脚差</button>
+          <button onclick="goAssumeStep(3)" id="assume-step-btn-3" class="py-2 px-2 rounded-xl text-xs sm:text-sm font-extrabold transition bg-stone-100 text-stone-500">3. 替换补齐</button>
+          <button onclick="goAssumeStep(4)" id="assume-step-btn-4" class="py-2 px-2 rounded-xl text-xs sm:text-sm font-extrabold transition bg-stone-100 text-stone-500">4. 规范作答</button>
+        </div>
+
+        <!-- 老师讲解气泡 -->
+        <div class="bg-emerald-50 border-2 border-emerald-200 rounded-2xl p-4 flex items-start gap-3">
+          <div class="text-3xl shrink-0">👩‍🏫</div>
+          <div class="flex-1">
+            <div class="font-black text-emerald-800 text-base sm:text-lg mb-1" id="assume-title">第 1 步：全部变身！</div>
+            <p class="text-sm sm:text-base text-stone-700 leading-relaxed" id="assume-desc"></p>
+            <div id="assume-mantra" class="hidden mt-2 inline-block bg-rose-100 text-rose-700 border border-rose-200 font-black text-xs sm:text-sm px-3 py-1 rounded-full"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 主演示舞台 -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+        <!-- 左侧：20只小动物队列动画 / 第4步标准卷面 -->
+        <div class="lg:col-span-7 bg-white rounded-3xl shadow-md border-2 border-emerald-100 p-4 sm:p-5">
+          <div id="assume-stage-grid-wrap">
+            <div class="flex items-center justify-between mb-3">
+              <span class="font-extrabold text-stone-700 text-sm sm:text-base">🎬 20只小动物魔法队列</span>
+              <span id="assume-stage-stat" class="text-xs font-extrabold px-3 py-1 rounded-full bg-amber-100 text-amber-800"></span>
+            </div>
+            <div id="assume-grid" class="grid grid-cols-4 sm:grid-cols-5 gap-2 p-3 bg-emerald-50/50 rounded-2xl border border-emerald-100">
+              <!-- JS 动态渲染 20 只 -->
+            </div>
+          </div>
+
+          <!-- 第 4 步：小学四年级标准卷面作答区 -->
+          <div id="assume-notebook-wrap" class="hidden">
+            <div class="flex items-center justify-between mb-3">
+              <span class="font-black text-emerald-800 text-base sm:text-lg">📝 小学四年级标准卷面作答区</span>
+              <span class="text-xs font-extrabold bg-rose-100 text-rose-600 px-2.5 py-1 rounded-full">步骤清晰，不扣过程分！</span>
+            </div>
+            <div id="assume-notebook-content" class="notebook-paper bg-amber-50/50 border-2 border-amber-200 rounded-2xl p-4 sm:p-6 font-mono text-sm sm:text-base text-stone-800">
+              <!-- JS 填充 -->
+            </div>
+          </div>
+        </div>
+
+        <!-- 右侧：实时算式 + 脚数柱状图 + 控制按钮 -->
+        <div class="lg:col-span-5 flex flex-col justify-between gap-4">
+          <div class="bg-white rounded-3xl shadow-md border-2 border-emerald-100 p-4 sm:p-5 flex-1">
+            <h3 class="font-extrabold text-stone-700 mb-3 flex items-center gap-2">
+              <span>📊</span> 脚数对比仪
+            </h3>
+            <div class="flex items-end justify-around h-44 bg-stone-50 rounded-2xl p-4 border border-stone-100 mb-4">
+              <div class="flex flex-col items-center w-24">
+                <div class="text-sm font-black text-amber-600 mb-1" id="assume-bar-cur-val">40只</div>
+                <div class="w-14 bg-stone-200 rounded-t-xl h-28 flex items-end overflow-hidden">
+                  <div id="assume-bar-cur-fill" class="w-full bg-gradient-to-t from-amber-500 to-amber-300 rounded-t-xl transition-all duration-300" style="height: 50%;"></div>
+                </div>
+                <div class="text-xs font-bold text-stone-600 mt-2">当前脚数</div>
+              </div>
+              <div class="flex flex-col items-center justify-center pb-7">
+                <div class="text-xs font-bold text-stone-400 mb-1">相差</div>
+                <div id="assume-bar-diff" class="px-3 py-1 rounded-full font-black text-sm bg-rose-100 text-rose-600 border border-rose-200">14只</div>
+              </div>
+              <div class="flex flex-col items-center w-24">
+                <div class="text-sm font-black text-emerald-600 mb-1">54只</div>
+                <div class="w-14 bg-stone-200 rounded-t-xl h-28 flex items-end overflow-hidden">
+                  <div class="w-full bg-gradient-to-t from-emerald-500 to-emerald-300 rounded-t-xl" style="height: 67.5%;"></div>
+                </div>
+                <div class="text-xs font-bold text-stone-600 mt-2">实际脚数</div>
+              </div>
+            </div>
+
+            <!-- 算式展示框 -->
+            <div class="bg-sky-50 border-2 border-sky-200 rounded-2xl p-3.5 text-center">
+              <div class="text-xs font-bold text-sky-600 mb-1">本步核心算式</div>
+              <div id="assume-formula" class="text-lg sm:text-xl font-black text-stone-800">20 × 2 = 40（只脚）</div>
+            </div>
+          </div>
+
+          <!-- 控制按钮组 -->
+          <div class="grid grid-cols-3 gap-2">
+            <button onclick="prevAssumeStep()" id="btn-assume-prev"
+              class="py-3 rounded-2xl bg-white border-2 border-stone-200 hover:border-stone-300 text-stone-600 font-extrabold text-sm transition disabled:opacity-40">
+              ← 上一步
+            </button>
+            <button onclick="toggleAssumeAuto()" id="btn-assume-auto"
+              class="py-3 rounded-2xl bg-amber-500 hover:bg-amber-600 text-white font-extrabold text-sm shadow-sm transition">
+              ▶ 自动演示
+            </button>
+            <button onclick="nextAssumeStep()" id="btn-assume-next"
+              class="py-3 rounded-2xl bg-emerald-500 hover:bg-emerald-600 text-white font-extrabold text-sm shadow-sm transition">
+              下一步 →
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- 模块三：📣 神奇抬脚法（古人吹哨绝招） -->
+    <!-- ===================================================================== -->
+    <section id="panel-lift" class="main-panel hidden space-y-5">
+      <div class="bg-white rounded-3xl shadow-md border-2 border-sky-200/80 p-4 sm:p-6">
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 mb-4">
+          <div class="flex items-center gap-3">
+            <div id="lift-whistle-icon" class="w-14 h-14 rounded-2xl bg-amber-100 border-2 border-amber-300 flex items-center justify-center text-3xl shrink-0">
+              📣
+            </div>
+            <div>
+              <h2 class="text-lg sm:text-xl font-black text-stone-800">神奇抬脚法：吹响哨子，答案现身！</h2>
+              <p class="text-xs sm:text-sm text-stone-500 font-medium">以“20 只小动物，54 只脚”为例，看看吹两声哨子会发生什么神奇的事！</p>
+            </div>
+          </div>
+
+          <button onclick="setLiftStage(0)" class="self-start lg:self-auto px-4 py-2 rounded-xl bg-stone-100 hover:bg-stone-200 text-stone-700 font-extrabold text-sm transition">
+            🔄 重置到初始状态
+          </button>
+        </div>
+
+        <!-- 3个递进按钮 + 揭晓答案 -->
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-2.5 mb-5">
+          <button onclick="setLiftStage(0)" id="lift-btn-0" class="lift-btn py-3 px-3 rounded-2xl font-extrabold text-xs sm:text-sm border-2 transition bg-sky-500 text-white border-sky-500 shadow">
+            1. 初始状态 (54脚)
+          </button>
+          <button onclick="setLiftStage(1)" id="lift-btn-1" class="lift-btn py-3 px-3 rounded-2xl font-extrabold text-xs sm:text-sm border-2 transition bg-white text-stone-600 border-stone-200 hover:border-amber-400">
+            📣 吹第1声哨 (各抬1脚)
+          </button>
+          <button onclick="setLiftStage(2)" id="lift-btn-2" class="lift-btn py-3 px-3 rounded-2xl font-extrabold text-xs sm:text-sm border-2 transition bg-white text-stone-600 border-stone-200 hover:border-orange-400">
+            📣 吹第2声哨 (再抬1脚)
+          </button>
+          <button onclick="setLiftStage(3)" id="lift-btn-3" class="lift-btn py-3 px-3 rounded-2xl font-extrabold text-xs sm:text-sm border-2 transition bg-white text-stone-600 border-stone-200 hover:border-emerald-400">
+            ✨ 一秒出答案
+          </button>
+        </div>
+
+        <!-- 实时讲解与数据卡片 -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 mb-5">
+          <div class="lg:col-span-8 bg-amber-50/90 border-2 border-amber-200 rounded-2xl p-4">
+            <div class="font-black text-amber-900 text-base mb-1" id="lift-title">初始状态：所有小动物脚都稳稳着地</div>
+            <p class="text-sm sm:text-base text-stone-700 leading-relaxed" id="lift-desc">
+              地上有 <strong>20只</strong> 小动物，鸡每只 <strong>2只脚</strong> 着地，兔每只 <strong>4只脚</strong> 着地，地上现在一共有 <strong>54只脚</strong>。
+            </p>
+          </div>
+          <div class="lg:col-span-4 bg-sky-50 border-2 border-sky-200 rounded-2xl p-4 flex flex-col justify-center text-center">
+            <div class="text-xs font-bold text-sky-700">地上还剩着地的脚</div>
+            <div class="text-3xl font-black text-sky-600 my-0.5"><span id="lift-ground-feet">54</span> <span class="text-base">只</span></div>
+            <div class="text-xs font-extrabold text-stone-500" id="lift-formula-mini">54 只脚着地</div>
+          </div>
+        </div>
+
+        <!-- 20只带清晰抬脚动作的动物阵列 -->
+        <div id="lift-grid" class="grid grid-cols-4 sm:grid-cols-5 md:grid-cols-10 gap-2 p-3 bg-gradient-to-b from-sky-50/50 to-emerald-50/60 rounded-2xl border border-sky-100 mb-5">
+          <!-- JS 动态渲染 -->
+        </div>
+
+        <!-- 揭晓答案算式卡片 -->
+        <div id="lift-answer-box" class="hidden bg-gradient-to-r from-emerald-50 to-sky-50 border-2 border-emerald-300 rounded-2xl p-4 sm:p-5 mb-5 animate-pop">
+          <div class="font-black text-emerald-800 text-base sm:text-lg mb-3">
+            ✨ 所有鸡都坐下啦（0只脚着地），地上剩下的 14 只脚全是兔子的，每只兔子正好剩 2 只脚站着！
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-center">
+            <div class="bg-white rounded-xl p-3 border border-emerald-100 shadow-sm">
+              <div class="text-xs font-bold text-stone-500">1. 吹两声哨后剩脚</div>
+              <div class="text-base sm:text-lg font-black text-stone-800">54 - 20 - 20 = 14（只）</div>
+            </div>
+            <div class="bg-white rounded-xl p-3 border border-sky-100 shadow-sm">
+              <div class="text-xs font-bold text-sky-600">2. 算出兔子数量</div>
+              <div class="text-base sm:text-lg font-black text-sky-600">14 ÷ 2 = 7（只兔）</div>
+            </div>
+            <div class="bg-white rounded-xl p-3 border border-amber-100 shadow-sm">
+              <div class="text-xs font-bold text-amber-600">3. 算出鸡的数量</div>
+              <div class="text-base sm:text-lg font-black text-amber-600">20 - 7 = 13（只鸡）</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 可展开彩蛋：《孙子算经》折半法 -->
+        <div class="border-2 border-amber-200 rounded-2xl overflow-hidden">
+          <button onclick="toggleAncientEgg()" class="w-full bg-amber-50 hover:bg-amber-100/80 px-4 py-3.5 flex items-center justify-between font-extrabold text-amber-900 text-sm sm:text-base transition">
+            <span>📜 古代学霸彩蛋：《孙子算经》“折半法”（点击展开）</span>
+            <span id="egg-arrow" class="text-lg transition-transform">▼</span>
+          </button>
+          <div id="ancient-egg-body" class="hidden bg-white p-4 sm:p-5 text-sm sm:text-base text-stone-700 leading-relaxed space-y-2 border-t border-amber-100">
+            <p>1500 多年前的古代数学书《孙子算经》里，记录了一个超酷的速算绝招：<strong>总脚数 ÷ 2 - 总头数 = 兔</strong>！</p>
+            <p class="bg-amber-50 rounded-xl p-3 border border-amber-200 font-bold text-amber-900">
+              为什么可以这样算？别死记硬背，吹两声魔法哨子就懂啦：<br/>
+              ① <strong>第1声哨子（折半）</strong>：让每只动物抬起自己<strong>一半的脚</strong>！地上脚数变成 <strong>54 ÷ 2 = 27 只</strong>。此时，每只鸡金鸡独立（剩 1 脚），每只兔双脚站立（剩 2 脚）。<br/>
+              ② <strong>第2声哨子（再抬1脚）</strong>：让 20 只动物每人再抬起 1 只脚！所有鸡全坐下了，每只兔正好还剩 1 只脚着地！所以地上剩下的脚数，正好就是兔子的只数：<strong>27 - 20 = 7（只兔）</strong>！
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- 模块四：🏆 分级闯关道场（基础 / 巩固 / 挑战，共 9 题） -->
+    <!-- ===================================================================== -->
+    <section id="panel-dojo" class="main-panel hidden space-y-5">
+      <!-- 顶部段位与总进度仪表盘 -->
+      <div class="bg-white rounded-3xl shadow-md border-2 border-orange-200/80 p-4 sm:p-6">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-4">
+          <div>
+            <div class="flex items-center gap-2.5">
+              <h2 class="text-xl sm:text-2xl font-black text-stone-800">🏆 分级闯关道场</h2>
+              <span id="dojo-rank-badge" class="bg-gradient-to-r from-amber-400 to-orange-500 text-white text-xs sm:text-sm font-black px-3 py-1 rounded-full shadow-sm">
+                🌱 农场学徒
+              </span>
+            </div>
+            <p class="text-xs sm:text-sm text-stone-500 font-medium mt-1">
+              从经典原题到奥数拔高，全凭纯算术思维通关 9 大关卡！
+            </p>
+          </div>
+          <div class="flex items-center gap-4 bg-amber-50 px-4 py-2.5 rounded-2xl border border-amber-200">
+            <div class="text-center">
+              <div class="text-xs font-bold text-stone-500">已完成</div>
+              <div class="text-xl font-black text-emerald-600"><span id="dojo-solved-count">0</span> / 9</div>
+            </div>
+            <div class="h-8 w-px bg-amber-200"></div>
+            <div class="text-center">
+              <div class="text-xs font-bold text-stone-500">获得星星</div>
+              <div class="text-xl font-black text-amber-500">⭐ × <span id="dojo-star-count">0</span></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 闯关总进度条 -->
+        <div class="h-4 bg-stone-100 rounded-full overflow-hidden border border-stone-200 mb-4">
+          <div id="dojo-progress-bar" class="h-full bg-gradient-to-r from-emerald-400 via-amber-400 to-orange-500 transition-all duration-500 rounded-full" style="width: 0%;"></div>
+        </div>
+
+        <!-- 难度筛选标签 -->
+        <div class="flex flex-wrap gap-2">
+          <button onclick="filterDojo('all')" id="filter-all" class="dojo-filter px-4 py-2 rounded-xl text-xs sm:text-sm font-extrabold border-2 bg-stone-800 text-white border-stone-800 transition">
+            全部题目 (9)
+          </button>
+          <button onclick="filterDojo('basic')" id="filter-basic" class="dojo-filter px-4 py-2 rounded-xl text-xs sm:text-sm font-extrabold border-2 bg-white text-emerald-700 border-emerald-200 hover:bg-emerald-50 transition">
+            🟢 基础题 (3)
+          </button>
+          <button onclick="filterDojo('medium')" id="filter-medium" class="dojo-filter px-4 py-2 rounded-xl text-xs sm:text-sm font-extrabold border-2 bg-white text-amber-700 border-amber-200 hover:bg-amber-50 transition">
+            🟡 巩固题 (3)
+          </button>
+          <button onclick="filterDojo('hard')" id="filter-hard" class="dojo-filter px-4 py-2 rounded-xl text-xs sm:text-sm font-extrabold border-2 bg-white text-rose-700 border-rose-200 hover:bg-rose-50 transition">
+            🔴 挑战题 (3)
+          </button>
+        </div>
+
+        <!-- 当前梯度考察目标说明 -->
+        <div id="dojo-tier-goal" class="mt-3 text-xs sm:text-sm font-bold text-stone-600 bg-stone-50 rounded-xl px-3.5 py-2 border border-stone-200">
+          🎯 梯度指南：🟢 基础题夯实假设法 → 🟡 巩固题攻克倒扣分与打包技巧 → 🔴 挑战题突破三元降维、去多配对与合并对称！
+        </div>
+      </div>
+
+      <!-- 题目列表容器 -->
+      <div id="dojo-questions-list" class="space-y-4">
+        <!-- JS 动态渲染 9 道精选题目 -->
+      </div>
+    </section>
+
+  </div>
+
+  <script>
+    // =========================================================================
+    // 1. 精致自定义 SVG 绘制（清晰展示鸡的 2 只脚、兔的 4 只脚及抬脚状态）
+    // =========================================================================
+    function getChickenSVG(liftStage = 0) {
+      // liftStage: 0=双脚着地(2脚), 1=抬1脚(1脚着地), 2/3=坐地上(0脚着地)
+      const isSitting = liftStage >= 2;
+      const bodyY = isSitting ? 6 : 0;
+      return `
+        <svg viewBox="0 0 64 64" class="w-full h-full drop-shadow-sm">
+          <!-- 鸡身与头 -->
+          <g transform="translate(0, ${bodyY})" class="transition-transform duration-300">
+            <!-- 鸡冠 -->
+            <path d="M27 11 C27 6, 33 6, 33 11 C36 7, 40 9, 38 14 Z" fill="#ef4444" />
+            <!-- 尾巴 -->
+            <path d="M14 28 C8 22, 10 34, 17 34 Z" fill="#f59e0b" />
+            <!-- 身体 -->
+            <ellipse cx="32" cy="31" rx="16" ry="13" fill="#fde047" stroke="#d97706" stroke-width="2" />
+            <!-- 翅膀 -->
+            <path d="M22 30 C22 38, 34 38, 34 30 Z" fill="#facc15" stroke="#d97706" stroke-width="1.5" />
+            <!-- 眼睛 -->
+            <circle cx="40" cy="26" r="2.2" fill="#1c1917" />
+            <!-- 嘴巴 -->
+            <polygon points="47,26 54,29 47,32" fill="#f97316" />
+          </g>
+          <!-- 2只鸡脚 -->
+          ${liftStage === 0 ? `
+            <!-- 左脚着地 -->
+            <path d="M27 44 L27 56 M27 56 L22 59 M27 56 L27 60 M27 56 L31 59" stroke="#ea580c" stroke-width="2.8" stroke-linecap="round"/>
+            <!-- 右脚着地 -->
+            <path d="M38 44 L38 56 M38 56 L34 59 M38 56 L38 60 M38 56 L43 59" stroke="#ea580c" stroke-width="2.8" stroke-linecap="round"/>
+          ` : liftStage === 1 ? `
+            <!-- 左脚抬起(虚线) -->
+            <path d="M26 44 L20 50" stroke="#ea580c" stroke-width="2.5" stroke-dasharray="3 2" stroke-linecap="round" opacity="0.45"/>
+            <!-- 右脚着地 -->
+            <path d="M38 44 L38 56 M38 56 L34 59 M38 56 L38 60 M38 56 L43 59" stroke="#ea580c" stroke-width="2.8" stroke-linecap="round"/>
+          ` : `
+            <!-- 坐地上提示 -->
+            <ellipse cx="32" cy="54" rx="18" ry="4" fill="#d6d3d1" opacity="0.7"/>
+            <text x="32" y="61" text-anchor="middle" font-size="9" font-weight="900" fill="#78716c">坐下啦(0脚)</text>
+          `}
+        </svg>
+      `;
+    }
+
+    function getRabbitSVG(liftStage = 0) {
+      // liftStage: 0=4脚着地, 1=抬1脚(3脚着地), 2/3=抬2脚(2脚着地)
+      return `
+        <svg viewBox="0 0 64 64" class="w-full h-full drop-shadow-sm">
+          <!-- 长耳朵 -->
+          <ellipse cx="26" cy="14" rx="4.5" ry="11" transform="rotate(-12 26 14)" fill="#ffffff" stroke="#0284c7" stroke-width="2"/>
+          <ellipse cx="26" cy="14" rx="2" ry="6.5" transform="rotate(-12 26 14)" fill="#fbcfe8"/>
+          <ellipse cx="38" cy="14" rx="4.5" ry="11" transform="rotate(12 38 14)" fill="#ffffff" stroke="#0284c7" stroke-width="2"/>
+          <ellipse cx="38" cy="14" rx="2" ry="6.5" transform="rotate(12 38 14)" fill="#fbcfe8"/>
+          <!-- 小圆尾巴 -->
+          <circle cx="13" cy="36" r="4.5" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.8"/>
+          <!-- 兔身 -->
+          <ellipse cx="32" cy="33" rx="17" ry="12" fill="#f0f9ff" stroke="#0284c7" stroke-width="2"/>
+          <!-- 眼睛与红鼻子 -->
+          <circle cx="40" cy="29" r="2.2" fill="#1c1917"/>
+          <circle cx="46" cy="32" r="2" fill="#fb7185"/>
+
+          <!-- 4只兔脚（清晰画出4条腿） -->
+          <!-- 脚1（最左） -->
+          <line x1="19" y1="43" x2="${liftStage >= 1 ? 13 : 19}" y2="${liftStage >= 1 ? 49 : 58}"
+            stroke="#0284c7" stroke-width="3.2" stroke-linecap="round"
+            ${liftStage >= 1 ? 'stroke-dasharray="3 2" opacity="0.35"' : ''} />
+          <!-- 脚2（左中） -->
+          <line x1="27" y1="45" x2="${liftStage >= 2 ? 22 : 27}" y2="${liftStage >= 2 ? 50 : 58}"
+            stroke="#0284c7" stroke-width="3.2" stroke-linecap="round"
+            ${liftStage >= 2 ? 'stroke-dasharray="3 2" opacity="0.35"' : ''} />
+          <!-- 脚3（右中 - 始终着地） -->
+          <line x1="36" y1="45" x2="36" y2="58" stroke="#0284c7" stroke-width="3.4" stroke-linecap="round"/>
+          <!-- 脚4（最右 - 始终着地） -->
+          <line x1="44" y1="43" x2="44" y2="58" stroke="#0284c7" stroke-width="3.4" stroke-linecap="round"/>
+          ${liftStage >= 2 ? `<text x="40" y="63" text-anchor="middle" font-size="8.5" font-weight="900" fill="#0284c7">剩2脚</text>` : ''}
+        </svg>
+      `;
+    }
+
+    // 渲染顶部图例
+    document.getElementById("legend-chicken").innerHTML = getChickenSVG(0);
+    document.getElementById("legend-rabbit").innerHTML = getRabbitSVG(0);
+
+    // =========================================================================
+    // 2. 主导航标签切换
+    // =========================================================================
+    function switchMainTab(tab) {
+      const tabs = ["farm", "assume", "lift", "dojo"];
+      tabs.forEach((t) => {
+        const panel = document.getElementById(`panel-${t}`);
+        const btn = document.getElementById(`nav-${t}`);
+        if (t === tab) {
+          panel.classList.remove("hidden");
+          btn.className = "nav-btn flex items-center justify-center gap-2 py-3.5 px-3 rounded-2xl font-extrabold text-sm sm:text-base transition-all shadow-md border-2 bg-emerald-500 text-white border-emerald-500";
+        } else {
+          panel.classList.add("hidden");
+          btn.className = "nav-btn flex items-center justify-center gap-2 py-3.5 px-3 rounded-2xl font-extrabold text-sm sm:text-base transition-all shadow-sm border-2 bg-white text-stone-600 border-amber-200 hover:border-emerald-400";
+        }
+      });
+      if (tab !== "assume") stopAssumeAuto();
+    }
+
+    // =========================================================================
+    // 3. 模块一：✋ 农场试一试
+    // =========================================================================
+    let farmState = {
+      heads: 20,
+      targetFeet: 54,
+      animals: Array(20).fill("chicken"), // 'chicken' | 'rabbit'
+      clicks: 0,
+      celebrated: false
+    };
+
+    function setFarmPreset(heads, feet) {
+      farmState.heads = heads;
+      farmState.targetFeet = feet;
+      farmState.animals = Array(heads).fill("chicken");
+      farmState.celebrated = false;
+      document.getElementById("farm-custom-panel").classList.add("hidden");
+      renderFarm();
+    }
+
+    function toggleCustomPanel() {
+      document.getElementById("farm-custom-panel").classList.toggle("hidden");
+    }
+
+    function applyCustomFarm() {
+      const h = parseInt(document.getElementById("custom-heads").value, 10);
+      const f = parseInt(document.getElementById("custom-feet").value, 10);
+      const err = document.getElementById("custom-error");
+      if (isNaN(h) || h < 6 || h > 24) {
+        err.textContent = "总头数请填 6 到 24 之间的整数哦！";
+        err.classList.remove("hidden");
+        return;
+      }
+      if (isNaN(f) || f % 2 !== 0 || f < h * 2 || f > h * 4) {
+        err.textContent = `总脚数必须是 ${h * 2} 到 ${h * 4} 之间的偶数！`;
+        err.classList.remove("hidden");
+        return;
+      }
+      err.classList.add("hidden");
+      setFarmPreset(h, f);
+    }
+
+    function toggleSingleAnimal(idx) {
+      farmState.animals[idx] = farmState.animals[idx] === "chicken" ? "rabbit" : "chicken";
+      farmState.clicks += 1;
+      renderFarm(idx);
+    }
+
+    function setFarmRabbits(count) {
+      const r = Math.max(0, Math.min(farmState.heads, count));
+      farmState.animals = Array.from({ length: farmState.heads }, (_, i) => (i < r ? "rabbit" : "chicken"));
+      farmState.clicks += 1;
+      renderFarm();
+    }
+
+    function adjustFarmRabbits(delta) {
+      const currentR = farmState.animals.filter((a) => a === "rabbit").length;
+      setFarmRabbits(currentR + delta);
+    }
+
+    function renderFarm(popIdx = -1) {
+      const heads = farmState.heads;
+      const targetFeet = farmState.targetFeet;
+      const rabbits = farmState.animals.filter((a) => a === "rabbit").length;
+      const chickens = heads - rabbits;
+      const chickenFeet = chickens * 2;
+      const rabbitFeet = rabbits * 4;
+      const totalFeet = chickenFeet + rabbitFeet;
+      const diff = totalFeet - targetFeet;
+
+      // 更新顶部题目与仪表盘
+      document.getElementById("farm-q-heads").textContent = heads;
+      document.getElementById("farm-q-feet").textContent = targetFeet;
+      document.getElementById("dash-heads").textContent = heads;
+      document.getElementById("dash-chickens").textContent = chickens;
+      document.getElementById("dash-chicken-feet").textContent = chickenFeet;
+      document.getElementById("dash-rabbits").textContent = rabbits;
+      document.getElementById("dash-rabbit-feet").textContent = rabbitFeet;
+      document.getElementById("dash-total-feet").textContent = totalFeet;
+      document.getElementById("dash-target-feet").textContent = targetFeet;
+      document.getElementById("farm-click-count").textContent = farmState.clicks;
+
+      // 滑块同步
+      const slider = document.getElementById("farm-slider");
+      slider.max = heads;
+      slider.value = rabbits;
+
+      // 进度条
+      const minF = heads * 2;
+      const maxF = heads * 4;
+      const pct = maxF > minF ? ((totalFeet - minF) / (maxF - minF)) * 100 : 0;
+      const targetPct = maxF > minF ? ((targetFeet - minF) / (maxF - minF)) * 100 : 0;
+      document.getElementById("bar-min-label").textContent = `全鸡：${minF}只脚`;
+      document.getElementById("bar-target-label").textContent = `🎯 目标：${targetFeet}只脚`;
+      document.getElementById("bar-max-label").textContent = `全兔：${maxF}只脚`;
+      document.getElementById("farm-progress-fill").style.width = `${pct}%`;
+      document.getElementById("farm-target-marker").style.left = `${targetPct}%`;
+
+      // 状态框与庆祝横幅
+      const statusBox = document.getElementById("dash-status-box");
+      const diffText = document.getElementById("dash-diff-text");
+      const banner = document.getElementById("farm-success-banner");
+
+      if (diff === 0) {
+        statusBox.className = "bg-emerald-100 rounded-2xl p-3 border-2 border-emerald-400 text-center transition-all";
+        diffText.textContent = "🎉 刚刚好匹配目标！";
+        diffText.className = "text-xs font-black text-emerald-700 mt-0.5";
+        document.getElementById("farm-success-title").textContent = `太棒了！你成功凑出了 ${targetFeet} 只脚！`;
+        document.getElementById("farm-success-detail").textContent = `答案就是：${chickens} 只鸡 + ${rabbits} 只兔（${chickens}×2 + ${rabbits}×4 = ${targetFeet}只脚）`;
+        banner.classList.remove("hidden");
+        if (!farmState.celebrated) {
+          farmState.celebrated = true;
+          launchConfetti();
+        }
+      } else if (diff < 0) {
+        farmState.celebrated = false;
+        statusBox.className = "bg-orange-50 rounded-2xl p-3 border-2 border-orange-200 text-center transition-all";
+        diffText.textContent = `还差 ${Math.abs(diff)} 只脚`;
+        diffText.className = "text-xs font-extrabold text-orange-600 mt-0.5";
+        banner.classList.add("hidden");
+      } else {
+        farmState.celebrated = false;
+        statusBox.className = "bg-rose-50 rounded-2xl p-3 border-2 border-rose-200 text-center transition-all";
+        diffText.textContent = `多了 ${diff} 只脚`;
+        diffText.className = "text-xs font-extrabold text-rose-600 mt-0.5";
+        banner.classList.add("hidden");
+      }
+
+      // 操作 3 次后高亮核心规律卡片
+      const lawCard = document.getElementById("farm-law-card");
+      const lawBadge = document.getElementById("farm-law-badge");
+      if (farmState.clicks >= 3) {
+        lawCard.className = "lg:col-span-5 rounded-2xl p-4 border-2 transition-all duration-300 bg-gradient-to-br from-amber-100 to-orange-100 border-amber-400 shadow-md";
+        lawBadge.classList.remove("hidden");
+      }
+
+      // 渲染动物网格
+      const grid = document.getElementById("farm-grid");
+      grid.innerHTML = farmState.animals.map((type, idx) => {
+        const isRabbit = type === "rabbit";
+        const popClass = idx === popIdx ? "animate-pop ring-4 ring-emerald-400" : "";
+        const cardStyle = isRabbit
+          ? "bg-sky-50 border-sky-200 hover:border-sky-400"
+          : "bg-amber-50 border-amber-200 hover:border-amber-400";
+        return `
+          <button onclick="toggleSingleAnimal(${idx})"
+            class="group flex flex-col items-center p-1.5 rounded-2xl border-2 ${cardStyle} ${popClass} transition active:scale-95 cursor-pointer"
+            title="点击变身">
+            <div class="w-12 h-12 sm:w-14 sm:h-14">${isRabbit ? getRabbitSVG(0) : getChickenSVG(0)}</div>
+            <span class="text-[11px] font-black ${isRabbit ? "text-sky-700" : "text-amber-700"}">
+              ${isRabbit ? "兔(4脚)" : "鸡(2脚)"}
+            </span>
+          </button>
+        `;
+      }).join("");
+    }
+
+    document.getElementById("farm-slider").addEventListener("input", (e) => {
+      setFarmRabbits(parseInt(e.target.value, 10));
+    });
+
+    // =========================================================================
+    // 4. 模块二：🪄 魔法假设法（20头 54脚）
+    // =========================================================================
+    let assumeState = {
+      mode: "chicken", // 'chicken' | 'rabbit'
+      step: 1,         // 1..4
+      swapped: 0,      // 第3步逐个变身动画计数
+      autoTimer: null,
+      swapTimer: null
+    };
+
+    function setAssumeMode(mode) {
+      stopAssumeAuto();
+      assumeState.mode = mode;
+      assumeState.step = 1;
+      assumeState.swapped = 0;
+
+      const btnC = document.getElementById("assume-tab-chicken");
+      const btnR = document.getElementById("assume-tab-rabbit");
+      if (mode === "chicken") {
+        btnC.className = "px-4 py-2.5 rounded-2xl font-extrabold text-sm transition border-2 bg-amber-500 text-white border-amber-500 shadow-sm";
+        btnR.className = "px-4 py-2.5 rounded-2xl font-extrabold text-sm transition border-2 bg-white text-stone-600 border-stone-200 hover:border-sky-300";
+      } else {
+        btnR.className = "px-4 py-2.5 rounded-2xl font-extrabold text-sm transition border-2 bg-sky-500 text-white border-sky-500 shadow-sm";
+        btnC.className = "px-4 py-2.5 rounded-2xl font-extrabold text-sm transition border-2 bg-white text-stone-600 border-stone-200 hover:border-amber-300";
+      }
+      renderAssume();
+    }
+
+    function goAssumeStep(step) {
+      clearInterval(assumeState.swapTimer);
+      assumeState.step = step;
+      const targetSwaps = assumeState.mode === "chicken" ? 7 : 13;
+
+      if (step < 3) {
+        assumeState.swapped = 0;
+        renderAssume();
+      } else if (step === 3) {
+        assumeState.swapped = 0;
+        renderAssume();
+        // 逐个变身动画
+        assumeState.swapTimer = setInterval(() => {
+          assumeState.swapped += 1;
+          renderAssume(assumeState.swapped - 1);
+          if (assumeState.swapped >= targetSwaps) {
+            clearInterval(assumeState.swapTimer);
+            launchConfetti();
+          }
+        }, 220);
+      } else {
+        assumeState.swapped = targetSwaps;
+        renderAssume();
+      }
+    }
+
+    function prevAssumeStep() {
+      stopAssumeAuto();
+      if (assumeState.step > 1) goAssumeStep(assumeState.step - 1);
+    }
+
+    function nextAssumeStep() {
+      stopAssumeAuto();
+      if (assumeState.step < 4) goAssumeStep(assumeState.step + 1);
+    }
+
+    function toggleAssumeAuto() {
+      const btn = document.getElementById("btn-assume-auto");
+      if (assumeState.autoTimer) {
+        stopAssumeAuto();
+        return;
+      }
+      btn.textContent = "⏸ 停止演示";
+      goAssumeStep(1);
+      let s = 1;
+      assumeState.autoTimer = setInterval(() => {
+        s += 1;
+        if (s <= 4) {
+          goAssumeStep(s);
+        } else {
+          stopAssumeAuto();
+        }
+      }, 3200);
+    }
+
+    function stopAssumeAuto() {
+      clearInterval(assumeState.autoTimer);
+      assumeState.autoTimer = null;
+      const btn = document.getElementById("btn-assume-auto");
+      if (btn) btn.textContent = "▶ 自动演示";
+    }
+
+    function renderAssume(highlightIdx = -1) {
+      const isC = assumeState.mode === "chicken";
+      const step = assumeState.step;
+
+      // 更新步骤按钮样式
+      for (let i = 1; i <= 4; i++) {
+        const b = document.getElementById(`assume-step-btn-${i}`);
+        if (i === step) {
+          b.className = "py-2 px-2 rounded-xl text-xs sm:text-sm font-extrabold transition bg-emerald-500 text-white shadow";
+        } else if (i < step) {
+          b.className = "py-2 px-2 rounded-xl text-xs sm:text-sm font-extrabold transition bg-emerald-100 text-emerald-700";
+        } else {
+          b.className = "py-2 px-2 rounded-xl text-xs sm:text-sm font-extrabold transition bg-stone-100 text-stone-500";
+        }
+      }
+
+      document.getElementById("btn-assume-prev").disabled = step === 1;
+      document.getElementById("btn-assume-next").textContent = step === 4 ? "本思路已学完 ✓" : "下一步 →";
+
+      const curRabbits = isC ? assumeState.swapped : 20 - assumeState.swapped;
+      const curChickens = 20 - curRabbits;
+      const curFeet = curChickens * 2 + curRabbits * 4;
+      const diff = Math.abs(54 - curFeet);
+
+      const titleEl = document.getElementById("assume-title");
+      const descEl = document.getElementById("assume-desc");
+      const mantraEl = document.getElementById("assume-mantra");
+      const formulaEl = document.getElementById("assume-formula");
+      const gridWrap = document.getElementById("assume-stage-grid-wrap");
+      const noteWrap = document.getElementById("assume-notebook-wrap");
+
+      mantraEl.classList.add("hidden");
+      gridWrap.classList.remove("hidden");
+      noteWrap.classList.add("hidden");
+
+      if (step === 1) {
+        titleEl.textContent = isC ? "第 1 步：全部变身成“鸡”！" : "第 1 步：全部变身成“兔”！";
+        descEl.innerHTML = isC
+          ? "先施展魔法，假设 <strong>20只</strong> 小动物<strong>全部都是鸡</strong>（每只2脚），算一算一共只有多少只脚？"
+          : "先施展魔法，假设 <strong>20只</strong> 小动物<strong>全部都是兔</strong>（每只4脚），算一算一共会有多少只脚？";
+        formulaEl.textContent = isC ? "20 × 2 = 40（只脚）" : "20 × 4 = 80（只脚）";
+      } else if (step === 2) {
+        titleEl.textContent = "第 2 步：寻找脚差！";
+        descEl.innerHTML = isC
+          ? "实际有 <strong>54只脚</strong>，假设全是鸡只有 <strong>40只脚</strong>，少了 <strong class='text-rose-600'>14只脚</strong>！因为我们把兔子当成鸡算少了。"
+          : "假设全是兔有 <strong>80只脚</strong>，比实际的 <strong>54只脚</strong> 多了 <strong class='text-rose-600'>26只脚</strong>！因为我们把鸡当成兔子算多了。";
+        formulaEl.textContent = isC ? "54 - 40 = 14（只脚）" : "80 - 54 = 26（只脚）";
+      } else if (step === 3) {
+        titleEl.textContent = isC ? "第 3 步：换兔补脚，逐个变身！" : "第 3 步：换鸡减脚，逐个变身！";
+        descEl.innerHTML = isC
+          ? "每把 <strong>1只鸡</strong> 换成 <strong>1只兔</strong>，脚数就多 <strong>4 - 2 = 2（只）</strong>。补齐 14 只脚，需要换出 <strong>7只兔</strong>！"
+          : "每把 <strong>1只兔</strong> 换成 <strong>1只鸡</strong>，脚数就少 <strong>4 - 2 = 2（只）</strong>。减去多余的 26 只脚，需要换出 <strong>13只鸡</strong>！";
+        formulaEl.textContent = isC ? "14 ÷ (4 - 2) = 7（只兔）" : "26 ÷ (4 - 2) = 13（只鸡）";
+        mantraEl.textContent = isC ? "🌟 黄金口诀：假设全是鸡，先算出来的是兔！" : "🌟 黄金口诀：假设全是兔，先算出来的是鸡！";
+        mantraEl.classList.remove("hidden");
+      } else {
+        titleEl.textContent = isC ? "第 4 步：求鸡的数量与规范验算" : "第 4 步：求兔的数量与规范验算";
+        descEl.innerHTML = "考试时按下面练习本里的格式分步列式，最后口算验算一遍，稳拿满分！";
+        formulaEl.textContent = "答：鸡有 13 只，兔有 7 只。";
+        gridWrap.classList.add("hidden");
+        noteWrap.classList.remove("hidden");
+        document.getElementById("assume-notebook-content").innerHTML = isC
+          ? `
+            <div class="font-bold text-amber-700">【思路 A：假设 20 只全是鸡】</div>
+            <div>① 假设总脚数：20 × 2 = 40（只）</div>
+            <div>② 少算的脚数：54 - 40 = 14（只）</div>
+            <div>③ 每只相差脚：4 - 2 = 2（只）</div>
+            <div class="font-bold text-sky-700">④ 兔的只数：14 ÷ 2 = 7（只）</div>
+            <div class="font-bold text-amber-700">⑤ 鸡的只数：20 - 7 = 13（只）</div>
+            <div class="text-emerald-700 text-sm">✓ 验算：13×2 + 7×4 = 26 + 28 = 54（只脚）；13 + 7 = 20（个头）</div>
+            <div class="font-bold">答：鸡有 13 只，兔有 7 只。</div>
+          `
+          : `
+            <div class="font-bold text-sky-700">【思路 B：假设 20 只全是兔】</div>
+            <div>① 假设总脚数：20 × 4 = 80（只）</div>
+            <div>② 多算的脚数：80 - 54 = 26（只）</div>
+            <div>③ 每只相差脚：4 - 2 = 2（只）</div>
+            <div class="font-bold text-amber-700">④ 鸡的只数：26 ÷ 2 = 13（只）</div>
+            <div class="font-bold text-sky-700">⑤ 兔的只数：20 - 13 = 7（只）</div>
+            <div class="text-emerald-700 text-sm">✓ 验算：13×2 + 7×4 = 26 + 28 = 54（只脚）；13 + 7 = 20（个头）</div>
+            <div class="font-bold">答：鸡有 13 只，兔有 7 只。</div>
+          `;
+      }
+
+      // 更新柱状图（满分 80 只脚）
+      document.getElementById("assume-bar-cur-val").textContent = `${curFeet}只`;
+      document.getElementById("assume-bar-cur-fill").style.height = `${(curFeet / 80) * 100}%`;
+      const diffEl = document.getElementById("assume-bar-diff");
+      if (diff === 0) {
+        diffEl.textContent = "差 0 只 🎉";
+        diffEl.className = "px-3 py-1 rounded-full font-black text-sm bg-emerald-100 text-emerald-700 border border-emerald-300";
+      } else {
+        diffEl.textContent = `${diff}只`;
+        diffEl.className = "px-3 py-1 rounded-full font-black text-sm bg-rose-100 text-rose-600 border border-rose-200";
+      }
+
+      // 更新 20 只动物网格
+      document.getElementById("assume-stage-stat").textContent = `鸡 ${curChickens} 只 · 兔 ${curRabbits} 只（共 ${curFeet} 只脚）`;
+      const grid = document.getElementById("assume-grid");
+      let html = "";
+      for (let i = 0; i < 20; i++) {
+        const isRabbit = isC ? i < assumeState.swapped : i >= assumeState.swapped;
+        const pop = i === highlightIdx ? "animate-pop ring-4 ring-emerald-400 bg-emerald-50" : (isRabbit ? "bg-sky-50 border-sky-200" : "bg-amber-50 border-amber-200");
+        html += `<div class="p-1 rounded-xl border ${pop} flex flex-col items-center">
+          <div class="w-11 h-11">${isRabbit ? getRabbitSVG(0) : getChickenSVG(0)}</div>
+        </div>`;
+      }
+      grid.innerHTML = html;
+    }
+
+    // =========================================================================
+    // 5. 模块三：📣 神奇抬脚法（20只：13鸡 + 7兔）
+    // =========================================================================
+    let liftStage = 0; // 0..3
+
+    function setLiftStage(stage) {
+      liftStage = stage;
+      if (stage === 1 || stage === 2) {
+        const icon = document.getElementById("lift-whistle-icon");
+        icon.classList.remove("animate-whistle");
+        void icon.offsetWidth;
+        icon.classList.add("animate-whistle");
+      }
+      if (stage === 3) launchConfetti();
+
+      for (let i = 0; i <= 3; i++) {
+        const btn = document.getElementById(`lift-btn-${i}`);
+        if (i === stage) {
+          btn.className = "lift-btn py-3 px-3 rounded-2xl font-extrabold text-xs sm:text-sm border-2 transition bg-sky-500 text-white border-sky-500 shadow";
+        } else {
+          btn.className = "lift-btn py-3 px-3 rounded-2xl font-extrabold text-xs sm:text-sm border-2 transition bg-white text-stone-600 border-stone-200 hover:border-sky-300";
+        }
+      }
+
+      const title = document.getElementById("lift-title");
+      const desc = document.getElementById("lift-desc");
+      const feetEl = document.getElementById("lift-ground-feet");
+      const miniEl = document.getElementById("lift-formula-mini");
+      const ansBox = document.getElementById("lift-answer-box");
+      ansBox.classList.add("hidden");
+
+      if (stage === 0) {
+        title.textContent = "初始状态：所有小动物脚都稳稳着地";
+        desc.innerHTML = "地上有 <strong>20只</strong> 小动物，鸡每只 <strong>2只脚</strong> 着地，兔每只 <strong>4只脚</strong> 着地，地上现在一共有 <strong>54只脚</strong>。";
+        feetEl.textContent = "54";
+        miniEl.textContent = "54 只脚着地";
+      } else if (stage === 1) {
+        title.textContent = "📣 吹第 1 声哨子：所有动物各抬起 1 只脚！";
+        desc.innerHTML = "哨声一响，20只小动物全部抬起 1 只脚！地上立刻少了 <strong>20只脚</strong>，还剩 <strong class='text-orange-600'>54 - 20 = 34（只脚）</strong>。";
+        feetEl.textContent = "34";
+        miniEl.textContent = "54 - 20 = 34（只）";
+      } else if (stage === 2) {
+        title.textContent = "📣 吹第 2 声哨子：所有动物再抬起 1 只脚！";
+        desc.innerHTML = "地上又少了 <strong>20只脚</strong>，还剩 <strong class='text-rose-600'>34 - 20 = 14（只脚）</strong>！快看：所有鸡的 2 只脚全抬起来了，<strong>一屁股坐地上啦（0只脚着地）</strong>；剩下的 14 只脚全是兔子的，且每只兔正好剩 2 只脚站着！";
+        feetEl.textContent = "14";
+        miniEl.textContent = "34 - 20 = 14（只）";
+      } else {
+        title.textContent = "✨ 一秒出答案！";
+        desc.innerHTML = "地上剩下的 <strong>14只脚</strong> 全是兔子的，每只兔剩 <strong>2只脚</strong>，所以兔子有 <strong>14 ÷ 2 = 7（只）</strong>，鸡有 <strong>20 - 7 = 13（只）</strong>！";
+        feetEl.textContent = "14";
+        miniEl.textContent = "14 ÷ 2 = 7（只兔）";
+        ansBox.classList.remove("hidden");
+      }
+
+      // 渲染 20 只动物（前 13 只鸡，后 7 只兔）
+      const grid = document.getElementById("lift-grid");
+      let html = "";
+      for (let i = 0; i < 20; i++) {
+        const isChicken = i < 13;
+        const boxClass = stage >= 2 && !isChicken
+          ? "bg-sky-100 border-sky-400 ring-2 ring-sky-300"
+          : (stage >= 2 && isChicken ? "bg-stone-100 border-stone-200 opacity-70" : "bg-white border-stone-200");
+        html += `
+          <div class="p-1.5 rounded-2xl border-2 ${boxClass} flex flex-col items-center transition-all duration-300">
+            <div class="w-12 h-12">${isChicken ? getChickenSVG(stage) : getRabbitSVG(stage)}</div>
+          </div>
+        `;
+      }
+      grid.innerHTML = html;
+    }
+
+    function toggleAncientEgg() {
+      const body = document.getElementById("ancient-egg-body");
+      const arrow = document.getElementById("egg-arrow");
+      body.classList.toggle("hidden");
+      arrow.textContent = body.classList.contains("hidden") ? "▼" : "▲";
+    }
+
+    // =========================================================================
+    // 6. 模块四：🏆 分级闯关道场（严格验算的 9 道精选题目）
+    // =========================================================================
+    const dojoQuestions = [
+      // 🟢 基础题 (3)
+      {
+        id: 1,
+        tier: "basic",
+        tierLabel: "🟢 基础题",
+        tag: "《孙子算经》经典原题",
+        text: "今有鸡兔同笼，上面数有 <span class='text-emerald-700 font-black'>35</span> 个头，下面数有 <span class='text-orange-600 font-black'>94</span> 只脚。请问鸡和兔各有多少只？",
+        fields: [
+          { key: "a", label: "鸡（只）", ans: 23 },
+          { key: "b", label: "兔（只）", ans: 12 }
+        ],
+        hints: [
+          "思路 1：试着用“假设法”，先假设 35 个头全部都是鸡，算一算一共有多少只脚？",
+          "思路 2：假设全是鸡：35 × 2 = 70（只脚），比 94 只脚少了 94 - 70 = 24（只脚）。每换 1 只兔多 2 只脚，接下来用除法！"
+        ],
+        solution: [
+          "① 假设 35 只全是鸡：35 × 2 = 70（只脚）",
+          "② 比实际少了：94 - 70 = 24（只脚）",
+          "③ 兔的只数：24 ÷ (4 - 2) = 12（只）",
+          "④ 鸡的只数：35 - 12 = 23（只）",
+          "✓ 验算：23 × 2 + 12 × 4 = 46 + 48 = 94（只脚）"
+        ],
+        tip: "黄金口诀：假设全是鸡，先算出来的是兔！"
+      },
+      {
+        id: 2,
+        tier: "basic",
+        tierLabel: "🟢 基础题",
+        tag: "车轮变形题",
+        text: "停车场里停着小汽车（<span class='text-sky-700 font-black'>4</span>个轮子）和两轮摩托车（<span class='text-amber-700 font-black'>2</span>个轮子）共 <span class='text-emerald-700 font-black'>28</span> 辆，一共数出 <span class='text-orange-600 font-black'>92</span> 个轮子。小汽车和摩托车各有多少辆？",
+        fields: [
+          { key: "a", label: "小汽车（辆）", ans: 18 },
+          { key: "b", label: "摩托车（辆）", ans: 10 }
+        ],
+        hints: [
+          "思路 1：把两轮摩托车看成“鸡”（2轮），小汽车看成“兔”（4轮），先假设 28 辆全是摩托车！",
+          "思路 2：假设全是摩托车：28 × 2 = 56（个轮子），少了 92 - 56 = 36（个轮子），每辆小汽车比摩托车多 4 - 2 = 2 个轮子。"
+        ],
+        solution: [
+          "① 假设 28 辆全是摩托车：28 × 2 = 56（个轮子）",
+          "② 比实际少了：92 - 56 = 36（个轮子）",
+          "③ 小汽车数量：36 ÷ (4 - 2) = 18（辆）",
+          "④ 摩托车数量：28 - 18 = 10（辆）",
+          "✓ 验算：18 × 4 + 10 × 2 = 72 + 20 = 92（个轮子）"
+        ],
+        tip: "换了马甲的鸡兔同笼：只要有两种不同单价/轮数/人数，都能用假设法！"
+      },
+      {
+        id: 3,
+        tier: "basic",
+        tierLabel: "🟢 基础题",
+        tag: "租船问题·非2和4",
+        text: "四年级 <span class='text-orange-600 font-black'>52</span> 名同学去划船，一共租了 <span class='text-emerald-700 font-black'>11</span> 条船且全部坐满。大船每条坐 <span class='text-sky-700 font-black'>6</span> 人，小船每条坐 <span class='text-amber-700 font-black'>4</span> 人。大船和小船各租了几条？",
+        fields: [
+          { key: "a", label: "大船（条）", ans: 4 },
+          { key: "b", label: "小船（条）", ans: 7 }
+        ],
+        hints: [
+          "思路 1：假设 11 条船全部是小船（每条坐 4 人），看看能坐下多少人，还剩多少人没座位？",
+          "思路 2：11 × 4 = 44（人），还多出 52 - 44 = 8（人）。每把 1 条小船换成 1 条大船，可以多坐 6 - 4 = 2（人）。"
+        ],
+        solution: [
+          "① 假设 11 条全是小船：11 × 4 = 44（人）",
+          "② 还多出没座位的人：52 - 44 = 8（人）",
+          "③ 每换 1 条大船多坐：6 - 4 = 2（人）",
+          "④ 大船数量：8 ÷ 2 = 4（条），小船数量：11 - 4 = 7（条）",
+          "✓ 验算：4 × 6 + 7 × 4 = 24 + 28 = 52（人）"
+        ],
+        tip: "不管每份是 6 和 4，还是 5 和 3，关键都是找准“每换 1 个相差多少”！"
+      },
+
+      // 🟡 巩固题 (3)
+      {
+        id: 4,
+        tier: "medium",
+        tierLabel: "🟡 巩固题",
+        tag: "竞赛倒扣分·高频易错",
+        text: "数学竞赛共 <span class='text-emerald-700 font-black'>20</span> 道题，做对 1 道得 <span class='text-sky-700 font-black'>5</span> 分，做错或不答 1 道倒扣 <span class='text-rose-600 font-black'>3</span> 分。小宇最后得了 <span class='text-orange-600 font-black'>68</span> 分，他做对了几道题？做错了几道题？",
+        fields: [
+          { key: "a", label: "做对（道）", ans: 16 },
+          { key: "b", label: "做错（道）", ans: 4 }
+        ],
+        hints: [
+          "思路 1：先假设 20 道题全部做对，满分是 20 × 5 = 100 分。想想看：做错 1 道题，和做对相比一共少了多少分？（小心陷阱！）",
+          "思路 2：少了 100 - 68 = 32（分）。错 1 题不仅没拿到 5 分，还要倒扣 3 分，一来一回少了 5 + 3 = 8（分）！"
+        ],
+        customCheck: (vals) => {
+          if (vals[0] === 4 && vals[1] === 16) {
+            return "🤔 哎呀，你是不是把“做对”和“做错”写反啦？或者用 32 ÷ (5 - 3) = 16 算错了差值？小心倒扣分陷阱：错 1 题不仅没拿 5 分，还要倒扣 3 分，一来一回一共少了 5 + 3 = 8 分，而不是 5 - 3 = 2 分哦！";
+          }
+          return null;
+        },
+        solution: [
+          "① 假设 20 道题全做对：20 × 5 = 100（分）",
+          "② 实际少得了：100 - 68 = 32（分）",
+          "③ 每错 1 题一来一回少得：5 + 3 = 8（分）",
+          "④ 做错题数：32 ÷ 8 = 4（道），做对题数：20 - 4 = 16（道）",
+          "✓ 验算：16 × 5 - 4 × 3 = 80 - 12 = 68（分）"
+        ],
+        tip: "倒扣分核心锦囊：得 5 分变扣 3 分，一来一回相差是 5 + 3 = 8 分（相加）！"
+      },
+      {
+        id: 5,
+        tier: "medium",
+        tierLabel: "🟡 巩固题",
+        tag: "物流运费赔偿·大数倒扣",
+        text: "物流公司运送 <span class='text-emerald-700 font-black'>500</span> 个玻璃花瓶，安全送到 1 个得运费 <span class='text-sky-700 font-black'>4</span> 元；打碎 1 个不但没运费，还要倒赔 <span class='text-rose-600 font-black'>16</span> 元。最后一共拿到运费 <span class='text-orange-600 font-black'>1880</span> 元。请问安全送到了多少个？打碎了多少个？",
+        fields: [
+          { key: "a", label: "安全送到（个）", ans: 494 },
+          { key: "b", label: "打碎（个）", ans: 6 }
+        ],
+        hints: [
+          "思路 1：假设 500 个花瓶全部安全送到，一共能拿多少元运费？比实际 1880 元多了多少？",
+          "思路 2：500 × 4 = 2000（元），少拿了 2000 - 1880 = 120（元）。每打碎 1 个，一来一回少拿 4 + 16 = 20（元）！"
+        ],
+        solution: [
+          "① 假设 500 个全部安全送到：500 × 4 = 2000（元）",
+          "② 实际少拿了：2000 - 1880 = 120（元）",
+          "③ 每打碎 1 个一来一回少拿：4 + 16 = 20（元）",
+          "④ 打碎个数：120 ÷ 20 = 6（个），安全送到：500 - 6 = 494（个）",
+          "✓ 验算：494 × 4 - 6 × 16 = 1976 - 96 = 1880（元）"
+        ],
+        tip: "大数倒扣题别害怕，先算“全对总钱数”，再除以“得 + 赔”的和！"
+      },
+      {
+        id: 6,
+        tier: "medium",
+        tierLabel: "🟡 巩固题",
+        tag: "古题《百僧百馍》·分组打包",
+        text: "<span class='text-emerald-700 font-black'>100</span> 个和尚吃 <span class='text-orange-600 font-black'>100</span> 个馒头，大和尚 1 人吃 <span class='text-sky-700 font-black'>3</span> 个，小和尚 <span class='text-amber-700 font-black'>3</span> 人合吃 1 个。请问大和尚和小和尚各有多少人？",
+        fields: [
+          { key: "a", label: "大和尚（人）", ans: 25 },
+          { key: "b", label: "小和尚（人）", ans: 75 }
+        ],
+        hints: [
+          "思路 1：小和尚 3 人吃 1 个不好算分数？试试“分组打包法”：把 1 个大和尚和 3 个小和尚分成 1 组！",
+          "思路 2：每组有 1 + 3 = 4（人），正好吃 3 + 1 = 4（个馒头）！100 人正好可以分成 100 ÷ 4 = 25 组！"
+        ],
+        solution: [
+          "【方法一：分组打包法（超妙！）】",
+          "① 把 1 个大和尚 + 3 个小和尚打包成 1 组：每组 1 + 3 = 4（人），吃 3 + 1 = 4（个馒头）",
+          "② 100 人正好分成：100 ÷ 4 = 25（组）",
+          "③ 大和尚：25 × 1 = 25（人），小和尚：25 × 3 = 75（人）",
+          "【方法二：扩大 3 倍假设法】把 100 个馒头扩大 3 倍变成 300 个，大和尚 1 人吃 9 个，小和尚 1 人吃 1 个，再用假设法同样算得 25 人和 75 人！"
+        ],
+        tip: "遇到“几人合吃 1 个”的分数题，用“分组打包法”能瞬间避开小数和分数！"
+      },
+
+      // 🔴 挑战题 (3)
+      {
+        id: 7,
+        tier: "hard",
+        tierLabel: "🔴 挑战题",
+        tag: "三种昆虫同笼·三元降二元",
+        text: "蜘蛛有 <span class='text-rose-600 font-black'>8</span> 条腿（无翅膀），蜻蜓有 <span class='text-sky-700 font-black'>6</span> 条腿和 <span class='text-sky-700 font-black'>2</span> 对翅膀，蝉有 <span class='text-amber-700 font-black'>6</span> 条腿和 <span class='text-amber-700 font-black'>1</span> 对翅膀。三种昆虫共有 <span class='text-emerald-700 font-black'>18</span> 只，共有 <span class='text-orange-600 font-black'>118</span> 条腿和 <span class='text-purple-600 font-black'>20</span> 对翅膀。请问蜘蛛、蜻蜓、蝉各有几只？",
+        fields: [
+          { key: "a", label: "蜘蛛（只）", ans: 5 },
+          { key: "b", label: "蜻蜓（只）", ans: 7 },
+          { key: "c", label: "蝉（只）", ans: 6 }
+        ],
+        hints: [
+          "思路 1（合二为一）：蜻蜓和蝉都是 6 条腿！先把它们合起来当成“6腿虫”，用 18 只和 118 条腿先算出蜘蛛有几只！",
+          "思路 2：假设 18 只全是 6 腿虫：18 × 6 = 108 条腿，少了 10 条腿，所以蜘蛛 = 10 ÷ (8 - 6) = 5 只。剩下 13 只蜻蜓和蝉共 20 对翅膀，再用一次假设法！"
+        ],
+        solution: [
+          "【第一步：合二为一，先找蜘蛛】",
+          "① 蜻蜓和蝉都是 6 条腿，假设 18 只全是 6 腿虫：18 × 6 = 108（条腿）",
+          "② 少了 118 - 108 = 10（条腿），蜘蛛 = 10 ÷ (8 - 6) = 5（只）",
+          "【第二步：用翅膀分出蜻蜓和蝉】",
+          "③ 剩下蜻蜓和蝉共：18 - 5 = 13（只），共有 20 对翅膀",
+          "④ 假设 13 只全是蝉（1对翅膀）：13 × 1 = 13（对），少了 20 - 13 = 7（对）",
+          "⑤ 蜻蜓 = 7 ÷ (2 - 1) = 7（只），蝉 = 13 - 7 = 6（只）",
+          "✓ 验算：5+7+6=18只；腿 5×8+7×6+6×6=118；翅膀 7×2+6×1=20"
+        ],
+        tip: "三元降二元大法：找两种有相同特征（同为6条腿）的打包在一起，先求出第三种！"
+      },
+      {
+        id: 8,
+        tier: "hard",
+        tierLabel: "🔴 挑战题",
+        tag: "未知总头数·去多配对法",
+        text: "鸡和兔关在一个笼子里，只知道鸡比兔多 <span class='text-emerald-700 font-black'>12</span> 只，一共有 <span class='text-orange-600 font-black'>102</span> 只脚。请问鸡和兔各有几只？",
+        fields: [
+          { key: "a", label: "鸡（只）", ans: 25 },
+          { key: "b", label: "兔（只）", ans: 13 }
+        ],
+        hints: [
+          "思路 1（去多配对）：不知道总头数怎么办？先把多出来的 12 只鸡请出笼子，看看笼子里还剩多少只脚！",
+          "思路 2：12 只鸡带走 12 × 2 = 24 只脚，笼里还剩 102 - 24 = 78 只脚。此时鸡和兔一样多，把 1 鸡 1 兔配成 1 组（共 6 只脚）！"
+        ],
+        solution: [
+          "① 先让多出来的 12 只鸡走出笼子，带走：12 × 2 = 24（只脚）",
+          "② 笼子里还剩：102 - 24 = 78（只脚），此时剩下的鸡和兔一样多！",
+          "③ 把 1 只鸡和 1 只兔打包成 1 组，每组有：2 + 4 = 6（只脚）",
+          "④ 一共可以配成：78 ÷ 6 = 13（组），所以兔有 13 只，鸡有 13 + 12 = 25（只）",
+          "✓ 验算：25 - 13 = 12（只）；脚 25 × 2 + 13 × 4 = 50 + 52 = 102（只）"
+        ],
+        tip: "未知总头数只知差数？用“请多余的先出去，剩下的一一配对”秒杀！"
+      },
+      {
+        id: 9,
+        tier: "hard",
+        tierLabel: "🔴 挑战题",
+        tag: "鸡兔互换·合并对称大法",
+        text: "笼子里有鸡和兔，一共有 <span class='text-orange-600 font-black'>100</span> 只脚。如果把鸡的数量和兔的数量互换，就变成一共有 <span class='text-sky-700 font-black'>86</span> 只脚。请问原来鸡和兔各有几只？",
+        fields: [
+          { key: "a", label: "原来鸡（只）", ans: 12 },
+          { key: "b", label: "原来兔（只）", ans: 19 }
+        ],
+        hints: [
+          "思路 1（合并对称）：把原来的笼子和互换后的笼子合在一起看！合并后一共有多少只脚？每只动物在两个笼子里一共贡献了几只脚？",
+          "思路 2：合并后总脚数 = 100 + 86 = 186（只），每只动物当了一次鸡又当了一次兔，共 2 + 4 = 6 只脚，所以总头数 = 186 ÷ 6 = 31（只）！再用假设法解“31头、100脚”！"
+        ],
+        solution: [
+          "① 把原笼和互换后的笼子合并，总脚数：100 + 86 = 186（只）",
+          "② 每只动物在两笼中当了 1 次鸡（2脚）和 1 次兔（4脚），共 2 + 4 = 6（只脚）",
+          "③ 算出总头数：186 ÷ 6 = 31（只）",
+          "④ 回到“31头、100脚”，假设全是鸡：31 × 2 = 62（只脚），少了 100 - 62 = 38（只脚）",
+          "⑤ 原来兔 = 38 ÷ (4 - 2) = 19（只），原来鸡 = 31 - 19 = 12（只）",
+          "✓ 验算：原 12×2 + 19×4 = 100；互换后 19×2 + 12×4 = 86！"
+        ],
+        tip: "终极奥数大招：遇到“数量互换”，把两个场景加起来，瞬间求出总头数！"
+      }
+    ];
+
+    let dojoFilter = "all";
+    const dojoSolvedSet = new Set();
+    const dojoHintLevel = {}; // id -> 0 | 1 | 2
+
+    function filterDojo(tier) {
+      dojoFilter = tier;
+      const tiers = ["all", "basic", "medium", "hard"];
+      const goalMap = {
+        all: "🎯 梯度指南：🟢 基础题夯实假设法 → 🟡 巩固题攻克倒扣分与打包技巧 → 🔴 挑战题突破三元降维、去多配对与合并对称！",
+        basic: "🟢 基础题目标：熟练掌握“假设全是鸡/兔”的 4 步标准算术流程，识别车轮、租船等常见变形。",
+        medium: "🟡 巩固题目标：彻底攻克“倒扣分一来一回是相加”的高频陷阱，并学会用“分组打包法”避开分数计算。",
+        hard: "🔴 挑战题目标：小学奥数思维拔高！掌握三元降二元、去多配对法、合并对称大法三大王牌技巧。"
+      };
+      document.getElementById("dojo-tier-goal").textContent = goalMap[tier];
+
+      tiers.forEach((t) => {
+        const btn = document.getElementById(`filter-${t}`);
+        if (t === tier) {
+          btn.className = "dojo-filter px-4 py-2 rounded-xl text-xs sm:text-sm font-extrabold border-2 bg-stone-800 text-white border-stone-800 transition shadow-sm";
+        } else {
+          btn.className = "dojo-filter px-4 py-2 rounded-xl text-xs sm:text-sm font-extrabold border-2 bg-white text-stone-600 border-stone-200 hover:bg-stone-50 transition";
+        }
+      });
+      renderDojoList();
+    }
+
+    function renderDojoList() {
+      const container = document.getElementById("dojo-questions-list");
+      const list = dojoFilter === "all" ? dojoQuestions : dojoQuestions.filter((q) => q.tier === dojoFilter);
+
+      container.innerHTML = list.map((q) => {
+        const isSolved = dojoSolvedSet.has(q.id);
+        const badgeStyle = q.tier === "basic"
+          ? "bg-emerald-100 text-emerald-800 border-emerald-200"
+          : (q.tier === "medium" ? "bg-amber-100 text-amber-800 border-amber-200" : "bg-rose-100 text-rose-800 border-rose-200");
+        return `
+          <div class="bg-white rounded-3xl shadow-md border-2 ${isSolved ? "border-emerald-300" : "border-amber-100"} p-4 sm:p-6 transition">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="text-xs font-black px-3 py-1 rounded-full border ${badgeStyle}">${q.tierLabel} · 第 ${q.id} 题</span>
+                <span class="text-xs font-bold px-2.5 py-1 rounded-full bg-stone-100 text-stone-600">${q.tag}</span>
+              </div>
+              <span id="dojo-status-${q.id}" class="text-sm font-black ${isSolved ? "text-emerald-600" : "text-stone-400"}">
+                ${isSolved ? "⭐ 已通关" : "待挑战"}
+              </span>
+            </div>
+
+            <p class="text-sm sm:text-base text-stone-700 font-bold leading-relaxed mb-4">${q.text}</p>
+
+            <!-- 输入框与操作按钮 -->
+            <div class="flex flex-wrap items-end gap-3 mb-3">
+              ${q.fields.map((f, idx) => `
+                <div>
+                  <label class="block text-xs font-extrabold text-stone-500 mb-1">${f.label}</label>
+                  <input type="number" id="dojo-in-${q.id}-${idx}"
+                    class="w-28 px-3 py-2 rounded-xl border-2 border-stone-200 focus:border-emerald-400 outline-none font-black text-stone-800"
+                    placeholder="填数字" />
+                </div>
+              `).join("")}
+
+              <button onclick="checkDojoAnswer(${q.id})"
+                class="px-5 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-600 text-white font-extrabold text-sm shadow-sm transition active:scale-95">
+                提交核对
+              </button>
+              <button onclick="showNextHint(${q.id})"
+                class="px-4 py-2.5 rounded-xl bg-amber-50 hover:bg-amber-100 text-amber-800 border border-amber-200 font-extrabold text-sm transition">
+                💡 阶梯提示
+              </button>
+              <button onclick="toggleSolution(${q.id})"
+                class="px-4 py-2.5 rounded-xl bg-sky-50 hover:bg-sky-100 text-sky-800 border border-sky-200 font-extrabold text-sm transition">
+                📖 查看完整算术解析
+              </button>
+            </div>
+
+            <!-- 反馈区 -->
+            <div id="dojo-fb-${q.id}" class="hidden text-sm font-bold rounded-2xl p-3.5 mt-2"></div>
+
+            <!-- 阶梯提示区 -->
+            <div id="dojo-hint-box-${q.id}" class="hidden text-sm text-amber-900 bg-amber-50 border border-amber-200 rounded-2xl p-3.5 mt-2 space-y-1.5 leading-relaxed"></div>
+
+            <!-- 完整算术解析区 -->
+            <div id="dojo-sol-box-${q.id}" class="hidden text-sm text-stone-700 bg-sky-50/80 border-2 border-sky-200 rounded-2xl p-4 mt-3 space-y-1.5">
+              <div class="font-black text-sky-800 mb-1">📖 纯算术分步解析（无 x、y）：</div>
+              ${q.solution.map((line) => `<div class="font-medium">${line}</div>`).join("")}
+              <div class="mt-2 pt-2 border-t border-sky-200 font-black text-emerald-700">✨ 核心思维锦囊：${q.tip}</div>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function checkDojoAnswer(id) {
+      const q = dojoQuestions.find((item) => item.id === id);
+      const vals = q.fields.map((_, idx) => parseInt(document.getElementById(`dojo-in-${id}-${idx}`).value, 10));
+      const fb = document.getElementById(`dojo-fb-${id}`);
+      fb.classList.remove("hidden");
+
+      if (vals.some((v) => isNaN(v))) {
+        fb.className = "text-sm font-bold rounded-2xl p-3.5 mt-2 bg-amber-50 text-amber-800 border border-amber-200";
+        fb.textContent = "✏️ 请把所有空格都填上数字再提交哦！";
+        return;
+      }
+
+      const allCorrect = q.fields.every((f, idx) => vals[idx] === f.ans);
+      if (allCorrect) {
+        fb.className = "text-sm font-extrabold rounded-2xl p-3.5 mt-2 bg-emerald-50 text-emerald-700 border-2 border-emerald-300 animate-pop";
+        fb.textContent = "🎉 完全正确！太厉害啦，获得一颗小星星 ⭐！";
+        if (!dojoSolvedSet.has(id)) {
+          dojoSolvedSet.add(id);
+          updateDojoProgress();
+          launchConfetti();
+        }
+        const statusEl = document.getElementById(`dojo-status-${id}`);
+        if (statusEl) {
+          statusEl.textContent = "⭐ 已通关";
+          statusEl.className = "text-sm font-black text-emerald-600";
+        }
+        return;
+      }
+
+      // 智能错因诊断
+      fb.className = "text-sm font-bold rounded-2xl p-3.5 mt-2 bg-rose-50 text-rose-700 border border-rose-200";
+      if (q.customCheck) {
+        const customMsg = q.customCheck(vals);
+        if (customMsg) {
+          fb.textContent = customMsg;
+          return;
+        }
+      }
+      if (q.fields.length === 2 && vals[0] === q.fields[1].ans && vals[1] === q.fields[0].ans) {
+        fb.textContent = "🤔 哎呀，两个数字都算对啦，但你是不是把两者写反啦？再检查一下谁大谁小哦！";
+        return;
+      }
+      fb.textContent = "💪 差一点点！可以点一下“💡 阶梯提示”获取第一步思路，再重新算算看！";
+    }
+
+    function showNextHint(id) {
+      const q = dojoQuestions.find((item) => item.id === id);
+      const box = document.getElementById(`dojo-hint-box-${id}`);
+      const cur = dojoHintLevel[id] || 0;
+      const next = Math.min(q.hints.length, cur + 1);
+      dojoHintLevel[id] = next;
+      box.classList.remove("hidden");
+      box.innerHTML = q.hints.slice(0, next).map((h) => `<div>💡 ${h}</div>`).join("");
+    }
+
+    function toggleSolution(id) {
+      document.getElementById(`dojo-sol-box-${id}`).classList.toggle("hidden");
+    }
+
+    function updateDojoProgress() {
+      const count = dojoSolvedSet.size;
+      document.getElementById("dojo-solved-count").textContent = count;
+      document.getElementById("dojo-star-count").textContent = count;
+      document.getElementById("dojo-progress-bar").style.width = `${(count / 9) * 100}%`;
+
+      const badge = document.getElementById("dojo-rank-badge");
+      if (count <= 2) {
+        badge.textContent = "🌱 农场学徒";
+      } else if (count <= 5) {
+        badge.textContent = "🪄 假设达人";
+      } else if (count <= 8) {
+        badge.textContent = "🔥 解题高手";
+      } else {
+        badge.textContent = "👑 鸡兔同笼大宗师！";
+      }
+    }
+
+    // =========================================================================
+    // 7. 轻量级彩带庆祝动画
+    // =========================================================================
+    function launchConfetti() {
+      const canvas = document.getElementById("confetti-canvas");
+      const ctx = canvas.getContext("2d");
+      canvas.classList.remove("hidden");
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+
+      const colors = ["#34d399", "#fbbf24", "#38bdf8", "#fb7185", "#a78bfa"];
+      const particles = Array.from({ length: 85 }, () => ({
+        x: Math.random() * canvas.width,
+        y: -20 - Math.random() * 180,
+        w: 8 + Math.random() * 6,
+        h: 6 + Math.random() * 6,
+        vx: (Math.random() - 0.5) * 4,
+        vy: 3 + Math.random() * 4,
+        rot: Math.random() * 360,
+        vrot: (Math.random() - 0.5) * 10,
+        color: colors[Math.floor(Math.random() * colors.length)]
+      }));
+
+      let frames = 0;
+      function draw() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        particles.forEach((p) => {
+          p.x += p.vx;
+          p.y += p.vy;
+          p.rot += p.vrot;
+          ctx.save();
+          ctx.translate(p.x, p.y);
+          ctx.rotate((p.rot * Math.PI) / 180);
+          ctx.fillStyle = p.color;
+          ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+          ctx.restore();
+        });
+        frames++;
+        if (frames < 120) {
+          requestAnimationFrame(draw);
+        } else {
+          canvas.classList.add("hidden");
+        }
+      }
+      draw();
+    }
+
+    // 页面加载完成后初始化所有模块
+    window.onload = function () {
+      renderFarm();
+      renderAssume();
+      setLiftStage(0);
+      renderDojoList();
+    };
+  </script>
+  <!-- Cloudflare Web Analytics --><script>(function(){var h=String(location&&location.hostname||'').toLowerCase();if(["luojinping.com","www.luojinping.com"].indexOf(h)===-1)return;try{var p=new URLSearchParams(location.search||'').get('debug_no_track');if(p==='1')localStorage.setItem("ai_daily_no_track",'1');else if(p==='0')localStorage.removeItem("ai_daily_no_track");if(localStorage.getItem("ai_daily_no_track")==='1'||localStorage.getItem("ai_daily_no_track")==='true')return;}catch(_){}var s=document.createElement('script');s.defer=true;s.src='https://static.cloudflareinsights.com/beacon.min.js';s.setAttribute('data-cf-beacon','{"token":"e8b65008306a4e0da3c280747b56211c"}');(document.body||document.head||document.documentElement).appendChild(s);})();</script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>
