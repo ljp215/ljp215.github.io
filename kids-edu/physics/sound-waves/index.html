@@ -1,0 +1,2909 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta http-equiv="Content-Security-Policy" content="upgrade-insecure-requests; block-all-mixed-content" />
+  <title>🎸 看得见的声音实验室：振动·音高·音量与传声 - 四年级科学物理启蒙</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    body {
+      font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Helvetica Neue", Arial, sans-serif;
+      background: linear-gradient(160deg, #fffdf5 0%, #f0f9ff 48%, #eef2ff 100%);
+      min-height: 100vh;
+      color: #1e293b;
+    }
+
+    /* 科学实验室自定义滑块 */
+    input[type="range"].lab-slider {
+      -webkit-appearance: none;
+      appearance: none;
+      height: 14px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #38bdf8 0%, #6366f1 55%, #f59e0b 100%);
+      outline: none;
+    }
+    input[type="range"].lab-slider::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: #ffffff;
+      border: 4px solid #4f46e5;
+      box-shadow: 0 4px 10px rgba(79, 70, 229, 0.32);
+      cursor: pointer;
+      transition: transform 0.15s ease;
+    }
+    input[type="range"].lab-slider::-webkit-slider-thumb:hover {
+      transform: scale(1.15);
+    }
+
+    input[type="range"].amber-slider {
+      -webkit-appearance: none;
+      appearance: none;
+      height: 14px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #fde68a 0%, #f59e0b 55%, #ef4444 100%);
+      outline: none;
+    }
+    input[type="range"].amber-slider::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: #ffffff;
+      border: 4px solid #f59e0b;
+      box-shadow: 0 4px 10px rgba(245, 158, 11, 0.35);
+      cursor: pointer;
+      transition: transform 0.15s ease;
+    }
+    input[type="range"].amber-slider::-webkit-slider-thumb:hover {
+      transform: scale(1.15);
+    }
+
+    input[type="range"].teal-slider {
+      -webkit-appearance: none;
+      appearance: none;
+      height: 14px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #94a3b8 0%, #2dd4bf 50%, #0ea5e9 100%);
+      outline: none;
+    }
+    input[type="range"].teal-slider::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: #ffffff;
+      border: 4px solid #0d9488;
+      box-shadow: 0 4px 10px rgba(13, 148, 136, 0.32);
+      cursor: pointer;
+      transition: transform 0.15s ease;
+    }
+    input[type="range"].teal-slider::-webkit-slider-thumb:hover {
+      transform: scale(1.15);
+    }
+
+    @keyframes popBounce {
+      0% { transform: scale(0.72); opacity: 0.4; }
+      60% { transform: scale(1.08); }
+      100% { transform: scale(1); opacity: 1; }
+    }
+    .animate-pop {
+      animation: popBounce 0.32s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    @keyframes pulseGlow {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(14, 165, 233, 0.35); }
+      50% { box-shadow: 0 0 0 10px rgba(14, 165, 233, 0); }
+    }
+    .glow-ring {
+      animation: pulseGlow 1.8s infinite;
+    }
+
+    #confetti-canvas {
+      pointer-events: none;
+    }
+  </style>
+</head>
+<body class="pb-16">
+  <!-- 彩带庆祝画布 -->
+  <canvas id="confetti-canvas" class="fixed inset-0 z-50 w-full h-full hidden"></canvas>
+
+  <div class="max-w-6xl mx-auto px-3 sm:px-6 pt-4 sm:pt-6">
+    <!-- 面包屑导航 -->
+    <nav class="mb-3 text-xs sm:text-sm font-bold text-slate-500 flex flex-wrap items-center gap-2 px-1">
+      <a href="/kids-edu/" class="hover:text-sky-700 transition">🚀 趣味探索乐园</a>
+      <span>/</span>
+      <a href="/kids-edu/physics/" class="hover:text-sky-700 transition">🪐 奇妙物理世界</a>
+      <span>/</span>
+      <span class="text-slate-800">🎸 看得见的声音实验室</span>
+    </nav>
+
+    <!-- ==================== 顶部科学实验室标题栏 ==================== -->
+    <header class="bg-white/95 backdrop-blur rounded-3xl shadow-md border-2 border-sky-200/80 p-4 sm:p-6 mb-5">
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+        <div class="flex items-center gap-3.5">
+          <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-sky-400 via-indigo-500 to-teal-400 flex items-center justify-center text-3xl shadow-sm shrink-0 border-2 border-white">
+            🎸
+          </div>
+          <div>
+            <div class="flex flex-wrap items-center gap-2">
+              <h1 class="text-2xl sm:text-3xl font-black text-slate-800 tracking-tight">
+                看得见的声音实验室
+              </h1>
+              <span class="px-2.5 py-0.5 rounded-full text-xs font-extrabold bg-amber-100 text-amber-800 border border-amber-300">
+                四上《科学》第一单元 · 声音
+              </span>
+            </div>
+            <p class="text-xs sm:text-sm text-indigo-700 font-bold mt-1">
+              把看不见的“声波”变成动态波形！亲手做音叉、钢尺、三弦琴、敲水杯 vs 吹水瓶与真空传声实验
+            </p>
+          </div>
+        </div>
+
+        <!-- 真实发声开关按钮 -->
+        <div class="flex flex-wrap items-center gap-2.5 self-start md:self-auto">
+          <button id="btn-sound-toggle" onclick="toggleGlobalSound()"
+            class="flex items-center gap-2 px-4 py-2.5 rounded-2xl font-extrabold text-sm transition-all shadow-sm border-2 bg-emerald-500 text-white border-emerald-600 hover:bg-emerald-600 active:scale-95">
+            <span id="sound-toggle-icon">🔊</span>
+            <span id="sound-toggle-text">真实发声：已开启</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- ==================== 4 大主导航标签页 ==================== -->
+    <nav class="grid grid-cols-2 lg:grid-cols-4 gap-2.5 sm:gap-3 mb-6" role="tablist">
+      <button onclick="switchMainTab('osc')" id="nav-osc"
+        class="nav-btn flex items-center justify-center gap-1.5 py-3.5 px-3 rounded-2xl font-extrabold text-xs sm:text-sm md:text-base transition-all shadow-md border-2 bg-indigo-600 text-white border-indigo-600">
+        <span>〰️</span><span>声波示波器：音量 vs 音高</span>
+      </button>
+      <button onclick="switchMainTab('ruler')" id="nav-ruler"
+        class="nav-btn flex items-center justify-center gap-1.5 py-3.5 px-3 rounded-2xl font-extrabold text-xs sm:text-sm md:text-base transition-all shadow-sm border-2 bg-white text-slate-600 border-sky-200 hover:border-indigo-400">
+        <span>📏</span><span>钢尺与琴弦：控制变量法</span>
+      </button>
+      <button onclick="switchMainTab('bottle')" id="nav-bottle"
+        class="nav-btn flex items-center justify-center gap-1.5 py-3.5 px-3 rounded-2xl font-extrabold text-xs sm:text-sm md:text-base transition-all shadow-sm border-2 bg-white text-slate-600 border-sky-200 hover:border-teal-400">
+        <span>🥤</span><span>敲水杯 vs 吹水瓶 &amp; 传声鼓膜</span>
+      </button>
+      <button onclick="switchMainTab('dojo')" id="nav-dojo"
+        class="nav-btn flex items-center justify-center gap-1.5 py-3.5 px-3 rounded-2xl font-extrabold text-xs sm:text-sm md:text-base transition-all shadow-sm border-2 bg-white text-slate-600 border-sky-200 hover:border-amber-400">
+        <span>🏆</span><span>分级闯关道场</span>
+      </button>
+    </nav>
+
+    <!-- ===================================================================== -->
+    <!-- TAB 1: 〰️ 声波示波器：音量 vs 音高                                      -->
+    <!-- ===================================================================== -->
+    <section id="tab-osc" class="space-y-5">
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+        <!-- 左侧：发声体观察窗 -->
+        <div class="bg-white/95 rounded-3xl shadow-md border-2 border-sky-200 p-4 sm:p-6 flex flex-col justify-between">
+          <div>
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+              <h2 class="text-lg sm:text-xl font-black text-slate-800 flex items-center gap-2">
+                <span>🔍</span><span>发声体观察窗（放大法看振动）</span>
+              </h2>
+              <span id="osc-vib-badge" class="px-3 py-1 rounded-full text-xs font-extrabold bg-emerald-100 text-emerald-700 border border-emerald-300">
+                ✨ 正在振动发声
+              </span>
+            </div>
+
+            <!-- 音叉 vs 大鼓 切换 -->
+            <div class="grid grid-cols-2 gap-2 mb-3">
+              <button id="btn-src-fork" onclick="setOscSource('fork')"
+                class="py-2.5 px-3 rounded-2xl font-extrabold text-xs sm:text-sm border-2 transition-all bg-sky-500 text-white border-sky-600 shadow-sm">
+                🔔 音叉 + 乒乓球/水面波纹
+              </button>
+              <button id="btn-src-drum" onclick="setOscSource('drum')"
+                class="py-2.5 px-3 rounded-2xl font-extrabold text-xs sm:text-sm border-2 transition-all bg-slate-50 text-slate-600 border-slate-200 hover:border-sky-300">
+                🥁 大鼓 + 鼓面跳舞小豆子
+              </button>
+            </div>
+
+            <!-- SVG 发声体动画舞台 -->
+            <div class="relative bg-gradient-to-b from-sky-50 via-white to-amber-50/40 rounded-2xl border-2 border-sky-100 p-2 overflow-hidden">
+              <svg id="osc-source-svg" viewBox="0 0 460 280" class="w-full h-64 sm:h-72 select-none">
+                <!-- ====== 场景 1：音叉 + 悬线乒乓球 + 水面波纹 ====== -->
+                <g id="svg-fork-scene">
+                  <!-- 顶部支架横梁 -->
+                  <rect x="235" y="16" width="125" height="10" rx="5" fill="#64748b" />
+                  <rect x="342" y="16" width="12" height="225" rx="4" fill="#94a3b8" />
+                  <rect x="315" y="236" width="66" height="12" rx="6" fill="#64748b" />
+
+                  <!-- 水面浅盘（下方展示水面波纹放大法） -->
+                  <ellipse cx="170" cy="248" rx="95" ry="18" fill="#bae6fd" stroke="#38bdf8" stroke-width="2.5" />
+                  <ellipse id="fork-ripple-1" cx="170" cy="248" rx="22" ry="5" fill="none" stroke="#0284c7" stroke-width="2" opacity="0.7" />
+                  <ellipse id="fork-ripple-2" cx="170" cy="248" rx="48" ry="10" fill="none" stroke="#0ea5e9" stroke-width="1.8" opacity="0.45" />
+                  <ellipse id="fork-ripple-3" cx="170" cy="248" rx="74" ry="14" fill="none" stroke="#38bdf8" stroke-width="1.5" opacity="0.25" />
+                  <text x="170" y="274" text-anchor="middle" font-size="11" font-weight="bold" fill="#0369a1">💧 水面波纹（微小振动激起水花波纹）</text>
+
+                  <!-- 共鸣木盒 -->
+                  <rect x="132" y="196" width="76" height="42" rx="8" fill="#d97706" stroke="#92400e" stroke-width="2.5" />
+                  <rect x="142" y="206" width="56" height="22" rx="4" fill="#78350f" />
+                  <text x="170" y="221" text-anchor="middle" font-size="10" font-weight="bold" fill="#fef3c7">共鸣箱</text>
+
+                  <!-- 音叉柄 -->
+                  <rect x="165" y="152" width="10" height="46" rx="4" fill="#94a3b8" stroke="#475569" stroke-width="2" />
+                  <!-- 音叉底部U形弯 -->
+                  <path d="M 142 132 Q 142 156 170 156 Q 198 156 198 132" fill="none" stroke="#64748b" stroke-width="10" stroke-linecap="round" />
+
+                  <!-- 左右音叉臂（随频率与振幅动态摆动） -->
+                  <line id="fork-prong-left" x1="142" y1="132" x2="142" y2="54" stroke="#64748b" stroke-width="10" stroke-linecap="round" />
+                  <line id="fork-prong-right" x1="198" y1="132" x2="198" y2="54" stroke="#64748b" stroke-width="10" stroke-linecap="round" />
+
+                  <!-- 振动残影线 -->
+                  <g id="fork-motion-lines" opacity="0.75">
+                    <path d="M 126 65 Q 118 92 126 120" fill="none" stroke="#38bdf8" stroke-width="2.5" stroke-dasharray="4 3" />
+                    <path d="M 118 72 Q 108 92 118 112" fill="none" stroke="#818cf8" stroke-width="2" stroke-dasharray="3 3" />
+                    <path d="M 214 65 Q 222 92 214 120" fill="none" stroke="#38bdf8" stroke-width="2.5" stroke-dasharray="4 3" />
+                  </g>
+
+                  <!-- 悬线乒乓球（放大法核心） -->
+                  <g id="fork-pingpong-group">
+                    <line id="pingpong-string" x1="242" y1="24" x2="215" y2="86" stroke="#475569" stroke-width="2" />
+                    <circle id="pingpong-ball" cx="215" cy="86" r="14" fill="#fb923c" stroke="#c2410c" stroke-width="2.5" />
+                    <circle id="pingpong-highlight" cx="211" cy="81" r="4" fill="#ffedd5" />
+                  </g>
+                  <text x="275" y="54" font-size="11.5" font-weight="bold" fill="#c2410c">🏓 悬线乒乓球</text>
+                  <text x="262" y="70" font-size="10.5" font-weight="bold" fill="#ea580c">把微小振动“放大”！</text>
+
+                  <!-- 用手握住音叉图层（默认隐藏，点击“用手握住音叉”显示） -->
+                  <g id="fork-hand-grip" class="hidden">
+                    <rect x="122" y="72" width="96" height="44" rx="18" fill="#fed7aa" stroke="#ea580c" stroke-width="3" />
+                    <line x1="138" y1="84" x2="204" y2="84" stroke="#fb923c" stroke-width="2.5" stroke-linecap="round" />
+                    <line x1="138" y1="95" x2="204" y2="95" stroke="#fb923c" stroke-width="2.5" stroke-linecap="round" />
+                    <line x1="138" y1="106" x2="204" y2="106" stroke="#fb923c" stroke-width="2.5" stroke-linecap="round" />
+                    <text x="170" y="42" text-anchor="middle" font-size="13" font-weight="900" fill="#e11d48">✋ 已紧紧握住：振动停止 → 声音消失！</text>
+                  </g>
+                </g>
+
+                <!-- ====== 场景 2：大鼓 + 跳舞小豆子 ====== -->
+                <g id="svg-drum-scene" class="hidden">
+                  <!-- 高度标尺 -->
+                  <line x1="68" y1="45" x2="68" y2="155" stroke="#94a3b8" stroke-width="2" stroke-dasharray="4 3" />
+                  <text x="58" y="54" text-anchor="end" font-size="10.5" font-weight="bold" fill="#e11d48">强(高)</text>
+                  <text x="58" y="105" text-anchor="end" font-size="10.5" font-weight="bold" fill="#d97706">中</text>
+                  <text x="58" y="152" text-anchor="end" font-size="10.5" font-weight="bold" fill="#64748b">弱(低)</text>
+
+                  <!-- 大鼓鼓身 -->
+                  <path d="M 105 158 L 95 232 Q 230 262 365 232 L 355 158 Z" fill="#ef4444" stroke="#991b1b" stroke-width="3" />
+                  <!-- 金色鼓钉装饰 -->
+                  <circle cx="130" cy="178" r="4" fill="#fde047" />
+                  <circle cx="180" cy="184" r="4" fill="#fde047" />
+                  <circle cx="230" cy="186" r="4" fill="#fde047" />
+                  <circle cx="280" cy="184" r="4" fill="#fde047" />
+                  <circle cx="330" cy="178" r="4" fill="#fde047" />
+
+                  <!-- 弹性鼓面（随振幅上下起伏） -->
+                  <ellipse cx="230" cy="158" rx="126" ry="24" fill="#fef3c7" stroke="#b45309" stroke-width="3" />
+                  <path id="drum-membrane-curve" d="M 105 158 Q 230 158 355 158" fill="none" stroke="#f59e0b" stroke-width="3.5" stroke-dasharray="6 4" />
+
+                  <!-- 鼓面上跳舞的彩色小豆子 -->
+                  <circle id="drum-bean-0" cx="148" cy="152" r="7.5" fill="#f59e0b" stroke="#92400e" stroke-width="2" />
+                  <circle id="drum-bean-1" cx="176" cy="156" r="8" fill="#10b981" stroke="#065f46" stroke-width="2" />
+                  <circle id="drum-bean-2" cx="206" cy="153" r="7" fill="#3b82f6" stroke="#1e40af" stroke-width="2" />
+                  <circle id="drum-bean-3" cx="232" cy="157" r="8.5" fill="#ec4899" stroke="#9d174d" stroke-width="2" />
+                  <circle id="drum-bean-4" cx="260" cy="154" r="7.5" fill="#8b5cf6" stroke="#5b21b6" stroke-width="2" />
+                  <circle id="drum-bean-5" cx="288" cy="156" r="8" fill="#f97316" stroke="#9a3412" stroke-width="2" />
+                  <circle id="drum-bean-6" cx="314" cy="151" r="7" fill="#14b8a6" stroke="#115e59" stroke-width="2" />
+
+                  <text x="230" y="30" text-anchor="middle" font-size="12.5" font-weight="900" fill="#b45309">
+                    🫘 振幅越大（用力敲），鼓面振动幅度越大，小豆子跳得越高！
+                  </text>
+                </g>
+              </svg>
+            </div>
+          </div>
+
+          <!-- 左卡底部交互按钮：敲击 & 用手握住止振 -->
+          <div class="mt-4 space-y-2.5">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+              <button onclick="triggerOscStrike()"
+                class="py-3 px-4 rounded-2xl font-extrabold text-sm bg-gradient-to-r from-indigo-600 to-sky-500 text-white shadow-md hover:opacity-95 active:scale-95 transition flex items-center justify-center gap-2">
+                <span>🎵</span><span>敲击发声体验</span>
+              </button>
+              <button id="btn-hold-fork" onclick="holdForkStop()"
+                class="py-3 px-4 rounded-2xl font-extrabold text-sm bg-rose-500 text-white border-2 border-rose-600 shadow-md hover:bg-rose-600 active:scale-95 transition flex items-center justify-center gap-2">
+                <span>✋</span><span id="hold-btn-label">用手握住音叉（立刻止振）</span>
+              </button>
+            </div>
+            <div id="osc-stop-proof" class="text-xs sm:text-sm font-bold rounded-2xl p-3 bg-sky-50 text-sky-900 border border-sky-200">
+              🔬 <strong>放大法秘诀：</strong>音叉振动太微小看不清，借助被弹开的<strong>乒乓球</strong>或<strong>水面波纹</strong>就能看清！点击右侧<strong>“✋ 用手握住音叉”</strong>试试会发生什么？
+            </div>
+          </div>
+        </div>
+
+        <!-- 右侧：实时声波示波器与双滑块操控台 -->
+        <div class="bg-white/95 rounded-3xl shadow-md border-2 border-indigo-200 p-4 sm:p-6 flex flex-col justify-between">
+          <div>
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+              <h2 class="text-lg sm:text-xl font-black text-slate-800 flex items-center gap-2">
+                <span>📺</span><span>声波示波器（Oscilloscope）</span>
+              </h2>
+              <div class="flex items-center gap-2">
+                <span id="osc-readout-vol" class="px-2.5 py-1 rounded-xl text-xs font-extrabold bg-amber-100 text-amber-800 border border-amber-300">
+                  音量：较强 (6/10)
+                </span>
+                <span id="osc-readout-pitch" class="px-2.5 py-1 rounded-xl text-xs font-extrabold bg-indigo-100 text-indigo-800 border border-indigo-300">
+                  音高：447 Hz (中音)
+                </span>
+              </div>
+            </div>
+
+            <!-- 示波器画布 -->
+            <div class="relative rounded-2xl overflow-hidden border-2 border-slate-700 bg-slate-900 shadow-inner">
+              <canvas id="osc-canvas" class="w-full h-56 sm:h-64 block"></canvas>
+              <div class="absolute top-2.5 left-3 right-3 flex items-center justify-between text-[11px] font-bold pointer-events-none">
+                <span class="px-2 py-0.5 rounded bg-amber-400/20 text-amber-300 border border-amber-400/40">
+                  ↕ 波峰高度 = 振幅（决定音量强弱）
+                </span>
+                <span class="px-2 py-0.5 rounded bg-sky-400/20 text-sky-300 border border-sky-400/40">
+                  ↔ 波纹疏密 = 频率快慢（决定音高高低）
+                </span>
+              </div>
+            </div>
+
+            <!-- 两个核心控制滑块 -->
+            <div class="mt-4 space-y-4">
+              <!-- 滑块 1：振幅 -> 音量 -->
+              <div class="bg-amber-50/80 rounded-2xl p-3.5 border border-amber-200">
+                <div class="flex items-center justify-between mb-1.5">
+                  <label for="slider-amp" class="text-sm font-black text-amber-900">
+                    💪 敲击/拨动力度（决定振幅 → 音量：强 / 弱）
+                  </label>
+                  <span id="label-amp-val" class="text-sm font-black text-amber-700">6 · 较强</span>
+                </div>
+                <input id="slider-amp" type="range" min="1" max="10" value="6" oninput="onOscSliderChange()"
+                  class="amber-slider w-full cursor-pointer" />
+                <div class="flex justify-between text-xs font-bold text-amber-700/80 mt-1">
+                  <span>1 轻轻敲（振幅小 → 声音弱）</span>
+                  <span>10 用力敲（振幅大 → 声音强）</span>
+                </div>
+              </div>
+
+              <!-- 滑块 2：频率 -> 音高 -->
+              <div class="bg-indigo-50/80 rounded-2xl p-3.5 border border-indigo-200">
+                <div class="flex items-center justify-between mb-1.5">
+                  <label for="slider-freq" class="text-sm font-black text-indigo-900">
+                    ⚡ 振动快慢（决定频率 → 音高：低 / 高）
+                  </label>
+                  <span id="label-freq-val" class="text-sm font-black text-indigo-700">6 · 447 Hz</span>
+                </div>
+                <input id="slider-freq" type="range" min="1" max="10" value="6" oninput="onOscSliderChange()"
+                  class="lab-slider w-full cursor-pointer" />
+                <div class="flex justify-between text-xs font-bold text-indigo-700/80 mt-1">
+                  <span>1 慢速低沉 (180Hz → 音高低)</span>
+                  <span>10 快速清脆 (660Hz → 音高高)</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="mt-3 flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-slate-100">
+            <span class="text-xs font-bold text-slate-500">💡 拖动滑块时会自动同步示波器波形，点击按钮听真实合成音！</span>
+            <button onclick="triggerOscStrike()"
+              class="px-4 py-2 rounded-xl font-extrabold text-xs sm:text-sm bg-indigo-600 text-white hover:bg-indigo-700 transition shadow-sm">
+              🎵 敲击发声体验
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 易错词警报卡片 -->
+      <div class="bg-gradient-to-r from-amber-50 via-orange-50 to-rose-50 rounded-3xl shadow-sm border-2 border-amber-300 p-4 sm:p-6">
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+          <div class="space-y-1.5">
+            <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-black bg-rose-600 text-white">
+              🚨 四上科学头号易错词警报
+            </div>
+            <h3 class="text-base sm:text-lg font-black text-slate-800">
+              平时说“把电视声音调<span class="text-rose-600 underline decoration-wavy">高</span>一点”，科学上其实调大的是<span class="text-amber-700 bg-amber-200/70 px-1.5 rounded">音量（强弱）</span>，不是<span class="text-indigo-700 bg-indigo-100 px-1.5 rounded">音高（高低）</span>！
+            </h3>
+            <p class="text-xs sm:text-sm font-bold text-slate-600 leading-relaxed">
+              • <strong>音量（强 / 弱）</strong>：指声音响不响，由<strong>振幅大小</strong>决定（如用力敲鼓 vs 轻轻敲鼓）。<br />
+              • <strong>音高（高 / 低）</strong>：指声音尖细还是低沉，由<strong>振动快慢（频率）</strong>决定（如女高音尖细清脆 vs 男低音浑厚低沉）。
+            </p>
+          </div>
+          <div class="flex flex-wrap sm:flex-nowrap gap-2.5 shrink-0">
+            <button onclick="demoPresetOsc(2, 10)"
+              class="px-3.5 py-2.5 rounded-2xl bg-white border-2 border-indigo-300 text-indigo-800 font-extrabold text-xs sm:text-sm hover:bg-indigo-50 transition shadow-sm">
+              🐦 听：高音但很弱<br /><span class="text-[11px] font-bold text-slate-500">(660Hz · 力度2)</span>
+            </button>
+            <button onclick="demoPresetOsc(10, 1)"
+              class="px-3.5 py-2.5 rounded-2xl bg-white border-2 border-amber-400 text-amber-900 font-extrabold text-xs sm:text-sm hover:bg-amber-50 transition shadow-sm">
+              🐘 听：低音但很强<br /><span class="text-[11px] font-bold text-slate-500">(180Hz · 力度10)</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- TAB 2: 📏 钢尺与琴弦：控制变量法                                      -->
+    <!-- ===================================================================== -->
+    <section id="tab-ruler" class="hidden space-y-5">
+      <!-- 子实验切换栏 -->
+      <div class="bg-white/95 rounded-3xl shadow-sm border-2 border-indigo-200 p-2.5 flex flex-col sm:flex-row gap-2">
+        <button id="btn-sub-ruler-a" onclick="switchRulerSub('a')"
+          class="flex-1 py-3 px-4 rounded-2xl font-extrabold text-sm sm:text-base transition-all bg-indigo-600 text-white shadow-sm">
+          📏 实验 A：桌边拨动钢尺实验（四上课本必考）
+        </button>
+        <button id="btn-sub-ruler-b" onclick="switchRulerSub('b')"
+          class="flex-1 py-3 px-4 rounded-2xl font-extrabold text-sm sm:text-base transition-all bg-slate-50 text-slate-600 hover:bg-indigo-50">
+          🎸 实验 B：三弦琴控制变量工作台（长短·粗细·松紧）
+        </button>
+      </div>
+
+      <!-- ==================== 实验 A：桌边拨动钢尺实验 ==================== -->
+      <div id="panel-ruler-a" class="space-y-5">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+          <!-- 左：钢尺交互舞台 (7 cols) -->
+          <div class="lg:col-span-7 bg-white/95 rounded-3xl shadow-md border-2 border-sky-200 p-4 sm:p-6">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+              <h2 class="text-lg sm:text-xl font-black text-slate-800">
+                📏 桌边拨动钢尺：伸出长短与音高
+              </h2>
+              <span class="px-3 py-1 rounded-full text-xs font-extrabold bg-teal-100 text-teal-800 border border-teal-300">
+                🔒 控制变量：每次拨动力度相同
+              </span>
+            </div>
+
+            <!-- 伸出长度选择按钮 -->
+            <div class="mb-3">
+              <div class="text-xs sm:text-sm font-extrabold text-slate-600 mb-2">
+                1️⃣ 选择钢尺伸出桌面的长度：
+              </div>
+              <div class="grid grid-cols-4 gap-2">
+                <button id="btn-len-8" onclick="selectRulerLength(8)"
+                  class="py-2.5 rounded-2xl font-black text-sm border-2 transition-all bg-indigo-600 text-white border-indigo-600 shadow-sm">
+                  8 cm
+                </button>
+                <button id="btn-len-12" onclick="selectRulerLength(12)"
+                  class="py-2.5 rounded-2xl font-black text-sm border-2 transition-all bg-slate-50 text-slate-700 border-slate-200 hover:border-indigo-400">
+                  12 cm
+                </button>
+                <button id="btn-len-16" onclick="selectRulerLength(16)"
+                  class="py-2.5 rounded-2xl font-black text-sm border-2 transition-all bg-slate-50 text-slate-700 border-slate-200 hover:border-indigo-400">
+                  16 cm
+                </button>
+                <button id="btn-len-20" onclick="selectRulerLength(20)"
+                  class="py-2.5 rounded-2xl font-black text-sm border-2 transition-all bg-slate-50 text-slate-700 border-slate-200 hover:border-indigo-400">
+                  20 cm
+                </button>
+              </div>
+            </div>
+
+            <!-- 钢尺 SVG 舞台 -->
+            <div class="bg-gradient-to-b from-sky-50/70 to-amber-50/50 rounded-2xl border-2 border-sky-100 p-2">
+              <svg id="ruler-svg" viewBox="0 0 500 245" class="w-full h-56 sm:h-64 select-none">
+                <!-- 木质实验桌 -->
+                <rect x="0" y="138" width="210" height="22" rx="3" fill="#d97706" stroke="#92400e" stroke-width="2.5" />
+                <rect x="18" y="160" width="22" height="85" fill="#b45309" />
+                <rect x="165" y="160" width="18" height="85" fill="#b45309" />
+                <text x="102" y="153" text-anchor="middle" font-size="11" font-weight="bold" fill="#fef3c7">坚固木桌面</text>
+
+                <!-- 桌内固定钢尺段 -->
+                <rect id="ruler-fixed-part" x="62" y="129" width="148" height="9" rx="2" fill="#94a3b8" stroke="#475569" stroke-width="2" />
+
+                <!-- 用手用力按紧桌内一端 -->
+                <g id="ruler-press-hand">
+                  <path d="M 115 72 L 115 112 Q 115 128 135 128 L 195 128 Q 206 128 206 118 Q 206 108 192 108 L 160 108 L 160 72 Z"
+                    fill="#fed7aa" stroke="#c2410c" stroke-width="2.5" />
+                  <path d="M 138 42 L 138 66 M 129 57 L 138 68 L 147 57" fill="none" stroke="#e11d48" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+                  <text x="138" y="34" text-anchor="middle" font-size="11" font-weight="900" fill="#be123c">🤚 用力按紧桌边防撞击</text>
+                </g>
+
+                <!-- 伸出桌面的自由振动钢尺段（动态弯曲 + 残影） -->
+                <path id="ruler-ghost-up" d="M 210 133.5 Q 260 133.5 306 133.5" fill="none" stroke="#6366f1" stroke-width="7" stroke-linecap="round" opacity="0" />
+                <path id="ruler-ghost-down" d="M 210 133.5 Q 260 133.5 306 133.5" fill="none" stroke="#38bdf8" stroke-width="7" stroke-linecap="round" opacity="0" />
+                <path id="ruler-free-part" d="M 210 133.5 Q 258 133.5 306 133.5" fill="none" stroke="#64748b" stroke-width="9" stroke-linecap="round" />
+
+                <!-- 伸出长度标注双箭头 -->
+                <g id="ruler-dim-group">
+                  <line x1="210" y1="184" x2="210" y2="206" stroke="#4f46e5" stroke-width="2" stroke-dasharray="3 2" />
+                  <line id="ruler-dim-end-tick" x1="306" y1="154" x2="306" y2="206" stroke="#4f46e5" stroke-width="2" stroke-dasharray="3 2" />
+                  <line id="ruler-dim-line" x1="212" y1="196" x2="304" y2="196" stroke="#4f46e5" stroke-width="2.5" />
+                  <text id="ruler-dim-text" x="258" y="216" text-anchor="middle" font-size="13" font-weight="900" fill="#4338ca">
+                    伸出长度：8 cm
+                  </text>
+                </g>
+
+                <!-- 实时振动状态提示 -->
+                <text id="ruler-live-label" x="345" y="76" text-anchor="middle" font-size="13" font-weight="900" fill="#0f766e">
+                  点击下方按钮拨动钢尺！
+                </text>
+              </svg>
+            </div>
+
+            <!-- 拨动操作按钮 -->
+            <div class="mt-4 grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+              <button onclick="pluckSteelRuler()"
+                class="py-3 px-4 rounded-2xl font-extrabold text-sm bg-gradient-to-r from-indigo-600 to-sky-500 text-white shadow-md hover:opacity-95 active:scale-95 transition flex items-center justify-center gap-2">
+                <span>👆</span><span>按相同力度拨动钢尺</span>
+              </button>
+              <button onclick="autoSweepRulerAll()"
+                class="py-3 px-4 rounded-2xl font-extrabold text-sm bg-amber-100 text-amber-900 border-2 border-amber-300 hover:bg-amber-200 active:scale-95 transition flex items-center justify-center gap-2">
+                <span>▶️</span><span>连拨 8→12→16→20cm 听阶梯变化</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- 右：四上科学实验记录柱状图 (5 cols) -->
+          <div class="lg:col-span-5 bg-white/95 rounded-3xl shadow-md border-2 border-indigo-200 p-4 sm:p-6 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between mb-2">
+                <h3 class="text-base sm:text-lg font-black text-slate-800">
+                  📊 四上科学实验记录柱状图
+                </h3>
+                <span id="ruler-tested-count" class="text-xs font-extrabold px-2.5 py-1 rounded-full bg-indigo-50 text-indigo-700 border border-indigo-200">
+                  已测 0 / 4 组
+                </span>
+              </div>
+              <p class="text-xs font-bold text-slate-500 mb-4">
+                每次拨动后自动填涂对应音高柱形（点击柱子也可直接重听对比）：
+              </p>
+
+              <!-- 4档音高柱状图（高 · 较高 · 较低 · 低） -->
+              <div class="bg-slate-50 rounded-2xl border border-slate-200 p-4">
+                <div class="flex items-end justify-around h-44 gap-3 pt-4 border-b-2 border-slate-300 relative">
+                  <!-- Y轴刻度标签 -->
+                  <div class="flex flex-col justify-between h-full text-[11px] font-black text-slate-400 pr-1 pb-1">
+                    <span>高</span>
+                    <span>较高</span>
+                    <span>较低</span>
+                    <span>低</span>
+                  </div>
+
+                  <!-- 8cm 柱 -->
+                  <button onclick="selectRulerLength(8); pluckSteelRuler();" class="flex-1 flex flex-col items-center justify-end h-full group">
+                    <span id="bar-tag-8" class="text-[11px] font-black text-slate-400 mb-1">待测</span>
+                    <div id="bar-fill-8" style="height: 92%;"
+                      class="w-full max-w-[46px] rounded-t-xl border-2 border-dashed border-indigo-300 bg-indigo-100/40 transition-all duration-300 group-hover:border-indigo-500"></div>
+                  </button>
+
+                  <!-- 12cm 柱 -->
+                  <button onclick="selectRulerLength(12); pluckSteelRuler();" class="flex-1 flex flex-col items-center justify-end h-full group">
+                    <span id="bar-tag-12" class="text-[11px] font-black text-slate-400 mb-1">待测</span>
+                    <div id="bar-fill-12" style="height: 68%;"
+                      class="w-full max-w-[46px] rounded-t-xl border-2 border-dashed border-sky-300 bg-sky-100/40 transition-all duration-300 group-hover:border-sky-500"></div>
+                  </button>
+
+                  <!-- 16cm 柱 -->
+                  <button onclick="selectRulerLength(16); pluckSteelRuler();" class="flex-1 flex flex-col items-center justify-end h-full group">
+                    <span id="bar-tag-16" class="text-[11px] font-black text-slate-400 mb-1">待测</span>
+                    <div id="bar-fill-16" style="height: 45%;"
+                      class="w-full max-w-[46px] rounded-t-xl border-2 border-dashed border-teal-300 bg-teal-100/40 transition-all duration-300 group-hover:border-teal-500"></div>
+                  </button>
+
+                  <!-- 20cm 柱 -->
+                  <button onclick="selectRulerLength(20); pluckSteelRuler();" class="flex-1 flex flex-col items-center justify-end h-full group">
+                    <span id="bar-tag-20" class="text-[11px] font-black text-slate-400 mb-1">待测</span>
+                    <div id="bar-fill-20" style="height: 24%;"
+                      class="w-full max-w-[46px] rounded-t-xl border-2 border-dashed border-amber-300 bg-amber-100/40 transition-all duration-300 group-hover:border-amber-500"></div>
+                  </button>
+                </div>
+
+                <!-- X轴标签 -->
+                <div class="flex items-center justify-around pl-7 pt-2 text-xs font-black text-slate-700">
+                  <span class="flex-1 text-center">8 cm<br /><span class="text-[10px] text-slate-400">振动最快</span></span>
+                  <span class="flex-1 text-center">12 cm<br /><span class="text-[10px] text-slate-400">振动较快</span></span>
+                  <span class="flex-1 text-center">16 cm<br /><span class="text-[10px] text-slate-400">振动较慢</span></span>
+                  <span class="flex-1 text-center">20 cm<br /><span class="text-[10px] text-slate-400">振动最慢</span></span>
+                </div>
+              </div>
+            </div>
+
+            <!-- 必背实验规范与结论 -->
+            <div class="mt-4 rounded-2xl bg-indigo-50/90 border-2 border-indigo-200 p-3.5 text-xs sm:text-sm space-y-1.5">
+              <div class="font-black text-indigo-900">📌 实验控制变量铁律 &amp; 核心结论：</div>
+              <p class="font-bold text-slate-700 leading-relaxed">
+                1. 必须<strong>用力按紧尺子桌内一端</strong>防止撞击桌面产生杂音，且每次<strong>拨动的力度（下压幅度）必须相同</strong>！<br />
+                2. <strong class="text-indigo-700">结论：钢尺伸出桌面越短，振动越快，声音越高；伸出越长，振动越慢，声音越低！</strong>
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ==================== 实验 B：三弦琴控制变量工作台 ==================== -->
+      <div id="panel-ruler-b" class="hidden space-y-5">
+        <div class="bg-white/95 rounded-3xl shadow-md border-2 border-indigo-200 p-4 sm:p-6">
+          <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3 mb-4">
+            <div>
+              <h2 class="text-lg sm:text-xl font-black text-slate-800">
+                🎸 三弦琴控制变量工作台（长短 · 粗细 · 松紧）
+              </h2>
+              <p class="text-xs sm:text-sm font-bold text-slate-600 mt-0.5">
+                探究哪个因素时，只能改变<strong>这 1 个变量</strong>，其余两个条件必须保持完全相同！
+              </p>
+            </div>
+            <!-- 3 个一键标准对比实验按钮 -->
+            <div class="flex flex-wrap gap-2">
+              <button onclick="applyStandardStringExp('length')"
+                class="px-3 py-2 rounded-xl font-extrabold text-xs bg-indigo-600 text-white hover:bg-indigo-700 transition shadow-sm">
+                🔬 对比长短 (锁定粗细松紧)
+              </button>
+              <button onclick="applyStandardStringExp('thick')"
+                class="px-3 py-2 rounded-xl font-extrabold text-xs bg-teal-600 text-white hover:bg-teal-700 transition shadow-sm">
+                🔬 对比粗细 (锁定长短松紧)
+              </button>
+              <button onclick="applyStandardStringExp('tension')"
+                class="px-3 py-2 rounded-xl font-extrabold text-xs bg-amber-500 text-white hover:bg-amber-600 transition shadow-sm">
+                🔬 对比松紧 (锁定长短粗细)
+              </button>
+            </div>
+          </div>
+
+          <!-- 控制变量实时检测横幅 -->
+          <div id="string-cv-banner" class="mb-4 rounded-2xl p-3 text-xs sm:text-sm font-extrabold bg-emerald-50 text-emerald-800 border-2 border-emerald-300">
+            ✅ 标准控制变量实验：当前仅改变【发声有效长度】（短 vs 长），已锁定【粗细相同、松紧相同】！
+          </div>
+
+          <!-- 双弦对比琴板 SVG -->
+          <div class="bg-gradient-to-r from-amber-900 via-amber-800 to-amber-900 rounded-2xl p-3 sm:p-4 border-4 border-amber-950/30 shadow-inner mb-5">
+            <svg id="strings-svg" viewBox="0 0 680 210" class="w-full h-44 sm:h-52 select-none">
+              <!-- 共鸣音孔 -->
+              <circle cx="350" cy="105" r="62" fill="#451a03" stroke="#fbbf24" stroke-width="4" />
+              <circle cx="350" cy="105" r="54" fill="none" stroke="#d97706" stroke-width="1.5" stroke-dasharray="5 4" />
+
+              <!-- 品格线 -->
+              <line x1="210" y1="22" x2="210" y2="188" stroke="#fde68a" stroke-width="3" opacity="0.55" />
+              <line x1="330" y1="22" x2="330" y2="188" stroke="#fde68a" stroke-width="3" opacity="0.55" />
+              <text x="210" y="16" text-anchor="middle" font-size="10" font-weight="bold" fill="#fef3c7">中弦品格</text>
+              <text x="330" y="16" text-anchor="middle" font-size="10" font-weight="bold" fill="#fef3c7">短弦品格</text>
+
+              <!-- 左右琴桥 -->
+              <rect x="92" y="25" width="12" height="160" rx="4" fill="#fef3c7" stroke="#78350f" stroke-width="2" />
+              <rect x="596" y="25" width="14" height="160" rx="4" fill="#fef3c7" stroke="#78350f" stroke-width="2" />
+
+              <!-- ===== A 弦（上方实验弦） ===== -->
+              <!-- 调音旋钮 A -->
+              <g id="peg-a-group" transform="translate(52, 66)">
+                <circle cx="0" cy="0" r="18" fill="#e2e8f0" stroke="#475569" stroke-width="2.5" />
+                <rect id="peg-a-bar" x="-13" y="-4" width="26" height="8" rx="4" fill="#0ea5e9" transform="rotate(0)" />
+              </g>
+              <text x="52" y="38" text-anchor="middle" font-size="11" font-weight="bold" fill="#bae6fd">A弦旋钮</text>
+
+              <!-- A弦静止段 + 发声振动段 -->
+              <line id="str-a-dead" x1="98" y1="66" x2="330" y2="66" stroke="#94a3b8" stroke-width="3.6" opacity="0.45" />
+              <path id="str-a-vib" d="M 330 66 Q 463 66 596 66" fill="none" stroke="#38bdf8" stroke-width="3.6" stroke-linecap="round" />
+              <!-- 按弦手指压扣 A -->
+              <circle id="fret-stop-a" cx="330" cy="66" r="10" fill="#0284c7" stroke="#ffffff" stroke-width="2.5" />
+              <text x="642" y="70" text-anchor="middle" font-size="12.5" font-weight="900" fill="#bae6fd" id="svg-pitch-a">A弦: 440Hz</text>
+
+              <!-- ===== B 弦（下方对比弦） ===== -->
+              <!-- 调音旋钮 B -->
+              <g id="peg-b-group" transform="translate(52, 146)">
+                <circle cx="0" cy="0" r="18" fill="#e2e8f0" stroke="#475569" stroke-width="2.5" />
+                <rect id="peg-b-bar" x="-13" y="-4" width="26" height="8" rx="4" fill="#f59e0b" transform="rotate(0)" />
+              </g>
+              <text x="52" y="184" text-anchor="middle" font-size="11" font-weight="bold" fill="#fde68a">B弦旋钮</text>
+
+              <!-- B弦静止段 + 发声振动段 -->
+              <line id="str-b-dead" x1="98" y1="146" x2="98" y2="146" stroke="#94a3b8" stroke-width="3.6" opacity="0.45" />
+              <path id="str-b-vib" d="M 98 146 Q 347 146 596 146" fill="none" stroke="#fbbf24" stroke-width="3.6" stroke-linecap="round" />
+              <!-- 按弦手指压扣 B -->
+              <circle id="fret-stop-b" cx="98" cy="146" r="10" fill="#d97706" stroke="#ffffff" stroke-width="2.5" />
+              <text x="642" y="150" text-anchor="middle" font-size="12.5" font-weight="900" fill="#fde68a" id="svg-pitch-b">B弦: 262Hz</text>
+            </svg>
+
+            <div class="flex flex-wrap items-center justify-center gap-3 mt-2">
+              <button onclick="pluckLabString('A')"
+                class="px-5 py-2.5 rounded-2xl font-extrabold text-xs sm:text-sm bg-sky-500 text-white hover:bg-sky-400 active:scale-95 transition shadow">
+                🎵 拨动 A 弦
+              </button>
+              <button onclick="pluckLabString('B')"
+                class="px-5 py-2.5 rounded-2xl font-extrabold text-xs sm:text-sm bg-amber-500 text-white hover:bg-amber-400 active:scale-95 transition shadow">
+                🎵 拨动 B 弦
+              </button>
+              <button onclick="comparePluckBothStrings()"
+                class="px-5 py-2.5 rounded-2xl font-extrabold text-xs sm:text-sm bg-white text-slate-900 hover:bg-amber-50 active:scale-95 transition shadow">
+                🔊 连拨 A 弦 → B 弦 听高低对比
+              </button>
+            </div>
+          </div>
+
+          <!-- A弦 与 B弦 参数调节面板 -->
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <!-- A弦控制卡 -->
+            <div class="rounded-2xl bg-sky-50/80 border-2 border-sky-200 p-4 space-y-3">
+              <div class="flex items-center justify-between">
+                <span class="font-black text-sky-900 text-sm sm:text-base">🔵 实验 A 弦参数设置</span>
+                <span id="badge-str-a" class="px-2.5 py-0.5 rounded-full text-xs font-extrabold bg-sky-600 text-white">音高：较高</span>
+              </div>
+              <div>
+                <div class="text-xs font-extrabold text-slate-600 mb-1">① 发声有效长度（越短音越高）：</div>
+                <div class="grid grid-cols-3 gap-1.5" id="ctrl-a-len"></div>
+              </div>
+              <div>
+                <div class="text-xs font-extrabold text-slate-600 mb-1">② 琴弦粗细（越细音越高）：</div>
+                <div class="grid grid-cols-3 gap-1.5" id="ctrl-a-thick"></div>
+              </div>
+              <div>
+                <div class="text-xs font-extrabold text-slate-600 mb-1">③ 琴弦松紧度（越紧音越高）：</div>
+                <div class="grid grid-cols-3 gap-1.5" id="ctrl-a-tension"></div>
+              </div>
+            </div>
+
+            <!-- B弦控制卡 -->
+            <div class="rounded-2xl bg-amber-50/80 border-2 border-amber-200 p-4 space-y-3">
+              <div class="flex items-center justify-between">
+                <span class="font-black text-amber-900 text-sm sm:text-base">🟠 对比 B 弦参数设置</span>
+                <span id="badge-str-b" class="px-2.5 py-0.5 rounded-full text-xs font-extrabold bg-amber-600 text-white">音高：较低</span>
+              </div>
+              <div>
+                <div class="text-xs font-extrabold text-slate-600 mb-1">① 发声有效长度（越短音越高）：</div>
+                <div class="grid grid-cols-3 gap-1.5" id="ctrl-b-len"></div>
+              </div>
+              <div>
+                <div class="text-xs font-extrabold text-slate-600 mb-1">② 琴弦粗细（越细音越高）：</div>
+                <div class="grid grid-cols-3 gap-1.5" id="ctrl-b-thick"></div>
+              </div>
+              <div>
+                <div class="text-xs font-extrabold text-slate-600 mb-1">③ 琴弦松紧度（越紧音越高）：</div>
+                <div class="grid grid-cols-3 gap-1.5" id="ctrl-b-tension"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 琴弦三规律速记卡 -->
+          <div class="mt-4 grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs sm:text-sm">
+            <div class="rounded-2xl bg-indigo-50 border border-indigo-200 p-3 font-bold text-indigo-900">
+              📏 <strong>长短规律：</strong>粗细、松紧相同时，琴弦<strong>越短</strong> → 振动越快 → <strong>音高越高</strong>！
+            </div>
+            <div class="rounded-2xl bg-teal-50 border border-teal-200 p-3 font-bold text-teal-900">
+              🧵 <strong>粗细规律：</strong>长短、松紧相同时，琴弦<strong>越细</strong> → 振动越快 → <strong>音高越高</strong>！
+            </div>
+            <div class="rounded-2xl bg-amber-50 border border-amber-200 p-3 font-bold text-amber-900">
+              🔩 <strong>松紧规律：</strong>长短、粗细相同时，琴弦<strong>越紧</strong> → 振动越快 → <strong>音高越高</strong>！
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- TAB 3: 🥤 敲水杯 vs 吹水瓶 & 传声鼓膜                                 -->
+    <!-- ===================================================================== -->
+    <section id="tab-bottle" class="hidden space-y-5">
+      <!-- 子标签切换 -->
+      <div class="bg-white/95 rounded-3xl shadow-sm border-2 border-teal-200 p-2.5 flex flex-col sm:flex-row gap-2">
+        <button id="btn-sub-bottle-a" onclick="switchBottleSub('a')"
+          class="flex-1 py-3 px-4 rounded-2xl font-extrabold text-sm sm:text-base transition-all bg-teal-600 text-white shadow-sm">
+          🥤 子实验 A：🔥 敲击水杯 vs 吹响水瓶（反套路终极对比）
+        </button>
+        <button id="btn-sub-bottle-b" onclick="switchBottleSub('b')"
+          class="flex-1 py-3 px-4 rounded-2xl font-extrabold text-sm sm:text-base transition-all bg-slate-50 text-slate-600 hover:bg-teal-50">
+          🔔 子实验 B：真空玻璃罩抽气 &amp; 👂 气球皮模拟鼓膜
+        </button>
+      </div>
+
+      <!-- ==================== 子实验 A：敲水杯 vs 吹水瓶 ==================== -->
+      <div id="panel-bottle-a" class="space-y-5">
+        <div class="bg-white/95 rounded-3xl shadow-md border-2 border-teal-200 p-4 sm:p-6">
+          <div class="flex flex-col md:flex-row md:items-center justify-between gap-3 mb-4">
+            <div>
+              <h2 class="text-lg sm:text-xl font-black text-slate-800">
+                🔥 终极避坑对比：敲击水杯 vs 吹响水瓶（高低完全相反！）
+              </h2>
+              <p class="text-xs sm:text-sm font-bold text-slate-600 mt-0.5">
+                先选上方模式，再点击 1~4 号玻璃瓶听真声，仔细看发光高亮的是<strong>“杯壁+水”</strong>还是<strong>“空气柱”</strong>！
+              </p>
+            </div>
+            <button onclick="playBottleScaleSequence()"
+              class="px-4 py-2.5 rounded-2xl font-extrabold text-xs sm:text-sm bg-indigo-600 text-white hover:bg-indigo-700 active:scale-95 transition shadow-sm shrink-0">
+              🎵 按 1→2→3→4 号顺序连奏听规律
+            </button>
+          </div>
+
+          <!-- 醒目双模式大开关 -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-5">
+            <button id="btn-bmode-strike" onclick="setBottleMode('strike')"
+              class="py-3.5 px-4 rounded-2xl font-black text-sm sm:text-base border-2 transition-all bg-amber-500 text-white border-amber-600 shadow-md flex items-center justify-center gap-2">
+              <span>🥢</span><span>模式一：用小木棒敲击瓶壁</span>
+            </button>
+            <button id="btn-bmode-blow" onclick="setBottleMode('blow')"
+              class="py-3.5 px-4 rounded-2xl font-black text-sm sm:text-base border-2 transition-all bg-slate-50 text-slate-700 border-slate-200 hover:border-sky-400 flex items-center justify-center gap-2">
+              <span>💨</span><span>模式二：用嘴对着瓶口水平吹气</span>
+            </button>
+          </div>
+
+          <!-- 当前模式实时原理解析横幅 -->
+          <div id="bottle-mode-explain" class="mb-5 rounded-2xl p-4 bg-amber-50 border-2 border-amber-300 text-xs sm:text-sm font-bold text-amber-950 leading-relaxed">
+            🥢 <strong>当前模式【敲击瓶壁】：</strong>敲击时，发声振动的主要是<strong>“杯子和水”</strong>！水越少越轻巧，振动越快，<strong>音高越高</strong>；水越多越笨重，振动越慢，<strong>音高越低</strong>！（1→4号音高：<strong>高 → 较高 → 较低 → 低</strong>）
+          </div>
+
+          <!-- 4 个透明玻璃水瓶并排交互区 -->
+          <div id="bottles-stage" class="grid grid-cols-2 md:grid-cols-4 gap-3 sm:gap-4">
+            <!-- 由 JS 渲染 4 个精美 SVG 透明水瓶卡片 -->
+          </div>
+        </div>
+
+        <!-- 防混对比记忆卡 -->
+        <div class="bg-white/95 rounded-3xl shadow-sm border-2 border-indigo-200 p-4 sm:p-6">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+            <h3 class="text-base sm:text-lg font-black text-slate-800">
+              🧠 考场满分防混记忆卡：做题第一步先圈出“谁在振动”！
+            </h3>
+            <span class="px-3 py-1 rounded-full text-xs font-black bg-indigo-100 text-indigo-800">
+              口诀：敲水看水（水少音高），吹气看气（水多气短音高）
+            </span>
+          </div>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs sm:text-sm">
+            <div class="rounded-2xl bg-amber-50/90 border-2 border-amber-300 p-4 space-y-1.5">
+              <div class="font-black text-amber-900 text-sm sm:text-base">🥢 用木棒敲击水杯 / 瓶壁</div>
+              <p class="font-bold text-slate-700">• <strong>发声振动主角：</strong>杯壁 + 杯里的<strong>水</strong></p>
+              <p class="font-bold text-slate-700">• <strong>1号瓶（水最少 1/5）：</strong>最轻巧 → 振动最快 → <span class="text-rose-600 font-black">音高最高 (C6)</span></p>
+              <p class="font-bold text-slate-700">• <strong>4号瓶（水最多 4/5）：</strong>最笨重 → 振动最慢 → <span class="text-indigo-700 font-black">音高最低 (D5)</span></p>
+            </div>
+            <div class="rounded-2xl bg-sky-50/90 border-2 border-sky-300 p-4 space-y-1.5">
+              <div class="font-black text-sky-900 text-sm sm:text-base">💨 用嘴对着瓶口水平吹气</div>
+              <p class="font-bold text-slate-700">• <strong>发声振动主角：</strong>水面上方的<strong>瓶内空气柱</strong></p>
+              <p class="font-bold text-slate-700">• <strong>1号瓶（水最少 1/5）：</strong>空气柱最长(4/5) → 振动最慢 → <span class="text-indigo-700 font-black">音高最低 (D4)</span></p>
+              <p class="font-bold text-slate-700">• <strong>4号瓶（水最多 4/5）：</strong>空气柱最短(1/5) → 振动最快 → <span class="text-rose-600 font-black">音高最高 (C5)</span></p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ==================== 子实验 B：真空抽气 & 气球皮鼓膜 ==================== -->
+      <div id="panel-bottle-b" class="hidden space-y-5">
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+          <!-- 左卡：真空玻璃罩闹钟抽气实验 -->
+          <div class="bg-white/95 rounded-3xl shadow-md border-2 border-sky-200 p-4 sm:p-6 flex flex-col justify-between">
+            <div>
+              <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                <h2 class="text-lg sm:text-xl font-black text-slate-800">
+                  🔔 玻璃罩闹钟抽气实验（真空传声探究）
+                </h2>
+                <span id="vacuum-status-badge" class="px-3 py-1 rounded-full text-xs font-extrabold bg-sky-100 text-sky-800 border border-sky-300">
+                  空气量：100% 正常空气
+                </span>
+              </div>
+
+              <!-- 玻璃罩 SVG -->
+              <div class="bg-gradient-to-b from-slate-50 to-sky-50/60 rounded-2xl border-2 border-sky-100 p-2">
+                <svg id="vacuum-svg" viewBox="0 0 420 250" class="w-full h-56 sm:h-60 select-none">
+                  <!-- 抽气机底座与管道 -->
+                  <rect x="70" y="204" width="280" height="18" rx="6" fill="#475569" />
+                  <rect x="200" y="220" width="20" height="24" fill="#64748b" />
+                  <text x="210" y="247" text-anchor="middle" font-size="10.5" font-weight="bold" fill="#475569">⬇️ 抽气机气阀</text>
+
+                  <!-- 玻璃罩外传出的声波弧线（随空气减少淡出） -->
+                  <g id="vacuum-outer-waves" opacity="0.9">
+                    <path d="M 88 95 Q 68 122 88 150" fill="none" stroke="#0ea5e9" stroke-width="3" stroke-linecap="round" />
+                    <path d="M 72 82 Q 46 122 72 162" fill="none" stroke="#38bdf8" stroke-width="2.5" stroke-linecap="round" />
+                    <path d="M 332 95 Q 352 122 332 150" fill="none" stroke="#0ea5e9" stroke-width="3" stroke-linecap="round" />
+                    <path d="M 348 82 Q 374 122 348 162" fill="none" stroke="#38bdf8" stroke-width="2.5" stroke-linecap="round" />
+                  </g>
+
+                  <!-- 透明玻璃钟罩 -->
+                  <path d="M 105 204 L 105 108 Q 105 32 210 32 Q 315 32 315 108 L 315 204 Z"
+                    fill="#e0f2fe" fill-opacity="0.38" stroke="#38bdf8" stroke-width="3.5" />
+                  <circle cx="210" cy="24" r="10" fill="#bae6fd" stroke="#38bdf8" stroke-width="3" />
+
+                  <!-- 空气微粒图层 -->
+                  <g id="vacuum-air-dots"></g>
+
+                  <!-- 玻璃罩内的小闹钟（铃锤始终振动！） -->
+                  <g transform="translate(210, 152)">
+                    <!-- 支脚 -->
+                    <line x1="-22" y1="34" x2="-30" y2="48" stroke="#334155" stroke-width="4" stroke-linecap="round" />
+                    <line x1="22" y1="34" x2="30" y2="48" stroke="#334155" stroke-width="4" stroke-linecap="round" />
+                    <!-- 左右铃碗 -->
+                    <path d="M -38 -26 Q -22 -44 -10 -22 Z" fill="#fbbf24" stroke="#b45309" stroke-width="2" />
+                    <path d="M 38 -26 Q 22 -44 10 -22 Z" fill="#fbbf24" stroke="#b45309" stroke-width="2" />
+                    <!-- 振动小锤 -->
+                    <g id="vacuum-bell-hammer">
+                      <line x1="0" y1="-22" x2="0" y2="-44" stroke="#e11d48" stroke-width="3.5" />
+                      <circle cx="0" cy="-46" r="5.5" fill="#e11d48" />
+                    </g>
+                    <!-- 钟盘 -->
+                    <circle cx="0" cy="6" r="32" fill="#ffffff" stroke="#ef4444" stroke-width="5" />
+                    <line x1="0" y1="6" x2="0" y2="-12" stroke="#1e293b" stroke-width="3" stroke-linecap="round" />
+                    <line x1="0" y1="6" x2="14" y2="6" stroke="#ef4444" stroke-width="2.5" stroke-linecap="round" />
+                  </g>
+
+                  <text id="vacuum-svg-caption" x="210" y="196" text-anchor="middle" font-size="11.5" font-weight="900" fill="#0369a1">
+                    点击下方按钮开启闹钟，再拖动抽气滑块！
+                  </text>
+                </svg>
+              </div>
+
+              <!-- 闹钟开关 + 空气量滑块 -->
+              <div class="mt-3 space-y-3">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <button id="btn-vacuum-bell" onclick="toggleVacuumBell()"
+                    class="px-4 py-2.5 rounded-2xl font-extrabold text-xs sm:text-sm bg-rose-500 text-white hover:bg-rose-600 transition shadow-sm flex items-center gap-1.5">
+                    <span>🔔</span><span id="vacuum-bell-btn-text">开启罩内闹钟响铃</span>
+                  </button>
+                  <div class="flex gap-1.5">
+                    <button onclick="setVacuumAir(100)" class="px-2.5 py-1.5 rounded-xl text-xs font-extrabold bg-sky-100 text-sky-800 hover:bg-sky-200">100%正常空气</button>
+                    <button onclick="setVacuumAir(50)" class="px-2.5 py-1.5 rounded-xl text-xs font-extrabold bg-teal-100 text-teal-800 hover:bg-teal-200">50%稀薄空气</button>
+                    <button onclick="setVacuumAir(0)" class="px-2.5 py-1.5 rounded-xl text-xs font-extrabold bg-slate-800 text-white hover:bg-slate-700">0%真空状态</button>
+                  </div>
+                </div>
+
+                <div class="bg-slate-50 rounded-2xl p-3 border border-slate-200">
+                  <div class="flex justify-between text-xs font-black text-slate-700 mb-1">
+                    <span>🧪 抽气机控制罩内空气含量：</span>
+                    <span id="vacuum-air-label" class="text-teal-700">100%（声音清晰洪亮）</span>
+                  </div>
+                  <input id="slider-vacuum" type="range" min="0" max="100" value="100" oninput="onVacuumSliderInput()"
+                    class="teal-slider w-full cursor-pointer" />
+                  <div class="flex justify-between text-[11px] font-bold text-slate-500 mt-1">
+                    <span>0% 真空状态（小锤仍在振，但完全听不见！）</span>
+                    <span>100% 正常空气</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- 真空结论与三态传声速度徽章 -->
+            <div class="mt-4 space-y-2 text-xs sm:text-sm">
+              <div class="rounded-2xl bg-sky-50 border border-sky-200 p-3 font-bold text-sky-950">
+                🌕 <strong>真空不能传声：</strong>抽成真空后闹钟小锤<strong>仍在剧烈振动</strong>，但没有空气做媒介就听不见声音（月球上宇航员面对面说话听不见，必须靠<strong>无线电</strong>）。
+              </div>
+              <div class="rounded-2xl bg-indigo-600 text-white p-3 font-extrabold shadow-sm">
+                🚀 传声本领与速度排名：<br />
+                <span class="text-amber-300">固体(最快，如铁轨/拉紧的土电话棉线)</span> &gt; <span class="text-sky-200">液体(水中鱼听见岸上脚步声)</span> &gt; <span class="text-indigo-200">气体(空气最慢)</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- 右卡：气球皮+细盐粒模拟鼓膜实验 & 人耳路径 -->
+          <div class="bg-white/95 rounded-3xl shadow-md border-2 border-teal-200 p-4 sm:p-6 flex flex-col justify-between">
+            <div>
+              <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                <h2 class="text-lg sm:text-xl font-black text-slate-800">
+                  👂 气球皮+细盐粒模拟“鼓膜”实验
+                </h2>
+                <span id="eardrum-mode-badge" class="px-3 py-1 rounded-full text-xs font-extrabold bg-teal-100 text-teal-800 border border-teal-300">
+                  当前：点击按钮测试鼓膜振动
+                </span>
+              </div>
+
+              <!-- 3个对比实验按钮 -->
+              <div class="grid grid-cols-3 gap-2 mb-3">
+                <button id="btn-drum-exp-1" onclick="triggerEardrumExp('weak_far')"
+                  class="py-2.5 px-2 rounded-2xl font-extrabold text-xs sm:text-sm border-2 transition-all bg-slate-50 text-slate-700 border-slate-200 hover:border-teal-400">
+                  🔉 轻声 + 远
+                </button>
+                <button id="btn-drum-exp-2" onclick="triggerEardrumExp('weak_near')"
+                  class="py-2.5 px-2 rounded-2xl font-extrabold text-xs sm:text-sm border-2 transition-all bg-slate-50 text-slate-700 border-slate-200 hover:border-teal-400">
+                  🔉 轻声 + 近
+                </button>
+                <button id="btn-drum-exp-3" onclick="triggerEardrumExp('strong_near')"
+                  class="py-2.5 px-2 rounded-2xl font-extrabold text-xs sm:text-sm border-2 transition-all bg-teal-600 text-white border-teal-600 shadow-sm">
+                  🔊 强声 + 近
+                </button>
+              </div>
+
+              <!-- 气球皮模拟鼓膜 SVG -->
+              <div class="bg-gradient-to-b from-teal-50/50 to-amber-50/40 rounded-2xl border-2 border-teal-100 p-2">
+                <svg id="eardrum-svg" viewBox="0 0 430 220" class="w-full h-52 select-none">
+                  <!-- 发声音叉位置（随“远/近”左右移动） -->
+                  <g id="eardrum-fork-group" transform="translate(155, 52)">
+                    <rect x="-4" y="64" width="8" height="32" rx="3" fill="#64748b" />
+                    <path d="M -16 48 Q -16 66 0 66 Q 16 66 16 48" fill="none" stroke="#475569" stroke-width="6" />
+                    <line x1="-16" y1="48" x2="-16" y2="6" stroke="#475569" stroke-width="6" stroke-linecap="round" />
+                    <line x1="16" y1="48" x2="16" y2="6" stroke="#475569" stroke-width="6" stroke-linecap="round" />
+                    <path id="eardrum-wave-1" d="M 28 18 Q 42 35 28 52" fill="none" stroke="#0d9488" stroke-width="2.5" opacity="0.8" />
+                    <path id="eardrum-wave-2" d="M 40 10 Q 58 35 40 60" fill="none" stroke="#14b8a6" stroke-width="2.5" opacity="0.55" />
+                    <text x="0" y="-4" text-anchor="middle" font-size="10.5" font-weight="bold" fill="#0f766e" id="eardrum-fork-label">发声音叉(近)</text>
+                  </g>
+
+                  <!-- 模拟鼓膜的透明玻璃杯 + 紧绷紫色气球皮 + 橡皮筋 -->
+                  <path d="M 242 126 L 252 204 L 368 204 L 378 126 Z" fill="#e0f2fe" fill-opacity="0.6" stroke="#38bdf8" stroke-width="2.5" />
+                  <!-- 气球皮薄膜（随声波上下弯曲振动） -->
+                  <path id="balloon-membrane" d="M 238 126 Q 310 126 382 126" fill="#f472b6" fill-opacity="0.35" stroke="#db2777" stroke-width="5" stroke-linecap="round" />
+                  <rect x="236" y="128" width="148" height="6" rx="3" fill="#f59e0b" />
+                  <text x="310" y="172" text-anchor="middle" font-size="11" font-weight="900" fill="#be185d">🎈 紧绷气球皮</text>
+                  <text x="310" y="188" text-anchor="middle" font-size="10.5" font-weight="bold" fill="#9d174d">（模拟薄而有弹性的鼓膜）</text>
+
+                  <!-- 气球皮上的细盐粒 -->
+                  <circle id="salt-0" cx="272" cy="121" r="4" fill="#ffffff" stroke="#64748b" stroke-width="1.5" />
+                  <circle id="salt-1" cx="288" cy="122" r="3.8" fill="#fef08a" stroke="#ca8a04" stroke-width="1.5" />
+                  <circle id="salt-2" cx="305" cy="121" r="4.2" fill="#ffffff" stroke="#64748b" stroke-width="1.5" />
+                  <circle id="salt-3" cx="322" cy="122" r="3.8" fill="#fef08a" stroke="#ca8a04" stroke-width="1.5" />
+                  <circle id="salt-4" cx="338" cy="121" r="4" fill="#ffffff" stroke="#64748b" stroke-width="1.5" />
+                  <circle id="salt-5" cx="352" cy="122" r="3.6" fill="#fef08a" stroke="#ca8a04" stroke-width="1.5" />
+
+                  <text id="eardrum-result-text" x="215" y="214" text-anchor="middle" font-size="11.5" font-weight="900" fill="#0f766e">
+                    声音越强、距离越近 → 气球皮(鼓膜)振动越剧烈，细盐跳得越高！
+                  </text>
+                </svg>
+              </div>
+            </div>
+
+            <!-- 人耳听声全路径流程图（可随实验依次点亮） -->
+            <div class="mt-4 rounded-2xl bg-amber-50/80 border-2 border-amber-200 p-3.5">
+              <div class="text-xs sm:text-sm font-black text-amber-950 mb-2">
+                👂 我们是怎样听到声音的？（四上必背人耳传声 6 步路径）：
+              </div>
+              <div id="ear-pathway-chain" class="flex flex-wrap items-center gap-1.5 text-xs font-extrabold">
+                <span id="ear-step-0" class="px-2.5 py-1.5 rounded-xl bg-white border border-amber-300 text-slate-800 transition-all">1. 耳郭<span class="text-[10px] text-amber-700 block">收集声波</span></span>
+                <span class="text-amber-500">→</span>
+                <span id="ear-step-1" class="px-2.5 py-1.5 rounded-xl bg-white border border-amber-300 text-slate-800 transition-all">2. 外耳道<span class="text-[10px] text-amber-700 block">传送声波</span></span>
+                <span class="text-amber-500">→</span>
+                <span id="ear-step-2" class="px-2.5 py-1.5 rounded-xl bg-rose-50 border-2 border-rose-400 text-rose-800 transition-all">3. 鼓膜<span class="text-[10px] text-rose-600 block">产生振动</span></span>
+                <span class="text-amber-500">→</span>
+                <span id="ear-step-3" class="px-2.5 py-1.5 rounded-xl bg-white border border-amber-300 text-slate-800 transition-all">4. 听小骨<span class="text-[10px] text-amber-700 block">放大并传递振动</span></span>
+                <span class="text-amber-500">→</span>
+                <span id="ear-step-4" class="px-2.5 py-1.5 rounded-xl bg-white border border-amber-300 text-slate-800 transition-all">5. 耳蜗<span class="text-[10px] text-amber-700 block">产生听觉信号</span></span>
+                <span class="text-amber-500">→</span>
+                <span id="ear-step-5" class="px-2.5 py-1.5 rounded-xl bg-white border border-amber-300 text-slate-800 transition-all">6. 听觉神经<span class="text-[10px] text-amber-700 block">传给大脑</span></span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- TAB 4: 🏆 分级闯关道场（10 道四上《声音》高频真题）                     -->
+    <!-- ===================================================================== -->
+    <section id="tab-dojo" class="hidden space-y-5">
+      <!-- 道场顶部积分与段位看板 -->
+      <div class="bg-white/95 rounded-3xl shadow-md border-2 border-amber-200 p-4 sm:p-6">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-4">
+          <div>
+            <h2 class="text-xl sm:text-2xl font-black text-slate-800 flex items-center gap-2">
+              <span>🏆</span><span>四上《声音》高频真题闯关道场</span>
+            </h2>
+            <p class="text-xs sm:text-sm font-bold text-slate-600 mt-0.5">
+              精选 10 道期中期末必考真题与反套路陷阱题，带专属错因诊断与阶梯提示！
+            </p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2.5">
+            <div class="px-3.5 py-2 rounded-2xl bg-amber-50 border border-amber-300 text-sm font-black text-amber-800">
+              ⭐ 星星：<span id="dojo-star-count">0</span> / 10
+            </div>
+            <div id="dojo-rank-badge" class="px-3.5 py-2 rounded-2xl bg-indigo-600 text-white text-sm font-black shadow-sm">
+              🌱 声学小学徒
+            </div>
+          </div>
+        </div>
+
+        <!-- 进度条 -->
+        <div class="w-full h-3.5 bg-slate-100 rounded-full overflow-hidden border border-slate-200 mb-4">
+          <div id="dojo-progress-bar" style="width: 0%;" class="h-full bg-gradient-to-r from-sky-400 via-indigo-500 to-amber-400 transition-all duration-500"></div>
+        </div>
+
+        <!-- 难度筛选按钮 -->
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div class="flex flex-wrap gap-2">
+            <button id="filter-all" onclick="filterDojo('all')"
+              class="px-3.5 py-1.5 rounded-xl font-extrabold text-xs sm:text-sm bg-slate-800 text-white">
+              全部真题 (10)
+            </button>
+            <button id="filter-basic" onclick="filterDojo('basic')"
+              class="px-3.5 py-1.5 rounded-xl font-extrabold text-xs sm:text-sm bg-emerald-50 text-emerald-800 border border-emerald-200 hover:bg-emerald-100">
+              🟢 基础篇 (3)
+            </button>
+            <button id="filter-mid" onclick="filterDojo('mid')"
+              class="px-3.5 py-1.5 rounded-xl font-extrabold text-xs sm:text-sm bg-amber-50 text-amber-800 border border-amber-200 hover:bg-amber-100">
+              🟡 巩固篇 (4)
+            </button>
+            <button id="filter-hard" onclick="filterDojo('hard')"
+              class="px-3.5 py-1.5 rounded-xl font-extrabold text-xs sm:text-sm bg-rose-50 text-rose-800 border border-rose-200 hover:bg-rose-100">
+              🔴 挑战篇 (3)
+            </button>
+          </div>
+          <span class="text-xs font-extrabold text-slate-500">已通关 <span id="dojo-solved-count">0</span> / 10 题</span>
+        </div>
+      </div>
+
+      <!-- 题目列表容器 -->
+      <div id="dojo-list" class="space-y-4"></div>
+    </section>
+  </div>
+
+  <!-- ======================================================================= -->
+  <!-- 核心交互与 Web Audio 物理声学引擎                                       -->
+  <!-- ======================================================================= -->
+  <script>
+    // =========================================================================
+    // 1. Web Audio API 物理声学合成引擎（懒加载 + try/catch 无头环境安全保护）
+    // =========================================================================
+    let soundEnabled = true;
+    let audioCtx = null;
+    let activeOscTone = null;
+    let vacuumBellTimer = null;
+    let vacuumBellRunning = false;
+    let vacuumAirPct = 100;
+
+    function getAudioCtx() {
+      if (!soundEnabled) return null;
+      try {
+        if (!audioCtx) {
+          const Ctx = window.AudioContext || window.webkitAudioContext;
+          if (!Ctx) return null;
+          audioCtx = new Ctx();
+        }
+        if (audioCtx.state === "suspended") {
+          audioCtx.resume().catch(function () {});
+        }
+        return audioCtx;
+      } catch (e) {
+        return null;
+      }
+    }
+
+    function toggleGlobalSound() {
+      soundEnabled = !soundEnabled;
+      const btn = document.getElementById("btn-sound-toggle");
+      const icon = document.getElementById("sound-toggle-icon");
+      const txt = document.getElementById("sound-toggle-text");
+      if (soundEnabled) {
+        btn.className = "flex items-center gap-2 px-4 py-2.5 rounded-2xl font-extrabold text-sm transition-all shadow-sm border-2 bg-emerald-500 text-white border-emerald-600 hover:bg-emerald-600 active:scale-95";
+        icon.textContent = "🔊";
+        txt.textContent = "真实发声：已开启";
+        playUiChime(true);
+      } else {
+        stopActiveOscTone();
+        btn.className = "flex items-center gap-2 px-4 py-2.5 rounded-2xl font-extrabold text-sm transition-all shadow-sm border-2 bg-slate-200 text-slate-600 border-slate-300 hover:bg-slate-300 active:scale-95";
+        icon.textContent = "🔇";
+        txt.textContent = "静音模式";
+      }
+    }
+
+    function stopActiveOscTone() {
+      if (!activeOscTone) return;
+      try {
+        const now = audioCtx ? audioCtx.currentTime : 0;
+        activeOscTone.gain.gain.cancelScheduledValues(now);
+        activeOscTone.gain.gain.setValueAtTime(Math.max(0.0001, activeOscTone.gain.gain.value), now);
+        activeOscTone.gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.025);
+        const oldOscs = activeOscTone.oscs;
+        setTimeout(function () {
+          oldOscs.forEach(function (o) {
+            try { o.stop(); } catch (e) {}
+          });
+        }, 40);
+      } catch (e) {}
+      activeOscTone = null;
+    }
+
+    // 音叉 / 大鼓 合成发声
+    function playOscillatorLabSound(sourceType, freq, ampLevel) {
+      const ctx = getAudioCtx();
+      if (!ctx) return;
+      stopActiveOscTone();
+      try {
+        const now = ctx.currentTime;
+        const normAmp = 0.04 + (ampLevel / 10) * 0.34;
+
+        if (sourceType === "fork") {
+          const master = ctx.createGain();
+          master.gain.setValueAtTime(0.0001, now);
+          master.gain.linearRampToValueAtTime(normAmp, now + 0.015);
+          master.gain.exponentialRampToValueAtTime(0.0008, now + 3.2);
+          master.connect(ctx.destination);
+
+          // 基频正弦波（纯净音叉声）
+          const osc1 = ctx.createOscillator();
+          osc1.type = "sine";
+          osc1.frequency.setValueAtTime(freq, now);
+          osc1.connect(master);
+
+          // 敲击瞬间清脆金属泛音
+          const pingGain = ctx.createGain();
+          pingGain.gain.setValueAtTime(normAmp * 0.35, now);
+          pingGain.gain.exponentialRampToValueAtTime(0.0001, now + 0.16);
+          pingGain.connect(ctx.destination);
+
+          const osc2 = ctx.createOscillator();
+          osc2.type = "triangle";
+          osc2.frequency.setValueAtTime(freq * 4.2, now);
+          osc2.connect(pingGain);
+
+          osc1.start(now);
+          osc2.start(now);
+          osc1.stop(now + 3.25);
+          osc2.stop(now + 0.2);
+
+          activeOscTone = { gain: master, oscs: [osc1, osc2] };
+        } else {
+          // 大鼓：低频鼓膜俯冲 + 鼓皮瞬态噪声
+          const master = ctx.createGain();
+          master.gain.setValueAtTime(0.0001, now);
+          master.gain.linearRampToValueAtTime(normAmp * 1.25, now + 0.008);
+          master.gain.exponentialRampToValueAtTime(0.0005, now + 0.65);
+          master.connect(ctx.destination);
+
+          const drumFreq = 75 + (freq - 180) * 0.24;
+          const osc = ctx.createOscillator();
+          osc.type = "triangle";
+          osc.frequency.setValueAtTime(drumFreq * 1.45, now);
+          osc.frequency.exponentialRampToValueAtTime(Math.max(42, drumFreq * 0.58), now + 0.32);
+          osc.connect(master);
+
+          osc.start(now);
+          osc.stop(now + 0.7);
+          activeOscTone = { gain: master, oscs: [osc] };
+        }
+      } catch (e) {}
+    }
+
+    // 钢尺拨动弹性金属音
+    function playSteelRulerSound(freq, durationSec) {
+      const ctx = getAudioCtx();
+      if (!ctx) return;
+      try {
+        const now = ctx.currentTime;
+        const gain = ctx.createGain();
+        gain.gain.setValueAtTime(0.0001, now);
+        gain.gain.linearRampToValueAtTime(0.26, now + 0.01);
+        gain.gain.exponentialRampToValueAtTime(0.0008, now + durationSec);
+
+        const filter = ctx.createBiquadFilter();
+        filter.type = "lowpass";
+        filter.frequency.setValueAtTime(freq * 4.5, now);
+        filter.frequency.exponentialRampToValueAtTime(freq * 1.6, now + durationSec);
+
+        const osc1 = ctx.createOscillator();
+        osc1.type = "triangle";
+        osc1.frequency.setValueAtTime(freq, now);
+
+        const osc2 = ctx.createOscillator();
+        osc2.type = "sawtooth";
+        osc2.frequency.setValueAtTime(freq * 1.003, now);
+        const subGain = ctx.createGain();
+        subGain.gain.setValueAtTime(0.28, now);
+
+        osc1.connect(filter);
+        osc2.connect(subGain);
+        subGain.connect(filter);
+        filter.connect(gain);
+        gain.connect(ctx.destination);
+
+        osc1.start(now);
+        osc2.start(now);
+        osc1.stop(now + durationSec + 0.04);
+        osc2.stop(now + durationSec + 0.04);
+      } catch (e) {}
+    }
+
+    // 琴弦拨弦温暖合成音
+    function playPluckedStringSound(freq) {
+      const ctx = getAudioCtx();
+      if (!ctx) return;
+      try {
+        const now = ctx.currentTime;
+        const master = ctx.createGain();
+        master.gain.setValueAtTime(0.0001, now);
+        master.gain.linearRampToValueAtTime(0.28, now + 0.008);
+        master.gain.exponentialRampToValueAtTime(0.0008, now + 1.45);
+
+        const filter = ctx.createBiquadFilter();
+        filter.type = "lowpass";
+        filter.frequency.setValueAtTime(Math.min(4800, freq * 6), now);
+        filter.frequency.exponentialRampToValueAtTime(Math.max(300, freq * 1.8), now + 1.2);
+
+        master.connect(ctx.destination);
+        filter.connect(master);
+
+        [1, 2, 3].forEach(function (harm, idx) {
+          const osc = ctx.createOscillator();
+          osc.type = idx === 0 ? "triangle" : "sine";
+          osc.frequency.setValueAtTime(freq * harm, now);
+          const hg = ctx.createGain();
+          hg.gain.setValueAtTime(idx === 0 ? 0.75 : idx === 1 ? 0.25 : 0.1, now);
+          osc.connect(hg);
+          hg.connect(filter);
+          osc.start(now);
+          osc.stop(now + 1.5);
+        });
+      } catch (e) {}
+    }
+
+    // 敲击玻璃水杯清脆音 vs 吹响水瓶空气柱笛音
+    function playBottleSound(mode, freq) {
+      const ctx = getAudioCtx();
+      if (!ctx) return;
+      try {
+        const now = ctx.currentTime;
+        if (mode === "strike") {
+          // 玻璃杯敲击：清脆正弦基音 + 非整数玻璃泛音
+          const gain = ctx.createGain();
+          gain.gain.setValueAtTime(0.0001, now);
+          gain.gain.linearRampToValueAtTime(0.28, now + 0.006);
+          gain.gain.exponentialRampToValueAtTime(0.0008, now + 1.15);
+          gain.connect(ctx.destination);
+
+          const o1 = ctx.createOscillator();
+          o1.type = "sine";
+          o1.frequency.setValueAtTime(freq, now);
+          o1.connect(gain);
+
+          const g2 = ctx.createGain();
+          g2.gain.setValueAtTime(0.09, now);
+          g2.gain.exponentialRampToValueAtTime(0.0001, now + 0.28);
+          g2.connect(ctx.destination);
+
+          const o2 = ctx.createOscillator();
+          o2.type = "sine";
+          o2.frequency.setValueAtTime(freq * 2.72, now);
+          o2.connect(g2);
+
+          o1.start(now);
+          o2.start(now);
+          o1.stop(now + 1.2);
+          o2.stop(now + 0.3);
+        } else {
+          // 吹响水瓶口：柔和气息包络 + 闭管奇次谐波 + 微弱气流声
+          const gain = ctx.createGain();
+          gain.gain.setValueAtTime(0.0001, now);
+          gain.gain.linearRampToValueAtTime(0.28, now + 0.085);
+          gain.gain.setValueAtTime(0.25, now + 0.42);
+          gain.gain.exponentialRampToValueAtTime(0.0008, now + 0.95);
+          gain.connect(ctx.destination);
+
+          const o1 = ctx.createOscillator();
+          o1.type = "sine";
+          o1.frequency.setValueAtTime(freq, now);
+          o1.connect(gain);
+
+          const g3 = ctx.createGain();
+          g3.gain.setValueAtTime(0.05, now);
+          g3.connect(gain);
+          const o3 = ctx.createOscillator();
+          o3.type = "triangle";
+          o3.frequency.setValueAtTime(freq * 3, now);
+          o3.connect(g3);
+
+          // 气流白噪声通过窄带通滤波模拟瓶口吹气感
+          const bufSize = Math.floor(ctx.sampleRate * 0.9);
+          const noiseBuf = ctx.createBuffer(1, bufSize, ctx.sampleRate);
+          const data = noiseBuf.getChannelData(0);
+          for (let i = 0; i < bufSize; i++) {
+            data[i] = (Math.random() * 2 - 1) * 0.25;
+          }
+          const noise = ctx.createBufferSource();
+          noise.buffer = noiseBuf;
+          const bp = ctx.createBiquadFilter();
+          bp.type = "bandpass";
+          bp.frequency.setValueAtTime(freq * 1.5, now);
+          bp.Q.setValueAtTime(6, now);
+          const ng = ctx.createGain();
+          ng.gain.setValueAtTime(0.18, now);
+          ng.gain.exponentialRampToValueAtTime(0.001, now + 0.85);
+          noise.connect(bp);
+          bp.connect(ng);
+          ng.connect(ctx.destination);
+
+          o1.start(now);
+          o3.start(now);
+          noise.start(now);
+          o1.stop(now + 1.0);
+          o3.stop(now + 1.0);
+          noise.stop(now + 0.9);
+        }
+      } catch (e) {}
+    }
+
+    // 真空玻璃罩内单次铃铛叮铃声（音量严格随空气比例平滑衰减至0！）
+    function playVacuumAlarmTick() {
+      if (!soundEnabled || !vacuumBellRunning || vacuumAirPct <= 0) return;
+      const ctx = getAudioCtx();
+      if (!ctx) return;
+      try {
+        const now = ctx.currentTime;
+        const airGain = Math.pow(vacuumAirPct / 100, 1.45) * 0.22;
+        if (airGain < 0.0005) return;
+
+        const g = ctx.createGain();
+        g.gain.setValueAtTime(0.0001, now);
+        g.gain.linearRampToValueAtTime(airGain, now + 0.005);
+        g.gain.exponentialRampToValueAtTime(0.0001, now + 0.13);
+        g.connect(ctx.destination);
+
+        const o1 = ctx.createOscillator();
+        o1.type = "sine";
+        o1.frequency.setValueAtTime(1180, now);
+        const o2 = ctx.createOscillator();
+        o2.type = "triangle";
+        o2.frequency.setValueAtTime(1690, now);
+
+        o1.connect(g);
+        o2.connect(g);
+        o1.start(now);
+        o2.start(now);
+        o1.stop(now + 0.14);
+        o2.stop(now + 0.14);
+      } catch (e) {}
+    }
+
+    // 闯关提示音效
+    function playUiChime(isSuccess) {
+      const ctx = getAudioCtx();
+      if (!ctx) return;
+      try {
+        const now = ctx.currentTime;
+        const notes = isSuccess ? [523.25, 659.25, 783.99] : [310, 260];
+        notes.forEach(function (f, i) {
+          const g = ctx.createGain();
+          const t0 = now + i * 0.09;
+          g.gain.setValueAtTime(0.0001, t0);
+          g.gain.linearRampToValueAtTime(0.16, t0 + 0.015);
+          g.gain.exponentialRampToValueAtTime(0.0005, t0 + 0.26);
+          g.connect(ctx.destination);
+          const o = ctx.createOscillator();
+          o.type = isSuccess ? "triangle" : "sine";
+          o.frequency.setValueAtTime(f, t0);
+          o.connect(g);
+          o.start(t0);
+          o.stop(t0 + 0.28);
+        });
+      } catch (e) {}
+    }
+
+    // =========================================================================
+    // 2. 主标签页导航切换
+    // =========================================================================
+    let currentMainTab = "osc";
+
+    function switchMainTab(tab) {
+      currentMainTab = tab;
+      const tabs = [
+        { id: "osc", activeCls: "bg-indigo-600 text-white border-indigo-600 shadow-md" },
+        { id: "ruler", activeCls: "bg-indigo-600 text-white border-indigo-600 shadow-md" },
+        { id: "bottle", activeCls: "bg-teal-600 text-white border-teal-600 shadow-md" },
+        { id: "dojo", activeCls: "bg-amber-500 text-white border-amber-500 shadow-md" }
+      ];
+      tabs.forEach(function (item) {
+        const panel = document.getElementById("tab-" + item.id);
+        const btn = document.getElementById("nav-" + item.id);
+        if (item.id === tab) {
+          panel.classList.remove("hidden");
+          btn.className = "nav-btn flex items-center justify-center gap-1.5 py-3.5 px-3 rounded-2xl font-extrabold text-xs sm:text-sm md:text-base transition-all border-2 " + item.activeCls;
+        } else {
+          panel.classList.add("hidden");
+          btn.className = "nav-btn flex items-center justify-center gap-1.5 py-3.5 px-3 rounded-2xl font-extrabold text-xs sm:text-sm md:text-base transition-all shadow-sm border-2 bg-white text-slate-600 border-sky-200 hover:border-indigo-400";
+        }
+      });
+
+      if (tab !== "bottle" && vacuumBellRunning) {
+        toggleVacuumBell();
+      }
+    }
+
+    // =========================================================================
+    // 3. TAB 1：声波示波器（音量 vs 音高 + 音叉止振 + 大鼓豆子）
+    // =========================================================================
+    let oscSource = "fork"; // 'fork' | 'drum'
+    let oscAmp = 6;         // 1 ~ 10
+    let oscFreqLevel = 6;   // 1 ~ 10 -> 180Hz ~ 660Hz
+    let oscVibrating = true;
+    let oscHandHolding = false;
+    let oscPhase = 0;
+    let oscBurstEnergy = 1.0;
+
+    function levelToHz(level) {
+      return Math.round(180 + ((level - 1) * (660 - 180)) / 9);
+    }
+
+    function ampToWord(val) {
+      if (val <= 2) return "很弱";
+      if (val <= 4) return "较弱";
+      if (val <= 6) return "适中偏强";
+      if (val <= 8) return "较强";
+      return "非常强！";
+    }
+
+    function freqToWord(val) {
+      if (val <= 2) return "低沉低音";
+      if (val <= 4) return "较低音";
+      if (val <= 6) return "中音";
+      if (val <= 8) return "较高音";
+      return "清脆高音！";
+    }
+
+    function setOscSource(src) {
+      oscSource = src;
+      oscHandHolding = false;
+      oscVibrating = true;
+      oscBurstEnergy = 1.0;
+
+      const forkBtn = document.getElementById("btn-src-fork");
+      const drumBtn = document.getElementById("btn-src-drum");
+      const forkScene = document.getElementById("svg-fork-scene");
+      const drumScene = document.getElementById("svg-drum-scene");
+      const holdLabel = document.getElementById("hold-btn-label");
+
+      document.getElementById("fork-hand-grip").classList.add("hidden");
+
+      if (src === "fork") {
+        forkBtn.className = "py-2.5 px-3 rounded-2xl font-extrabold text-xs sm:text-sm border-2 transition-all bg-sky-500 text-white border-sky-600 shadow-sm";
+        drumBtn.className = "py-2.5 px-3 rounded-2xl font-extrabold text-xs sm:text-sm border-2 transition-all bg-slate-50 text-slate-600 border-slate-200 hover:border-sky-300";
+        forkScene.classList.remove("hidden");
+        drumScene.classList.add("hidden");
+        holdLabel.textContent = "用手握住音叉（立刻止振）";
+      } else {
+        drumBtn.className = "py-2.5 px-3 rounded-2xl font-extrabold text-xs sm:text-sm border-2 transition-all bg-amber-500 text-white border-amber-600 shadow-sm";
+        forkBtn.className = "py-2.5 px-3 rounded-2xl font-extrabold text-xs sm:text-sm border-2 transition-all bg-slate-50 text-slate-600 border-slate-200 hover:border-sky-300";
+        forkScene.classList.add("hidden");
+        drumScene.classList.remove("hidden");
+        holdLabel.textContent = "用手按住鼓面（立刻止振）";
+      }
+      updateOscStatusUI();
+      triggerOscStrike();
+    }
+
+    function updateOscStatusUI() {
+      const hz = levelToHz(oscFreqLevel);
+      document.getElementById("label-amp-val").textContent = oscAmp + " · " + ampToWord(oscAmp);
+      document.getElementById("label-freq-val").textContent = oscFreqLevel + " · " + hz + " Hz";
+      document.getElementById("osc-readout-vol").textContent = "音量：" + ampToWord(oscAmp) + " (" + oscAmp + "/10)";
+      document.getElementById("osc-readout-pitch").textContent = "音高：" + hz + " Hz (" + freqToWord(oscFreqLevel) + ")";
+
+      const badge = document.getElementById("osc-vib-badge");
+      if (oscVibrating) {
+        badge.className = "px-3 py-1 rounded-full text-xs font-extrabold bg-emerald-100 text-emerald-700 border border-emerald-300";
+        badge.textContent = "✨ 正在振动发声";
+      } else {
+        badge.className = "px-3 py-1 rounded-full text-xs font-extrabold bg-rose-100 text-rose-700 border border-rose-300";
+        badge.textContent = "🛑 振动停止 · 声音消失";
+      }
+    }
+
+    function onOscSliderChange() {
+      oscAmp = parseInt(document.getElementById("slider-amp").value, 10);
+      oscFreqLevel = parseInt(document.getElementById("slider-freq").value, 10);
+      if (oscHandHolding) {
+        oscHandHolding = false;
+        document.getElementById("fork-hand-grip").classList.add("hidden");
+      }
+      oscVibrating = true;
+      oscBurstEnergy = 1.0;
+      updateOscStatusUI();
+    }
+
+    function triggerOscStrike() {
+      oscHandHolding = false;
+      oscVibrating = true;
+      oscBurstEnergy = 1.0;
+      document.getElementById("fork-hand-grip").classList.add("hidden");
+      document.getElementById("osc-stop-proof").className = "text-xs sm:text-sm font-bold rounded-2xl p-3 bg-sky-50 text-sky-900 border border-sky-200";
+      document.getElementById("osc-stop-proof").innerHTML =
+        oscSource === "fork"
+          ? "🔬 <strong>正在振动：</strong>看！音叉微小的振动把<strong>悬线乒乓球猛烈弹开</strong>，水面也激起层层波纹！"
+          : "🥁 <strong>正在振动：</strong>看！鼓面上下振动，力度（振幅）越大，<strong>小豆子跳得越高</strong>，音量就越强！";
+
+      updateOscStatusUI();
+      playOscillatorLabSound(oscSource, levelToHz(oscFreqLevel), oscAmp);
+    }
+
+    function holdForkStop() {
+      oscHandHolding = true;
+      oscVibrating = false;
+      oscBurstEnergy = 0;
+      stopActiveOscTone();
+
+      if (oscSource === "fork") {
+        document.getElementById("fork-hand-grip").classList.remove("hidden");
+      }
+      const proof = document.getElementById("osc-stop-proof");
+      proof.className = "text-xs sm:text-sm font-extrabold rounded-2xl p-3 bg-rose-50 text-rose-800 border-2 border-rose-300 animate-pop";
+      proof.innerHTML =
+        "✋ <strong>核心实验铁证：</strong>用手紧紧按住发声体 → <strong>振动立刻停止</strong> → 示波器变成平线，<strong>声音戛然而止</strong>！证明：声音是由物体振动产生的！";
+      updateOscStatusUI();
+    }
+
+    function demoPresetOsc(ampVal, freqVal) {
+      document.getElementById("slider-amp").value = ampVal;
+      document.getElementById("slider-freq").value = freqVal;
+      oscAmp = ampVal;
+      oscFreqLevel = freqVal;
+      triggerOscStrike();
+    }
+
+    // 实时示波器 + 发声体 SVG 动画循环
+    const beanOffsets = [0.85, 1.15, 0.95, 1.25, 1.05, 0.9, 0.8];
+    const beanBaseY = [152, 156, 153, 157, 154, 156, 151];
+
+    function renderOscFrame() {
+      // 推进相位（振动快慢由 oscFreqLevel 决定）
+      const speed = 0.08 + oscFreqLevel * 0.036;
+      if (oscVibrating) {
+        oscPhase += speed;
+      }
+
+      // 1. 更新左侧 SVG 观察窗
+      const activeAmp = oscVibrating ? oscAmp * oscBurstEnergy : 0;
+      if (oscSource === "fork") {
+        const dx = Math.sin(oscPhase * 2.2) * (activeAmp * 0.75);
+        document.getElementById("fork-prong-left").setAttribute("x2", (142 - dx).toFixed(2));
+        document.getElementById("fork-prong-right").setAttribute("x2", (198 + dx).toFixed(2));
+        document.getElementById("fork-motion-lines").setAttribute("opacity", activeAmp > 0.2 ? "0.8" : "0");
+
+        // 悬线乒乓球大幅摆动（把微小振动放大！）
+        const bounceAngle = activeAmp > 0.2 ? Math.abs(Math.sin(oscPhase * 0.65)) * (4 + activeAmp * 3.8) : 0;
+        const ballX = 209 + bounceAngle;
+        const ballY = 86 - bounceAngle * 0.36;
+        document.getElementById("pingpong-string").setAttribute("x2", ballX.toFixed(1));
+        document.getElementById("pingpong-string").setAttribute("y2", ballY.toFixed(1));
+        document.getElementById("pingpong-ball").setAttribute("cx", ballX.toFixed(1));
+        document.getElementById("pingpong-ball").setAttribute("cy", ballY.toFixed(1));
+        document.getElementById("pingpong-highlight").setAttribute("cx", (ballX - 4).toFixed(1));
+        document.getElementById("pingpong-highlight").setAttribute("cy", (ballY - 5).toFixed(1));
+
+        // 水面波纹扩散
+        const rPulse = activeAmp > 0.2 ? (oscPhase * 4) % 24 : 0;
+        [1, 2, 3].forEach(function (idx) {
+          const el = document.getElementById("fork-ripple-" + idx);
+          if (activeAmp > 0.2) {
+            const rx = 18 + (idx - 1) * 25 + rPulse;
+            const ry = rx * 0.2;
+            el.setAttribute("rx", rx.toFixed(1));
+            el.setAttribute("ry", ry.toFixed(1));
+            el.setAttribute("opacity", Math.max(0.12, 0.85 - rx / 110).toFixed(2));
+          } else {
+            el.setAttribute("opacity", "0");
+          }
+        });
+      } else {
+        // 大鼓鼓面起伏 + 小豆子跳跃高度与振幅成正比
+        const drumDeflect = Math.sin(oscPhase * 1.4) * (activeAmp * 1.9);
+        document.getElementById("drum-membrane-curve").setAttribute(
+          "d",
+          "M 105 158 Q 230 " + (158 + drumDeflect).toFixed(1) + " 355 158"
+        );
+        for (let i = 0; i < 7; i++) {
+          const bean = document.getElementById("drum-bean-" + i);
+          const hop = activeAmp > 0.2
+            ? Math.abs(Math.sin(oscPhase * 0.75 + i * 0.9)) * (activeAmp * 8.8 * beanOffsets[i])
+            : 0;
+          bean.setAttribute("cy", (beanBaseY[i] - hop).toFixed(1));
+        }
+      }
+
+      // 2. 绘制右侧 Canvas 示波器波形
+      const canvas = document.getElementById("osc-canvas");
+      if (canvas && currentMainTab === "osc") {
+        const rect = canvas.getBoundingClientRect();
+        const dpr = window.devicePixelRatio || 1;
+        const targetW = Math.max(300, Math.floor(rect.width * dpr));
+        const targetH = Math.max(180, Math.floor(rect.height * dpr));
+        if (canvas.width !== targetW || canvas.height !== targetH) {
+          canvas.width = targetW;
+          canvas.height = targetH;
+        }
+        const ctx = canvas.getContext("2d");
+        const w = canvas.width;
+        const h = canvas.height;
+        const midY = h / 2;
+
+        ctx.clearRect(0, 0, w, h);
+
+        // 背景网格线
+        ctx.strokeStyle = "rgba(148, 163, 184, 0.16)";
+        ctx.lineWidth = 1 * dpr;
+        const gridStep = 28 * dpr;
+        for (let gx = 0; gx < w; gx += gridStep) {
+          ctx.beginPath();
+          ctx.moveTo(gx, 0);
+          ctx.lineTo(gx, h);
+          ctx.stroke();
+        }
+        for (let gy = 0; gy < h; gy += gridStep) {
+          ctx.beginPath();
+          ctx.moveTo(0, gy);
+          ctx.lineTo(w, gy);
+          ctx.stroke();
+        }
+
+        // 中心平衡位置基准虚线
+        ctx.strokeStyle = "rgba(148, 163, 184, 0.45)";
+        ctx.setLineDash([6 * dpr, 5 * dpr]);
+        ctx.beginPath();
+        ctx.moveTo(0, midY);
+        ctx.lineTo(w, midY);
+        ctx.stroke();
+        ctx.setLineDash([]);
+
+        // 声波曲线：振幅决定波峰高度，频率决定波纹疏密
+        const maxWaveH = h * 0.37;
+        const waveAmpPx = oscVibrating ? (oscAmp / 10) * maxWaveH : 0;
+        const cyclesAcrossScreen = 1.4 + (oscFreqLevel - 1) * 0.62;
+
+        ctx.strokeStyle = oscVibrating ? "#38bdf8" : "#f43f5e";
+        ctx.lineWidth = 3.5 * dpr;
+        ctx.shadowColor = oscVibrating ? "rgba(56, 189, 248, 0.55)" : "transparent";
+        ctx.shadowBlur = 10 * dpr;
+
+        ctx.beginPath();
+        for (let px = 0; px <= w; px += 2) {
+          const normX = px / w;
+          const angle = normX * cyclesAcrossScreen * Math.PI * 2 - oscPhase;
+          const py = midY - Math.sin(angle) * waveAmpPx;
+          if (px === 0) ctx.moveTo(px, py);
+          else ctx.lineTo(px, py);
+        }
+        ctx.stroke();
+        ctx.shadowBlur = 0;
+
+        // 静止平线文字标注
+        if (!oscVibrating) {
+          ctx.fillStyle = "#fda4af";
+          ctx.font = "bold " + Math.round(13 * dpr) + "px sans-serif";
+          ctx.textAlign = "center";
+          ctx.fillText("━━ 振动已停止：波形变为直线，声音立即消失 ━━", w / 2, midY - 14 * dpr);
+        }
+      }
+
+      requestAnimationFrame(renderOscFrame);
+    }
+
+    // =========================================================================
+    // 4. TAB 2：钢尺伸出桌面实验 & 三弦琴控制变量工作台
+    // =========================================================================
+    const rulerConfigMap = {
+      8:  { endX: 306, freq: 523.25, speedFactor: 1.55, swingPx: 12, duration: 0.75, levelName: "高",   speedText: "振动最快", barColor: "bg-indigo-500 border-indigo-600" },
+      12: { endX: 356, freq: 392.00, speedFactor: 1.12, swingPx: 19, duration: 0.95, levelName: "较高", speedText: "振动较快", barColor: "bg-sky-500 border-sky-600" },
+      16: { endX: 408, freq: 293.66, speedFactor: 0.78, swingPx: 27, duration: 1.18, levelName: "较低", speedText: "振动较慢", barColor: "bg-teal-500 border-teal-600" },
+      20: { endX: 462, freq: 220.00, speedFactor: 0.50, swingPx: 36, duration: 1.45, levelName: "低",   speedText: "振动最慢", barColor: "bg-amber-500 border-amber-600" }
+    };
+
+    let selectedRulerCm = 8;
+    let rulerTestedSet = new Set();
+    let rulerAnimHandle = null;
+    let rulerAutoTimers = [];
+
+    function switchRulerSub(sub) {
+      const btnA = document.getElementById("btn-sub-ruler-a");
+      const btnB = document.getElementById("btn-sub-ruler-b");
+      const panelA = document.getElementById("panel-ruler-a");
+      const panelB = document.getElementById("panel-ruler-b");
+      if (sub === "a") {
+        panelA.classList.remove("hidden");
+        panelB.classList.add("hidden");
+        btnA.className = "flex-1 py-3 px-4 rounded-2xl font-extrabold text-sm sm:text-base transition-all bg-indigo-600 text-white shadow-sm";
+        btnB.className = "flex-1 py-3 px-4 rounded-2xl font-extrabold text-sm sm:text-base transition-all bg-slate-50 text-slate-600 hover:bg-indigo-50";
+      } else {
+        panelA.classList.add("hidden");
+        panelB.classList.remove("hidden");
+        btnB.className = "flex-1 py-3 px-4 rounded-2xl font-extrabold text-sm sm:text-base transition-all bg-indigo-600 text-white shadow-sm";
+        btnA.className = "flex-1 py-3 px-4 rounded-2xl font-extrabold text-sm sm:text-base transition-all bg-slate-50 text-slate-600 hover:bg-indigo-50";
+      }
+    }
+
+    function selectRulerLength(cm) {
+      selectedRulerCm = cm;
+      [8, 12, 16, 20].forEach(function (len) {
+        const b = document.getElementById("btn-len-" + len);
+        if (len === cm) {
+          b.className = "py-2.5 rounded-2xl font-black text-sm border-2 transition-all bg-indigo-600 text-white border-indigo-600 shadow-sm";
+        } else {
+          b.className = "py-2.5 rounded-2xl font-black text-sm border-2 transition-all bg-slate-50 text-slate-700 border-slate-200 hover:border-indigo-400";
+        }
+      });
+
+      const cfg = rulerConfigMap[cm];
+      const midX = (210 + cfg.endX) / 2;
+      // 调整桌内尺段起点使整把钢尺总长恒定（视觉真实移动钢尺）
+      const fixedStartX = 62 + (cm - 8) * 9;
+      document.getElementById("ruler-fixed-part").setAttribute("x", fixedStartX);
+      document.getElementById("ruler-fixed-part").setAttribute("width", 210 - fixedStartX);
+
+      document.getElementById("ruler-free-part").setAttribute("d", "M 210 133.5 Q " + midX + " 133.5 " + cfg.endX + " 133.5");
+      document.getElementById("ruler-ghost-up").setAttribute("opacity", "0");
+      document.getElementById("ruler-ghost-down").setAttribute("opacity", "0");
+
+      document.getElementById("ruler-dim-end-tick").setAttribute("x1", cfg.endX);
+      document.getElementById("ruler-dim-end-tick").setAttribute("x2", cfg.endX);
+      document.getElementById("ruler-dim-line").setAttribute("x2", cfg.endX - 2);
+      document.getElementById("ruler-dim-text").setAttribute("x", midX);
+      document.getElementById("ruler-dim-text").textContent = "伸出长度：" + cm + " cm";
+      document.getElementById("ruler-live-label").textContent = "已调至 " + cm + " cm，点击拨动观察振动快慢！";
+    }
+
+    function pluckSteelRuler() {
+      const cm = selectedRulerCm;
+      const cfg = rulerConfigMap[cm];
+      const midX = (210 + cfg.endX) / 2;
+
+      playSteelRulerSound(cfg.freq, cfg.duration);
+
+      // 点亮实验记录柱状图
+      rulerTestedSet.add(cm);
+      document.getElementById("ruler-tested-count").textContent = "已测 " + rulerTestedSet.size + " / 4 组";
+      const barFill = document.getElementById("bar-fill-" + cm);
+      const barTag = document.getElementById("bar-tag-" + cm);
+      barFill.className = "w-full max-w-[46px] rounded-t-xl border-2 shadow-sm transition-all duration-300 animate-pop " + cfg.barColor;
+      barTag.textContent = cfg.levelName + " ✓";
+      barTag.className = "text-xs font-black text-indigo-700 mb-1";
+
+      document.getElementById("ruler-live-label").textContent =
+        "伸出 " + cm + "cm：" + cfg.speedText + " → 音高【" + cfg.levelName + "】！";
+
+      if (rulerAnimHandle) cancelAnimationFrame(rulerAnimHandle);
+      const startTime = performance.now();
+      const totalMs = cfg.duration * 1000;
+
+      function animStep(now) {
+        const elapsed = now - startTime;
+        if (elapsed >= totalMs) {
+          document.getElementById("ruler-free-part").setAttribute("d", "M 210 133.5 Q " + midX + " 133.5 " + cfg.endX + " 133.5");
+          document.getElementById("ruler-ghost-up").setAttribute("opacity", "0");
+          document.getElementById("ruler-ghost-down").setAttribute("opacity", "0");
+          return;
+        }
+        const decay = 1 - elapsed / totalMs;
+        const amp = cfg.swingPx * decay;
+        const disp = Math.sin(elapsed * 0.055 * cfg.speedFactor) * amp;
+
+        document.getElementById("ruler-free-part").setAttribute(
+          "d",
+          "M 210 133.5 Q " + midX + " " + (133.5 + disp * 0.45).toFixed(1) + " " + cfg.endX + " " + (133.5 + disp).toFixed(1)
+        );
+        document.getElementById("ruler-ghost-up").setAttribute(
+          "d",
+          "M 210 133.5 Q " + midX + " " + (133.5 - amp * 0.42).toFixed(1) + " " + cfg.endX + " " + (133.5 - amp * 0.92).toFixed(1)
+        );
+        document.getElementById("ruler-ghost-down").setAttribute(
+          "d",
+          "M 210 133.5 Q " + midX + " " + (133.5 + amp * 0.42).toFixed(1) + " " + cfg.endX + " " + (133.5 + amp * 0.92).toFixed(1)
+        );
+        const ghostOp = (decay * 0.35).toFixed(2);
+        document.getElementById("ruler-ghost-up").setAttribute("opacity", ghostOp);
+        document.getElementById("ruler-ghost-down").setAttribute("opacity", ghostOp);
+
+        rulerAnimHandle = requestAnimationFrame(animStep);
+      }
+      rulerAnimHandle = requestAnimationFrame(animStep);
+    }
+
+    function autoSweepRulerAll() {
+      rulerAutoTimers.forEach(function (t) { clearTimeout(t); });
+      rulerAutoTimers = [];
+      [8, 12, 16, 20].forEach(function (cm, idx) {
+        const timer = setTimeout(function () {
+          selectRulerLength(cm);
+          pluckSteelRuler();
+        }, idx * 920);
+        rulerAutoTimers.push(timer);
+      });
+    }
+
+    // ---------------- 实验 B：三弦琴控制变量工作台 ----------------
+    const stringLabState = {
+      A: { len: "short", thick: "mid", tension: "mid" },
+      B: { len: "long",  thick: "mid", tension: "mid" }
+    };
+
+    const lenOptions = [
+      { key: "short", label: "短弦 (高)", fretX: 330, mult: 1.38 },
+      { key: "mid",   label: "中长",     fretX: 210, mult: 1.05 },
+      { key: "long",  label: "长弦 (低)", fretX: 98,  mult: 0.78 }
+    ];
+    const thickOptions = [
+      { key: "thin",  label: "细弦 (高)", stroke: 2.0, mult: 1.32 },
+      { key: "mid",   label: "中弦",     stroke: 3.8, mult: 1.00 },
+      { key: "thick", label: "粗弦 (低)", stroke: 6.4, mult: 0.74 }
+    ];
+    const tensionOptions = [
+      { key: "loose", label: "松 (低)",   angle: -38, mult: 0.78 },
+      { key: "mid",   label: "适中",     angle: 0,   mult: 1.00 },
+      { key: "tight", label: "紧 (高)",   angle: 42,  mult: 1.32 }
+    ];
+
+    function calcStringFreq(cfg) {
+      const l = lenOptions.find(function (o) { return o.key === cfg.len; }).mult;
+      const th = thickOptions.find(function (o) { return o.key === cfg.thick; }).mult;
+      const te = tensionOptions.find(function (o) { return o.key === cfg.tension; }).mult;
+      return Math.round(320 * l * th * te);
+    }
+
+    function describePitchBadge(freq) {
+      if (freq >= 460) return "音高：高 (" + freq + "Hz)";
+      if (freq >= 360) return "音高：较高 (" + freq + "Hz)";
+      if (freq >= 275) return "音高：较低 (" + freq + "Hz)";
+      return "音高：低 (" + freq + "Hz)";
+    }
+
+    function renderStringWorkbench() {
+      ["A", "B"].forEach(function (which) {
+        const lower = which.toLowerCase();
+        const cfg = stringLabState[which];
+        const y = which === "A" ? 66 : 146;
+        const activeColor = which === "A" ? "bg-sky-600 text-white border-sky-600" : "bg-amber-500 text-white border-amber-600";
+
+        // 渲染3组按钮
+        const groups = [
+          { domId: "ctrl-" + lower + "-len", prop: "len", opts: lenOptions },
+          { domId: "ctrl-" + lower + "-thick", prop: "thick", opts: thickOptions },
+          { domId: "ctrl-" + lower + "-tension", prop: "tension", opts: tensionOptions }
+        ];
+        groups.forEach(function (g) {
+          const container = document.getElementById(g.domId);
+          container.innerHTML = g.opts.map(function (opt) {
+            const isSel = cfg[g.prop] === opt.key;
+            const cls = isSel
+              ? activeColor + " shadow-sm"
+              : "bg-white text-slate-700 border-slate-200 hover:border-slate-400";
+            return '<button onclick="setStringParam(\'' + which + '\',\'' + g.prop + '\',\'' + opt.key + '\')" ' +
+              'class="py-1.5 px-2 rounded-xl font-extrabold text-xs border transition ' + cls + '">' +
+              opt.label + "</button>";
+          }).join("");
+        });
+
+        // 更新 SVG 琴弦粗细、有效长度品格位置与旋钮角度
+        const lenObj = lenOptions.find(function (o) { return o.key === cfg.len; });
+        const thickObj = thickOptions.find(function (o) { return o.key === cfg.thick; });
+        const tenObj = tensionOptions.find(function (o) { return o.key === cfg.tension; });
+        const freq = calcStringFreq(cfg);
+
+        const deadLine = document.getElementById("str-" + lower + "-dead");
+        const vibPath = document.getElementById("str-" + lower + "-vib");
+        const stopCircle = document.getElementById("fret-stop-" + lower);
+        const pegBar = document.getElementById("peg-" + lower + "-bar");
+
+        deadLine.setAttribute("x2", lenObj.fretX);
+        deadLine.setAttribute("stroke-width", thickObj.stroke);
+        stopCircle.setAttribute("cx", lenObj.fretX);
+
+        const midX = (lenObj.fretX + 596) / 2;
+        vibPath.setAttribute("d", "M " + lenObj.fretX + " " + y + " Q " + midX + " " + y + " 596 " + y);
+        vibPath.setAttribute("stroke-width", thickObj.stroke);
+        pegBar.setAttribute("transform", "rotate(" + tenObj.angle + ")");
+
+        document.getElementById("svg-pitch-" + lower).textContent = which + "弦: " + freq + "Hz";
+        document.getElementById("badge-str-" + lower).textContent = describePitchBadge(freq);
+      });
+
+      // 控制变量法智能诊断横幅
+      const diffs = [];
+      if (stringLabState.A.len !== stringLabState.B.len) diffs.push("发声有效长度");
+      if (stringLabState.A.thick !== stringLabState.B.thick) diffs.push("琴弦粗细");
+      if (stringLabState.A.tension !== stringLabState.B.tension) diffs.push("琴弦松紧度");
+
+      const banner = document.getElementById("string-cv-banner");
+      if (diffs.length === 1) {
+        banner.className = "mb-4 rounded-2xl p-3 text-xs sm:text-sm font-extrabold bg-emerald-50 text-emerald-800 border-2 border-emerald-300";
+        banner.textContent = "✅ 完美符合“控制变量法”！当前 A 弦与 B 弦唯一改变的变量是：【" + diffs[0] + "】，其余条件完全相同！";
+      } else if (diffs.length === 0) {
+        banner.className = "mb-4 rounded-2xl p-3 text-xs sm:text-sm font-extrabold bg-sky-50 text-sky-800 border-2 border-sky-200";
+        banner.textContent = "ℹ️ 当前 A 弦与 B 弦三个条件完全相同，发出的音高也完全相同哦！试试改变其中 1 个变量做对比实验吧！";
+      } else {
+        banner.className = "mb-4 rounded-2xl p-3 text-xs sm:text-sm font-extrabold bg-rose-50 text-rose-800 border-2 border-rose-300";
+        banner.textContent = "⚠️ 控制变量警报：当前同时改变了【" + diffs.join("、") + "】" + diffs.length + " 个条件！在科学实验里无法判断到底是谁影响了音高哦！";
+      }
+    }
+
+    function setStringParam(which, prop, val) {
+      stringLabState[which][prop] = val;
+      renderStringWorkbench();
+      pluckLabString(which);
+    }
+
+    let stringAnimTimers = { A: null, B: null };
+
+    function pluckLabString(which) {
+      const lower = which.toLowerCase();
+      const cfg = stringLabState[which];
+      const y = which === "A" ? 66 : 146;
+      const lenObj = lenOptions.find(function (o) { return o.key === cfg.len; });
+      const freq = calcStringFreq(cfg);
+      const midX = (lenObj.fretX + 596) / 2;
+
+      playPluckedStringSound(freq);
+
+      if (stringAnimTimers[which]) cancelAnimationFrame(stringAnimTimers[which]);
+      const start = performance.now();
+      const vibEl = document.getElementById("str-" + lower + "-vib");
+
+      function step(now) {
+        const dt = now - start;
+        if (dt > 1050) {
+          vibEl.setAttribute("d", "M " + lenObj.fretX + " " + y + " Q " + midX + " " + y + " 596 " + y);
+          return;
+        }
+        const decay = 1 - dt / 1050;
+        const speed = 0.04 + (freq / 600) * 0.11;
+        const offset = Math.sin(dt * speed) * 20 * decay;
+        vibEl.setAttribute("d", "M " + lenObj.fretX + " " + y + " Q " + midX + " " + (y + offset).toFixed(1) + " 596 " + y);
+        stringAnimTimers[which] = requestAnimationFrame(step);
+      }
+      stringAnimTimers[which] = requestAnimationFrame(step);
+    }
+
+    function comparePluckBothStrings() {
+      pluckLabString("A");
+      setTimeout(function () {
+        pluckLabString("B");
+      }, 650);
+    }
+
+    function applyStandardStringExp(type) {
+      if (type === "length") {
+        stringLabState.A = { len: "short", thick: "mid", tension: "mid" };
+        stringLabState.B = { len: "long",  thick: "mid", tension: "mid" };
+      } else if (type === "thick") {
+        stringLabState.A = { len: "mid", thick: "thin",  tension: "mid" };
+        stringLabState.B = { len: "mid", thick: "thick", tension: "mid" };
+      } else if (type === "tension") {
+        stringLabState.A = { len: "mid", thick: "mid", tension: "tight" };
+        stringLabState.B = { len: "mid", thick: "mid", tension: "loose" };
+      }
+      renderStringWorkbench();
+      comparePluckBothStrings();
+    }
+
+    // =========================================================================
+    // 5. TAB 3：敲水杯 vs 吹水瓶 & 真空玻璃罩 & 气球皮鼓膜
+    // =========================================================================
+    let bottleMode = "strike"; // 'strike' | 'blow'
+    let activeBottleId = null;
+    let bottleSeqTimers = [];
+
+    const bottlesData = [
+      {
+        id: 1,
+        title: "1号瓶（水最少 1/5）",
+        waterFrac: 0.2,
+        airText: "空气柱 4/5 (最长)",
+        strikeNote: "C6",
+        strikeHz: 1046.5,
+        strikeLevel: "高（最轻巧·振动最快）",
+        blowNote: "D4",
+        blowHz: 293.66,
+        blowLevel: "低（气柱最长·振动最慢）"
+      },
+      {
+        id: 2,
+        title: "2号瓶（水较少 2/5）",
+        waterFrac: 0.4,
+        airText: "空气柱 3/5 (较长)",
+        strikeNote: "A5",
+        strikeHz: 880.0,
+        strikeLevel: "较高",
+        blowNote: "F4",
+        blowHz: 349.23,
+        blowLevel: "较低"
+      },
+      {
+        id: 3,
+        title: "3号瓶（水较多 3/5）",
+        waterFrac: 0.6,
+        airText: "空气柱 2/5 (较短)",
+        strikeNote: "F5",
+        strikeHz: 698.46,
+        strikeLevel: "较低",
+        blowNote: "A4",
+        blowHz: 440.0,
+        blowLevel: "较高"
+      },
+      {
+        id: 4,
+        title: "4号瓶（水最多 4/5）",
+        waterFrac: 0.8,
+        airText: "空气柱 1/5 (最短)",
+        strikeNote: "D5",
+        strikeHz: 587.33,
+        strikeLevel: "低（最笨重·振动最慢）",
+        blowNote: "C5",
+        blowHz: 523.25,
+        blowLevel: "高（气柱最短·振动最快）"
+      }
+    ];
+
+    function switchBottleSub(sub) {
+      const btnA = document.getElementById("btn-sub-bottle-a");
+      const btnB = document.getElementById("btn-sub-bottle-b");
+      const panelA = document.getElementById("panel-bottle-a");
+      const panelB = document.getElementById("panel-bottle-b");
+      if (sub === "a") {
+        panelA.classList.remove("hidden");
+        panelB.classList.add("hidden");
+        btnA.className = "flex-1 py-3 px-4 rounded-2xl font-extrabold text-sm sm:text-base transition-all bg-teal-600 text-white shadow-sm";
+        btnB.className = "flex-1 py-3 px-4 rounded-2xl font-extrabold text-sm sm:text-base transition-all bg-slate-50 text-slate-600 hover:bg-teal-50";
+        if (vacuumBellRunning) toggleVacuumBell();
+      } else {
+        panelA.classList.add("hidden");
+        panelB.classList.remove("hidden");
+        btnB.className = "flex-1 py-3 px-4 rounded-2xl font-extrabold text-sm sm:text-base transition-all bg-teal-600 text-white shadow-sm";
+        btnA.className = "flex-1 py-3 px-4 rounded-2xl font-extrabold text-sm sm:text-base transition-all bg-slate-50 text-slate-600 hover:bg-teal-50";
+      }
+    }
+
+    function setBottleMode(mode) {
+      bottleMode = mode;
+      activeBottleId = null;
+      const btnStrike = document.getElementById("btn-bmode-strike");
+      const btnBlow = document.getElementById("btn-bmode-blow");
+      const explain = document.getElementById("bottle-mode-explain");
+
+      if (mode === "strike") {
+        btnStrike.className = "py-3.5 px-4 rounded-2xl font-black text-sm sm:text-base border-2 transition-all bg-amber-500 text-white border-amber-600 shadow-md flex items-center justify-center gap-2";
+        btnBlow.className = "py-3.5 px-4 rounded-2xl font-black text-sm sm:text-base border-2 transition-all bg-slate-50 text-slate-700 border-slate-200 hover:border-sky-400 flex items-center justify-center gap-2";
+        explain.className = "mb-5 rounded-2xl p-4 bg-amber-50 border-2 border-amber-300 text-xs sm:text-sm font-bold text-amber-950 leading-relaxed";
+        explain.innerHTML =
+          "🥢 <strong>当前模式【敲击瓶壁】：</strong>敲击时，发声振动的主要是<strong>“杯子和水”</strong>！水越少越轻巧，振动越快，<strong>音高越高</strong>；水越多越笨重，振动越慢，<strong>音高越低</strong>！（1→4号音高：<strong>高 → 较高 → 较低 → 低</strong>）";
+      } else {
+        btnBlow.className = "py-3.5 px-4 rounded-2xl font-black text-sm sm:text-base border-2 transition-all bg-sky-500 text-white border-sky-600 shadow-md flex items-center justify-center gap-2";
+        btnStrike.className = "py-3.5 px-4 rounded-2xl font-black text-sm sm:text-base border-2 transition-all bg-slate-50 text-slate-700 border-slate-200 hover:border-amber-400 flex items-center justify-center gap-2";
+        explain.className = "mb-5 rounded-2xl p-4 bg-sky-50 border-2 border-sky-300 text-xs sm:text-sm font-bold text-sky-950 leading-relaxed";
+        explain.innerHTML =
+          "💨 <strong>当前模式【吹响瓶口】：</strong>吹瓶口时，发声振动的是瓶内的<strong>“空气柱”</strong>！水越多 → 剩下的空气柱越短 → 空气柱振动越快 → <strong>音高反而越高</strong>！（1→4号音高：<strong>低 → 较低 → 较高 → 高</strong>）";
+      }
+      renderBottlesStage();
+    }
+
+    function renderBottlesStage() {
+      const stage = document.getElementById("bottles-stage");
+      const bodyTop = 64;
+      const bodyBottom = 188;
+      const totalH = bodyBottom - bodyTop; // 124
+
+      stage.innerHTML = bottlesData.map(function (b) {
+        const isActive = activeBottleId === b.id;
+        const waterH = Math.round(totalH * b.waterFrac);
+        const waterY = bodyBottom - waterH;
+        const airH = waterY - bodyTop;
+
+        const isStrike = bottleMode === "strike";
+        const pitchBadge = isStrike ? b.strikeLevel : b.blowLevel;
+        const noteText = isStrike ? b.strikeNote : b.blowNote;
+
+        const cardBorder = isActive
+          ? (isStrike ? "border-amber-400 ring-4 ring-amber-200 bg-amber-50/50" : "border-sky-400 ring-4 ring-sky-200 bg-sky-50/50")
+          : "border-slate-200 bg-slate-50/60 hover:border-teal-400";
+
+        // 敲击时瓶身+水发光；吹气时上方空气柱发光+水平气流箭头
+        const waterFill = isActive && isStrike ? "#f59e0b" : "#38bdf8";
+        const glassStroke = isActive && isStrike ? "#d97706" : "#64748b";
+        const airGlowOpacity = isActive && !isStrike ? "0.82" : (!isStrike ? "0.26" : "0");
+
+        return (
+          '<button onclick="interactBottle(' + b.id + ')" ' +
+          'class="rounded-2xl border-2 p-3 transition-all text-left flex flex-col items-center group ' + cardBorder + '">' +
+            '<div class="text-xs sm:text-sm font-black text-slate-800 mb-1 text-center">' + b.title + '</div>' +
+            '<svg viewBox="0 0 150 212" class="w-full h-44 select-none">' +
+              (isActive && !isStrike
+                ? '<g>' +
+                    '<path d="M 14 26 L 56 26 M 48 20 L 57 26 L 48 32" fill="none" stroke="#0284c7" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />' +
+                    '<text x="34" y="16" text-anchor="middle" font-size="10" font-weight="900" fill="#0369a1">💨吹气</text>' +
+                  '</g>'
+                : '') +
+              (isActive && isStrike
+                ? '<g>' +
+                    '<line x1="12" y1="125" x2="38" y2="138" stroke="#92400e" stroke-width="4" stroke-linecap="round" />' +
+                    '<circle cx="40" cy="139" r="6" fill="#d97706" />' +
+                    '<text x="24" y="116" text-anchor="middle" font-size="10" font-weight="900" fill="#b45309">🥢敲击</text>' +
+                  '</g>'
+                : '') +
+              // 瓶口与瓶颈
+              '<rect x="58" y="26" width="34" height="10" rx="3" fill="#e2e8f0" stroke="' + glassStroke + '" stroke-width="2.5" />' +
+              '<path d="M 62 36 L 62 50 L 44 64 L 44 188 Q 44 196 52 196 L 98 196 Q 106 196 106 188 L 106 64 L 88 50 L 88 36 Z" fill="#ffffff" fill-opacity="0.85" stroke="' + glassStroke + '" stroke-width="' + (isActive && isStrike ? '4' : '2.5') + '" />' +
+              // 水面上方空气柱高亮层
+              '<rect x="46" y="' + bodyTop + '" width="58" height="' + airH + '" fill="#fde047" opacity="' + airGlowOpacity + '" />' +
+              (!isStrike
+                ? '<text x="75" y="' + (bodyTop + Math.max(14, airH / 2 + 3)) + '" text-anchor="middle" font-size="9.5" font-weight="900" fill="#0369a1">空气柱</text>'
+                : '') +
+              // 瓶内水层
+              '<rect x="46" y="' + waterY + '" width="58" height="' + waterH + '" rx="3" fill="' + waterFill + '" fill-opacity="0.72" />' +
+              '<line x1="46" y1="' + waterY + '" x2="104" y2="' + waterY + '" stroke="#0284c7" stroke-width="2" />' +
+              (isStrike
+                ? '<text x="75" y="' + (waterY + Math.min(waterH - 5, 16)) + '" text-anchor="middle" font-size="9.5" font-weight="900" fill="#ffffff">瓶+水振动</text>'
+                : '') +
+            '</svg>' +
+            '<div class="w-full mt-1 text-center space-y-1">' +
+              '<div class="text-[11px] font-bold text-slate-500">' + b.airText + '</div>' +
+              '<div class="px-2.5 py-1 rounded-xl text-xs font-black ' +
+                (isStrike ? 'bg-amber-100 text-amber-900' : 'bg-sky-100 text-sky-900') + '">' +
+                '音高：' + pitchBadge + ' (' + noteText + ')' +
+              '</div>' +
+            '</div>' +
+          '</button>'
+        );
+      }).join("");
+    }
+
+    function interactBottle(id) {
+      activeBottleId = id;
+      const b = bottlesData.find(function (item) { return item.id === id; });
+      const hz = bottleMode === "strike" ? b.strikeHz : b.blowHz;
+      playBottleSound(bottleMode, hz);
+      renderBottlesStage();
+    }
+
+    function playBottleScaleSequence() {
+      bottleSeqTimers.forEach(function (t) { clearTimeout(t); });
+      bottleSeqTimers = [];
+      [1, 2, 3, 4].forEach(function (id, idx) {
+        const t = setTimeout(function () {
+          interactBottle(id);
+        }, idx * 620);
+        bottleSeqTimers.push(t);
+      });
+    }
+
+    // ---------------- 子实验 B 左：真空玻璃罩抽气机 ----------------
+    const airParticleCoords = (function () {
+      const pts = [];
+      for (let i = 0; i < 44; i++) {
+        const angle = (i * 137.5 * Math.PI) / 180;
+        const r = 18 + (i % 7) * 12;
+        const x = 210 + Math.cos(angle) * r * 1.15;
+        const y = 122 + Math.sin(angle) * r * 0.85;
+        if (x > 116 && x < 304 && y > 46 && y < 196) {
+          pts.push({ x: x.toFixed(1), y: y.toFixed(1) });
+        }
+      }
+      return pts;
+    })();
+
+    function renderVacuumJarVisual() {
+      const dotsGroup = document.getElementById("vacuum-air-dots");
+      const visibleCount = Math.round((vacuumAirPct / 100) * airParticleCoords.length);
+      dotsGroup.innerHTML = airParticleCoords.slice(0, visibleCount).map(function (pt) {
+        return '<circle cx="' + pt.x + '" cy="' + pt.y + '" r="2.6" fill="#0284c7" opacity="0.55" />';
+      }).join("");
+
+      const outerWaves = document.getElementById("vacuum-outer-waves");
+      outerWaves.setAttribute("opacity", vacuumBellRunning ? ((vacuumAirPct / 100) * 0.95).toFixed(2) : "0");
+
+      const badge = document.getElementById("vacuum-status-badge");
+      const label = document.getElementById("vacuum-air-label");
+      const caption = document.getElementById("vacuum-svg-caption");
+
+      if (vacuumAirPct === 0) {
+        badge.className = "px-3 py-1 rounded-full text-xs font-extrabold bg-slate-800 text-white";
+        badge.textContent = "空气量：0% 真空状态";
+        label.textContent = "0% 真空（完全听不见声音！）";
+        caption.textContent = vacuumBellRunning
+          ? "👀 看！铃锤仍在剧烈振动，但真空不能传声，耳朵完全听不见！"
+          : "当前为 0% 真空状态，点击开启闹钟观察“只见振动不闻声”！";
+      } else if (vacuumAirPct <= 55) {
+        badge.className = "px-3 py-1 rounded-full text-xs font-extrabold bg-teal-100 text-teal-800 border border-teal-300";
+        badge.textContent = "空气量：" + vacuumAirPct + "% 稀薄空气";
+        label.textContent = vacuumAirPct + "%（空气变稀薄，声音明显变弱）";
+        caption.textContent = "空气越来越稀薄，传出来的闹钟声越来越微弱……";
+      } else {
+        badge.className = "px-3 py-1 rounded-full text-xs font-extrabold bg-sky-100 text-sky-800 border border-sky-300";
+        badge.textContent = "空气量：" + vacuumAirPct + "% 正常空气";
+        label.textContent = vacuumAirPct + "%（空气充足，声音清晰洪亮）";
+        caption.textContent = vacuumBellRunning
+          ? "空气充足，闹钟振动通过空气清晰传到我们耳朵里！"
+          : "点击下方按钮开启闹钟，再拖动抽气滑块！";
+      }
+    }
+
+    let vacuumHammerAnim = null;
+
+    function toggleVacuumBell() {
+      vacuumBellRunning = !vacuumBellRunning;
+      const btn = document.getElementById("btn-vacuum-bell");
+      const txt = document.getElementById("vacuum-bell-btn-text");
+      const hammer = document.getElementById("vacuum-bell-hammer");
+
+      if (vacuumBellRunning) {
+        btn.className = "px-4 py-2.5 rounded-2xl font-extrabold text-xs sm:text-sm bg-slate-800 text-white hover:bg-slate-700 transition shadow-sm flex items-center gap-1.5";
+        txt.textContent = "关闭罩内闹钟";
+        playVacuumAlarmTick();
+        vacuumBellTimer = setInterval(playVacuumAlarmTick, 175);
+
+        function swingHammer(now) {
+          if (!vacuumBellRunning) {
+            hammer.setAttribute("transform", "rotate(0)");
+            return;
+          }
+          const ang = Math.sin(now * 0.045) * 24;
+          hammer.setAttribute("transform", "rotate(" + ang.toFixed(1) + ")");
+          vacuumHammerAnim = requestAnimationFrame(swingHammer);
+        }
+        vacuumHammerAnim = requestAnimationFrame(swingHammer);
+      } else {
+        btn.className = "px-4 py-2.5 rounded-2xl font-extrabold text-xs sm:text-sm bg-rose-500 text-white hover:bg-rose-600 transition shadow-sm flex items-center gap-1.5";
+        txt.textContent = "开启罩内闹钟响铃";
+        if (vacuumBellTimer) clearInterval(vacuumBellTimer);
+        if (vacuumHammerAnim) cancelAnimationFrame(vacuumHammerAnim);
+        hammer.setAttribute("transform", "rotate(0)");
+      }
+      renderVacuumJarVisual();
+    }
+
+    function onVacuumSliderInput() {
+      vacuumAirPct = parseInt(document.getElementById("slider-vacuum").value, 10);
+      renderVacuumJarVisual();
+    }
+
+    function setVacuumAir(pct) {
+      vacuumAirPct = pct;
+      document.getElementById("slider-vacuum").value = pct;
+      renderVacuumJarVisual();
+    }
+
+    // ---------------- 子实验 B 右：气球皮模拟鼓膜实验 ----------------
+    let eardrumAnimId = null;
+    let earStepTimers = [];
+    const saltBaseY = [121, 122, 121, 122, 121, 122];
+
+    function triggerEardrumExp(mode) {
+      const configs = {
+        weak_far: {
+          btnId: "btn-drum-exp-1",
+          forkX: 55,
+          forkLabel: "发声音叉(远·轻声)",
+          ampLevel: 2,
+          jumpPx: 3.5,
+          memFlex: 3,
+          badge: "当前：轻声 + 远（细盐微微颤动）",
+          summary: "🔉 轻声 + 距离远：传到气球皮的声波很弱，鼓膜振动微弱，细盐几乎只轻轻颤动！"
+        },
+        weak_near: {
+          btnId: "btn-drum-exp-2",
+          forkX: 155,
+          forkLabel: "发声音叉(近·轻声)",
+          ampLevel: 4,
+          jumpPx: 11,
+          memFlex: 8,
+          badge: "当前：轻声 + 近（细盐跳动较明显）",
+          summary: "🔉 轻声 + 距离近：同样轻声但距离更近，气球皮（鼓膜）振动比远处更明显！"
+        },
+        strong_near: {
+          btnId: "btn-drum-exp-3",
+          forkX: 155,
+          forkLabel: "发声音叉(近·强声)",
+          ampLevel: 10,
+          jumpPx: 26,
+          memFlex: 16,
+          badge: "当前：强声 + 近（细盐剧烈高跳！）",
+          summary: "🔊 强声 + 距离近：声音越强、距离越近，气球皮（鼓膜）振动越剧烈，细盐跳得最高！"
+        }
+      };
+
+      const cfg = configs[mode];
+      ["btn-drum-exp-1", "btn-drum-exp-2", "btn-drum-exp-3"].forEach(function (bid) {
+        const b = document.getElementById(bid);
+        if (bid === cfg.btnId) {
+          b.className = "py-2.5 px-2 rounded-2xl font-extrabold text-xs sm:text-sm border-2 transition-all bg-teal-600 text-white border-teal-600 shadow-sm";
+        } else {
+          b.className = "py-2.5 px-2 rounded-2xl font-extrabold text-xs sm:text-sm border-2 transition-all bg-slate-50 text-slate-700 border-slate-200 hover:border-teal-400";
+        }
+      });
+
+      document.getElementById("eardrum-fork-group").setAttribute("transform", "translate(" + cfg.forkX + ", 52)");
+      document.getElementById("eardrum-fork-label").textContent = cfg.forkLabel;
+      document.getElementById("eardrum-mode-badge").textContent = cfg.badge;
+      document.getElementById("eardrum-result-text").textContent = cfg.summary;
+
+      playOscillatorLabSound("fork", 440, cfg.ampLevel);
+
+      // 依次点亮人耳传声6步路径
+      earStepTimers.forEach(function (t) { clearTimeout(t); });
+      earStepTimers = [];
+      for (let s = 0; s < 6; s++) {
+        (function (stepIdx) {
+          const t = setTimeout(function () {
+            for (let k = 0; k < 6; k++) {
+              const el = document.getElementById("ear-step-" + k);
+              if (k === stepIdx) {
+                el.className = "px-2.5 py-1.5 rounded-xl bg-teal-600 border-2 border-teal-700 text-white shadow-sm scale-105 transition-all";
+              } else if (k === 2) {
+                el.className = "px-2.5 py-1.5 rounded-xl bg-rose-50 border-2 border-rose-400 text-rose-800 transition-all";
+              } else {
+                el.className = "px-2.5 py-1.5 rounded-xl bg-white border border-amber-300 text-slate-800 transition-all";
+              }
+            }
+          }, stepIdx * 210);
+          earStepTimers.push(t);
+        })(s);
+      }
+
+      if (eardrumAnimId) cancelAnimationFrame(eardrumAnimId);
+      const start = performance.now();
+      const memEl = document.getElementById("balloon-membrane");
+
+      function animMembrane(now) {
+        const dt = now - start;
+        if (dt > 1500) {
+          memEl.setAttribute("d", "M 238 126 Q 310 126 382 126");
+          for (let i = 0; i < 6; i++) {
+            document.getElementById("salt-" + i).setAttribute("cy", saltBaseY[i]);
+          }
+          return;
+        }
+        const decay = 1 - dt / 1500;
+        const flex = Math.sin(dt * 0.045) * cfg.memFlex * decay;
+        memEl.setAttribute("d", "M 238 126 Q 310 " + (126 + flex).toFixed(1) + " 382 126");
+
+        for (let i = 0; i < 6; i++) {
+          const hop = Math.abs(Math.sin(dt * 0.022 + i * 0.8)) * cfg.jumpPx * decay;
+          document.getElementById("salt-" + i).setAttribute("cy", (saltBaseY[i] - hop).toFixed(1));
+        }
+        eardrumAnimId = requestAnimationFrame(animMembrane);
+      }
+      eardrumAnimId = requestAnimationFrame(animMembrane);
+    }
+
+    // =========================================================================
+    // 6. TAB 4：分级闯关道场（10 道四上《声音》高频真题）
+    // =========================================================================
+    const dojoQuestions = [
+      {
+        id: 1,
+        level: "basic",
+        badge: "🟢 基础 1 · 发声与停止",
+        stem: "用力敲击锣面后，锣声还在嗡嗡作响。怎样做才能让锣声【立刻停止】？",
+        options: [
+          "A. 闭上眼睛不看锣面",
+          "B. 用手紧紧按住锣面，使其停止振动",
+          "C. 把正在响的锣拿到另一个房间",
+          "D. 不再继续用槌敲击锣面"
+        ],
+        ans: 1,
+        diagnostics: {
+          0: "🤔 闭上眼睛不看，锣面依然在振动，声波还是会传进耳朵里哦！",
+          2: "🤔 把锣拿到另一个房间，锣面仍在振动发声，只是离你远了，并没有立刻停止发声哦！",
+          3: "⚠️ 经典易错陷阱！“不再继续敲击”后，锣面还会继续余振一会儿，锣声不会立刻消失；只有让振动立刻停止，发声才会立刻停止！"
+        },
+        hints: [
+          "回想一下在“声波示波器”里，按哪个按钮让音叉的声音和波形一瞬间消失了？",
+          "声音是由物体振动产生的；振动停止，发声才会立即停止！"
+        ],
+        explanation: "声音由物体振动产生。停止敲击后锣面仍会余振（D错）；只有用手紧紧按住锣面使其立刻停止振动（B对），锣声才会戛然而止。"
+      },
+      {
+        id: 2,
+        level: "basic",
+        badge: "🟢 基础 2 · 生活用语辨析陷阱",
+        stem: "妈妈看电视时对小宇说：“把电视声音【调低】一点，别吵到邻居休息。”从科学角度看，妈妈其实是想减小声音的什么？",
+        options: [
+          "A. 音高",
+          "B. 音量（声音的强弱）",
+          "C. 声音传播的速度",
+          "D. 声波振动的快慢"
+        ],
+        ans: 1,
+        diagnostics: {
+          0: "🚨 高低 vs 强弱纠偏：日常口语说的“把电视声音调低”，是为了不那么响、不吵到邻居，科学上减小的是声音的强弱【音量】，绝不是把男声变女声的【音高】哦！",
+          2: "🤔 同一温度空气中声速是不变的，遥控器改变的是声音的强弱（音量）！",
+          3: "🚨 高低 vs 强弱纠偏：声波振动的快慢决定的是【音高（高低）】！妈妈只是想让电视振幅变小、声音变轻，也就是减小【音量（强弱）】！"
+        },
+        hints: [
+          "想想“别吵到邻居休息”，是因为电视声音太“尖细”，还是太“响（太强）”了？",
+          "声音的强弱叫【音量】，声音的高低才叫【音高】！"
+        ],
+        explanation: "生活中常把“声音强弱”误说成“高低”。怕吵到邻居是要把声音调弱（调轻），科学术语对应的是减小【音量（声音的强弱）】。"
+      },
+      {
+        id: 3,
+        level: "basic",
+        badge: "🟢 基础 3 · 真空与传声本领",
+        stem: "宇航员在没有空气的月球表面面对面交谈必须使用无线电耳机，而不能直接说话听见，这是因为什么？另外，声音在铁轨、水、空气三种物质中传播最快的是哪一个？",
+        options: [
+          "A. 月球太冷；空气最快",
+          "B. 真空不能传声；铁轨（固体）最快",
+          "C. 月球没有重力；水最快",
+          "D. 宇航员声带不振动；一样快"
+        ],
+        ans: 1,
+        diagnostics: {
+          0: "🤔 月球表面没有空气是真空，听不见是因为真空不能传声！而且空气是气体，传声速度在三者中是最慢的哦！",
+          2: "🤔 听不见是因为月球没有空气（真空不能传声）；传声速度排名是“固体 > 液体 > 气体”，铁轨比水更快！",
+          3: "🤔 宇航员宇航服内有空气，声带能正常振动，但宇航服外是真空无法传声；且固体、液体、气体传声速度不同，固体最快！"
+        },
+        hints: [
+          "回想“玻璃罩闹钟抽气实验”：把空气抽光变成 0% 真空后，还能听见闹钟声吗？",
+          "传声速度口诀：固体（最快）> 液体 > 气体（最慢）！"
+        ],
+        explanation: "月球上没有空气，属于真空环境，而真空不能传声，因此必须借助无线电波。传声速度规律为：固体（铁轨）> 液体（水）> 气体（空气）。"
+      },
+      {
+        id: 4,
+        level: "mid",
+        badge: "🟡 巩固 4 · 钢尺伸出桌面实验",
+        stem: "做“钢尺伸出桌面长短与音高关系”实验时，小宇分别把钢尺伸出桌面 8厘米、14厘米、20厘米，用【相同的力】拨动。哪一次听到的声音【音高最高】？",
+        options: [
+          "A. 8厘米（伸出最短，振动最快）",
+          "B. 14厘米",
+          "C. 20厘米（伸出最长）",
+          "D. 三次音高一样高"
+        ],
+        ans: 0,
+        diagnostics: {
+          1: "🤔 14厘米在中间，音高是“较高”；再看看有没有比 14厘米伸出更短、振动更快的选项？",
+          2: "⚠️ 规律记反啦！钢尺伸出越长（20厘米），摆动越笨重，振动越慢，声音越低！伸出最短（8厘米）振动最快，音高才最高！",
+          3: "⚠️ “用相同的力”控制的是振幅（音量相同），但伸出长度不同，振动快慢不同，音高一定不同！"
+        },
+        hints: [
+          "可以在第 2 个标签页亲手拨一下 8cm 和 20cm 的钢尺对比看看！",
+          "钢尺伸出桌面越短 → 振动越快 → 音高越高！"
+        ],
+        explanation: "用相同的力拨动是为了控制音量（振幅）相同。钢尺伸出桌面越短（8厘米），振动越快，发出的声音音高最高；伸出越长（20厘米），振动越慢，音高最低。"
+      },
+      {
+        id: 5,
+        level: "mid",
+        badge: "🟡 巩固 5 · 音叉+乒乓球实验方法",
+        stem: "课堂上老师把正在发声的音叉轻轻触碰悬挂静止的乒乓球，乒乓球被猛烈弹开。这个实验中乒乓球的作用是什么？",
+        options: [
+          "A. 让音叉发出更响的声音",
+          "B. 把音叉微小的振动“放大”，便于我们肉眼观察",
+          "C. 改变音叉发声的音高",
+          "D. 阻止音叉继续振动"
+        ],
+        ans: 1,
+        diagnostics: {
+          0: "🤔 轻巧的乒乓球没有扩音功能哦！想想为什么直接看音叉看不出它在动，碰一下乒乓球就看清了？",
+          2: "🤔 音叉的音高由音叉自身构造决定，碰乒乓球不会改变音高哦！",
+          3: "🤔 要阻止音叉振动直接用手握住即可；悬挂乒乓球被弹开，是为了把微小的振动转化放大给我们看！"
+        },
+        hints: [
+          "音叉振动的幅度非常微小，光靠肉眼很难看清楚它在不在振动。",
+          "借助轻巧的乒乓球被弹开（或水面激起水花），可以把微小振动“放大”！"
+        ],
+        explanation: "这种方法在科学实验里叫“转换法/放大法”：音叉振动幅度极小不易肉眼直视，通过弹开轻巧的乒乓球把微小的振动放大，便于清晰观察。"
+      },
+      {
+        id: 6,
+        level: "mid",
+        badge: "🟡 巩固 6 · 气球皮模拟鼓膜实验",
+        stem: "在杯口蒙上紧绷的气球皮模拟人耳的【鼓膜】，上面撒几粒细盐。在距离气球皮同样的位置敲响音叉，怎样做会让细盐跳动得【更明显（更高）】？",
+        options: [
+          "A. 更轻轻地敲音叉",
+          "B. 更用力地敲音叉（增大声音强弱）",
+          "C. 换一个振动更快但同样轻的声音",
+          "D. 把音叉拿得更远一些"
+        ],
+        ans: 1,
+        diagnostics: {
+          0: "🤔 更轻轻地敲，音量变弱，传到气球皮的振动能量更小，细盐跳动会更微弱哦！",
+          2: "⚠️ 细盐跳起的高度取决于鼓膜振动的幅度（由声音强弱和远近决定）；如果声音同样很轻，只变音高不会让细盐跳得更高！",
+          3: "🤔 距离越远，传到鼓膜的声波越弱，细盐跳得更低！题目还规定了“在同样的位置”哦！"
+        },
+        hints: [
+          "人耳的鼓膜很薄很有弹性：声音越强、距离越近，鼓膜振动幅度越大！",
+          "距离不变时，想让鼓膜振动更明显，应该让发出的声音更强（更用力敲）！"
+        ],
+        explanation: "气球皮模拟鼓膜。在距离相同的情况下，更用力地敲音叉会增大振幅（声音更强），引起气球皮更剧烈的振动，细盐就会跳得更高更明显。"
+      },
+      {
+        id: 7,
+        level: "mid",
+        badge: "🟡 巩固 7 · 土电话棉线松紧与传声",
+        stem: "两个同学用纸杯和棉线做“土电话”实验。第一次把棉线【拉得直直紧绷】，能清晰听见对方轻声说话；第二次让棉线【松松垮垮垂下来】，就听不见了。主要原因是什么？",
+        options: [
+          "A. 松弛的棉线变长了",
+          "B. 棉线松弛后无法有效传递振动",
+          "C. 纸杯不能收集声音",
+          "D. 固体不能传播声音"
+        ],
+        ans: 1,
+        diagnostics: {
+          0: "🤔 同一根棉线的总长度并没有变长哦！想想紧绷的线和松垮的线在传递振动时有什么区别？",
+          2: "🤔 第一次拉紧时能清晰听见，说明纸杯完全能正常收集和带动底部振动！",
+          3: "⚠️ 固体的传声本领比空气还要强！第一次能听见正是靠紧绷棉线（固体）传声；第二次听不见是因为松垮的棉线没法把振动传过去。"
+        },
+        hints: [
+          "土电话靠的是：说话声引起纸杯底振动 → 棉线传递振动 → 对方纸杯底振动发声。",
+          "如果棉线松松垮垮（或者半路被人用手捏住），振动还能顺着棉线传过去吗？"
+        ],
+        explanation: "土电话利用了固体（棉线）良好的传声能力。当棉线松弛下垂时，振动在松散处迅速衰减，无法有效传递到另一端纸杯，因此听不见。"
+      },
+      {
+        id: 8,
+        level: "hard",
+        badge: "🔴 挑战 8 · 敲水杯 vs 吹水瓶终极陷阱",
+        stem: "桌上有甲、乙、丙、丁 4 个完全相同的玻璃瓶，装水高度依次是：甲 2厘米、乙 5厘米、丙 8厘米、丁 11厘米（丁水最多）。如果【用嘴对着瓶口吹气】，哪个瓶子发出的音高【最高】？",
+        options: [
+          "A. 甲瓶（水最少 2厘米）",
+          "B. 乙瓶（水 5厘米）",
+          "C. 丙瓶（水 8厘米）",
+          "D. 丁瓶（水最多 11厘米，瓶内空气柱最短，振动最快）"
+        ],
+        ans: 3,
+        diagnostics: {
+          0: "🚨 重磅诊断：选甲瓶是“用木棒敲瓶壁”的规律！审题看清是【用嘴对着瓶口吹气】，吹气振动的是空气柱，丁瓶水最多 → 空气柱最短 → 音高最高！",
+          1: "🤔 吹瓶口时发声的是水面上方的“空气柱”！空气柱越短音越高，乙瓶装水5厘米，还有水更多、空气柱更短的瓶子哦！",
+          2: "🤔 很接近啦！吹气看空气柱：水越多空气柱越短。丁瓶水11厘米比丙瓶(8厘米)水更多，空气柱更短，音高还要更高！"
+        },
+        hints: [
+          "先圈出关键词：【用嘴对着瓶口吹气】！想想吹气时，是“瓶子和水”在振动，还是“瓶内空气柱”在振动？",
+          "口诀：敲水看水（水少音高），吹气看气（水多 → 空气柱最短 → 振动最快 → 音高最高）！"
+        ],
+        explanation: "对着瓶口吹气时，发声体是瓶内水面上方的【空气柱】。丁瓶装水最多（11厘米），剩余的空气柱最短，振动最快，因此音高最高！（若是用木棒敲瓶壁，才是甲瓶最高）。"
+      },
+      {
+        id: 9,
+        level: "hard",
+        badge: "🔴 挑战 9 · 控制变量法设计琴弦实验",
+        stem: "小提琴手想通过实验探究【“琴弦发声的音高与琴弦粗细的关系”】，他应该选择下面哪两根琴弦，并用相同的力度拨动？",
+        options: [
+          "A. 长度相同、松紧相同，一根粗一根细",
+          "B. 粗细相同、松紧相同，一根长一根短",
+          "C. 长度相同、粗细相同，一根紧一根松",
+          "D. 一根又粗又长，另一根又细又短"
+        ],
+        ans: 0,
+        diagnostics: {
+          1: "🤔 粗细相同、一长一短，改变的是“长度”，探究的是音高与长度的关系，不是粗细哦！",
+          2: "🤔 长度和粗细都相同、一紧一松，探究的是音高与松紧的关系，不是粗细哦！",
+          3: "🚨 控制变量警报：同时改变了【粗细】和【长短】两个变量，听出音高不同时，根本无法判断是谁影响的！"
+        },
+        hints: [
+          "控制变量法铁律：研究谁，就只改变谁，其余所有条件必须保持完全相同！",
+          "研究【琴弦粗细】，就必须选“一粗一细”，并且锁定“长度相同、松紧相同”！"
+        ],
+        explanation: "根据控制变量法，探究音高与【琴弦粗细】的关系，唯一改变的条件应是粗细（一粗一细），而琴弦的长度、松紧度以及拨动力度都必须保持相同。"
+      },
+      {
+        id: 10,
+        level: "hard",
+        badge: "🔴 挑战 10 · 综合排箫/吸管乐器制作",
+        stem: "小宇用粗细相同的吸管制作一个“小排箫”（一端封口，对着管口吹气发声），想吹出 1(Do) - 2(Re) - 3(Mi) - 4(Fa) 【音高越来越高】的四个音，这四根吸管的长度应该怎样排列？",
+        options: [
+          "A. 从左到右越来越短（管越短空气柱越短，振动越快音越高）",
+          "B. 从左到右越来越长",
+          "C. 四根吸管剪得一样长",
+          "D. 随便长短，只要越吹越用力音高就会变高"
+        ],
+        ans: 0,
+        diagnostics: {
+          1: "⚠️ 排反啦！吸管越长，里面的空气柱越长，振动越慢，吹出来的音高会越来越低（变成 Fa-Mi-Re-Do）！",
+          2: "🤔 四根吸管一样长，空气柱长度完全一样，吹出来的四个音音高就全一样啦！",
+          3: "🚨 概念混淆诊断：越吹越用力只能增大【音量（变响）】，绝不能把低音 Do 吹成高音 Re / Mi！改变音高必须靠改变空气柱长短！"
+        },
+        hints: [
+          "对着吸管口吹气，和“吹水瓶口”原理一模一样——振动发声的是管内的【空气柱】！",
+          "想让音高从 Do 到 Fa 越来越高，管内空气柱就必须越来越短！"
+        ],
+        explanation: "排箫靠吹动管内空气柱振动发声。吸管越短，空气柱越短，振动越快，音高越高。因此要吹出 1-2-3-4 渐高的音阶，吸管应从左到右越来越短。"
+      }
+    ];
+
+    let dojoFilter = "all";
+    let dojoSelectedChoice = {};
+    let dojoSolvedSet = new Set();
+    let dojoHintLevel = {};
+
+    function filterDojo(level) {
+      dojoFilter = level;
+      const map = {
+        all: "bg-slate-800 text-white",
+        basic: "bg-emerald-600 text-white",
+        mid: "bg-amber-500 text-white",
+        hard: "bg-rose-600 text-white"
+      };
+      const idle = {
+        all: "bg-slate-100 text-slate-700 hover:bg-slate-200",
+        basic: "bg-emerald-50 text-emerald-800 border border-emerald-200 hover:bg-emerald-100",
+        mid: "bg-amber-50 text-amber-800 border border-amber-200 hover:bg-amber-100",
+        hard: "bg-rose-50 text-rose-800 border border-rose-200 hover:bg-rose-100"
+      };
+      ["all", "basic", "mid", "hard"].forEach(function (k) {
+        const btn = document.getElementById("filter-" + k);
+        btn.className = "px-3.5 py-1.5 rounded-xl font-extrabold text-xs sm:text-sm transition " + (k === level ? map[k] : idle[k]);
+      });
+      renderDojoList();
+    }
+
+    function renderDojoList() {
+      const listEl = document.getElementById("dojo-list");
+      const filtered = dojoQuestions.filter(function (q) {
+        return dojoFilter === "all" || q.level === dojoFilter;
+      });
+
+      listEl.innerHTML = filtered.map(function (q) {
+        const isSolved = dojoSolvedSet.has(q.id);
+        const sel = dojoSelectedChoice[q.id];
+
+        const optsHtml = q.options.map(function (optText, idx) {
+          const isChosen = sel === idx;
+          let cls = "bg-slate-50 text-slate-700 border-slate-200 hover:border-indigo-400 hover:bg-indigo-50/40";
+          if (isSolved && idx === q.ans) {
+            cls = "bg-emerald-50 text-emerald-900 border-emerald-500 ring-2 ring-emerald-200";
+          } else if (isChosen) {
+            cls = "bg-indigo-50 text-indigo-900 border-indigo-500 ring-2 ring-indigo-200";
+          }
+          return (
+            '<button id="dojo-opt-' + q.id + '-' + idx + '" onclick="selectDojoOption(' + q.id + ',' + idx + ')" ' +
+            'class="w-full text-left py-3 px-4 rounded-2xl font-bold text-xs sm:text-sm border-2 transition-all ' + cls + '">' +
+              optText +
+            '</button>'
+          );
+        }).join("");
+
+        return (
+          '<div class="bg-white/95 rounded-3xl shadow-sm border-2 border-sky-100 p-4 sm:p-6">' +
+            '<div class="flex flex-wrap items-center justify-between gap-2 mb-2.5">' +
+              '<span class="px-3 py-1 rounded-full text-xs font-black bg-slate-100 text-slate-800">' + q.badge + '</span>' +
+              '<span id="dojo-status-' + q.id + '" class="text-xs sm:text-sm font-black ' + (isSolved ? 'text-emerald-600' : 'text-slate-400') + '">' +
+                (isSolved ? '⭐ 已通关' : '待挑战') +
+              '</span>' +
+            '</div>' +
+            '<h3 class="text-sm sm:text-base font-black text-slate-800 leading-relaxed mb-3.5">' +
+              q.id + '. ' + q.stem +
+            '</h3>' +
+            '<div class="grid grid-cols-1 md:grid-cols-2 gap-2.5 mb-3.5">' +
+              optsHtml +
+            '</div>' +
+            '<div class="flex flex-wrap items-center gap-2">' +
+              '<button onclick="checkDojoAnswer(' + q.id + ')" ' +
+                'class="px-4 py-2 rounded-xl font-extrabold text-xs sm:text-sm bg-indigo-600 text-white hover:bg-indigo-700 active:scale-95 transition shadow-sm">' +
+                '✅ 提交核对' +
+              '</button>' +
+              '<button onclick="showNextHint(' + q.id + ')" ' +
+                'class="px-3.5 py-2 rounded-xl font-extrabold text-xs sm:text-sm bg-amber-50 text-amber-800 border border-amber-300 hover:bg-amber-100 transition">' +
+                '💡 阶梯提示' +
+              '</button>' +
+              '<button onclick="toggleSolution(' + q.id + ')" ' +
+                'class="px-3.5 py-2 rounded-xl font-extrabold text-xs sm:text-sm bg-sky-50 text-sky-800 border border-sky-200 hover:bg-sky-100 transition">' +
+                '📖 查看科学解析' +
+              '</button>' +
+            '</div>' +
+            '<div id="dojo-fb-' + q.id + '" class="hidden"></div>' +
+            '<div id="dojo-hint-box-' + q.id + '" class="hidden mt-2.5 rounded-2xl bg-amber-50/90 border border-amber-200 p-3 text-xs sm:text-sm font-bold text-amber-900 space-y-1"></div>' +
+            '<div id="dojo-sol-box-' + q.id + '" class="hidden mt-2.5 rounded-2xl bg-sky-50/90 border border-sky-200 p-3 text-xs sm:text-sm font-bold text-sky-950">' +
+              '📖 <strong>科学解析：</strong>' + q.explanation +
+            '</div>' +
+          '</div>'
+        );
+      }).join("");
+    }
+
+    function selectDojoOption(qId, optIdx) {
+      dojoSelectedChoice[qId] = optIdx;
+      for (let i = 0; i < 4; i++) {
+        const btn = document.getElementById("dojo-opt-" + qId + "-" + i);
+        if (!btn) continue;
+        if (i === optIdx) {
+          btn.className = "w-full text-left py-3 px-4 rounded-2xl font-bold text-xs sm:text-sm border-2 transition-all bg-indigo-50 text-indigo-900 border-indigo-500 ring-2 ring-indigo-200";
+        } else {
+          btn.className = "w-full text-left py-3 px-4 rounded-2xl font-bold text-xs sm:text-sm border-2 transition-all bg-slate-50 text-slate-700 border-slate-200 hover:border-indigo-400 hover:bg-indigo-50/40";
+        }
+      }
+      // 选择后立即进行核对，也可随时再次点“提交核对”
+      checkDojoAnswer(qId);
+    }
+
+    function checkDojoAnswer(qId) {
+      const q = dojoQuestions.find(function (item) { return item.id === qId; });
+      const sel = dojoSelectedChoice[qId];
+      const fb = document.getElementById("dojo-fb-" + qId);
+      fb.classList.remove("hidden");
+
+      if (sel === undefined || sel === null) {
+        fb.className = "text-xs sm:text-sm font-bold rounded-2xl p-3 mt-3 bg-amber-50 text-amber-800 border border-amber-200";
+        fb.textContent = "👆 请先点击选择一个选项（A / B / C / D）再核对哦！";
+        return;
+      }
+
+      const chosenBtn = document.getElementById("dojo-opt-" + qId + "-" + sel);
+      if (sel === q.ans) {
+        if (chosenBtn) {
+          chosenBtn.className = "w-full text-left py-3 px-4 rounded-2xl font-extrabold text-xs sm:text-sm border-2 transition-all bg-emerald-50 text-emerald-900 border-emerald-500 ring-2 ring-emerald-200";
+        }
+        fb.className = "text-xs sm:text-sm font-extrabold rounded-2xl p-3.5 mt-3 bg-emerald-50 text-emerald-800 border-2 border-emerald-300 animate-pop";
+        fb.textContent = "🎉 回答正确！科学概念掌握得超扎实，摘下一颗星星 ⭐！";
+        playUiChime(true);
+
+        if (!dojoSolvedSet.has(qId)) {
+          dojoSolvedSet.add(qId);
+          updateDojoProgress();
+          launchConfetti();
+        }
+        const st = document.getElementById("dojo-status-" + qId);
+        if (st) {
+          st.textContent = "⭐ 已通关";
+          st.className = "text-xs sm:text-sm font-black text-emerald-600";
+        }
+      } else {
+        if (chosenBtn) {
+          chosenBtn.className = "w-full text-left py-3 px-4 rounded-2xl font-bold text-xs sm:text-sm border-2 transition-all bg-rose-50 text-rose-900 border-rose-400 ring-2 ring-rose-200";
+        }
+        playUiChime(false);
+        fb.className = "text-xs sm:text-sm font-bold rounded-2xl p-3.5 mt-3 bg-rose-50 text-rose-800 border-2 border-rose-200";
+        const customDiag = q.diagnostics && q.diagnostics[sel];
+        fb.textContent = customDiag || "💪 再仔细想一想谁在振动！可以点“💡 阶梯提示”获取关键线索哦！";
+      }
+    }
+
+    function showNextHint(qId) {
+      const q = dojoQuestions.find(function (item) { return item.id === qId; });
+      const box = document.getElementById("dojo-hint-box-" + qId);
+      const cur = dojoHintLevel[qId] || 0;
+      const next = Math.min(q.hints.length, cur + 1);
+      dojoHintLevel[qId] = next;
+      box.classList.remove("hidden");
+      box.innerHTML = q.hints.slice(0, next).map(function (h, idx) {
+        return "<div>💡 <strong>提示 " + (idx + 1) + "：</strong>" + h + "</div>";
+      }).join("");
+    }
+
+    function toggleSolution(qId) {
+      const box = document.getElementById("dojo-sol-box-" + qId);
+      box.classList.toggle("hidden");
+    }
+
+    function updateDojoProgress() {
+      const count = dojoSolvedSet.size;
+      document.getElementById("dojo-solved-count").textContent = count;
+      document.getElementById("dojo-star-count").textContent = count;
+      document.getElementById("dojo-progress-bar").style.width = (count * 10) + "%";
+
+      const badge = document.getElementById("dojo-rank-badge");
+      if (count <= 2) {
+        badge.textContent = "🌱 声学小学徒";
+      } else if (count <= 5) {
+        badge.textContent = "🔬 振动观察员";
+      } else if (count <= 8) {
+        badge.textContent = "🎸 控变实验达人";
+      } else {
+        badge.textContent = "👑 声音科学大宗师！";
+      }
+    }
+
+    // =========================================================================
+    // 7. 彩带庆祝动画 (#confetti-canvas)
+    // =========================================================================
+    function launchConfetti() {
+      const canvas = document.getElementById("confetti-canvas");
+      const ctx = canvas.getContext("2d");
+      canvas.classList.remove("hidden");
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+
+      const colors = ["#38bdf8", "#6366f1", "#2dd4bf", "#fbbf24", "#fb7185"];
+      const particles = Array.from({ length: 85 }, function () {
+        return {
+          x: Math.random() * canvas.width,
+          y: -20 - Math.random() * 180,
+          w: 8 + Math.random() * 6,
+          h: 6 + Math.random() * 6,
+          vx: (Math.random() - 0.5) * 4,
+          vy: 3 + Math.random() * 4,
+          rot: Math.random() * 360,
+          vrot: (Math.random() - 0.5) * 10,
+          color: colors[Math.floor(Math.random() * colors.length)]
+        };
+      });
+
+      let frames = 0;
+      function draw() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        particles.forEach(function (p) {
+          p.x += p.vx;
+          p.y += p.vy;
+          p.rot += p.vrot;
+          ctx.save();
+          ctx.translate(p.x, p.y);
+          ctx.rotate((p.rot * Math.PI) / 180);
+          ctx.fillStyle = p.color;
+          ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+          ctx.restore();
+        });
+        frames++;
+        if (frames < 115) {
+          requestAnimationFrame(draw);
+        } else {
+          canvas.classList.add("hidden");
+        }
+      }
+      draw();
+    }
+
+    // =========================================================================
+    // 8. 页面初始化
+    // =========================================================================
+    window.onload = function () {
+      updateOscStatusUI();
+      selectRulerLength(8);
+      renderStringWorkbench();
+      renderBottlesStage();
+      renderVacuumJarVisual();
+      renderDojoList();
+      requestAnimationFrame(renderOscFrame);
+    };
+  </script>
+  <!-- Cloudflare Web Analytics --><script>(function(){var h=String(location&&location.hostname||'').toLowerCase();if(["luojinping.com","www.luojinping.com"].indexOf(h)===-1)return;try{var p=new URLSearchParams(location.search||'').get('debug_no_track');if(p==='1')localStorage.setItem("ai_daily_no_track",'1');else if(p==='0')localStorage.removeItem("ai_daily_no_track");if(localStorage.getItem("ai_daily_no_track")==='1'||localStorage.getItem("ai_daily_no_track")==='true')return;}catch(_){}var s=document.createElement('script');s.defer=true;s.src='https://static.cloudflareinsights.com/beacon.min.js';s.setAttribute('data-cf-beacon','{"token":"e8b65008306a4e0da3c280747b56211c"}');(document.body||document.head||document.documentElement).appendChild(s);})();</script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>

@@ -1,0 +1,3051 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta http-equiv="Content-Security-Policy" content="upgrade-insecure-requests; block-all-mixed-content" />
+  <title>🏎️ 运动与力实验场：重力·反冲力·弹力·摩擦力与能量 - 四年级科学物理启蒙</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    body {
+      font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Helvetica Neue", Arial, sans-serif;
+      background: linear-gradient(160deg, #fffdf5 0%, #fef7e6 42%, #eff6ff 100%);
+      min-height: 100vh;
+      color: #292524;
+    }
+
+    @keyframes popBounce {
+      0% { transform: scale(0.75); opacity: 0.4; }
+      60% { transform: scale(1.08); }
+      100% { transform: scale(1); opacity: 1; }
+    }
+    .animate-pop {
+      animation: popBounce 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    @keyframes alertPulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.03); }
+    }
+    .animate-alert {
+      animation: alertPulse 0.7s ease-in-out infinite;
+    }
+
+    #confetti-canvas {
+      pointer-events: none;
+    }
+
+    /* 去除数字输入框默认上下箭头干扰，保留清晰输入 */
+    input[type="number"]::-webkit-inner-spin-button,
+    input[type="number"]::-webkit-outer-spin-button {
+      opacity: 1;
+    }
+  </style>
+</head>
+<body class="pb-16">
+  <!-- 彩带庆祝画布 -->
+  <canvas id="confetti-canvas" class="fixed inset-0 z-50 w-full h-full hidden"></canvas>
+
+  <div class="max-w-6xl mx-auto px-3 sm:px-6 pt-4 sm:pt-6">
+    <!-- ==================== 顶部面包屑导航 ==================== -->
+    <nav class="mb-3 text-xs sm:text-sm font-bold text-stone-500 flex flex-wrap items-center gap-2 px-1">
+      <a href="/kids-edu/" class="hover:text-sky-700 transition">🚀 趣味探索乐园</a>
+      <span>/</span>
+      <a href="/kids-edu/physics/" class="hover:text-sky-700 transition">🪐 奇妙物理世界</a>
+      <span>/</span>
+      <span class="text-stone-800">🏎️ 运动与力实验场</span>
+    </nav>
+
+    <!-- ==================== 顶部物理实验室标题栏 ==================== -->
+    <header class="bg-white/95 backdrop-blur rounded-3xl shadow-md border-2 border-sky-200/90 p-4 sm:p-6 mb-5">
+      <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+        <div class="flex items-center gap-3.5">
+          <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-sky-400 via-indigo-500 to-orange-400 flex items-center justify-center text-3xl shadow-sm shrink-0 border-2 border-white">
+            🏎️
+          </div>
+          <div>
+            <h1 class="text-2xl sm:text-3xl font-black text-stone-800 tracking-tight">
+              🏎️ 运动与力实验场
+            </h1>
+            <p class="text-xs sm:text-sm text-sky-700 font-bold mt-0.5">
+              四年级上册《科学》第三单元 · 亲手实测重力、反冲力、弹力、摩擦力与运动能量！
+            </p>
+          </div>
+        </div>
+
+        <!-- 核心物理徽章组 -->
+        <div class="flex flex-wrap items-center gap-2 bg-amber-50/90 px-3.5 py-2.5 rounded-2xl border border-amber-200">
+          <span class="px-2.5 py-1 rounded-xl bg-sky-100 text-sky-800 text-xs font-extrabold border border-sky-200">
+            ⚖️ 力的单位：牛顿 (N)
+          </span>
+          <span class="px-2.5 py-1 rounded-xl bg-orange-100 text-orange-800 text-xs font-extrabold border border-orange-200">
+            🥚 1N ≈ 100克 (2个鸡蛋)
+          </span>
+          <span class="px-2.5 py-1 rounded-xl bg-emerald-100 text-emerald-800 text-xs font-extrabold border border-emerald-200">
+            🎈 反冲力方向与喷气相反
+          </span>
+          <span class="px-2.5 py-1 rounded-xl bg-indigo-100 text-indigo-800 text-xs font-extrabold border border-indigo-200">
+            🔬 控制变量法
+          </span>
+        </div>
+      </div>
+    </header>
+
+    <!-- ==================== 4 大主导航标签页 ==================== -->
+    <nav class="grid grid-cols-2 lg:grid-cols-4 gap-2.5 sm:gap-3 mb-6" role="tablist">
+      <button onclick="switchMainTab('drive')" id="nav-drive"
+        class="flex items-center justify-center gap-1.5 py-3.5 px-3 rounded-2xl font-extrabold text-sm sm:text-base transition-all shadow-md border-2 bg-sky-500 text-white border-sky-500">
+        <span>🎈</span><span>三大动力试车场</span>
+      </button>
+      <button onclick="switchMainTab('force')" id="nav-force"
+        class="flex items-center justify-center gap-1.5 py-3.5 px-3 rounded-2xl font-extrabold text-sm sm:text-base transition-all shadow-sm border-2 bg-white text-stone-600 border-amber-200 hover:border-orange-400">
+        <span>⚖️</span><span>弹簧测力计与摩擦力</span>
+      </button>
+      <button onclick="switchMainTab('energy')" id="nav-energy"
+        class="flex items-center justify-center gap-1.5 py-3.5 px-3 rounded-2xl font-extrabold text-sm sm:text-base transition-all shadow-sm border-2 bg-white text-stone-600 border-amber-200 hover:border-emerald-400">
+        <span>📐</span><span>斜面撞击与能量实验室</span>
+      </button>
+      <button onclick="switchMainTab('dojo')" id="nav-dojo"
+        class="flex items-center justify-center gap-1.5 py-3.5 px-3 rounded-2xl font-extrabold text-sm sm:text-base transition-all shadow-sm border-2 bg-white text-stone-600 border-amber-200 hover:border-indigo-400">
+        <span>🏆</span><span>分级闯关道场</span>
+      </button>
+    </nav>
+
+    <!-- ===================================================================== -->
+    <!-- TAB 1: 🎈 三大动力试车场（重力拉小车 · 气球反冲力 · 橡皮筋弹力） -->
+    <!-- ===================================================================== -->
+    <section id="tab-drive" class="space-y-5">
+      <!-- 3个课本经典实验切换条 -->
+      <div class="bg-white/95 rounded-3xl shadow-sm border-2 border-sky-200 p-3 sm:p-4">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-3 px-1">
+          <h2 class="text-lg sm:text-xl font-black text-stone-800">
+            🏁 让小车运动起来的三种动力实验
+          </h2>
+          <span class="text-xs font-bold text-sky-700 bg-sky-50 px-3 py-1 rounded-full border border-sky-200 self-start sm:self-auto">
+            👆 切换下方 3 个课本实验，观察力如何改变小车运动快慢与方向
+          </span>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-2.5">
+          <button onclick="switchDriveExp('washer')" id="drive-sub-btn-washer"
+            class="py-3 px-4 rounded-2xl font-extrabold text-sm transition-all border-2 bg-sky-500 text-white border-sky-500 shadow-sm text-left flex items-center gap-2.5">
+            <span class="text-xl">🔩</span>
+            <div>
+              <div>实验 A：垫圈拉小车</div>
+              <div class="text-xs font-semibold opacity-90">重力 → 绳子拉力与启动秘密</div>
+            </div>
+          </button>
+          <button onclick="switchDriveExp('balloon')" id="drive-sub-btn-balloon"
+            class="py-3 px-4 rounded-2xl font-extrabold text-sm transition-all border-2 bg-sky-50/70 text-stone-700 border-sky-200 hover:border-sky-400 text-left flex items-center gap-2.5">
+            <span class="text-xl">🎈</span>
+            <div>
+              <div>实验 B：气球驱动小车</div>
+              <div class="text-xs font-semibold text-stone-500">喷气方向与相反的“反冲力”</div>
+            </div>
+          </button>
+          <button onclick="switchDriveExp('rubber')" id="drive-sub-btn-rubber"
+            class="py-3 px-4 rounded-2xl font-extrabold text-sm transition-all border-2 bg-sky-50/70 text-stone-700 border-sky-200 hover:border-sky-400 text-left flex items-center gap-2.5">
+            <span class="text-xl">🎗️</span>
+            <div>
+              <div>实验 C：橡皮筋驱动小车</div>
+              <div class="text-xs font-semibold text-stone-500">形状改变产生“弹力”与缠绕方向</div>
+            </div>
+          </button>
+        </div>
+      </div>
+
+      <!-- ==================== 实验 A：垫圈拉小车（重力 → 拉力） ==================== -->
+      <div id="drive-panel-washer" class="bg-white rounded-3xl shadow-md border-2 border-sky-200 p-4 sm:p-6 space-y-5">
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-3 border-b border-stone-100">
+          <div>
+            <span class="inline-block px-3 py-0.5 rounded-full bg-sky-100 text-sky-800 text-xs font-black mb-1">课本第 1 课《让小车运动起来》</span>
+            <h3 class="text-xl font-black text-stone-800">🔩 实验 A：挂铁垫圈拉动小缆车（重力转化为拉力）</h3>
+            <p class="text-xs sm:text-sm text-stone-600 font-medium mt-0.5">
+              地球对所有物体都有<strong class="text-sky-700">竖直向下</strong>的吸引力叫<strong class="text-sky-700">重力</strong>！挂在绳头的铁垫圈受重力向下拉，通过桌边定滑轮变成水平拉动小车的拉力。
+            </p>
+          </div>
+
+          <!-- 垫圈个数与操作按钮 -->
+          <div class="flex flex-wrap items-center gap-2 shrink-0">
+            <div class="flex items-center gap-1.5 bg-stone-100 p-1.5 rounded-2xl">
+              <button onclick="selectWasherCount(1)" id="washer-btn-1"
+                class="px-3 py-2 rounded-xl text-xs sm:text-sm font-extrabold transition bg-white text-stone-700 shadow-sm border border-sky-400">
+                1个垫圈
+              </button>
+              <button onclick="selectWasherCount(2)" id="washer-btn-2"
+                class="px-3 py-2 rounded-xl text-xs sm:text-sm font-extrabold transition text-stone-600 hover:bg-white/70">
+                2个垫圈
+              </button>
+              <button onclick="selectWasherCount(4)" id="washer-btn-4"
+                class="px-3 py-2 rounded-xl text-xs sm:text-sm font-extrabold transition text-stone-600 hover:bg-white/70">
+                4个垫圈
+              </button>
+              <button onclick="selectWasherCount(8)" id="washer-btn-8"
+                class="px-3 py-2 rounded-xl text-xs sm:text-sm font-extrabold transition text-stone-600 hover:bg-white/70">
+                8个垫圈
+              </button>
+            </div>
+            <button onclick="runWasherTest()" id="washer-run-btn"
+              class="px-4 py-2.5 rounded-2xl bg-gradient-to-r from-orange-500 to-amber-500 hover:from-orange-600 hover:to-amber-600 text-white font-black text-sm shadow-md transition active:scale-95">
+              🚀 松手测试
+            </button>
+            <button onclick="resetWasherCar()"
+              class="px-3.5 py-2.5 rounded-2xl bg-stone-100 hover:bg-stone-200 text-stone-700 font-bold text-sm transition">
+              🔄 复位
+            </button>
+          </div>
+        </div>
+
+        <!-- SVG 垫圈拉小车实验轨道 -->
+        <div class="bg-gradient-to-b from-sky-50/90 to-amber-50/50 rounded-2xl border-2 border-sky-100 p-2 sm:p-3 overflow-hidden">
+          <svg viewBox="0 0 860 330" class="w-full h-auto select-none">
+            <!-- 顶部实验计时器与状态仪表盘 -->
+            <rect x="20" y="14" width="210" height="44" rx="14" fill="#ffffff" stroke="#bae6fd" stroke-width="2" />
+            <text x="36" y="42" font-size="16" font-weight="900" fill="#0369a1" id="washer-timer-text">⏱️ 计时器：0.0 秒</text>
+
+            <rect x="244" y="14" width="320" height="44" rx="14" fill="#ffffff" stroke="#fde68a" stroke-width="2" />
+            <text x="260" y="41" font-size="14" font-weight="800" fill="#b45309" id="washer-status-text">📌 当前挂载：1 个垫圈（点击“🚀 松手测试”）</text>
+
+            <!-- 实验室地板 -->
+            <line x1="20" y1="312" x2="840" y2="312" stroke="#d6d3d1" stroke-width="4" stroke-dasharray="8 6" />
+            <text x="755" y="304" font-size="12" font-weight="700" fill="#78716c">实验桌地面</text>
+
+            <!-- 木质实验桌 -->
+            <rect x="40" y="166" width="652" height="20" rx="5" fill="#d97706" stroke="#92400e" stroke-width="2" />
+            <rect x="44" y="169" width="644" height="6" rx="2" fill="#fbbf24" opacity="0.45" />
+            <!-- 桌腿 -->
+            <rect x="78" y="186" width="22" height="126" fill="#b45309" />
+            <rect x="630" y="186" width="22" height="126" fill="#b45309" />
+
+            <!-- 桌面刻度标尺 (起点 x=165 -> 终点 x=605, 共440px代表80cm) -->
+            <g font-size="11" font-weight="800" fill="#78350f">
+              <line x1="165" y1="154" x2="165" y2="166" stroke="#0284c7" stroke-width="3" />
+              <text x="165" y="148" text-anchor="middle" fill="#0369a1">起点 0cm</text>
+
+              <line x1="275" y1="159" x2="275" y2="166" stroke="#92400e" stroke-width="2" />
+              <text x="275" y="153" text-anchor="middle">20cm</text>
+
+              <line x1="385" y1="159" x2="385" y2="166" stroke="#92400e" stroke-width="2" />
+              <text x="385" y="153" text-anchor="middle">40cm</text>
+
+              <line x1="495" y1="159" x2="495" y2="166" stroke="#92400e" stroke-width="2" />
+              <text x="495" y="153" text-anchor="middle">60cm</text>
+
+              <!-- 终点红旗 x=605 -->
+              <line x1="605" y1="98" x2="605" y2="166" stroke="#e11d48" stroke-width="3" />
+              <polygon points="605,98 643,110 605,122" fill="#f43f5e" />
+              <text x="605" y="90" text-anchor="middle" fill="#be123c" font-size="12">🏁 终点 80cm</text>
+            </g>
+
+            <!-- 桌边防坠挡板 x=636 -->
+            <rect x="636" y="138" width="14" height="28" rx="3" fill="#475569" stroke="#1e293b" stroke-width="1.5" />
+            <text x="643" y="132" text-anchor="middle" font-size="10" font-weight="800" fill="#475569">挡板</text>
+
+            <!-- 桌边定滑轮支架 (小缆车滑轮) 中心 (708, 152) 半径18 -->
+            <path d="M 684 174 L 708 152 L 690 184 Z" fill="#64748b" stroke="#334155" stroke-width="2" />
+            <g id="washer-pulley-wheel" transform="translate(708, 152)">
+              <circle cx="0" cy="0" r="18" fill="#e2e8f0" stroke="#334155" stroke-width="3" />
+              <line x1="-14" y1="0" x2="14" y2="0" stroke="#64748b" stroke-width="2.5" />
+              <line x1="0" y1="-14" x2="0" y2="14" stroke="#64748b" stroke-width="2.5" />
+              <circle cx="0" cy="0" r="4.5" fill="#0f172a" />
+            </g>
+            <text x="708" y="124" text-anchor="middle" font-size="11" font-weight="800" fill="#334155">定滑轮(改变力的方向)</text>
+
+            <!-- 拉绳：水平段 + 竖直段 -->
+            <line id="washer-string-horiz" x1="165" y1="134" x2="708" y2="134" stroke="#1e293b" stroke-width="2.5" />
+            <line id="washer-string-vert" x1="726" y1="152" x2="726" y2="202" stroke="#1e293b" stroke-width="2.5" />
+
+            <!-- 水平拉力箭头提示 -->
+            <g id="washer-force-pull" transform="translate(215, 118)">
+              <line x1="0" y1="0" x2="58" y2="0" stroke="#f97316" stroke-width="4" />
+              <polygon points="58,-6 72,0 58,6" fill="#f97316" />
+              <text x="36" y="-8" text-anchor="middle" font-size="12" font-weight="900" fill="#ea580c">绳子拉力 →</text>
+            </g>
+
+            <!-- 1个垫圈时的静摩擦力提示 -->
+            <g id="washer-friction-warn" class="hidden" transform="translate(95, 198)">
+              <rect x="-25" y="-12" width="210" height="24" rx="8" fill="#ffe4e6" stroke="#fb7185" stroke-width="1.5" />
+              <text x="80" y="4" text-anchor="middle" font-size="11.5" font-weight="900" fill="#be123c">← 桌面摩擦力挡住啦！1个垫圈拉不动</text>
+            </g>
+
+            <!-- 挡板停住时依然受拉力提示 -->
+            <g id="washer-stopper-note" class="hidden" transform="translate(415, 68)">
+              <rect x="0" y="0" width="380" height="26" rx="8" fill="#ecfdf5" stroke="#34d399" stroke-width="1.5" />
+              <text x="190" y="17" text-anchor="middle" font-size="11.5" font-weight="900" fill="#047857">💡 挡板挡住停下时，垫圈仍悬空绷紧绳子 → 拉力依然存在！</text>
+            </g>
+
+            <!-- 玩具小缆车组 (默认车头对齐 x=165，即 group translateX = 75) -->
+            <g id="washer-car-group" transform="translate(75, 112)">
+              <!-- 车身 -->
+              <rect x="4" y="14" width="86" height="24" rx="8" fill="#0ea5e9" stroke="#0369a1" stroke-width="2" />
+              <path d="M 18 14 L 28 0 L 62 0 L 74 14 Z" fill="#38bdf8" stroke="#0369a1" stroke-width="2" />
+              <rect x="31" y="3" width="28" height="9" rx="3" fill="#e0f2fe" />
+              <!-- 车头挂绳环 (x=90, y=22 => 全局 75+90=165, 112+22=134) -->
+              <circle cx="90" cy="22" r="4" fill="#fbbf24" stroke="#b45309" stroke-width="2" />
+              <!-- 后轮 & 前轮 -->
+              <g id="washer-wheel-l" transform="translate(24, 40)">
+                <circle cx="0" cy="0" r="13" fill="#1e293b" stroke="#0f172a" stroke-width="2" />
+                <circle cx="0" cy="0" r="6" fill="#cbd5e1" />
+                <line x1="-9" y1="0" x2="9" y2="0" stroke="#94a3b8" stroke-width="2" />
+                <line x1="0" y1="-9" x2="0" y2="9" stroke="#94a3b8" stroke-width="2" />
+              </g>
+              <g id="washer-wheel-r" transform="translate(70, 40)">
+                <circle cx="0" cy="0" r="13" fill="#1e293b" stroke="#0f172a" stroke-width="2" />
+                <circle cx="0" cy="0" r="6" fill="#cbd5e1" />
+                <line x1="-9" y1="0" x2="9" y2="0" stroke="#94a3b8" stroke-width="2" />
+                <line x1="0" y1="-9" x2="0" y2="9" stroke="#94a3b8" stroke-width="2" />
+              </g>
+            </g>
+
+            <!-- 悬挂铁垫圈组 + 竖直向下的重力箭头 -->
+            <g id="washer-stack-group" transform="translate(726, 202)">
+              <!-- 由 JS 根据 1 / 2 / 4 / 8 个垫圈实时渲染 -->
+            </g>
+            <g id="washer-force-grav" transform="translate(766, 205)">
+              <line x1="0" y1="0" x2="0" y2="54" stroke="#e11d48" stroke-width="4" />
+              <polygon points="-6,54 0,68 6,54" fill="#e11d48" />
+              <text x="10" y="26" font-size="12" font-weight="900" fill="#be123c">重力 G</text>
+              <text x="10" y="42" font-size="11" font-weight="800" fill="#e11d48">竖直向下↓</text>
+            </g>
+          </svg>
+        </div>
+
+        <!-- 科学发现弹窗横幅 -->
+        <div id="washer-discovery-box" class="rounded-2xl p-4 border-2 bg-amber-50 border-amber-300 text-amber-900 font-bold text-sm flex items-start gap-3">
+          <span class="text-xl shrink-0">💡</span>
+          <div id="washer-discovery-text">
+            先试试只挂 <strong>1 个垫圈</strong> 点“🚀 松手测试”，看看小车能不能动起来？再依次试试 <strong>2 个、4 个、8 个垫圈</strong> 对比快慢！
+          </div>
+        </div>
+
+        <!-- 实验对比小表格 -->
+        <div class="grid grid-cols-1 lg:grid-cols-5 gap-4 items-start">
+          <div class="lg:col-span-3 bg-stone-50 rounded-2xl border border-stone-200 p-3.5 overflow-x-auto">
+            <div class="text-xs font-black text-stone-700 mb-2">📊 垫圈数量与小车运动快慢记录表：</div>
+            <table class="w-full text-xs sm:text-sm text-left">
+              <thead>
+                <tr class="border-b border-stone-200 text-stone-500">
+                  <th class="py-1.5 pr-2">铁垫圈数量</th>
+                  <th class="py-1.5 px-2">拉力大小</th>
+                  <th class="py-1.5 px-2">到达终点用时</th>
+                  <th class="py-1.5 pl-2">运动状态观察</th>
+                </tr>
+              </thead>
+              <tbody id="washer-log-tbody" class="font-bold text-stone-700 divide-y divide-stone-200/70">
+                <tr><td colspan="4" class="py-3 text-center text-stone-400">还没有测试记录，快点上方“🚀 松手测试”开始实验吧！</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="lg:col-span-2 bg-sky-50/80 rounded-2xl border-2 border-sky-200 p-4 text-xs sm:text-sm space-y-2">
+            <div class="font-black text-sky-900 text-sm">📘 课本核心结论（必背！）</div>
+            <p class="text-stone-700 font-semibold">
+              1️⃣ <strong>启动条件</strong>：必须达到<strong>一定的拉力</strong>（本实验至少 2 个垫圈）才能克服摩擦力让静止的小车启动！
+            </p>
+            <p class="text-stone-700 font-semibold">
+              2️⃣ <strong>快慢规律</strong>：<span class="text-sky-800 font-black">垫圈越多 → 受到向下的重力越大 → 拉力越大 → 小车运动越快（用时越短）！</span>
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- ==================== 实验 B：气球驱动小车（反冲力） ==================== -->
+      <div id="drive-panel-balloon" class="hidden bg-white rounded-3xl shadow-md border-2 border-sky-200 p-4 sm:p-6 space-y-5">
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-3 border-b border-stone-100">
+          <div>
+            <span class="inline-block px-3 py-0.5 rounded-full bg-emerald-100 text-emerald-800 text-xs font-black mb-1">课本第 2 课《用气球驱动小车》</span>
+            <h3 class="text-xl font-black text-stone-800">🎈 实验 B：气球喷气驱动小车（反冲力方向探秘）</h3>
+            <p class="text-xs sm:text-sm text-stone-600 font-medium mt-0.5">
+              注意观察：气球的喷嘴朝向<strong class="text-sky-700">右边（喷气方向 →）</strong>，松开喷嘴后，小车会朝哪个方向冲出去？
+            </p>
+          </div>
+
+          <!-- 充气大小与喷管粗细控制 -->
+          <div class="flex flex-wrap items-center gap-2 shrink-0">
+            <div class="flex items-center gap-1 bg-stone-100 p-1.5 rounded-2xl">
+              <button onclick="selectBalloonPump(1)" id="balloon-pump-1"
+                class="px-2.5 py-1.5 rounded-xl text-xs font-extrabold transition text-stone-600 hover:bg-white/70">
+                小气球(1泵)
+              </button>
+              <button onclick="selectBalloonPump(2)" id="balloon-pump-2"
+                class="px-2.5 py-1.5 rounded-xl text-xs font-extrabold transition bg-white text-emerald-700 shadow-sm border border-emerald-400">
+                中气球(2泵)
+              </button>
+              <button onclick="selectBalloonPump(3)" id="balloon-pump-3"
+                class="px-2.5 py-1.5 rounded-xl text-xs font-extrabold transition text-stone-600 hover:bg-white/70">
+                大气球(3泵)
+              </button>
+            </div>
+            <div class="flex items-center gap-1 bg-stone-100 p-1.5 rounded-2xl">
+              <button onclick="selectBalloonNozzle('thin')" id="balloon-nozzle-thin"
+                class="px-2.5 py-1.5 rounded-xl text-xs font-extrabold transition text-stone-600 hover:bg-white/70">
+                细喷管
+              </button>
+              <button onclick="selectBalloonNozzle('wide')" id="balloon-nozzle-wide"
+                class="px-2.5 py-1.5 rounded-xl text-xs font-extrabold transition bg-white text-sky-700 shadow-sm border border-sky-400">
+                适中粗管
+              </button>
+            </div>
+            <button onclick="runBalloonTest()" id="balloon-run-btn"
+              class="px-4 py-2 rounded-2xl bg-gradient-to-r from-emerald-500 to-teal-500 hover:from-emerald-600 hover:to-teal-600 text-white font-black text-sm shadow-md transition active:scale-95">
+              💨 松开喷嘴发射
+            </button>
+            <button onclick="resetBalloonCar()"
+              class="px-3 py-2 rounded-2xl bg-stone-100 hover:bg-stone-200 text-stone-700 font-bold text-sm transition">
+              🔄 充气复位
+            </button>
+          </div>
+        </div>
+
+        <!-- SVG 气球反冲力跑道 (右端起点 0cm -> 左端 120cm) -->
+        <div class="bg-gradient-to-b from-emerald-50/70 to-sky-50/60 rounded-2xl border-2 border-emerald-100 p-2 sm:p-3 overflow-hidden">
+          <svg viewBox="0 0 860 300" class="w-full h-auto select-none">
+            <!-- 顶部仪表 -->
+            <rect x="20" y="14" width="230" height="42" rx="13" fill="#ffffff" stroke="#a7f3d0" stroke-width="2" />
+            <text x="36" y="40" font-size="15" font-weight="900" fill="#047857" id="balloon-dist-text">📏 行驶距离：0 cm</text>
+
+            <rect x="264" y="14" width="380" height="42" rx="13" fill="#ffffff" stroke="#bae6fd" stroke-width="2" />
+            <text x="280" y="40" font-size="13.5" font-weight="800" fill="#0369a1" id="balloon-status-text">🎈 已充气：中气球 (2泵) + 适中粗管 · 喷嘴朝右 (→)</text>
+
+            <!-- 跑道地面 (起点在右侧 x=680 对应 0cm，向左每 4.6px = 1cm，120cm 在 x=128) -->
+            <rect x="30" y="236" width="800" height="16" rx="6" fill="#cbd5e1" stroke="#94a3b8" stroke-width="1.5" />
+            <g font-size="11" font-weight="800" fill="#475569">
+              <line x1="680" y1="224" x2="680" y2="236" stroke="#059669" stroke-width="3" />
+              <text x="680" y="268" text-anchor="middle" fill="#047857" font-size="12">起点 0cm</text>
+
+              <line x1="588" y1="228" x2="588" y2="236" stroke="#64748b" stroke-width="2" />
+              <text x="588" y="266" text-anchor="middle">20cm</text>
+
+              <line x1="496" y1="228" x2="496" y2="236" stroke="#64748b" stroke-width="2" />
+              <text x="496" y="266" text-anchor="middle">40cm</text>
+
+              <line x1="404" y1="228" x2="404" y2="236" stroke="#64748b" stroke-width="2" />
+              <text x="404" y="266" text-anchor="middle">60cm</text>
+
+              <line x1="312" y1="228" x2="312" y2="236" stroke="#64748b" stroke-width="2" />
+              <text x="312" y="266" text-anchor="middle">80cm</text>
+
+              <line x1="220" y1="228" x2="220" y2="236" stroke="#64748b" stroke-width="2" />
+              <text x="220" y="266" text-anchor="middle">100cm</text>
+
+              <line x1="128" y1="222" x2="128" y2="236" stroke="#e11d48" stroke-width="3" />
+              <text x="128" y="268" text-anchor="middle" fill="#be123c" font-size="12">🏆 120cm</text>
+            </g>
+
+            <!-- 气球小车整体组 (初始位于 x=680 处，向左行驶 translateX 减小) -->
+            <g id="balloon-car-group" transform="translate(680, 184)">
+              <!-- 反冲力向左箭头 -->
+              <g id="balloon-thrust-group" transform="translate(-15, -52)">
+                <line x1="20" y1="0" x2="-62" y2="0" stroke="#10b981" stroke-width="5" />
+                <polygon points="-62,-8 -80,0 -62,8" fill="#10b981" />
+                <text x="-28" y="-12" text-anchor="middle" font-size="13" font-weight="900" fill="#047857">← 反冲力 (小车前进方向)</text>
+              </g>
+
+              <!-- 充气气球本体 (喷嘴朝右 +X) -->
+              <g id="balloon-inflated-group" transform="translate(46, -12) scale(1)">
+                <ellipse cx="-26" cy="-22" rx="38" ry="28" fill="#fb7185" stroke="#e11d48" stroke-width="2.5" />
+                <ellipse cx="-38" cy="-32" rx="10" ry="5" fill="#ffe4e6" opacity="0.65" />
+                <!-- 气球颈口连接喷管 -->
+                <polygon points="10,-26 18,-29 18,-15 10,-18" fill="#f43f5e" />
+              </g>
+
+              <!-- 支架与向右的喷气管 -->
+              <rect x="40" y="-16" width="8" height="22" rx="2" fill="#64748b" />
+              <rect id="balloon-nozzle-rect" x="44" y="-38" width="38" height="10" rx="3" fill="#0284c7" stroke="#0369a1" stroke-width="1.5" />
+              <text x="92" y="-44" font-size="12" font-weight="900" fill="#0284c7">喷气方向 →</text>
+
+              <!-- 喷射气流特效 (向右喷出 →) -->
+              <g id="balloon-jet-group" class="hidden" transform="translate(86, -33)">
+                <line x1="0" y1="-6" x2="46" y2="-12" stroke="#38bdf8" stroke-width="3.5" stroke-linecap="round" />
+                <line x1="2" y1="0" x2="62" y2="0" stroke="#0ea5e9" stroke-width="4.5" stroke-linecap="round" />
+                <line x1="0" y1="6" x2="46" y2="12" stroke="#38bdf8" stroke-width="3.5" stroke-linecap="round" />
+                <polygon points="62,-6 76,0 62,6" fill="#0ea5e9" />
+                <circle cx="84" cy="-6" r="6" fill="#bae6fd" opacity="0.8" />
+                <circle cx="94" cy="5" r="8" fill="#e0f2fe" opacity="0.85" />
+              </g>
+
+              <!-- 车身 (车头朝左 -X) -->
+              <path d="M 0 24 L 14 6 L 78 6 L 86 24 Z" fill="#f59e0b" stroke="#b45309" stroke-width="2" />
+              <rect x="-4" y="18" width="94" height="18" rx="7" fill="#fbbf24" stroke="#b45309" stroke-width="2" />
+              <!-- 车轮 -->
+              <g id="balloon-wheel-l" transform="translate(18, 39)">
+                <circle cx="0" cy="0" r="13" fill="#1e293b" />
+                <circle cx="0" cy="0" r="5.5" fill="#e2e8f0" />
+                <line x1="-9" y1="0" x2="9" y2="0" stroke="#94a3b8" stroke-width="2" />
+              </g>
+              <g id="balloon-wheel-r" transform="translate(68, 39)">
+                <circle cx="0" cy="0" r="13" fill="#1e293b" />
+                <circle cx="0" cy="0" r="5.5" fill="#e2e8f0" />
+                <line x1="-9" y1="0" x2="9" y2="0" stroke="#94a3b8" stroke-width="2" />
+              </g>
+            </g>
+          </svg>
+        </div>
+
+        <!-- 反冲力总结与生活实例 -->
+        <div class="grid grid-cols-1 lg:grid-cols-5 gap-4">
+          <div class="lg:col-span-3 bg-emerald-50/80 rounded-2xl border-2 border-emerald-200 p-4 space-y-2">
+            <div class="font-black text-emerald-900 text-sm sm:text-base">
+              💡 什么是“反冲力”？
+            </div>
+            <p id="balloon-discovery-text" class="text-xs sm:text-sm text-stone-700 font-bold leading-relaxed">
+              气球里的气体向<strong>右（→）</strong>喷出时，会产生一个和喷出方向<strong>相反（← 向左）</strong>的推力，这个力叫<span class="text-emerald-700 font-black">“反冲力”</span>！气球充得越大、选用粗细合适的喷管，小车行驶得越远！
+            </p>
+            <div class="flex flex-wrap gap-2 pt-1 text-xs font-extrabold">
+              <span class="px-2.5 py-1 rounded-xl bg-white text-emerald-800 border border-emerald-200">🚀 火箭向下喷气 → 向上升空</span>
+              <span class="px-2.5 py-1 rounded-xl bg-white text-sky-800 border border-sky-200">✈️ 喷气式飞机向后喷气 → 向前飞</span>
+              <span class="px-2.5 py-1 rounded-xl bg-white text-indigo-800 border border-indigo-200">🦑 乌贼喷水 → 反向快速游动</span>
+            </div>
+          </div>
+
+          <div class="lg:col-span-2 bg-stone-50 rounded-2xl border border-stone-200 p-3.5 overflow-x-auto">
+            <div class="text-xs font-black text-stone-700 mb-2">📊 气球小车试跑记录：</div>
+            <table class="w-full text-xs text-left">
+              <thead>
+                <tr class="border-b border-stone-200 text-stone-500">
+                  <th class="py-1">充气量</th>
+                  <th class="py-1">喷管</th>
+                  <th class="py-1">喷气 / 运动</th>
+                  <th class="py-1 text-right">距离</th>
+                </tr>
+              </thead>
+              <tbody id="balloon-log-tbody" class="font-bold text-stone-700 divide-y divide-stone-200/70">
+                <tr><td colspan="4" class="py-3 text-center text-stone-400">点击“💨 松开喷嘴发射”测试不同组合！</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- ==================== 实验 C：橡皮筋驱动小车（弹力） ==================== -->
+      <div id="drive-panel-rubber" class="hidden bg-white rounded-3xl shadow-md border-2 border-sky-200 p-4 sm:p-6 space-y-5">
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-3 border-b border-stone-100">
+          <div>
+            <span class="inline-block px-3 py-0.5 rounded-full bg-indigo-100 text-indigo-800 text-xs font-black mb-1">课本第 3 课《用橡皮筋驱动小车》</span>
+            <h3 class="text-xl font-black text-stone-800">🎗️ 实验 C：橡皮筋缠绕车轴驱动小车（弹力与限度）</h3>
+            <p class="text-xs sm:text-sm text-stone-600 font-medium mt-0.5">
+              把橡皮筋一端固定在车架前端，另一端缠绕在<strong class="text-indigo-700">后车轴</strong>上！试试改变<strong class="text-indigo-700">缠绕圈数</strong>和<strong class="text-orange-600">缠绕方向</strong>会发生什么？
+            </p>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-2 shrink-0">
+            <!-- 圈数 -->
+            <div class="flex items-center gap-1 bg-stone-100 p-1.5 rounded-2xl">
+              <button onclick="selectRubberTurns(2)" id="rubber-turns-2"
+                class="px-2.5 py-1.5 rounded-xl text-xs font-extrabold transition text-stone-600 hover:bg-white/70">
+                2圈
+              </button>
+              <button onclick="selectRubberTurns(4)" id="rubber-turns-4"
+                class="px-2.5 py-1.5 rounded-xl text-xs font-extrabold transition bg-white text-indigo-700 shadow-sm border border-indigo-400">
+                4圈
+              </button>
+              <button onclick="selectRubberTurns(6)" id="rubber-turns-6"
+                class="px-2.5 py-1.5 rounded-xl text-xs font-extrabold transition text-stone-600 hover:bg-white/70">
+                6圈
+              </button>
+              <button onclick="warnRubberOverLimit()"
+                class="px-2 py-1.5 rounded-xl text-xs font-extrabold transition text-rose-600 hover:bg-rose-50">
+                ⚠️20圈?
+              </button>
+            </div>
+            <!-- 缠绕方向 -->
+            <div class="flex items-center gap-1 bg-stone-100 p-1.5 rounded-2xl">
+              <button onclick="selectRubberDir('back')" id="rubber-dir-back"
+                class="px-2.5 py-1.5 rounded-xl text-xs font-extrabold transition bg-white text-emerald-700 shadow-sm border border-emerald-400">
+                向后绕(向前开)
+              </button>
+              <button onclick="selectRubberDir('front')" id="rubber-dir-front"
+                class="px-2.5 py-1.5 rounded-xl text-xs font-extrabold transition text-stone-600 hover:bg-white/70">
+                向前绕(倒车!)
+              </button>
+            </div>
+            <button onclick="runRubberTest()" id="rubber-run-btn"
+              class="px-4 py-2 rounded-2xl bg-gradient-to-r from-indigo-500 to-purple-500 hover:from-indigo-600 hover:to-purple-600 text-white font-black text-sm shadow-md transition active:scale-95">
+              🏎️ 松手释放弹力
+            </button>
+            <button onclick="resetRubberCar()"
+              class="px-3 py-2 rounded-2xl bg-stone-100 hover:bg-stone-200 text-stone-700 font-bold text-sm transition">
+              🔄 复位
+            </button>
+          </div>
+        </div>
+
+        <!-- SVG 橡皮筋双向跑道 (-40cm 倒车区 ~ 0cm 起点 ~ +120cm 前进区) + 车轴放大镜 -->
+        <div class="bg-gradient-to-b from-indigo-50/70 to-amber-50/50 rounded-2xl border-2 border-indigo-100 p-2 sm:p-3 overflow-hidden">
+          <svg viewBox="0 0 860 315" class="w-full h-auto select-none">
+            <!-- 左上仪表 -->
+            <rect x="20" y="14" width="215" height="44" rx="13" fill="#ffffff" stroke="#c7d2fe" stroke-width="2" />
+            <text x="34" y="41" font-size="14.5" font-weight="900" fill="#4338ca" id="rubber-turns-hud">🎗️ 当前缠绕：4 圈（向后绕）</text>
+
+            <rect x="246" y="14" width="235" height="44" rx="13" fill="#ffffff" stroke="#fde68a" stroke-width="2" />
+            <text x="260" y="41" font-size="14.5" font-weight="900" fill="#b45309" id="rubber-dist-hud">📏 位移：0 cm</text>
+
+            <!-- 右上：后车轴橡皮筋缠绕高清放大窗 -->
+            <g transform="translate(505, 12)">
+              <rect x="0" y="0" width="335" height="106" rx="16" fill="#ffffff" stroke="#a5b4fc" stroke-width="2" />
+              <text x="14" y="22" font-size="12" font-weight="900" fill="#3730a3">🔍 后车轴橡皮筋缠绕特写（产生弹力）：</text>
+              <!-- 车架前挂钩 -->
+              <circle cx="295" cy="58" r="6" fill="#f59e0b" stroke="#92400e" stroke-width="2" />
+              <text x="295" y="82" text-anchor="middle" font-size="10.5" font-weight="800" fill="#78350f">前固定钩</text>
+              <!-- 被拉长的橡皮筋 -->
+              <line x1="86" y1="53" x2="290" y2="55" stroke="#ec4899" stroke-width="4" />
+              <line x1="86" y1="63" x2="290" y2="61" stroke="#db2777" stroke-width="4" />
+              <!-- 后车轴与缠绕圈 -->
+              <circle cx="80" cy="58" r="24" fill="#e2e8f0" stroke="#475569" stroke-width="2.5" stroke-dasharray="5 3" />
+              <circle cx="80" cy="58" r="10" fill="#334155" />
+              <g id="rubber-zoom-coils"></g>
+              <text x="188" y="44" text-anchor="middle" font-size="11" font-weight="900" fill="#be185d" id="rubber-zoom-arrow">橡皮筋拉长变形 → 产生恢复原状的弹力！</text>
+              <text x="188" y="95" text-anchor="middle" font-size="11" font-weight="800" fill="#047857" id="rubber-zoom-label">向后绕 → 驱动车轮顺时针滚 → 小车向前开 ▶</text>
+            </g>
+
+            <!-- 双向跑道：x=70(-40cm) .. x=230(0cm起点) .. x=710(+120cm) (每1cm = 4px) -->
+            <!-- 倒车区背景 -->
+            <rect x="50" y="218" width="180" height="24" rx="4" fill="#ffe4e6" />
+            <text x="140" y="234" text-anchor="middle" font-size="11" font-weight="900" fill="#be123c">◀ 倒车区</text>
+            <!-- 前进区背景 -->
+            <rect x="230" y="218" width="560" height="24" rx="4" fill="#dcfce7" />
+            <text x="510" y="234" text-anchor="middle" font-size="11" font-weight="900" fill="#15803d">前进区 ▶</text>
+
+            <rect x="40" y="244" width="780" height="14" rx="6" fill="#cbd5e1" stroke="#94a3b8" stroke-width="1.5" />
+            <g font-size="11" font-weight="800" fill="#475569">
+              <line x1="70" y1="238" x2="70" y2="246" stroke="#e11d48" stroke-width="2" />
+              <text x="70" y="274" text-anchor="middle" fill="#be123c">-40cm</text>
+
+              <line x1="150" y1="238" x2="150" y2="246" stroke="#e11d48" stroke-width="2" />
+              <text x="150" y="274" text-anchor="middle" fill="#be123c">-20cm</text>
+
+              <line x1="230" y1="152" x2="230" y2="246" stroke="#4f46e5" stroke-width="3" stroke-dasharray="5 3" />
+              <text x="230" y="276" text-anchor="middle" fill="#4338ca" font-size="12">🚩 起点 0cm</text>
+
+              <line x1="350" y1="238" x2="350" y2="246" stroke="#64748b" stroke-width="2" />
+              <text x="350" y="274" text-anchor="middle">30cm</text>
+
+              <line x1="470" y1="238" x2="470" y2="246" stroke="#64748b" stroke-width="2" />
+              <text x="470" y="274" text-anchor="middle">60cm</text>
+
+              <line x1="590" y1="238" x2="590" y2="246" stroke="#64748b" stroke-width="2" />
+              <text x="590" y="274" text-anchor="middle">90cm</text>
+
+              <line x1="710" y1="238" x2="710" y2="246" stroke="#059669" stroke-width="3" />
+              <text x="710" y="276" text-anchor="middle" fill="#047857" font-size="12">🏆 120cm</text>
+            </g>
+
+            <!-- 橡皮筋小车 (车头朝右 +X，起点车头在 x=230 => group x=142) -->
+            <g id="rubber-car-group" transform="translate(142, 192)">
+              <!-- 透明车身看清内部橡皮筋 -->
+              <rect x="4" y="14" width="84" height="22" rx="7" fill="#e0e7ff" stroke="#4f46e5" stroke-width="2" />
+              <path d="M 20 14 L 30 2 L 60 2 L 70 14 Z" fill="#818cf8" stroke="#4f46e5" stroke-width="2" />
+              <!-- 车内橡皮筋示意线 -->
+              <line x1="22" y1="26" x2="76" y2="24" stroke="#ec4899" stroke-width="3.5" />
+              <circle cx="77" cy="24" r="3" fill="#f59e0b" />
+              <!-- 后驱动轮 & 前轮 -->
+              <g id="rubber-wheel-l" transform="translate(22, 39)">
+                <circle cx="0" cy="0" r="13" fill="#1e293b" />
+                <circle cx="0" cy="0" r="6" fill="#f472b6" />
+                <line x1="-9" y1="0" x2="9" y2="0" stroke="#fbcfe8" stroke-width="2" />
+              </g>
+              <g id="rubber-wheel-r" transform="translate(68, 39)">
+                <circle cx="0" cy="0" r="13" fill="#1e293b" />
+                <circle cx="0" cy="0" r="5.5" fill="#cbd5e1" />
+                <line x1="-9" y1="0" x2="9" y2="0" stroke="#94a3b8" stroke-width="2" />
+              </g>
+            </g>
+          </svg>
+        </div>
+
+        <!-- 弹力提示与实验记录 -->
+        <div id="rubber-alert-box" class="rounded-2xl p-4 border-2 bg-indigo-50 border-indigo-200 text-indigo-950 text-xs sm:text-sm font-bold">
+          💡 <strong>什么是“弹力”？</strong> 像橡皮筋、弹簧这样的物体，在受到外力<strong>形状改变</strong>时，会产生一个<strong>要恢复原来形状的力</strong>，这个力就是<strong>弹力</strong>！（⚠️ 注意：只能在<strong>一定限度内</strong>使用，超过弹性限度会把橡皮筋拉断或失去弹性！）
+        </div>
+
+        <div class="bg-stone-50 rounded-2xl border border-stone-200 p-3.5 overflow-x-auto">
+          <div class="text-xs font-black text-stone-700 mb-2">📊 橡皮筋缠绕圈数与行驶距离对比表：</div>
+          <table class="w-full text-xs sm:text-sm text-left">
+            <thead>
+              <tr class="border-b border-stone-200 text-stone-500">
+                <th class="py-1.5">缠绕圈数</th>
+                <th class="py-1.5">缠绕方向</th>
+                <th class="py-1.5">弹力与作用时间</th>
+                <th class="py-1.5">行驶方向与距离</th>
+              </tr>
+            </thead>
+            <tbody id="rubber-log-tbody" class="font-bold text-stone-700 divide-y divide-stone-200/70">
+              <tr><td colspan="4" class="py-3 text-center text-stone-400">试试 2圈、4圈、6圈 以及“向前绕倒车”吧！</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- TAB 2: ⚖️ 弹簧测力计与摩擦力（0.2N 读数特训 + 控制变量法摩擦力沙盘） -->
+    <!-- ===================================================================== -->
+    <section id="tab-force" class="hidden space-y-5">
+      <!-- 子实验切换条 -->
+      <div class="bg-white/95 rounded-3xl shadow-sm border-2 border-orange-200 p-3 sm:p-4">
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-2.5">
+          <button onclick="switchForceSub('scale')" id="force-sub-btn-scale"
+            class="py-3 px-4 rounded-2xl font-extrabold text-sm transition-all border-2 bg-orange-500 text-white border-orange-500 shadow-sm text-left flex items-center gap-3">
+            <span class="text-2xl">🔍</span>
+            <div>
+              <div>子实验 A：弹簧测力计读数特训台</div>
+              <div class="text-xs font-semibold opacity-95">攻克四上头号必考陷阱：5N 量程每小格 = 0.2N！</div>
+            </div>
+          </button>
+          <button onclick="switchForceSub('friction')" id="force-sub-btn-friction"
+            class="py-3 px-4 rounded-2xl font-extrabold text-sm transition-all border-2 bg-orange-50/70 text-stone-700 border-orange-200 hover:border-orange-400 text-left flex items-center gap-3">
+            <span class="text-2xl">🧱</span>
+            <div>
+              <div>子实验 B：摩擦力控制变量沙盘 & 自行车摩擦</div>
+              <div class="text-xs font-semibold text-stone-500">粗糙度 · 物体重量 · 滑动变滚动对比实验</div>
+            </div>
+          </button>
+        </div>
+      </div>
+
+      <!-- ==================== 子实验 A：🔍 弹簧测力计读数特训台 ==================== -->
+      <div id="force-panel-scale" class="bg-white rounded-3xl shadow-md border-2 border-orange-200 p-4 sm:p-6">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+          <!-- 左侧：高清交互式 SVG 弹簧测力计 + 放大镜 -->
+          <div class="lg:col-span-7 bg-gradient-to-b from-amber-50/70 to-sky-50/60 rounded-3xl border-2 border-amber-200/80 p-3 relative">
+            <!-- 超量程警报横幅 -->
+            <div id="scale-overload-banner" class="hidden mb-2 rounded-2xl bg-rose-600 text-white px-4 py-2.5 font-black text-xs sm:text-sm animate-alert shadow-md">
+              🚨 超量程警报！重物 (5.8N) 超过了当前测力计的最大测量值！快取下重物，否则会把弹簧拉坏无法恢复原状！
+            </div>
+
+            <!-- 未调零提醒角标 -->
+            <div id="scale-zero-badge" class="hidden mb-2 rounded-2xl bg-amber-100 border-2 border-amber-400 text-amber-900 px-3.5 py-2 font-extrabold text-xs">
+              ⚠️ 当前处于【未调零误差模拟】：空载时指针已经偏在 +1 小格处，所有读数都会偏大！正式测量前一定要先调零！
+            </div>
+
+            <svg viewBox="0 0 640 510" class="w-full h-auto select-none">
+              <!-- ========== 左半部：完整弹簧测力计结构图 ========== -->
+              <text x="155" y="22" text-anchor="middle" font-size="13" font-weight="900" fill="#78350f">弹簧测力计五大结构</text>
+
+              <!-- ① 提环 -->
+              <circle cx="155" cy="50" r="16" fill="none" stroke="#64748b" stroke-width="6" />
+              <rect x="145" y="64" width="20" height="12" rx="3" fill="#475569" />
+              <line x1="88" y1="50" x2="133" y2="50" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="3 3" />
+              <text x="82" y="54" text-anchor="end" font-size="12" font-weight="900" fill="#334155">① 提环</text>
+
+              <!-- 外壳与刻度板 (y=76..396) -->
+              <rect x="102" y="76" width="106" height="318" rx="16" fill="#fef3c7" stroke="#d97706" stroke-width="3" />
+              <rect x="112" y="88" width="86" height="294" rx="10" fill="#ffffff" stroke="#fcd34d" stroke-width="1.5" />
+
+              <!-- 单位 N 标题 -->
+              <text x="155" y="108" text-anchor="middle" font-size="13" font-weight="900" fill="#b45309" id="scale-plate-title">牛顿 (N) · 量程5N</text>
+
+              <!-- 中央弹簧透明视窗槽 (x=145..165, y=116..366) -->
+              <rect x="145" y="115" width="20" height="252" rx="8" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.5" />
+
+              <!-- ② 动态伸缩弹簧 -->
+              <path id="scale-spring-path" d="M 155 118 L 155 130" fill="none" stroke="#475569" stroke-width="2.6" stroke-linejoin="round" />
+              <line x1="78" y1="126" x2="143" y2="126" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="3 3" />
+              <text x="73" y="130" text-anchor="end" font-size="12" font-weight="900" fill="#334155">② 弹簧</text>
+
+              <!-- ④ 刻度板标注与动态刻度线 (0刻度在 y=135, 满量程在 y=355, 总跨度220px) -->
+              <g id="scale-ticks-group"></g>
+              <line x1="78" y1="275" x2="110" y2="275" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="3 3" />
+              <text x="73" y="279" text-anchor="end" font-size="12" font-weight="900" fill="#334155">④ 刻度板</text>
+
+              <!-- ③ 动态指针 -->
+              <g id="scale-pointer-group" transform="translate(0, 135)">
+                <rect x="136" y="-3" width="38" height="6" rx="2" fill="#e11d48" />
+                <polygon points="118,0 134,-6 134,6" fill="#e11d48" />
+                <polygon points="192,0 176,-6 176,6" fill="#e11d48" />
+                <line x1="78" y1="0" x2="116" y2="0" stroke="#f43f5e" stroke-width="1.5" stroke-dasharray="3 2" />
+                <text x="73" y="4" text-anchor="end" font-size="12" font-weight="900" fill="#be123c">③ 指针</text>
+              </g>
+
+              <!-- ⑤ 挂钩与重物 -->
+              <g id="scale-hook-group" transform="translate(155, 394)">
+                <line x1="0" y1="-10" x2="0" y2="12" stroke="#475569" stroke-width="4.5" />
+                <path d="M 0 12 C 14 12, 14 32, 0 32 C -10 32, -10 23, -3 21" fill="none" stroke="#475569" stroke-width="4.5" stroke-linecap="round" />
+                <line x1="-75" y1="20" x2="-15" y2="20" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="3 3" />
+                <text x="-80" y="24" text-anchor="end" font-size="12" font-weight="900" fill="#334155">⑤ 挂钩</text>
+
+                <!-- 悬挂物品图标 -->
+                <g id="scale-hanging-item" transform="translate(0, 36)"></g>
+              </g>
+
+              <!-- ========== 右半部：3.5倍高清刻度放大镜 + 视线角度演示 ========== -->
+              <g transform="translate(310, 38)">
+                <rect x="0" y="0" width="314" height="420" rx="24" fill="#ffffff" stroke="#38bdf8" stroke-width="3" />
+                <rect x="12" y="12" width="290" height="36" rx="12" fill="#f0f9ff" />
+                <text x="157" y="35" text-anchor="middle" font-size="13.5" font-weight="900" fill="#0369a1">🔍 刻度高清放大镜（数清一大格有几小格！）</text>
+
+                <!-- 放大镜刻度面板裁剪视区 -->
+                <g transform="translate(20, 62)">
+                  <rect x="0" y="0" width="274" height="300" rx="16" fill="#fffbeb" stroke="#fde68a" stroke-width="2" />
+                  <!-- 放大刻度线容器 -->
+                  <g id="scale-zoom-ticks"></g>
+                  <!-- 放大红指针 -->
+                  <g id="scale-zoom-pointer"></g>
+                  <!-- 眼睛视线角度光束演示 -->
+                  <g id="scale-zoom-sight"></g>
+                </g>
+
+                <text x="157" y="394" text-anchor="middle" font-size="12" font-weight="900" fill="#0f172a" id="scale-zoom-caption">
+                  👁️ 平视读数 ✓：视线与指针保持相平
+                </text>
+              </g>
+            </svg>
+          </div>
+
+          <!-- 右侧：控制面板与 0.2N 读数特训器 -->
+          <div class="lg:col-span-5 space-y-4">
+            <!-- 1. 量程切换 -->
+            <div class="bg-orange-50/80 rounded-2xl border border-orange-200 p-3.5 space-y-2">
+              <div class="text-xs font-black text-orange-900">① 选择弹簧测力计量程（注意看每小格代表多少牛！）：</div>
+              <div class="grid grid-cols-1 gap-2">
+                <button onclick="setScaleRange(5)" id="scale-range-5"
+                  class="p-2.5 rounded-xl text-left text-xs sm:text-sm font-extrabold border-2 transition bg-orange-500 text-white border-orange-500 shadow-sm">
+                  🔥 量程 5N 测力计（⚠️必考陷阱：1大格1N分5小格，每小格 = 0.2N！）
+                </button>
+                <button onclick="setScaleRange(2.5)" id="scale-range-25"
+                  class="p-2.5 rounded-xl text-left text-xs sm:text-sm font-extrabold border-2 transition bg-white text-stone-700 border-orange-200 hover:border-orange-400">
+                  📏 量程 2.5N 测力计（1大格0.5N分5小格，每小格 = 0.1N！）
+                </button>
+              </div>
+              <div id="scale-rule-reminder" class="text-xs font-bold text-orange-800 bg-white/80 rounded-xl px-3 py-1.5 border border-orange-200">
+                📌 当前口诀：1 大格 = 1 N，平均分成 5 小格 → 1 ÷ 5 = <strong>0.2 N / 小格</strong>！
+              </div>
+            </div>
+
+            <!-- 2. 先调零与视线规范 -->
+            <div class="bg-sky-50/70 rounded-2xl border border-sky-200 p-3.5 space-y-2.5">
+              <div class="text-xs font-black text-sky-900">② 使用前“先调零” & 读数时“视线平视”体验：</div>
+              <div class="grid grid-cols-2 gap-2">
+                <button onclick="setScaleZero(true)" id="scale-zero-ok"
+                  class="py-2 px-2.5 rounded-xl text-xs font-extrabold border-2 transition bg-emerald-500 text-white border-emerald-500">
+                  ✅ 先调零 (指针指0)
+                </button>
+                <button onclick="setScaleZero(false)" id="scale-zero-err"
+                  class="py-2 px-2.5 rounded-xl text-xs font-extrabold border-2 transition bg-white text-amber-800 border-amber-300 hover:bg-amber-50">
+                  ⚠️ 模拟未调零误差
+                </button>
+              </div>
+              <div class="grid grid-cols-3 gap-1.5">
+                <button onclick="setScaleEye('level')" id="scale-eye-level"
+                  class="py-2 px-2 rounded-xl text-xs font-extrabold border-2 transition bg-sky-500 text-white border-sky-500">
+                  👁️ 平视读数✓
+                </button>
+                <button onclick="setScaleEye('down')" id="scale-eye-down"
+                  class="py-2 px-2 rounded-xl text-xs font-extrabold border-2 transition bg-white text-rose-700 border-rose-200 hover:bg-rose-50">
+                  ↘️ 俯视偏大✕
+                </button>
+                <button onclick="setScaleEye('up')" id="scale-eye-up"
+                  class="py-2 px-2 rounded-xl text-xs font-extrabold border-2 transition bg-white text-rose-700 border-rose-200 hover:bg-rose-50">
+                  ↗️ 仰视偏小✕
+                </button>
+              </div>
+            </div>
+
+            <!-- 3. 挂上物品 & 随机出题 -->
+            <div class="bg-stone-50 rounded-2xl border border-stone-200 p-3.5 space-y-2.5">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-black text-stone-800">③ 挂上待测物品，看放大镜读数：</span>
+                <span class="text-xs font-extrabold text-emerald-700">连续读对：<span id="scale-streak-count">0</span> 次 ⭐</span>
+              </div>
+              <div class="grid grid-cols-2 sm:grid-cols-3 gap-2">
+                <button onclick="hangPresetObject('empty')" id="scale-obj-empty"
+                  class="py-2 px-2.5 rounded-xl text-xs font-extrabold border transition bg-white text-stone-700 border-stone-200 hover:border-orange-400">
+                  🪶 空挂钩
+                </button>
+                <button onclick="hangPresetObject('eggs')" id="scale-obj-eggs"
+                  class="py-2 px-2.5 rounded-xl text-xs font-extrabold border transition bg-white text-stone-700 border-stone-200 hover:border-orange-400">
+                  🥚 2个鸡蛋
+                </button>
+                <button onclick="hangPresetObject('apple')" id="scale-obj-apple"
+                  class="py-2 px-2.5 rounded-xl text-xs font-extrabold border transition bg-white text-stone-700 border-stone-200 hover:border-orange-400">
+                  🍎 1个苹果
+                </button>
+                <button onclick="hangPresetObject('banana')" id="scale-obj-banana"
+                  class="py-2 px-2.5 rounded-xl text-xs font-extrabold border transition bg-white text-stone-700 border-stone-200 hover:border-orange-400">
+                  🍌 一串香蕉
+                </button>
+                <button onclick="hangPresetObject('pencil')" id="scale-obj-pencil"
+                  class="py-2 px-2.5 rounded-xl text-xs font-extrabold border-2 transition bg-orange-100 text-orange-900 border-orange-400">
+                  🎒 装满笔袋
+                </button>
+                <button onclick="hangPresetObject('dict')" id="scale-obj-dict"
+                  class="py-2 px-2.5 rounded-xl text-xs font-extrabold border transition bg-rose-50 text-rose-700 border-rose-300 hover:bg-rose-100">
+                  📕 重字典(超量程)
+                </button>
+              </div>
+              <button onclick="randomScaleChallenge()" id="scale-obj-random"
+                class="w-full py-2.5 rounded-xl bg-gradient-to-r from-indigo-500 to-sky-500 hover:from-indigo-600 hover:to-sky-600 text-white font-black text-xs sm:text-sm shadow-sm transition">
+                🎲 随机生成一个神秘重物考考我！
+              </button>
+            </div>
+
+            <!-- 4. 读数输入验证 -->
+            <div class="bg-white rounded-2xl border-2 border-emerald-300 p-4 space-y-3 shadow-sm">
+              <div class="text-xs sm:text-sm font-black text-stone-800">
+                ✏️ 当前挂着：<span id="scale-current-obj-name" class="text-orange-600">🎒 装满笔袋</span>，请读出它的重力：
+              </div>
+              <div class="flex items-center gap-2">
+                <input id="scale-read-input" type="number" step="0.1" min="0" max="10" placeholder="输入读数，如 2.6"
+                  onkeydown="if(event.key==='Enter') checkScaleReading()"
+                  class="flex-1 px-3.5 py-2.5 rounded-xl border-2 border-stone-300 focus:border-emerald-500 outline-none font-black text-base text-stone-800" />
+                <span class="font-black text-stone-700 text-base">N</span>
+                <button onclick="checkScaleReading()"
+                  class="px-4 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-600 text-white font-black text-sm shadow-sm transition active:scale-95">
+                  ✅ 验证读数
+                </button>
+              </div>
+              <div id="scale-feedback-box" class="rounded-xl p-3 text-xs sm:text-sm font-bold bg-amber-50 text-amber-900 border border-amber-200">
+                👀 观察左图放大镜：指针在 2N 往下第 3 小格，在 5N 测力计上是多少牛呢？（试试输入 2.3 或 2.6 看看诊断！）
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ==================== 子实验 B：🧱 摩擦力控制变量沙盘 ==================== -->
+      <div id="force-panel-friction" class="hidden space-y-5">
+        <div class="bg-white rounded-3xl shadow-md border-2 border-orange-200 p-4 sm:p-6 space-y-5">
+          <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3 pb-3 border-b border-stone-100">
+            <div>
+              <span class="inline-block px-3 py-0.5 rounded-full bg-orange-100 text-orange-800 text-xs font-black mb-1">课本第 5~6 课《运动与摩擦力》· 控制变量法</span>
+              <h3 class="text-xl font-black text-stone-800">🧱 摩擦力控制变量沙盘（匀速拉动时：拉力 = 摩擦力 f）</h3>
+              <p class="text-xs sm:text-sm text-stone-600 font-medium mt-0.5">
+                研究某一个因素对摩擦力的影响时，<strong>只改变这 1 个条件，保持其他条件完全不变</strong>，这就是科学的<strong class="text-orange-700">控制变量法</strong>！
+              </p>
+            </div>
+            <!-- 一键标准对比组演示 -->
+            <div class="flex flex-wrap gap-1.5 shrink-0">
+              <button onclick="runStandardFrictionGroup('surface')"
+                class="px-3 py-2 rounded-xl bg-amber-100 hover:bg-amber-200 text-amber-900 font-extrabold text-xs border border-amber-300 transition">
+                ⚡ 标准对比组1：只改粗糙度
+              </button>
+              <button onclick="runStandardFrictionGroup('weight')"
+                class="px-3 py-2 rounded-xl bg-sky-100 hover:bg-sky-200 text-sky-900 font-extrabold text-xs border border-sky-300 transition">
+                ⚡ 标准对比组2：只改重量
+              </button>
+              <button onclick="runStandardFrictionGroup('mode')"
+                class="px-3 py-2 rounded-xl bg-emerald-100 hover:bg-emerald-200 text-emerald-900 font-extrabold text-xs border border-emerald-300 transition">
+                ⚡ 标准对比组3：滑动变滚动
+              </button>
+            </div>
+          </div>
+
+          <!-- 3大因素选择器 -->
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
+            <!-- 因素1 -->
+            <div class="bg-amber-50/70 rounded-2xl border border-amber-200 p-3 space-y-2">
+              <div class="text-xs font-black text-amber-900">因素 1：接触面光滑程度</div>
+              <div class="grid grid-cols-3 gap-1.5">
+                <button onclick="setFricSurface('wood')" id="fric-surf-wood"
+                  class="py-2 px-1.5 rounded-xl text-xs font-extrabold border-2 transition bg-amber-500 text-white border-amber-500">
+                  🪵 光滑木板
+                </button>
+                <button onclick="setFricSurface('towel')" id="fric-surf-towel"
+                  class="py-2 px-1.5 rounded-xl text-xs font-extrabold border-2 transition bg-white text-stone-700 border-amber-200">
+                  🧣 粗糙棉毛巾
+                </button>
+                <button onclick="setFricSurface('sand')" id="fric-surf-sand"
+                  class="py-2 px-1.5 rounded-xl text-xs font-extrabold border-2 transition bg-white text-stone-700 border-amber-200">
+                  🪨 极糙砂纸
+                </button>
+              </div>
+            </div>
+
+            <!-- 因素2 -->
+            <div class="bg-sky-50/70 rounded-2xl border border-sky-200 p-3 space-y-2">
+              <div class="text-xs font-black text-sky-900">因素 2：物体总重（对桌面压力）</div>
+              <div class="grid grid-cols-3 gap-1.5">
+                <button onclick="setFricWeight(1)" id="fric-wt-1"
+                  class="py-2 px-1.5 rounded-xl text-xs font-extrabold border-2 transition bg-white text-stone-700 border-sky-200">
+                  📦 空木盒(1重)
+                </button>
+                <button onclick="setFricWeight(2)" id="fric-wt-2"
+                  class="py-2 px-1.5 rounded-xl text-xs font-extrabold border-2 transition bg-sky-500 text-white border-sky-500">
+                  🏋️ +1钩码(2重)
+                </button>
+                <button onclick="setFricWeight(3)" id="fric-wt-3"
+                  class="py-2 px-1.5 rounded-xl text-xs font-extrabold border-2 transition bg-white text-stone-700 border-sky-200">
+                  🏋️‍♂️ +2钩码(3重)
+                </button>
+              </div>
+            </div>
+
+            <!-- 因素3 -->
+            <div class="bg-emerald-50/70 rounded-2xl border border-emerald-200 p-3 space-y-2">
+              <div class="text-xs font-black text-emerald-900">因素 3：物体运动方式</div>
+              <div class="grid grid-cols-3 gap-1.5">
+                <button onclick="setFricMode('slide')" id="fric-mode-slide"
+                  class="py-2 px-1.5 rounded-xl text-xs font-extrabold border-2 transition bg-emerald-500 text-white border-emerald-500">
+                  🧱 直接滑动
+                </button>
+                <button onclick="setFricMode('pencil')" id="fric-mode-pencil"
+                  class="py-2 px-1.5 rounded-xl text-xs font-extrabold border-2 transition bg-white text-stone-700 border-emerald-200">
+                  ✏️ 垫圆铅笔滚
+                </button>
+                <button onclick="setFricMode('wheel')" id="fric-mode-wheel"
+                  class="py-2 px-1.5 rounded-xl text-xs font-extrabold border-2 transition bg-white text-stone-700 border-emerald-200">
+                  🛞 装小车轮滚
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- SVG 匀速拉动测摩擦力实验台 -->
+          <div class="bg-gradient-to-b from-stone-50 to-amber-50/40 rounded-2xl border-2 border-stone-200 p-2 sm:p-3 overflow-hidden">
+            <svg viewBox="0 0 860 265" class="w-full h-auto select-none">
+              <!-- 状态与实时测力计大读数 -->
+              <rect x="20" y="14" width="320" height="44" rx="13" fill="#ffffff" stroke="#fed7aa" stroke-width="2" />
+              <text x="36" y="41" font-size="14" font-weight="900" fill="#c2410c" id="fric-status-badge">🔬 准备就绪：光滑木板 + 2块重 + 直接贴面滑动</text>
+
+              <rect x="570" y="14" width="270" height="44" rx="13" fill="#fff7ed" stroke="#fb923c" stroke-width="2.5" />
+              <text x="705" y="42" text-anchor="middle" font-size="16" font-weight="900" fill="#ea580c" id="fric-readout-text">⚖️ 摩擦力 f = 1.2 N</text>
+
+              <!-- 桌面与接触面材质层 -->
+              <rect x="30" y="205" width="800" height="24" rx="5" fill="#d97706" stroke="#92400e" stroke-width="2" />
+              <g id="fric-surface-group"></g>
+
+              <!-- 被拉动的木盒 + 配重钩码 + 底部方式 + 水平弹簧测力计 -->
+              <g id="fric-mover-group" transform="translate(110, 128)">
+                <!-- 向左的摩擦力箭头 -->
+                <g transform="translate(-10, 68)">
+                  <line x1="0" y1="0" x2="-58" y2="0" stroke="#e11d48" stroke-width="4" />
+                  <polygon points="-58,-6 -72,0 -58,6" fill="#e11d48" />
+                  <text x="-36" y="-8" text-anchor="middle" font-size="12" font-weight="900" fill="#be123c">摩擦力 f</text>
+                </g>
+
+                <!-- 木盒内部铁钩码 -->
+                <g id="fric-weights-group"></g>
+
+                <!-- 木盒主体 (宽130, 底部在 y=65..77 视滑动/滚动定) -->
+                <rect x="0" y="18" width="130" height="46" rx="6" fill="#f59e0b" stroke="#92400e" stroke-width="2.5" />
+                <text x="65" y="46" text-anchor="middle" font-size="13" font-weight="900" fill="#78350f">实验木盒</text>
+
+                <!-- 底部接触部件（直接贴面 / 圆铅笔 / 车轮） -->
+                <g id="fric-under-group"></g>
+
+                <!-- 挂钩与水平弹簧测力计 -->
+                <line x1="130" y1="42" x2="170" y2="42" stroke="#334155" stroke-width="3" />
+                <rect x="170" y="24" width="160" height="36" rx="10" fill="#ffffff" stroke="#0284c7" stroke-width="2.5" />
+                <rect x="184" y="36" width="110" height="12" rx="5" fill="#f1f5f9" />
+                <line id="fric-spring-line" x1="188" y1="42" x2="232" y2="42" stroke="#ea580c" stroke-width="5" stroke-linecap="round" />
+                <text x="250" y="18" text-anchor="middle" font-size="11.5" font-weight="900" fill="#0369a1">弹簧测力计 (匀速水平拉动 →)</text>
+                <!-- 右端拉手箭头 -->
+                <line x1="330" y1="42" x2="388" y2="42" stroke="#0284c7" stroke-width="4" />
+                <polygon points="388,35 404,42 388,49" fill="#0284c7" />
+              </g>
+            </svg>
+          </div>
+
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <button onclick="runFrictionTest()" id="fric-run-btn"
+              class="px-5 py-3 rounded-2xl bg-gradient-to-r from-orange-500 to-amber-500 hover:from-orange-600 hover:to-amber-600 text-white font-black text-sm sm:text-base shadow-md transition active:scale-95">
+              🧲 匀速拉动木盒 · 测量并记录摩擦力
+            </button>
+            <button onclick="clearFrictionLog()"
+              class="px-3.5 py-2 rounded-xl bg-stone-100 hover:bg-stone-200 text-stone-600 font-bold text-xs sm:text-sm transition">
+              🗑️ 清空记录表
+            </button>
+          </div>
+
+          <!-- 实验对比结论提示 + 最近6次记录表 -->
+          <div id="fric-conclusion-box" class="rounded-2xl p-3.5 bg-orange-50 border-2 border-orange-200 text-xs sm:text-sm font-bold text-orange-950">
+            📌 <strong>三大核心结论</strong>：① 接触面越<strong>粗糙</strong>，摩擦力越<strong>大</strong>；② 物体越<strong>重</strong>（压力越大），摩擦力越<strong>大</strong>；③ 同样条件下，<strong>滚动摩擦比滑动摩擦小得多</strong>！
+          </div>
+
+          <div class="bg-stone-50 rounded-2xl border border-stone-200 p-3.5 overflow-x-auto">
+            <div class="text-xs font-black text-stone-700 mb-2">📊 摩擦力控制变量对比记录表（最多保留最近 6 组）：</div>
+            <table class="w-full text-xs sm:text-sm text-left">
+              <thead>
+                <tr class="border-b border-stone-200 text-stone-500">
+                  <th class="py-1.5">序号</th>
+                  <th class="py-1.5">接触面光滑程度</th>
+                  <th class="py-1.5">物体总重</th>
+                  <th class="py-1.5">运动方式</th>
+                  <th class="py-1.5">测得摩擦力 f</th>
+                </tr>
+              </thead>
+              <tbody id="fric-log-tbody" class="font-bold text-stone-700 divide-y divide-stone-200/70">
+                <tr><td colspan="5" class="py-3 text-center text-stone-400">点击“🧲 匀速拉动木盒”或右上角“⚡ 标准对比组”一键生成对比数据！</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- 自行车上的增大摩擦 vs 减小摩擦 翻牌互动角 -->
+        <div class="bg-white rounded-3xl shadow-md border-2 border-amber-200 p-4 sm:p-6 space-y-4">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+            <div>
+              <h3 class="text-lg sm:text-xl font-black text-stone-800">🚲 自行车上的“增大有益摩擦” vs “减小有害摩擦”翻翻乐</h3>
+              <p class="text-xs sm:text-sm text-stone-500 font-bold">点击每张部件卡片，先猜猜它是为了增大摩擦还是减小摩擦，再翻开揭晓科学原理！</p>
+            </div>
+            <button onclick="toggleAllBikeCards()"
+              class="px-3.5 py-2 rounded-xl bg-amber-100 hover:bg-amber-200 text-amber-900 font-extrabold text-xs self-start sm:self-auto transition">
+              🔄 全部翻开 / 收起
+            </button>
+          </div>
+          <div id="bike-cards-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+            <!-- 由 JS 渲染 6 张互动翻转卡 -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- TAB 3: 📐 斜面撞击与能量实验室（速度 · 质量 · 运动物体的能量） -->
+    <!-- ===================================================================== -->
+    <section id="tab-energy" class="hidden space-y-5">
+      <div class="bg-white rounded-3xl shadow-md border-2 border-emerald-200 p-4 sm:p-6 space-y-5">
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-3 border-b border-stone-100">
+          <div>
+            <span class="inline-block px-3 py-0.5 rounded-full bg-emerald-100 text-emerald-800 text-xs font-black mb-1">课本第 7 课《运动物体的能量》</span>
+            <h3 class="text-xl font-black text-stone-800">📐 斜面小车撞击木块实验室（坡度 · 速度 · 质量 · 能量）</h3>
+            <p class="text-xs sm:text-sm text-stone-600 font-medium mt-0.5">
+              运动的保龄球能击倒球瓶，运动的小车能把木块撞滑出去——说明<strong>运动的物体具有能量</strong>！木块被撞得越远，说明小车具有的能量越大！
+            </p>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-2 shrink-0">
+            <button onclick="runEnergyTest()" id="energy-run-btn"
+              class="px-5 py-2.5 rounded-2xl bg-gradient-to-r from-emerald-500 to-teal-500 hover:from-emerald-600 hover:to-teal-600 text-white font-black text-sm shadow-md transition active:scale-95">
+              🚀 释放小车撞击木块
+            </button>
+            <button onclick="clearEnergyFlags()"
+              class="px-3.5 py-2.5 rounded-2xl bg-stone-100 hover:bg-stone-200 text-stone-700 font-bold text-sm transition">
+              🔄 清空对比旗帜
+            </button>
+          </div>
+        </div>
+
+        <!-- 坡度与质量控制区 -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+          <div class="bg-emerald-50/70 rounded-2xl border border-emerald-200 p-3.5 space-y-2">
+            <div class="text-xs font-black text-emerald-900">① 调节斜面坡度 / 释放高度（决定滑到底部的速度！）：</div>
+            <div class="grid grid-cols-3 gap-2">
+              <button onclick="setEnergySlope(10)" id="energy-slope-10"
+                class="py-2 px-2 rounded-xl text-xs font-extrabold border-2 transition bg-white text-stone-700 border-emerald-200">
+                📐 低坡 (高10cm)
+              </button>
+              <button onclick="setEnergySlope(20)" id="energy-slope-20"
+                class="py-2 px-2 rounded-xl text-xs font-extrabold border-2 transition bg-emerald-500 text-white border-emerald-500 shadow-sm">
+                📐 中坡 (高20cm)
+              </button>
+              <button onclick="setEnergySlope(30)" id="energy-slope-30"
+                class="py-2 px-2 rounded-xl text-xs font-extrabold border-2 transition bg-white text-stone-700 border-emerald-200">
+                📐 高坡 (高30cm)
+              </button>
+            </div>
+          </div>
+
+          <div class="bg-sky-50/70 rounded-2xl border border-sky-200 p-3.5 space-y-2">
+            <div class="text-xs font-black text-sky-900">② 调节小车载重（改变运动物体的质量）：</div>
+            <div class="grid grid-cols-3 gap-2">
+              <button onclick="setEnergyMass(100)" id="energy-mass-100"
+                class="py-2 px-2 rounded-xl text-xs font-extrabold border-2 transition bg-sky-500 text-white border-sky-500 shadow-sm">
+                🏎️ 空载轻车(100g)
+              </button>
+              <button onclick="setEnergyMass(200)" id="energy-mass-200"
+                class="py-2 px-2 rounded-xl text-xs font-extrabold border-2 transition bg-white text-stone-700 border-sky-200">
+                ⚖️ 载1块配重(200g)
+              </button>
+              <button onclick="setEnergyMass(300)" id="energy-mass-300"
+                class="py-2 px-2 rounded-xl text-xs font-extrabold border-2 transition bg-white text-stone-700 border-sky-200">
+                🏋️ 载2块配重(300g)
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- SVG 斜面跑道 + 水平刻度尺 + 木块 + 上次记录对比旗 -->
+        <div class="bg-gradient-to-b from-sky-50/60 to-emerald-50/50 rounded-2xl border-2 border-emerald-100 p-2 sm:p-3 overflow-hidden">
+          <svg viewBox="0 0 880 345" class="w-full h-auto select-none">
+            <!-- 顶部仪表 -->
+            <rect x="20" y="14" width="265" height="42" rx="13" fill="#ffffff" stroke="#a7f3d0" stroke-width="2" />
+            <text x="36" y="40" font-size="14" font-weight="900" fill="#047857" id="energy-speed-hud">⚡ 滑到底部速度：待释放 (中坡)</text>
+
+            <rect x="300" y="14" width="295" height="42" rx="13" fill="#ffffff" stroke="#fde68a" stroke-width="2" />
+            <text x="316" y="40" font-size="14" font-weight="900" fill="#b45309" id="energy-dist-hud">📏 木块被撞滑行距离：0 cm</text>
+
+            <!-- 水平碰撞轨道 (x=310..845, y=270; 撞击起点 0cm 在 x=370，每 1cm = 5px，90cm 在 x=820) -->
+            <rect x="55" y="270" width="795" height="16" rx="5" fill="#cbd5e1" stroke="#94a3b8" stroke-width="1.5" />
+
+            <!-- 斜面三角体与斜坡轨道面 -->
+            <polygon id="energy-ramp-poly" points="75,150 310,270 75,270" fill="#dbeafe" stroke="#60a5fa" stroke-width="2" />
+            <line id="energy-ramp-surface" x1="75" y1="150" x2="310" y2="270" stroke="#0284c7" stroke-width="6" stroke-linecap="round" />
+            <g id="energy-pillar-group"></g>
+
+            <!-- 水平厘米刻度尺 (0cm=370, 90cm=820) -->
+            <g font-size="11" font-weight="800" fill="#475569">
+              <line x1="370" y1="256" x2="370" y2="270" stroke="#059669" stroke-width="3" />
+              <text x="370" y="302" text-anchor="middle" fill="#047857">撞击点 0cm</text>
+
+              <line x1="445" y1="262" x2="445" y2="270" stroke="#64748b" stroke-width="2" />
+              <text x="445" y="300" text-anchor="middle">15cm</text>
+
+              <line x1="520" y1="262" x2="520" y2="270" stroke="#64748b" stroke-width="2" />
+              <text x="520" y="300" text-anchor="middle">30cm</text>
+
+              <line x1="595" y1="262" x2="595" y2="270" stroke="#64748b" stroke-width="2" />
+              <text x="595" y="300" text-anchor="middle">45cm</text>
+
+              <line x1="670" y1="262" x2="670" y2="270" stroke="#64748b" stroke-width="2" />
+              <text x="670" y="300" text-anchor="middle">60cm</text>
+
+              <line x1="745" y1="262" x2="745" y2="270" stroke="#64748b" stroke-width="2" />
+              <text x="745" y="300" text-anchor="middle">75cm</text>
+
+              <line x1="820" y1="258" x2="820" y2="270" stroke="#e11d48" stroke-width="2.5" />
+              <text x="820" y="302" text-anchor="middle" fill="#be123c">90cm</text>
+            </g>
+
+            <!-- 历史记录幽灵对比旗组 -->
+            <g id="energy-flags-group"></g>
+
+            <!-- 目标被撞木块 (左边缘对齐 x=370, 宽44, 高34, y=236) -->
+            <g id="energy-block-group" transform="translate(370, 236)">
+              <rect x="0" y="0" width="46" height="34" rx="5" fill="#f59e0b" stroke="#92400e" stroke-width="2.5" />
+              <text x="23" y="21" text-anchor="middle" font-size="11" font-weight="900" fill="#78350f">木块</text>
+            </g>
+
+            <!-- 实验小车组 (以底盘后轮-前轮中心定位并随斜面旋转) -->
+            <g id="energy-car-group" transform="translate(115, 170) rotate(27)">
+              <!-- 载重金块容器 -->
+              <g id="energy-car-weights"></g>
+              <!-- 车身 (-34..+34, 底部贴轨 y=0) -->
+              <rect x="-34" y="-26" width="68" height="18" rx="6" fill="#0ea5e9" stroke="#0369a1" stroke-width="2" />
+              <circle cx="-18" cy="-8" r="8" fill="#1e293b" />
+              <circle cx="-18" cy="-8" r="3.5" fill="#e2e8f0" />
+              <circle cx="18" cy="-8" r="8" fill="#1e293b" />
+              <circle cx="18" cy="-8" r="3.5" fill="#e2e8f0" />
+            </g>
+
+            <!-- 撞击漫画爆炸特效 -->
+            <g id="energy-bang-group" class="hidden" transform="translate(368, 222)">
+              <polygon points="0,-34 10,-16 30,-22 18,-4 34,10 12,12 16,30 0,16 -16,28 -12,10 -32,6 -16,-6 -26,-24 -8,-16"
+                fill="#fef08a" stroke="#ef4444" stroke-width="2.5" />
+              <text x="0" y="5" text-anchor="middle" font-size="13" font-weight="900" fill="#dc2626">💥砰!</text>
+            </g>
+          </svg>
+        </div>
+
+        <!-- 本次实验结论动态提示 -->
+        <div id="energy-summary-text" class="rounded-2xl p-3.5 bg-emerald-50 border-2 border-emerald-200 text-xs sm:text-sm font-bold text-emerald-950">
+          💡 <strong>推荐对比实验</strong>：① 保持 <strong>100g 轻车</strong> 不变，先后从 <strong>低坡(10cm)</strong> 和 <strong>高坡(30cm)</strong> 滑下，观察刻度尺上的对比旗帜！② 保持 <strong>中坡(20cm)</strong> 不变，先后测试 <strong>100g</strong> 和 <strong>300g</strong> 重车！
+        </div>
+
+        <!-- 科学规律总结 + 交通安全联系 + 记录表 -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
+          <div class="lg:col-span-7 space-y-3">
+            <div class="bg-sky-50/80 rounded-2xl border-2 border-sky-200 p-4 space-y-1.5">
+              <div class="font-black text-sky-900 text-sm sm:text-base">📘 运动物体的能量规律（核心考点）</div>
+              <p class="text-xs sm:text-sm text-stone-700 font-bold leading-relaxed">
+                • <strong>速度的影响</strong>：质量相同时，斜面坡度越大 → 小车滑到底部<strong>速度越快</strong> → 具有的<strong>能量越大</strong>（把木块撞得越远）！<br />
+                • <strong>质量的影响</strong>：从同一坡度滑下（到底部速度相同），小车<strong>质量（载重）越大</strong> → 具有的<strong>能量也越大</strong>！
+              </p>
+            </div>
+
+            <div class="bg-rose-50/80 rounded-2xl border-2 border-rose-200 p-4 space-y-1.5">
+              <div class="font-black text-rose-900 text-sm sm:text-base">🚦 生活中的科学：为什么严禁“超速”和“大货车超载”？</div>
+              <p class="text-xs sm:text-sm text-stone-700 font-bold leading-relaxed">
+                高速公路上为什么要<strong>限制最高车速</strong>、严禁<strong>大货车超载</strong>？汽车下长陡坡为什么要提前踩刹车减速？因为<strong>车速越快、载重越大，车辆具有的能量就大得多</strong>，很难在短距离内刹停，一旦发生碰撞会产生巨大的破坏力！
+              </p>
+            </div>
+          </div>
+
+          <div class="lg:col-span-5 bg-stone-50 rounded-2xl border border-stone-200 p-3.5 overflow-x-auto">
+            <div class="text-xs font-black text-stone-700 mb-2">📊 斜面撞击能量实验记录：</div>
+            <table class="w-full text-xs text-left">
+              <thead>
+                <tr class="border-b border-stone-200 text-stone-500">
+                  <th class="py-1.5">旗帜</th>
+                  <th class="py-1.5">坡度高度</th>
+                  <th class="py-1.5">底部速度</th>
+                  <th class="py-1.5">小车质量</th>
+                  <th class="py-1.5 text-right">木块滑行</th>
+                </tr>
+              </thead>
+              <tbody id="energy-log-tbody" class="font-bold text-stone-700 divide-y divide-stone-200/70">
+                <tr><td colspan="5" class="py-4 text-center text-stone-400">释放小车后自动插上对比旗并记录距离！</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- TAB 4: 🏆 分级闯关道场（10 道四上《运动和力》高频真题） -->
+    <!-- ===================================================================== -->
+    <section id="tab-dojo" class="hidden space-y-5">
+      <!-- 顶部闯关荣誉榜 -->
+      <div class="bg-white rounded-3xl shadow-md border-2 border-indigo-200 p-4 sm:p-6">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-4">
+          <div>
+            <div class="flex items-center gap-2.5">
+              <h2 class="text-xl sm:text-2xl font-black text-stone-800">🏆 《运动和力》分级闯关道场</h2>
+              <span id="dojo-rank-badge" class="px-3 py-1 rounded-full bg-indigo-100 text-indigo-800 text-xs font-black border border-indigo-200">
+                🌱 见习实验员
+              </span>
+            </div>
+            <p class="text-xs sm:text-sm text-stone-500 font-bold mt-1">
+              精选 10 道四年级上册期末高频易错真题（基础 3 + 巩固 4 + 挑战 3），含错因精准诊断与阶梯提示！
+            </p>
+          </div>
+
+          <div class="flex items-center gap-4 bg-amber-50 px-4 py-2.5 rounded-2xl border border-amber-200 shrink-0">
+            <div class="text-sm font-black text-stone-700">
+              通关进度：<span id="dojo-solved-count" class="text-indigo-600 text-lg">0</span> / 10
+            </div>
+            <div class="text-sm font-black text-amber-600">
+              ⭐ <span id="dojo-star-count" class="text-lg">0</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 进度条 -->
+        <div class="w-full h-3.5 bg-stone-100 rounded-full overflow-hidden border border-stone-200 mb-4">
+          <div id="dojo-progress-bar" class="h-full bg-gradient-to-r from-sky-400 via-indigo-500 to-emerald-400 transition-all duration-500" style="width: 0%"></div>
+        </div>
+
+        <!-- 难度筛选 -->
+        <div class="flex flex-wrap gap-2">
+          <button onclick="filterDojo('all')" id="dojo-filter-all"
+            class="px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-extrabold border-2 transition bg-indigo-500 text-white border-indigo-500">
+            全部真题 (10)
+          </button>
+          <button onclick="filterDojo('easy')" id="dojo-filter-easy"
+            class="px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-extrabold border-2 transition bg-white text-stone-600 border-stone-200 hover:border-emerald-400">
+            🟢 基础篇 (3)
+          </button>
+          <button onclick="filterDojo('medium')" id="dojo-filter-medium"
+            class="px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-extrabold border-2 transition bg-white text-stone-600 border-stone-200 hover:border-amber-400">
+            🟡 巩固篇 (4)
+          </button>
+          <button onclick="filterDojo('hard')" id="dojo-filter-hard"
+            class="px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-extrabold border-2 transition bg-white text-stone-600 border-stone-200 hover:border-rose-400">
+            🔴 挑战篇 (3)
+          </button>
+        </div>
+      </div>
+
+      <!-- 10 道题目卡片列表 -->
+      <div id="dojo-questions-list" class="space-y-4"></div>
+    </section>
+  </div>
+
+  <!-- ======================================================================= -->
+  <!-- 核心交互脚本 -->
+  <!-- ======================================================================= -->
+  <script>
+    // =========================================================================
+    // 1. 顶部 4 大主导航切换
+    // =========================================================================
+    const MAIN_TABS = [
+      { key: "drive", activeClass: "bg-sky-500 text-white border-sky-500 shadow-md", hoverClass: "hover:border-sky-400" },
+      { key: "force", activeClass: "bg-orange-500 text-white border-orange-500 shadow-md", hoverClass: "hover:border-orange-400" },
+      { key: "energy", activeClass: "bg-emerald-500 text-white border-emerald-500 shadow-md", hoverClass: "hover:border-emerald-400" },
+      { key: "dojo", activeClass: "bg-indigo-500 text-white border-indigo-500 shadow-md", hoverClass: "hover:border-indigo-400" }
+    ];
+
+    function switchMainTab(tabKey) {
+      MAIN_TABS.forEach((t) => {
+        const btn = document.getElementById("nav-" + t.key);
+        const panel = document.getElementById("tab-" + t.key);
+        if (t.key === tabKey) {
+          panel.classList.remove("hidden");
+          btn.className = "flex items-center justify-center gap-1.5 py-3.5 px-3 rounded-2xl font-extrabold text-sm sm:text-base transition-all border-2 " + t.activeClass;
+        } else {
+          panel.classList.add("hidden");
+          btn.className = "flex items-center justify-center gap-1.5 py-3.5 px-3 rounded-2xl font-extrabold text-sm sm:text-base transition-all shadow-sm border-2 bg-white text-stone-600 border-amber-200 " + t.hoverClass;
+        }
+      });
+    }
+
+    // =========================================================================
+    // 2. TAB 1: 🎈 三大动力试车场
+    // =========================================================================
+    function switchDriveExp(expKey) {
+      const keys = ["washer", "balloon", "rubber"];
+      keys.forEach((k) => {
+        const btn = document.getElementById("drive-sub-btn-" + k);
+        const panel = document.getElementById("drive-panel-" + k);
+        if (k === expKey) {
+          panel.classList.remove("hidden");
+          btn.className = "py-3 px-4 rounded-2xl font-extrabold text-sm transition-all border-2 bg-sky-500 text-white border-sky-500 shadow-sm text-left flex items-center gap-2.5";
+        } else {
+          panel.classList.add("hidden");
+          btn.className = "py-3 px-4 rounded-2xl font-extrabold text-sm transition-all border-2 bg-sky-50/70 text-stone-700 border-sky-200 hover:border-sky-400 text-left flex items-center gap-2.5";
+        }
+      });
+    }
+
+    // -------------------- 实验 A：垫圈拉小车 --------------------
+    let washerCount = 1;
+    let washerAnimId = null;
+    let washerRunning = false;
+    const washerLogs = [];
+    const WASHER_CONFIG = {
+      1: { moves: false, time: null, forceText: "很小 (1个垫圈重)", speedText: "静止不动（未克服摩擦）" },
+      2: { moves: true, time: 3.2, forceText: "较小 (刚好启动)", speedText: "较慢加速 → 3.2秒到终点" },
+      4: { moves: true, time: 2.0, forceText: "中等 (2倍启动力)", speedText: "较快加速 → 2.0秒到终点" },
+      8: { moves: true, time: 1.2, forceText: "很大 (4倍启动力)", speedText: "飞快冲刺 → 1.2秒到终点" }
+    };
+
+    function renderWasherStack(dropPx) {
+      const stackEl = document.getElementById("washer-stack-group");
+      const vertLine = document.getElementById("washer-string-vert");
+      const gravEl = document.getElementById("washer-force-grav");
+      const baseY = 196 + dropPx;
+      vertLine.setAttribute("y2", String(baseY));
+      stackEl.setAttribute("transform", `translate(726, ${baseY})`);
+
+      // 回形针挂钩 + N个金属垫圈
+      let html = `<path d="M 0 0 L 0 10 C 6 10, 6 18, 0 18 C -5 18, -5 12, 0 12" fill="none" stroke="#64748b" stroke-width="2.5"/>`;
+      for (let i = 0; i < washerCount; i++) {
+        const wy = 18 + i * 6;
+        html += `<rect x="-14" y="${wy}" width="28" height="5" rx="2.5" fill="#475569" stroke="#1e293b" stroke-width="1"/>`;
+      }
+      html += `<text x="0" y="${28 + washerCount * 6}" text-anchor="middle" font-size="11" font-weight="900" fill="#0369a1">${washerCount}个垫圈</text>`;
+      stackEl.innerHTML = html;
+
+      // 重力箭头随垫圈数变长
+      const arrowLen = 28 + washerCount * 4.5;
+      gravEl.innerHTML = `
+        <line x1="0" y1="0" x2="0" y2="${arrowLen}" stroke="#e11d48" stroke-width="${3 + washerCount * 0.25}" />
+        <polygon points="-6,${arrowLen} 0,${arrowLen + 13} 6,${arrowLen}" fill="#e11d48" />
+        <text x="10" y="18" font-size="12" font-weight="900" fill="#be123c">重力 G (${washerCount}个)</text>
+        <text x="10" y="34" font-size="11" font-weight="800" fill="#e11d48">竖直向下 ↓</text>
+      `;
+    }
+
+    function setWasherCarPosition(travelPx) {
+      const carX = 75 + travelPx;
+      const frontX = carX + 90;
+      document.getElementById("washer-car-group").setAttribute("transform", `translate(${carX}, 112)`);
+      document.getElementById("washer-string-horiz").setAttribute("x1", String(frontX));
+      const rot = (travelPx / 13) * (180 / Math.PI);
+      document.getElementById("washer-wheel-l").setAttribute("transform", `translate(24, 40) rotate(${rot})`);
+      document.getElementById("washer-wheel-r").setAttribute("transform", `translate(70, 40) rotate(${rot})`);
+      document.getElementById("washer-pulley-wheel").setAttribute("transform", `translate(708, 152) rotate(${(travelPx / 18) * (180 / Math.PI)})`);
+      // 垫圈同步下降（桌高足够让垫圈悬空未落地，最大下降 56px）
+      renderWasherStack(Math.min(56, travelPx * 0.125));
+    }
+
+    function selectWasherCount(cnt) {
+      if (washerRunning) resetWasherCar();
+      washerCount = cnt;
+      [1, 2, 4, 8].forEach((n) => {
+        const b = document.getElementById("washer-btn-" + n);
+        b.className = n === cnt
+          ? "px-3 py-2 rounded-xl text-xs sm:text-sm font-extrabold transition bg-white text-sky-700 shadow-sm border border-sky-400"
+          : "px-3 py-2 rounded-xl text-xs sm:text-sm font-extrabold transition text-stone-600 hover:bg-white/70";
+      });
+      resetWasherCar();
+    }
+
+    function resetWasherCar() {
+      if (washerAnimId) cancelAnimationFrame(washerAnimId);
+      washerRunning = false;
+      setWasherCarPosition(0);
+      document.getElementById("washer-timer-text").textContent = "⏱️ 计时器：0.0 秒";
+      document.getElementById("washer-status-text").textContent = `📌 当前挂载：${washerCount} 个垫圈（点击“🚀 松手测试”）`;
+      document.getElementById("washer-friction-warn").classList.add("hidden");
+      document.getElementById("washer-stopper-note").classList.add("hidden");
+      document.getElementById("washer-force-pull").setAttribute("transform", "translate(215, 118)");
+    }
+
+    function runWasherTest() {
+      resetWasherCar();
+      washerRunning = true;
+      const cfg = WASHER_CONFIG[washerCount];
+      const discBox = document.getElementById("washer-discovery-box");
+      const discText = document.getElementById("washer-discovery-text");
+      const startTs = performance.now();
+
+      if (!cfg.moves) {
+        // 1个垫圈：微微颤动一下，静止不动！
+        document.getElementById("washer-friction-warn").classList.remove("hidden");
+        function shakeStep(now) {
+          const elapsed = now - startTs;
+          if (elapsed < 650) {
+            const jitter = Math.sin(elapsed * 0.055) * 2.4 * (1 - elapsed / 650);
+            document.getElementById("washer-car-group").setAttribute("transform", `translate(${75 + jitter}, 112)`);
+            washerAnimId = requestAnimationFrame(shakeStep);
+          } else {
+            setWasherCarPosition(0);
+            washerRunning = false;
+            document.getElementById("washer-status-text").textContent = "⚠️ 1 个垫圈：拉力太小，小车未启动（静止）！";
+            discBox.className = "rounded-2xl p-4 border-2 bg-rose-50 border-rose-300 text-rose-900 font-extrabold text-sm flex items-start gap-3 animate-pop";
+            discText.textContent = "💡 发现秘密：必须达到一定的拉力（比如至少 2 个垫圈）才能克服摩擦力让静止的小车启动！";
+            recordWasherLog(1, cfg);
+          }
+        }
+        washerAnimId = requestAnimationFrame(shakeStep);
+        return;
+      }
+
+      // 2 / 4 / 8 个垫圈：匀加速滑向终点旗 (440px = 80cm)
+      const totalDistPx = 440;
+      const realSeconds = cfg.time;
+      const animMs = realSeconds * 680; // 适度加快视觉节奏同时计时器精确显示物理秒数
+
+      function moveStep(now) {
+        const p = Math.min(1, (now - startTs) / animMs);
+        const eased = p * p; // s = 1/2 a t^2 匀加速运动
+        const curPx = totalDistPx * eased;
+        setWasherCarPosition(curPx);
+        document.getElementById("washer-force-pull").setAttribute("transform", `translate(${Math.min(590, 215 + curPx)}, 118)`);
+        const shownTime = (realSeconds * p).toFixed(1);
+        document.getElementById("washer-timer-text").textContent = `⏱️ 计时器：${shownTime} 秒`;
+        document.getElementById("washer-status-text").textContent = `🏎️ ${washerCount} 个垫圈加速拉动中...`;
+
+        if (p < 1) {
+          washerAnimId = requestAnimationFrame(moveStep);
+        } else {
+          washerRunning = false;
+          document.getElementById("washer-timer-text").textContent = `⏱️ 终点成绩：${realSeconds.toFixed(1)} 秒`;
+          document.getElementById("washer-status-text").textContent = `🏁 冲过终点被挡板停住！用时 ${realSeconds.toFixed(1)} 秒`;
+          document.getElementById("washer-stopper-note").classList.remove("hidden");
+          discBox.className = "rounded-2xl p-4 border-2 bg-emerald-50 border-emerald-300 text-emerald-900 font-extrabold text-sm flex items-start gap-3 animate-pop";
+          discText.textContent = `🎉 实验成功！挂 ${washerCount} 个垫圈到达终点用时 ${realSeconds.toFixed(1)} 秒 —— 垫圈越多 → 受到向下的重力越大 → 拉力越大 → 小车运动越快（用时越短）！`;
+          recordWasherLog(washerCount, cfg);
+        }
+      }
+      washerAnimId = requestAnimationFrame(moveStep);
+    }
+
+    function recordWasherLog(cnt, cfg) {
+      const idx = washerLogs.findIndex((item) => item.cnt === cnt);
+      const entry = {
+        cnt,
+        forceText: cfg.forceText,
+        timeText: cfg.moves ? `${cfg.time.toFixed(1)} 秒` : "— (未动)",
+        speedText: cfg.speedText
+      };
+      if (idx >= 0) washerLogs[idx] = entry;
+      else washerLogs.push(entry);
+      washerLogs.sort((a, b) => a.cnt - b.cnt);
+
+      document.getElementById("washer-log-tbody").innerHTML = washerLogs.map((r) => `
+        <tr class="${r.cnt === cnt ? "bg-sky-50/90 text-sky-900" : ""}">
+          <td class="py-2 pr-2 font-black">${r.cnt} 个垫圈</td>
+          <td class="py-2 px-2">${r.forceText}</td>
+          <td class="py-2 px-2 font-black ${r.cnt === 1 ? "text-rose-600" : "text-emerald-700"}">${r.timeText}</td>
+          <td class="py-2 pl-2">${r.speedText}</td>
+        </tr>
+      `).join("");
+    }
+
+    // -------------------- 实验 B：气球驱动小车（反冲力） --------------------
+    let balloonPump = 2;
+    let balloonNozzle = "wide";
+    let balloonAnimId = null;
+    let balloonRunning = false;
+    const balloonLogs = [];
+
+    const BALLOON_DIST_MAP = {
+      "1_thin": 30,
+      "1_wide": 46,
+      "2_thin": 58,
+      "2_wide": 84,
+      "3_thin": 86,
+      "3_wide": 118
+    };
+
+    function updateBalloonVisual(inflateScale, carX, wheelRot) {
+      document.getElementById("balloon-car-group").setAttribute("transform", `translate(${carX}, 184)`);
+      const s = 0.45 + inflateScale * 0.25;
+      document.getElementById("balloon-inflated-group").setAttribute("transform", `translate(46, -12) scale(${s.toFixed(2)})`);
+      const nozzleEl = document.getElementById("balloon-nozzle-rect");
+      if (balloonNozzle === "thin") {
+        nozzleEl.setAttribute("height", "5");
+        nozzleEl.setAttribute("y", "-35.5");
+      } else {
+        nozzleEl.setAttribute("height", "11");
+        nozzleEl.setAttribute("y", "-38.5");
+      }
+      document.getElementById("balloon-wheel-l").setAttribute("transform", `translate(18, 39) rotate(${wheelRot})`);
+      document.getElementById("balloon-wheel-r").setAttribute("transform", `translate(68, 39) rotate(${wheelRot})`);
+    }
+
+    function selectBalloonPump(p) {
+      if (balloonRunning) resetBalloonCar();
+      balloonPump = p;
+      [1, 2, 3].forEach((n) => {
+        const btn = document.getElementById("balloon-pump-" + n);
+        const label = n === 1 ? "小气球(1泵)" : n === 2 ? "中气球(2泵)" : "大气球(3泵)";
+        btn.textContent = label;
+        btn.className = n === p
+          ? "px-2.5 py-1.5 rounded-xl text-xs font-extrabold transition bg-white text-emerald-700 shadow-sm border border-emerald-400"
+          : "px-2.5 py-1.5 rounded-xl text-xs font-extrabold transition text-stone-600 hover:bg-white/70";
+      });
+      resetBalloonCar();
+    }
+
+    function selectBalloonNozzle(noz) {
+      if (balloonRunning) resetBalloonCar();
+      balloonNozzle = noz;
+      ["thin", "wide"].forEach((k) => {
+        const btn = document.getElementById("balloon-nozzle-" + k);
+        btn.className = k === noz
+          ? "px-2.5 py-1.5 rounded-xl text-xs font-extrabold transition bg-white text-sky-700 shadow-sm border border-sky-400"
+          : "px-2.5 py-1.5 rounded-xl text-xs font-extrabold transition text-stone-600 hover:bg-white/70";
+      });
+      resetBalloonCar();
+    }
+
+    function resetBalloonCar() {
+      if (balloonAnimId) cancelAnimationFrame(balloonAnimId);
+      balloonRunning = false;
+      updateBalloonVisual(balloonPump, 680, 0);
+      document.getElementById("balloon-jet-group").classList.add("hidden");
+      document.getElementById("balloon-dist-text").textContent = "📏 行驶距离：0 cm";
+      const pumpText = balloonPump === 1 ? "小气球 (1泵)" : balloonPump === 2 ? "中气球 (2泵)" : "大气球 (3泵)";
+      const nozText = balloonNozzle === "thin" ? "细喷管" : "适中粗管";
+      document.getElementById("balloon-status-text").textContent = `🎈 已充气：${pumpText} + ${nozText} · 喷嘴朝右 (→)`;
+    }
+
+    function runBalloonTest() {
+      resetBalloonCar();
+      balloonRunning = true;
+      const targetCm = BALLOON_DIST_MAP[`${balloonPump}_${balloonNozzle}`];
+      const totalPx = targetCm * 4.6; // 1cm = 4.6px 向左行驶
+      const jetEl = document.getElementById("balloon-jet-group");
+      jetEl.classList.remove("hidden");
+      const startTs = performance.now();
+      const duration = 1250 + targetCm * 7;
+
+      function step(now) {
+        const p = Math.min(1, (now - startTs) / duration);
+        const eased = 1 - Math.pow(1 - p, 2.4); // 先喷气加速后滑行停下
+        const curPx = totalPx * eased;
+        const curCm = Math.round(targetCm * eased);
+        // 前 70% 时间喷气变小
+        const remainAir = p < 0.72 ? balloonPump * (1 - p / 0.72) : 0;
+        if (p >= 0.72) jetEl.classList.add("hidden");
+
+        updateBalloonVisual(remainAir, 680 - curPx, -curPx * 3.2);
+        document.getElementById("balloon-dist-text").textContent = `📏 行驶距离：${curCm} cm`;
+        document.getElementById("balloon-status-text").textContent = p < 0.72
+          ? "💨 气体向右喷出 (→)，反冲力推着小车向左飞驰 (←)！"
+          : "🛞 气球气体喷完，小车靠惯性继续滑行直至受摩擦停下...";
+
+        if (p < 1) {
+          balloonAnimId = requestAnimationFrame(step);
+        } else {
+          balloonRunning = false;
+          document.getElementById("balloon-status-text").textContent = `🏁 发射完成！喷气向右 (→) · 小车向左行驶 ${targetCm} cm (←)`;
+          const pumpLabel = balloonPump === 1 ? "小(1泵)" : balloonPump === 2 ? "中(2泵)" : "大(3泵)";
+          const nozLabel = balloonNozzle === "thin" ? "细管" : "适中粗管";
+          balloonLogs.unshift({ pumpLabel, nozLabel, dist: targetCm });
+          if (balloonLogs.length > 5) balloonLogs.pop();
+          document.getElementById("balloon-log-tbody").innerHTML = balloonLogs.map((r, i) => `
+            <tr class="${i === 0 ? "bg-emerald-50 text-emerald-900" : ""}">
+              <td class="py-1.5">${r.pumpLabel}</td>
+              <td class="py-1.5">${r.nozLabel}</td>
+              <td class="py-1.5 text-sky-700">喷右→ / 车左←</td>
+              <td class="py-1.5 text-right font-black text-emerald-700">${r.dist} cm</td>
+            </tr>
+          `).join("");
+        }
+      }
+      balloonAnimId = requestAnimationFrame(step);
+    }
+
+    // -------------------- 实验 C：橡皮筋驱动小车（弹力） --------------------
+    let rubberTurns = 4;
+    let rubberDir = "back"; // 'back' 向后绕->向前开(+cm); 'front' 向前绕->向后倒车(-cm)
+    let rubberAnimId = null;
+    let rubberRunning = false;
+    const rubberLogs = [];
+
+    function renderRubberZoom(activeTurns) {
+      const coilsEl = document.getElementById("rubber-zoom-coils");
+      let html = "";
+      const count = Math.max(0, Math.round(activeTurns));
+      for (let i = 0; i < count; i++) {
+        const r = 12 + i * 2;
+        html += `<circle cx="80" cy="58" r="${r}" fill="none" stroke="#ec4899" stroke-width="2.2"/>`;
+      }
+      coilsEl.innerHTML = html;
+
+      const labelEl = document.getElementById("rubber-zoom-label");
+      if (rubberDir === "back") {
+        labelEl.textContent = "向后绕 → 弹力带动车轮顺时针转 → 小车向前开 ▶";
+        labelEl.setAttribute("fill", "#047857");
+      } else {
+        labelEl.textContent = "向前绕 → 弹力带动车轮逆时针转 → 小车向后倒车 ◀";
+        labelEl.setAttribute("fill", "#be123c");
+      }
+    }
+
+    function selectRubberTurns(t) {
+      if (rubberRunning) resetRubberCar();
+      rubberTurns = t;
+      [2, 4, 6].forEach((n) => {
+        const btn = document.getElementById("rubber-turns-" + n);
+        btn.className = n === t
+          ? "px-2.5 py-1.5 rounded-xl text-xs font-extrabold transition bg-white text-indigo-700 shadow-sm border border-indigo-400"
+          : "px-2.5 py-1.5 rounded-xl text-xs font-extrabold transition text-stone-600 hover:bg-white/70";
+      });
+      resetRubberCar();
+    }
+
+    function selectRubberDir(dir) {
+      if (rubberRunning) resetRubberCar();
+      rubberDir = dir;
+      document.getElementById("rubber-dir-back").className = dir === "back"
+        ? "px-2.5 py-1.5 rounded-xl text-xs font-extrabold transition bg-white text-emerald-700 shadow-sm border border-emerald-400"
+        : "px-2.5 py-1.5 rounded-xl text-xs font-extrabold transition text-stone-600 hover:bg-white/70";
+      document.getElementById("rubber-dir-front").className = dir === "front"
+        ? "px-2.5 py-1.5 rounded-xl text-xs font-extrabold transition bg-white text-rose-700 shadow-sm border border-rose-400"
+        : "px-2.5 py-1.5 rounded-xl text-xs font-extrabold transition text-stone-600 hover:bg-white/70";
+      resetRubberCar();
+    }
+
+    function warnRubberOverLimit() {
+      const box = document.getElementById("rubber-alert-box");
+      box.className = "rounded-2xl p-4 border-2 bg-rose-50 border-rose-300 text-rose-900 text-xs sm:text-sm font-extrabold animate-pop";
+      box.innerHTML = "🚨 <strong>超过弹性限度警告！</strong> 橡皮筋只能在<strong>一定限度内</strong>缠绕！如果强行绕 20 圈，超过弹性限度会把橡皮筋<strong>拉断或永久失去弹性</strong>！已为你保留在安全的 6 圈以内。";
+      selectRubberTurns(6);
+    }
+
+    function resetRubberCar() {
+      if (rubberAnimId) cancelAnimationFrame(rubberAnimId);
+      rubberRunning = false;
+      document.getElementById("rubber-car-group").setAttribute("transform", "translate(142, 192)");
+      document.getElementById("rubber-wheel-l").setAttribute("transform", "translate(22, 39) rotate(0)");
+      document.getElementById("rubber-wheel-r").setAttribute("transform", "translate(68, 39) rotate(0)");
+      const dirName = rubberDir === "back" ? "向后绕" : "向前绕";
+      document.getElementById("rubber-turns-hud").textContent = `🎗️ 当前缠绕：${rubberTurns} 圈（${dirName}）`;
+      document.getElementById("rubber-dist-hud").textContent = "📏 位移：0 cm";
+      renderRubberZoom(rubberTurns);
+    }
+
+    function runRubberTest() {
+      resetRubberCar();
+      rubberRunning = true;
+      // 向后绕前进 +38 / +76 / +114 cm；向前绕倒车 -16 / -28 / -38 cm（受左侧跑道展示空间适配）
+      const forwardDistMap = { 2: 38, 4: 76, 6: 114 };
+      const reverseDistMap = { 2: -16, 4: -28, 6: -38 };
+      const targetCm = rubberDir === "back" ? forwardDistMap[rubberTurns] : reverseDistMap[rubberTurns];
+      const totalPx = targetCm * 4; // 1cm = 4px
+      const startTs = performance.now();
+      const duration = 1150 + rubberTurns * 160;
+
+      function step(now) {
+        const p = Math.min(1, (now - startTs) / duration);
+        const eased = 1 - Math.pow(1 - p, 2.2);
+        const curPx = totalPx * eased;
+        const curCm = Math.round(targetCm * eased);
+        const leftTurns = p < 0.65 ? rubberTurns * (1 - p / 0.65) : 0;
+
+        document.getElementById("rubber-car-group").setAttribute("transform", `translate(${142 + curPx}, 192)`);
+        const rot = curPx * 3.5;
+        document.getElementById("rubber-wheel-l").setAttribute("transform", `translate(22, 39) rotate(${rot})`);
+        document.getElementById("rubber-wheel-r").setAttribute("transform", `translate(68, 39) rotate(${rot})`);
+        document.getElementById("rubber-turns-hud").textContent = `🎗️ 释放弹力中：剩余 ${leftTurns.toFixed(1)} 圈`;
+        document.getElementById("rubber-dist-hud").textContent = `📏 位移：${curCm > 0 ? "+" + curCm : curCm} cm`;
+        renderRubberZoom(leftTurns);
+
+        if (p < 1) {
+          rubberAnimId = requestAnimationFrame(step);
+        } else {
+          rubberRunning = false;
+          const dirText = rubberDir === "back" ? "向前行驶 ▶" : "向后倒车 ◀";
+          document.getElementById("rubber-turns-hud").textContent = `🏁 弹力释放完毕（${dirText}）`;
+          const box = document.getElementById("rubber-alert-box");
+          box.className = "rounded-2xl p-4 border-2 bg-indigo-50 border-indigo-300 text-indigo-950 text-xs sm:text-sm font-bold animate-pop";
+          if (rubberDir === "front") {
+            box.innerHTML = `🔄 <strong>倒车发现！</strong> 橡皮筋<strong>向前绕</strong>时，恢复原状的弹力拉动后车轴反向旋转，小车<strong>向后倒车了 ${Math.abs(targetCm)} cm</strong>！想让小车向前开一定要<strong>向后绕</strong>哦！`;
+          } else {
+            box.innerHTML = `🎉 <strong>弹力规律验证！</strong> 向后缠绕 <strong>${rubberTurns} 圈</strong>，小车向前行驶了 <strong>${targetCm} cm</strong>！在一定限度内，缠绕圈数越多 → 橡皮筋产生的<strong>弹力越大、力作用时间越长</strong> → 小车行驶越远！`;
+          }
+
+          rubberLogs.unshift({
+            turns: rubberTurns,
+            dir: rubberDir === "back" ? "向后绕" : "向前绕",
+            forceNote: rubberTurns === 2 ? "弹力较小·时间短" : rubberTurns === 4 ? "弹力中等·时间较长" : "弹力较大·时间长",
+            result: rubberDir === "back" ? `向前开 +${targetCm} cm` : `向后倒车 ${targetCm} cm`
+          });
+          if (rubberLogs.length > 5) rubberLogs.pop();
+          document.getElementById("rubber-log-tbody").innerHTML = rubberLogs.map((r, i) => `
+            <tr class="${i === 0 ? "bg-indigo-50 text-indigo-900" : ""}">
+              <td class="py-1.5 font-black">${r.turns} 圈</td>
+              <td class="py-1.5">${r.dir}</td>
+              <td class="py-1.5">${r.forceNote}</td>
+              <td class="py-1.5 font-black ${r.result.includes("倒车") ? "text-rose-600" : "text-emerald-700"}">${r.result}</td>
+            </tr>
+          `).join("");
+        }
+      }
+      rubberAnimId = requestAnimationFrame(step);
+    }
+
+    // =========================================================================
+    // 3. TAB 2: ⚖️ 弹簧测力计与摩擦力
+    // =========================================================================
+    function switchForceSub(subKey) {
+      const isScale = subKey === "scale";
+      document.getElementById("force-panel-scale").classList.toggle("hidden", !isScale);
+      document.getElementById("force-panel-friction").classList.toggle("hidden", isScale);
+      document.getElementById("force-sub-btn-scale").className = isScale
+        ? "py-3 px-4 rounded-2xl font-extrabold text-sm transition-all border-2 bg-orange-500 text-white border-orange-500 shadow-sm text-left flex items-center gap-3"
+        : "py-3 px-4 rounded-2xl font-extrabold text-sm transition-all border-2 bg-orange-50/70 text-stone-700 border-orange-200 hover:border-orange-400 text-left flex items-center gap-3";
+      document.getElementById("force-sub-btn-friction").className = !isScale
+        ? "py-3 px-4 rounded-2xl font-extrabold text-sm transition-all border-2 bg-orange-500 text-white border-orange-500 shadow-sm text-left flex items-center gap-3"
+        : "py-3 px-4 rounded-2xl font-extrabold text-sm transition-all border-2 bg-orange-50/70 text-stone-700 border-orange-200 hover:border-orange-400 text-left flex items-center gap-3";
+    }
+
+    // -------------------- 子实验 A：弹簧测力计读数特训台 --------------------
+    let scaleMax = 5;         // 5N (0.2N/小格) 或 2.5N (0.1N/小格)
+    let scaleZeroed = true;   // true: 0偏移; false: +1小格未调零误差
+    let scaleEye = "level";   // 'level' | 'down' (俯视偏大) | 'up' (仰视偏小)
+    let scaleObjKey = "pencil";
+    let scaleTrueForce = 2.6; // 当前真实重力 (N)
+    let scaleStreak = 0;
+
+    const SCALE_PRESETS = {
+      empty: { name: "🪶 空挂钩", force: 0.0, emoji: "" },
+      eggs: { name: "🥚 2个鸡蛋", force: 1.0, emoji: "🥚🥚" },
+      apple: { name: "🍎 1个苹果", force: 1.6, emoji: "🍎" },
+      banana: { name: "🍌 一串香蕉", force: 2.2, emoji: "🍌" },
+      pencil: { name: "🎒 装满笔袋", force: 2.6, emoji: "🎒" },
+      dict: { name: "📕 重字典", force: 5.8, emoji: "📕" }
+    };
+
+    function getScaleStep() {
+      return scaleMax === 5 ? 0.2 : 0.1;
+    }
+
+    function setScaleRange(maxN) {
+      scaleMax = maxN;
+      document.getElementById("scale-range-5").className = maxN === 5
+        ? "p-2.5 rounded-xl text-left text-xs sm:text-sm font-extrabold border-2 transition bg-orange-500 text-white border-orange-500 shadow-sm"
+        : "p-2.5 rounded-xl text-left text-xs sm:text-sm font-extrabold border-2 transition bg-white text-stone-700 border-orange-200 hover:border-orange-400";
+      document.getElementById("scale-range-25").className = maxN === 2.5
+        ? "p-2.5 rounded-xl text-left text-xs sm:text-sm font-extrabold border-2 transition bg-orange-500 text-white border-orange-500 shadow-sm"
+        : "p-2.5 rounded-xl text-left text-xs sm:text-sm font-extrabold border-2 transition bg-white text-stone-700 border-orange-200 hover:border-orange-400";
+
+      document.getElementById("scale-rule-reminder").innerHTML = maxN === 5
+        ? "📌 当前口诀：量程 5N，1 大格 = 1 N，分成 5 小格 → 1 ÷ 5 = <strong>0.2 N / 小格</strong>（千万别当成 0.1N！）"
+        : "📌 当前口诀：量程 2.5N，1 大格 = 0.5 N，分成 5 小格 → 0.5 ÷ 5 = <strong>0.1 N / 小格</strong>！";
+      renderScaleSVG();
+    }
+
+    function setScaleZero(isZeroed) {
+      scaleZeroed = isZeroed;
+      document.getElementById("scale-zero-ok").className = isZeroed
+        ? "py-2 px-2.5 rounded-xl text-xs font-extrabold border-2 transition bg-emerald-500 text-white border-emerald-500"
+        : "py-2 px-2.5 rounded-xl text-xs font-extrabold border-2 transition bg-white text-emerald-800 border-emerald-300";
+      document.getElementById("scale-zero-err").className = !isZeroed
+        ? "py-2 px-2.5 rounded-xl text-xs font-extrabold border-2 transition bg-amber-500 text-white border-amber-500"
+        : "py-2 px-2.5 rounded-xl text-xs font-extrabold border-2 transition bg-white text-amber-800 border-amber-300 hover:bg-amber-50";
+      document.getElementById("scale-zero-badge").classList.toggle("hidden", isZeroed);
+      renderScaleSVG();
+    }
+
+    function setScaleEye(mode) {
+      scaleEye = mode;
+      document.getElementById("scale-eye-level").className = mode === "level"
+        ? "py-2 px-2 rounded-xl text-xs font-extrabold border-2 transition bg-sky-500 text-white border-sky-500"
+        : "py-2 px-2 rounded-xl text-xs font-extrabold border-2 transition bg-white text-sky-700 border-sky-200";
+      document.getElementById("scale-eye-down").className = mode === "down"
+        ? "py-2 px-2 rounded-xl text-xs font-extrabold border-2 transition bg-rose-500 text-white border-rose-500"
+        : "py-2 px-2 rounded-xl text-xs font-extrabold border-2 transition bg-white text-rose-700 border-rose-200 hover:bg-rose-50";
+      document.getElementById("scale-eye-up").className = mode === "up"
+        ? "py-2 px-2 rounded-xl text-xs font-extrabold border-2 transition bg-rose-500 text-white border-rose-500"
+        : "py-2 px-2 rounded-xl text-xs font-extrabold border-2 transition bg-white text-rose-700 border-rose-200 hover:bg-rose-50";
+      renderScaleSVG();
+    }
+
+    function highlightPresetObjBtn(activeKey) {
+      ["empty", "eggs", "apple", "banana", "pencil", "dict"].forEach((k) => {
+        const btn = document.getElementById("scale-obj-" + k);
+        if (k === activeKey) {
+          btn.className = "py-2 px-2.5 rounded-xl text-xs font-extrabold border-2 transition bg-orange-100 text-orange-900 border-orange-400";
+        } else if (k === "dict") {
+          btn.className = "py-2 px-2.5 rounded-xl text-xs font-extrabold border transition bg-rose-50 text-rose-700 border-rose-300 hover:bg-rose-100";
+        } else {
+          btn.className = "py-2 px-2.5 rounded-xl text-xs font-extrabold border transition bg-white text-stone-700 border-stone-200 hover:border-orange-400";
+        }
+      });
+    }
+
+    function hangPresetObject(key) {
+      scaleObjKey = key;
+      const item = SCALE_PRESETS[key];
+      scaleTrueForce = item.force;
+      highlightPresetObjBtn(key);
+      document.getElementById("scale-current-obj-name").textContent = item.name;
+      document.getElementById("scale-read-input").value = "";
+      const fb = document.getElementById("scale-feedback-box");
+      if (scaleTrueForce > scaleMax) {
+        fb.className = "rounded-xl p-3 text-xs sm:text-sm font-extrabold bg-rose-50 text-rose-800 border-2 border-rose-300";
+        fb.textContent = `🚨 警报！${item.name} 的重力超过了当前 ${scaleMax}N 测力计的最大测量值，不能强行测量！`;
+      } else {
+        fb.className = "rounded-xl p-3 text-xs sm:text-sm font-bold bg-amber-50 text-amber-900 border border-amber-200";
+        fb.textContent = `👀 已挂上 ${item.name}！请看左侧放大镜数清大格与小格，在上方输入读数并验证。`;
+      }
+      renderScaleSVG();
+    }
+
+    function randomScaleChallenge() {
+      // 自动恢复已调零 + 平视，随机出一道非整数格读数特训题
+      setScaleZero(true);
+      setScaleEye("level");
+      scaleObjKey = "random";
+      highlightPresetObjBtn("");
+      const step = getScaleStep();
+      const candidates = [];
+      const totalTicks = Math.round(scaleMax / step);
+      for (let t = 2; t < totalTicks; t++) {
+        if (t % 5 !== 0) candidates.push(+(t * step).toFixed(1)); // 专挑非整大格的小格考分度值！
+      }
+      scaleTrueForce = candidates[Math.floor(Math.random() * candidates.length)];
+      document.getElementById("scale-current-obj-name").textContent = "🎁 神秘特训重物";
+      document.getElementById("scale-read-input").value = "";
+      const fb = document.getElementById("scale-feedback-box");
+      fb.className = "rounded-xl p-3 text-xs sm:text-sm font-bold bg-indigo-50 text-indigo-900 border border-indigo-200";
+      fb.textContent = `🎲 新挑战已生成（量程 ${scaleMax}N，每小格 ${step}N）！仔细数放大镜里的刻度输入答案吧！`;
+      renderScaleSVG();
+    }
+
+    function renderScaleSVG() {
+      const step = getScaleStep();
+      const zeroOffset = scaleZeroed ? 0 : step; // 未调零时指针空载偏 1 小格 (5N表偏0.2N, 2.5N表偏0.1N)
+      const rawPointerForce = +(scaleTrueForce + zeroOffset).toFixed(2);
+      const isOverload = rawPointerForce > scaleMax;
+
+      document.getElementById("scale-overload-banner").classList.toggle("hidden", !isOverload);
+      document.getElementById("scale-plate-title").textContent = `牛顿 (N) · 量程 ${scaleMax}N`;
+
+      // 1. 绘制主测力计 25 个小格刻度 (y=135 到 y=355，总高 220px，每小格 8.8px)
+      const ticksEl = document.getElementById("scale-ticks-group");
+      let ticksHtml = "";
+      for (let i = 0; i <= 25; i++) {
+        const y = 135 + i * 8.8;
+        const isMajor = i % 5 === 0;
+        const val = +(i * step).toFixed(1);
+        const tickLen = isMajor ? 15 : 8;
+        const strokeW = isMajor ? 2.2 : 1.3;
+        const color = isMajor ? "#1e293b" : "#64748b";
+        // 左右对称刻度
+        ticksHtml += `<line x1="126" y1="${y}" x2="${126 + tickLen}" y2="${y}" stroke="${color}" stroke-width="${strokeW}"/>`;
+        ticksHtml += `<line x1="${184 - tickLen}" y1="${y}" x2="184" y2="${y}" stroke="${color}" stroke-width="${strokeW}"/>`;
+        if (isMajor) {
+          ticksHtml += `<text x="122" y="${y + 4}" text-anchor="end" font-size="11" font-weight="900" fill="#0f172a">${val}</text>`;
+          ticksHtml += `<text x="188" y="${y + 4}" text-anchor="start" font-size="11" font-weight="900" fill="#0f172a">${val}</text>`;
+        }
+      }
+      ticksEl.innerHTML = ticksHtml;
+
+      // 2. 指针与弹簧位置
+      const clampedForce = Math.min(scaleMax + step * 1.5, rawPointerForce);
+      const pointerY = 135 + (clampedForce / scaleMax) * 220;
+      document.getElementById("scale-pointer-group").setAttribute("transform", `translate(0, ${pointerY.toFixed(1)})`);
+
+      // 绘制螺旋弹簧 path 从 y=118 到 pointerY
+      const coils = 11;
+      const springTop = 120;
+      const span = Math.max(14, pointerY - springTop);
+      let d = `M 155 116 L 155 ${springTop}`;
+      for (let c = 0; c < coils; c++) {
+        const y1 = springTop + ((c + 0.25) / coils) * span;
+        const y2 = springTop + ((c + 0.75) / coils) * span;
+        const y3 = springTop + ((c + 1) / coils) * span;
+        d += ` L 148 ${y1.toFixed(1)} L 162 ${y2.toFixed(1)} L 155 ${y3.toFixed(1)}`;
+      }
+      const springEl = document.getElementById("scale-spring-path");
+      springEl.setAttribute("d", d);
+      springEl.setAttribute("stroke", isOverload ? "#e11d48" : "#475569");
+
+      // 挂钩随弹簧微微下移增强真实感，同时保持在视口内
+      const hookY = 388 + Math.min(28, (clampedForce / scaleMax) * 24);
+      document.getElementById("scale-hook-group").setAttribute("transform", `translate(155, ${hookY.toFixed(1)})`);
+
+      // 悬挂物品绘制
+      const hangEl = document.getElementById("scale-hanging-item");
+      if (scaleObjKey === "empty") {
+        hangEl.innerHTML = `<text x="0" y="18" text-anchor="middle" font-size="11" font-weight="800" fill="#94a3b8">空载</text>`;
+      } else if (scaleObjKey === "random") {
+        hangEl.innerHTML = `
+          <rect x="-24" y="0" width="48" height="38" rx="10" fill="#6366f1" stroke="#3730a3" stroke-width="2"/>
+          <text x="0" y="24" text-anchor="middle" font-size="14" font-weight="900" fill="#ffffff">? N</text>
+        `;
+      } else {
+        const item = SCALE_PRESETS[scaleObjKey];
+        hangEl.innerHTML = `
+          <rect x="-34" y="0" width="68" height="42" rx="12" fill="${isOverload ? "#ffe4e6" : "#fff7ed"}" stroke="${isOverload ? "#e11d48" : "#fb923c"}" stroke-width="2"/>
+          <text x="0" y="27" text-anchor="middle" font-size="20">${item.emoji}</text>
+        `;
+      }
+
+      // 3. 右侧高清放大镜渲染 (以指针所在刻度为中心，上下各展示约 6 小格，每小格高达 22px!)
+      const zoomTicksEl = document.getElementById("scale-zoom-ticks");
+      const zoomPtrEl = document.getElementById("scale-zoom-pointer");
+      const zoomSightEl = document.getElementById("scale-zoom-sight");
+      const zoomCapEl = document.getElementById("scale-zoom-caption");
+
+      const ptrTickIdx = clampedForce / step;
+      // 限制中心 tick 让 0 刻度和满量程都能舒服展示在 300px 高视窗内
+      const centerTick = Math.max(5.5, Math.min(20.5, ptrTickIdx));
+      const pxPerTick = 22;
+      const centerY = 150;
+
+      let zHtml = "";
+      for (let i = 0; i <= 26; i++) {
+        const zy = centerY + (i - centerTick) * pxPerTick;
+        if (zy < 14 || zy > 286) continue;
+        const isMajor = i % 5 === 0;
+        const isOverTick = i > 25;
+        const val = +(i * step).toFixed(1);
+        const xStart = 138;
+        const len = isMajor ? 44 : 24;
+        zHtml += `<line x1="${xStart}" y1="${zy.toFixed(1)}" x2="${xStart + len}" y2="${zy.toFixed(1)}" stroke="${isOverTick ? "#e11d48" : isMajor ? "#0f172a" : "#64748b"}" stroke-width="${isMajor ? 3 : 1.8}"/>`;
+        if (isMajor && !isOverTick) {
+          zHtml += `<text x="${xStart + len + 10}" y="${(zy + 5).toFixed(1)}" font-size="16" font-weight="900" fill="#0f172a">${val} N</text>`;
+        } else if (!isOverTick) {
+          // 标出第几小格辅助观察
+          const subIdx = i % 5;
+          zHtml += `<text x="${xStart + len + 8}" y="${(zy + 4).toFixed(1)}" font-size="10.5" font-weight="800" fill="#94a3b8">第${subIdx}小格</text>`;
+        }
+      }
+      zoomTicksEl.innerHTML = zHtml;
+
+      // 放大镜中的指针（位于刻度板前方 x=112..142）
+      const zPtrY = centerY + (ptrTickIdx - centerTick) * pxPerTick;
+      zoomPtrEl.innerHTML = `
+        <rect x="92" y="${(zPtrY - 4).toFixed(1)}" width="34" height="8" rx="3" fill="#e11d48" />
+        <polygon points="138,${zPtrY.toFixed(1)} 122,${(zPtrY - 7).toFixed(1)} 122,${(zPtrY + 7).toFixed(1)}" fill="#e11d48" />
+      `;
+
+      // 眼睛视线角度光束（眼睛在左侧 x=28，穿过指针前端 x=122, y=zPtrY，投射到刻度板 x=155）
+      if (scaleEye === "level") {
+        zoomSightEl.innerHTML = `
+          <text x="16" y="${(zPtrY + 6).toFixed(1)}" font-size="20">👁️</text>
+          <line x1="44" y1="${zPtrY.toFixed(1)}" x2="180" y2="${zPtrY.toFixed(1)}" stroke="#10b981" stroke-width="2.5" stroke-dasharray="5 3" />
+          <circle cx="138" cy="${zPtrY.toFixed(1)}" r="4.5" fill="#10b981" />
+        `;
+        zoomCapEl.textContent = `👁️ 平视读数 ✓：视线与指针相平（每小格 = ${step}N）`;
+        zoomCapEl.setAttribute("fill", "#047857");
+      } else if (scaleEye === "down") {
+        // 俯视：眼睛在上方 (y = zPtrY - 48)，斜向下穿过指针 (110, zPtrY) 落在刻度板更下方 (zPtrY + 22 = 偏大1小格！)
+        const eyeY = Math.max(26, zPtrY - 52);
+        const hitY = Math.min(284, zPtrY + pxPerTick);
+        zoomSightEl.innerHTML = `
+          <text x="16" y="${(eyeY + 6).toFixed(1)}" font-size="20">👁️</text>
+          <line x1="42" y1="${eyeY.toFixed(1)}" x2="155" y2="${hitY.toFixed(1)}" stroke="#e11d48" stroke-width="2.5" stroke-dasharray="5 3" />
+          <circle cx="145" cy="${hitY.toFixed(1)}" r="5" fill="#e11d48" />
+          <text x="20" y="${(eyeY + 24).toFixed(1)}" font-size="11" font-weight="900" fill="#be123c">俯视斜向下看✕</text>
+        `;
+        zoomCapEl.textContent = "↘️ 俯视偏大 ✕：0刻度在上方，从上往下斜看会落到下方更大刻度！";
+        zoomCapEl.setAttribute("fill", "#be123c");
+      } else {
+        // 仰视：眼睛在下方 (y = zPtrY + 52)，斜向上穿过指针落在刻度板更上方 (zPtrY - 22 = 偏小1小格！)
+        const eyeY = Math.min(280, zPtrY + 52);
+        const hitY = Math.max(18, zPtrY - pxPerTick);
+        zoomSightEl.innerHTML = `
+          <text x="16" y="${(eyeY + 6).toFixed(1)}" font-size="20">👁️</text>
+          <line x1="42" y1="${eyeY.toFixed(1)}" x2="155" y2="${hitY.toFixed(1)}" stroke="#e11d48" stroke-width="2.5" stroke-dasharray="5 3" />
+          <circle cx="145" cy="${hitY.toFixed(1)}" r="5" fill="#e11d48" />
+          <text x="20" y="${(eyeY - 14).toFixed(1)}" font-size="11" font-weight="900" fill="#be123c">仰视斜向上看✕</text>
+        `;
+        zoomCapEl.textContent = "↗️ 仰视偏小 ✕：从下往上斜看，视线落到上方更小刻度！";
+        zoomCapEl.setAttribute("fill", "#be123c");
+      }
+    }
+
+    function checkScaleReading() {
+      const fb = document.getElementById("scale-feedback-box");
+      const step = getScaleStep();
+      const zeroOffset = scaleZeroed ? 0 : step;
+      const pointerVal = +(scaleTrueForce + zeroOffset).toFixed(2);
+
+      if (pointerVal > scaleMax) {
+        fb.className = "rounded-xl p-3 text-xs sm:text-sm font-extrabold bg-rose-50 text-rose-800 border-2 border-rose-300 animate-pop";
+        fb.textContent = `🚨 现在超量程啦（超过 ${scaleMax}N）！超量程时绝对不能读数，请先换一个不超量程的物品哦！`;
+        return;
+      }
+
+      const rawStr = document.getElementById("scale-read-input").value.trim();
+      const userVal = parseFloat(rawStr);
+      if (rawStr === "" || isNaN(userVal)) {
+        fb.className = "rounded-xl p-3 text-xs sm:text-sm font-bold bg-amber-50 text-amber-800 border border-amber-200";
+        fb.textContent = "✏️ 请先在输入框中填入你读出的牛顿数（例如 2.6）再点击验证哦！";
+        return;
+      }
+
+      // 优先精准捕获 5N 量程下的 0.2N 分度值头号陷阱！
+      if (scaleMax === 5) {
+        const major = Math.floor(pointerVal + 1e-6);
+        const minorTicks = Math.round((pointerVal - major) / 0.2);
+        const trapVal = +(major + minorTicks * 0.1).toFixed(2);
+        if (minorTicks >= 1 && minorTicks <= 4 && Math.abs(userVal - trapVal) < 0.01) {
+          fb.className = "rounded-xl p-3.5 text-xs sm:text-sm font-extrabold bg-rose-50 text-rose-800 border-2 border-rose-400 animate-pop";
+          fb.textContent = `🚨 抓到分度值陷阱啦！这个 5N 测力计 1N 分成 5 小格，每小格是 0.2N（不是 0.1N），${minorTicks} 小格是 ${(minorTicks * 0.2).toFixed(1)}N，所以是 ${pointerVal.toFixed(1)}N 哦！`;
+          scaleStreak = 0;
+          document.getElementById("scale-streak-count").textContent = "0";
+          return;
+        }
+      }
+
+      // 检查是否未调零引起的偏差
+      if (!scaleZeroed) {
+        if (Math.abs(userVal - pointerVal) < 0.01) {
+          fb.className = "rounded-xl p-3 text-xs sm:text-sm font-extrabold bg-amber-50 text-amber-900 border-2 border-amber-400 animate-pop";
+          fb.textContent = `👀 指针指的刻度确实是 ${pointerVal.toFixed(1)}N！但注意当前开启了【未调零误差】（空载已偏 +${step}N），物品真实重力其实是 ${scaleTrueForce.toFixed(1)}N。快点上方“✅ 先调零”再测一次！`;
+          return;
+        }
+      }
+
+      // 检查视线未平视提醒
+      if (scaleEye !== "level" && Math.abs(userVal - scaleTrueForce) > 0.01) {
+        fb.className = "rounded-xl p-3 text-xs sm:text-sm font-extrabold bg-rose-50 text-rose-800 border-2 border-rose-300 animate-pop";
+        fb.textContent = `👁️ 读数有偏差！你当前选了【${scaleEye === "down" ? "俯视偏大✕" : "仰视偏小✕"}】，请先切换回【👁️ 平视读数✓】，视线与指针相平再读！`;
+        return;
+      }
+
+      // 判定正确读数
+      if (Math.abs(userVal - pointerVal) < 0.01) {
+        scaleStreak++;
+        document.getElementById("scale-streak-count").textContent = String(scaleStreak);
+        const majorDesc = scaleMax === 5
+          ? `${Math.floor(pointerVal + 1e-6)} 大格 + ${Math.round((pointerVal - Math.floor(pointerVal + 1e-6)) / 0.2)} 小格 × 0.2N`
+          : `每小格 0.1N`;
+        fb.className = "rounded-xl p-3.5 text-xs sm:text-sm font-extrabold bg-emerald-50 text-emerald-800 border-2 border-emerald-400 animate-pop";
+        fb.textContent = `🎉 读数完全正确！就是 ${pointerVal.toFixed(1)} N（${majorDesc}）！你已经彻底掌握弹簧测力计读数秘诀啦！`;
+        if (scaleStreak === 1 || scaleStreak % 3 === 0) launchConfetti();
+      } else {
+        scaleStreak = 0;
+        document.getElementById("scale-streak-count").textContent = "0";
+        fb.className = "rounded-xl p-3 text-xs sm:text-sm font-bold bg-rose-50 text-rose-800 border border-rose-300";
+        fb.textContent = `🤔 还差一点点哦！提示：当前测力计每小格代表 ${step} N，再仔细数一数放大镜里指针在大格下面第几小格？`;
+      }
+    }
+
+    // -------------------- 子实验 B：摩擦力控制变量沙盘 --------------------
+    let fricSurface = "wood"; // 'wood' | 'towel' | 'sand'
+    let fricWeight = 2;       // 1 | 2 | 3
+    let fricMode = "slide";   // 'slide' | 'pencil' | 'wheel'
+    let fricAnimId = null;
+    const fricLogs = [];
+
+    const FRIC_SURFACE_NAME = { wood: "🪵 光滑木板", towel: "🧣 粗糙棉毛巾", sand: "🪨 极糙砂纸" };
+    const FRIC_WEIGHT_NAME = { 1: "空木盒 (1块重)", 2: "+1钩码 (2块重)", 3: "+2钩码 (3块重)" };
+    const FRIC_MODE_NAME = { slide: "直接贴面滑动", pencil: "垫圆铅笔滚动", wheel: "装小车轮滚动" };
+
+    function calcFrictionForce(surf, wt, mode) {
+      const baseSlide = { wood: 0.6, towel: 1.2, sand: 1.6 }[surf] * wt;
+      if (mode === "slide") return +baseSlide.toFixed(1);
+      if (mode === "pencil") return +Math.max(0.2, baseSlide * 0.25).toFixed(1);
+      return +Math.max(0.1, baseSlide * 0.16).toFixed(1);
+    }
+
+    function setFricSurface(s) {
+      fricSurface = s;
+      ["wood", "towel", "sand"].forEach((k) => {
+        document.getElementById("fric-surf-" + k).className = k === s
+          ? "py-2 px-1.5 rounded-xl text-xs font-extrabold border-2 transition bg-amber-500 text-white border-amber-500"
+          : "py-2 px-1.5 rounded-xl text-xs font-extrabold border-2 transition bg-white text-stone-700 border-amber-200";
+      });
+      renderFrictionWorkbench(0);
+    }
+
+    function setFricWeight(w) {
+      fricWeight = w;
+      [1, 2, 3].forEach((k) => {
+        document.getElementById("fric-wt-" + k).className = k === w
+          ? "py-2 px-1.5 rounded-xl text-xs font-extrabold border-2 transition bg-sky-500 text-white border-sky-500"
+          : "py-2 px-1.5 rounded-xl text-xs font-extrabold border-2 transition bg-white text-stone-700 border-sky-200";
+      });
+      renderFrictionWorkbench(0);
+    }
+
+    function setFricMode(m) {
+      fricMode = m;
+      ["slide", "pencil", "wheel"].forEach((k) => {
+        document.getElementById("fric-mode-" + k).className = k === m
+          ? "py-2 px-1.5 rounded-xl text-xs font-extrabold border-2 transition bg-emerald-500 text-white border-emerald-500"
+          : "py-2 px-1.5 rounded-xl text-xs font-extrabold border-2 transition bg-white text-stone-700 border-emerald-200";
+      });
+      renderFrictionWorkbench(0);
+    }
+
+    function renderFrictionWorkbench(moveX) {
+      // 1. 接触面材质渲染
+      const surfEl = document.getElementById("fric-surface-group");
+      if (fricSurface === "wood") {
+        surfEl.innerHTML = `<rect x="34" y="201" width="792" height="6" rx="2" fill="#fde68a" opacity="0.85"/>`;
+      } else if (fricSurface === "towel") {
+        let loops = `<rect x="34" y="199" width="792" height="8" rx="3" fill="#38bdf8"/>`;
+        for (let x = 40; x < 820; x += 14) {
+          loops += `<circle cx="${x}" cy="199" r="4" fill="#0284c7"/>`;
+        }
+        surfEl.innerHTML = loops;
+      } else {
+        let grit = `<rect x="34" y="199" width="792" height="8" rx="2" fill="#44403c"/>`;
+        for (let x = 38; x < 820; x += 10) {
+          grit += `<polygon points="${x},199 ${x + 4},193 ${x + 8},199" fill="#78716c"/>`;
+        }
+        surfEl.innerHTML = grit;
+      }
+
+      // 2. 配重钩码渲染
+      const wtEl = document.getElementById("fric-weights-group");
+      let wtHtml = "";
+      if (fricWeight >= 2) {
+        wtHtml += `<rect x="24" y="-6" width="34" height="24" rx="4" fill="#334155" stroke="#0f172a" stroke-width="1.5"/><text x="41" y="10" text-anchor="middle" font-size="10" font-weight="900" fill="#ffffff">钩码1</text>`;
+      }
+      if (fricWeight >= 3) {
+        wtHtml += `<rect x="70" y="-6" width="34" height="24" rx="4" fill="#334155" stroke="#0f172a" stroke-width="1.5"/><text x="87" y="10" text-anchor="middle" font-size="10" font-weight="900" fill="#ffffff">钩码2</text>`;
+      }
+      wtEl.innerHTML = wtHtml;
+
+      // 3. 底部滑动 vs 圆铅笔滚动 vs 车轮滚动
+      const underEl = document.getElementById("fric-under-group");
+      const moverY = fricMode === "slide" ? 135 : 123;
+      const rot = moveX * 4;
+      if (fricMode === "slide") {
+        underEl.innerHTML = `<line x1="2" y1="65" x2="128" y2="65" stroke="#ea580c" stroke-width="3" stroke-dasharray="6 4"/>`;
+      } else if (fricMode === "pencil") {
+        let pHtml = "";
+        [18, 48, 80, 110].forEach((px) => {
+          pHtml += `<g transform="translate(${px}, 70) rotate(${rot})"><circle cx="0" cy="0" r="6" fill="#facc15" stroke="#a16207" stroke-width="2"/><line x1="-4" y1="0" x2="4" y2="0" stroke="#a16207" stroke-width="1.5"/></g>`;
+        });
+        underEl.innerHTML = pHtml;
+      } else {
+        underEl.innerHTML = `
+          <g transform="translate(28, 68) rotate(${rot})"><circle cx="0" cy="0" r="9" fill="#1e293b"/><circle cx="0" cy="0" r="4" fill="#e2e8f0"/><line x1="-6" y1="0" x2="6" y2="0" stroke="#94a3b8" stroke-width="1.5"/></g>
+          <g transform="translate(102, 68) rotate(${rot})"><circle cx="0" cy="0" r="9" fill="#1e293b"/><circle cx="0" cy="0" r="4" fill="#e2e8f0"/><line x1="-6" y1="0" x2="6" y2="0" stroke="#94a3b8" stroke-width="1.5"/></g>
+        `;
+      }
+
+      document.getElementById("fric-mover-group").setAttribute("transform", `translate(${110 + moveX}, ${moverY})`);
+
+      // 4. 弹簧伸长与读数
+      const f = calcFrictionForce(fricSurface, fricWeight, fricMode);
+      const stretch = 20 + (f / 4.8) * 76;
+      document.getElementById("fric-spring-line").setAttribute("x2", String((188 + stretch).toFixed(1)));
+      document.getElementById("fric-readout-text").textContent = `⚖️ 摩擦力 f = ${f.toFixed(1)} N`;
+      document.getElementById("fric-status-badge").textContent = `🔬 ${FRIC_SURFACE_NAME[fricSurface]} · ${FRIC_WEIGHT_NAME[fricWeight]} · ${FRIC_MODE_NAME[fricMode]}`;
+    }
+
+    function pushFrictionRecord(surf, wt, mode) {
+      const f = calcFrictionForce(surf, wt, mode);
+      fricLogs.unshift({ surf, wt, mode, f });
+      if (fricLogs.length > 6) fricLogs.pop();
+      renderFrictionTable();
+    }
+
+    function renderFrictionTable() {
+      const tbody = document.getElementById("fric-log-tbody");
+      if (fricLogs.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="5" class="py-3 text-center text-stone-400">记录已清空，快做一组新的对比实验吧！</td></tr>`;
+        return;
+      }
+      tbody.innerHTML = fricLogs.map((r, idx) => {
+        const barW = Math.min(100, Math.round((r.f / 4.8) * 100));
+        return `
+          <tr class="${idx === 0 ? "bg-orange-50/90 text-orange-950" : ""}">
+            <td class="py-2">#${fricLogs.length - idx}</td>
+            <td class="py-2">${FRIC_SURFACE_NAME[r.surf]}</td>
+            <td class="py-2">${FRIC_WEIGHT_NAME[r.wt]}</td>
+            <td class="py-2 ${r.mode !== "slide" ? "text-emerald-700 font-black" : ""}">${FRIC_MODE_NAME[r.mode]}</td>
+            <td class="py-2">
+              <div class="flex items-center gap-2">
+                <span class="font-black text-orange-700 w-12">${r.f.toFixed(1)} N</span>
+                <div class="w-24 h-2.5 bg-stone-200 rounded-full overflow-hidden hidden sm:block">
+                  <div class="h-full bg-orange-500 rounded-full" style="width:${barW}%"></div>
+                </div>
+              </div>
+            </td>
+          </tr>
+        `;
+      }).join("");
+    }
+
+    function runFrictionTest() {
+      if (fricAnimId) cancelAnimationFrame(fricAnimId);
+      const startTs = performance.now();
+      const duration = 1150;
+      function step(now) {
+        const p = Math.min(1, (now - startTs) / duration);
+        // 匀速水平直线运动！
+        renderFrictionWorkbench(p * 265);
+        if (p < 1) {
+          fricAnimId = requestAnimationFrame(step);
+        } else {
+          pushFrictionRecord(fricSurface, fricWeight, fricMode);
+        }
+      }
+      fricAnimId = requestAnimationFrame(step);
+    }
+
+    function runStandardFrictionGroup(groupType) {
+      fricLogs.length = 0;
+      const box = document.getElementById("fric-conclusion-box");
+      if (groupType === "surface") {
+        // 保持 2块重 + 直接滑动不变，依次测 木板 / 毛巾 / 砂纸
+        pushFrictionRecord("wood", 2, "slide");
+        pushFrictionRecord("towel", 2, "slide");
+        pushFrictionRecord("sand", 2, "slide");
+        setFricWeight(2);
+        setFricMode("slide");
+        setFricSurface("sand");
+        box.className = "rounded-2xl p-3.5 bg-amber-50 border-2 border-amber-300 text-xs sm:text-sm font-extrabold text-amber-950 animate-pop";
+        box.innerHTML = "🔬 <strong>标准对比组1（研究接触面粗糙程度）</strong>：保持【2块重 + 直接滑动】不变，木板 1.2N → 棉毛巾 2.4N → 粗砂纸 3.2N！证明：<strong>接触面越粗糙，滑动摩擦力越大！</strong>";
+      } else if (groupType === "weight") {
+        // 保持 光滑木板 + 直接滑动不变，依次测 1块重 / 2块重 / 3块重
+        pushFrictionRecord("wood", 1, "slide");
+        pushFrictionRecord("wood", 2, "slide");
+        pushFrictionRecord("wood", 3, "slide");
+        setFricSurface("wood");
+        setFricMode("slide");
+        setFricWeight(3);
+        box.className = "rounded-2xl p-3.5 bg-sky-50 border-2 border-sky-300 text-xs sm:text-sm font-extrabold text-sky-950 animate-pop";
+        box.innerHTML = "⚖️ <strong>标准对比组2（研究物体重量）</strong>：保持【光滑木板 + 直接滑动】不变，1块重 0.6N → 2块重 1.2N → 3块重 1.8N！证明：<strong>物体越重（压力越大），滑动摩擦力越大！</strong>";
+      } else {
+        // 保持 光滑木板 + 2块重不变，对比 直接滑动 vs 垫圆铅笔 vs 装小车轮
+        pushFrictionRecord("wood", 2, "slide");
+        pushFrictionRecord("wood", 2, "pencil");
+        pushFrictionRecord("wood", 2, "wheel");
+        setFricSurface("wood");
+        setFricWeight(2);
+        setFricMode("wheel");
+        box.className = "rounded-2xl p-3.5 bg-emerald-50 border-2 border-emerald-300 text-xs sm:text-sm font-extrabold text-emerald-950 animate-pop";
+        box.innerHTML = "🛞 <strong>标准对比组3（滑动变滚动）</strong>：保持【光滑木板 + 2块重】不变，直接滑动 <strong>1.2N</strong> → 垫圆铅笔滚动骤降到 <strong>0.3N</strong> → 装车轮滚动仅 <strong>0.2N</strong>！证明：<strong>变滑动为滚动能大大减小摩擦力！</strong>";
+      }
+      runFrictionTest();
+    }
+
+    function clearFrictionLog() {
+      fricLogs.length = 0;
+      renderFrictionTable();
+      renderFrictionWorkbench(0);
+    }
+
+    // 自行车摩擦翻牌互动角
+    const BIKE_CARDS = [
+      { title: "🛞 轮胎表面的深花纹", kind: "inc", badge: "🔺 增大有益摩擦", reason: "通过增加接触面的粗糙程度，防止骑行和转弯时轮胎打滑。" },
+      { title: "🛑 刹车时用力捏紧车闸", kind: "inc", badge: "🔺 增大有益摩擦", reason: "通过增大刹车皮对车轮钢圈的压力，产生大摩擦力让车迅速停下。" },
+      { title: "👟 脚踏板与车把套凹凸条纹", kind: "inc", badge: "🔺 增大有益摩擦", reason: "增加手掌、鞋底与接触面的粗糙程度，握把稳固、踩踏不滑脚。" },
+      { title: "⚙️ 前后车轴里的滚珠轴承", kind: "dec", badge: "🔹 减小有害摩擦", reason: "把车轴间的滑动摩擦变成钢珠的滚动摩擦，车轮转动轻快又省力！" },
+      { title: "🛢️ 给链条和齿轮滴加润滑油", kind: "dec", badge: "🔹 减小有害摩擦", reason: "在金属接触面形成光滑油膜，使接触面更光滑，大大减小磨损与摩擦。" },
+      { title: "⛓️ 冰雪天汽车轮胎装防滑链", kind: "inc", badge: "🔺 增大有益摩擦", reason: "在光滑冰面上大幅增加接触面粗糙程度，防止车轮空转打滑。" }
+    ];
+    const bikeCardOpen = [false, false, false, false, false, false];
+
+    function renderBikeCards() {
+      const grid = document.getElementById("bike-cards-grid");
+      grid.innerHTML = BIKE_CARDS.map((c, idx) => {
+        const open = bikeCardOpen[idx];
+        if (!open) {
+          return `
+            <button onclick="toggleBikeCard(${idx})"
+              class="p-4 rounded-2xl border-2 border-amber-200 bg-amber-50/50 hover:bg-amber-100/70 text-left transition shadow-sm flex items-center justify-between">
+              <div>
+                <div class="font-black text-stone-800 text-sm">${c.title}</div>
+                <div class="text-xs font-bold text-amber-700 mt-1">👆 点击翻开：增大摩擦还是减小摩擦？</div>
+              </div>
+              <span class="text-xl">❓</span>
+            </button>
+          `;
+        }
+        const isInc = c.kind === "inc";
+        return `
+          <button onclick="toggleBikeCard(${idx})"
+            class="p-4 rounded-2xl border-2 text-left transition animate-pop ${isInc ? "border-orange-300 bg-orange-50/80" : "border-sky-300 bg-sky-50/80"}">
+            <div class="flex items-center justify-between gap-2 mb-1.5">
+              <span class="font-black text-stone-800 text-sm">${c.title}</span>
+              <span class="px-2 py-0.5 rounded-lg text-xs font-black ${isInc ? "bg-orange-500 text-white" : "bg-sky-500 text-white"}">${c.badge}</span>
+            </div>
+            <p class="text-xs font-bold text-stone-700 leading-relaxed">${c.reason}</p>
+          </button>
+        `;
+      }).join("");
+    }
+
+    function toggleBikeCard(idx) {
+      bikeCardOpen[idx] = !bikeCardOpen[idx];
+      renderBikeCards();
+    }
+
+    function toggleAllBikeCards() {
+      const anyClosed = bikeCardOpen.some((v) => !v);
+      for (let i = 0; i < bikeCardOpen.length; i++) bikeCardOpen[i] = anyClosed;
+      renderBikeCards();
+    }
+
+    // =========================================================================
+    // 4. TAB 3: 📐 斜面撞击与能量实验室
+    // =========================================================================
+    let energySlope = 20; // 10 | 20 | 30 (cm)
+    let energyMass = 100; // 100 | 200 | 300 (g)
+    let energyAnimId = null;
+    let energyRunning = false;
+    const energyRuns = []; // 历史撞击记录（用于在刻度尺插上对比旗帜）
+
+    const ENERGY_SLOPE_CFG = {
+      10: { topY: 210, label: "低坡(10cm)", speedText: "低速 (1.2 m/s)" },
+      20: { topY: 150, label: "中坡(20cm)", speedText: "中速 (1.8 m/s)" },
+      30: { topY: 90, label: "高坡(30cm)", speedText: "高速 (2.4 m/s)" }
+    };
+
+    // 确定性碰撞滑行距离 (cm)，严格体现：坡度越大速度越快能量越大；速度相同时质量越大能量越大
+    const ENERGY_CM_TABLE = {
+      "10_100": 14, "10_200": 26, "10_300": 38,
+      "20_100": 28, "20_200": 48, "20_300": 66,
+      "30_100": 44, "30_200": 68, "30_300": 86
+    };
+
+    const FLAG_COLORS = ["#f97316", "#8b5cf6", "#0284c7", "#ec4899"];
+
+    function setEnergySlope(h) {
+      if (energyRunning) return;
+      energySlope = h;
+      [10, 20, 30].forEach((k) => {
+        document.getElementById("energy-slope-" + k).className = k === h
+          ? "py-2 px-2 rounded-xl text-xs font-extrabold border-2 transition bg-emerald-500 text-white border-emerald-500 shadow-sm"
+          : "py-2 px-2 rounded-xl text-xs font-extrabold border-2 transition bg-white text-stone-700 border-emerald-200";
+      });
+      renderEnergyStatic();
+    }
+
+    function setEnergyMass(m) {
+      if (energyRunning) return;
+      energyMass = m;
+      [100, 200, 300].forEach((k) => {
+        document.getElementById("energy-mass-" + k).className = k === m
+          ? "py-2 px-2 rounded-xl text-xs font-extrabold border-2 transition bg-sky-500 text-white border-sky-500 shadow-sm"
+          : "py-2 px-2 rounded-xl text-xs font-extrabold border-2 transition bg-white text-stone-700 border-sky-200";
+      });
+      renderEnergyStatic();
+    }
+
+    function renderEnergyStatic() {
+      const cfg = ENERGY_SLOPE_CFG[energySlope];
+      const topX = 75;
+      const topY = cfg.topY;
+      const botX = 310;
+      const botY = 270;
+
+      document.getElementById("energy-ramp-poly").setAttribute("points", `${topX},${topY} ${botX},${botY} ${topX},${botY}`);
+      document.getElementById("energy-ramp-surface").setAttribute("y1", String(topY));
+
+      // 斜面高度标尺立柱
+      document.getElementById("energy-pillar-group").innerHTML = `
+        <line x1="58" y1="${topY}" x2="58" y2="270" stroke="#059669" stroke-width="2.5" stroke-dasharray="4 3"/>
+        <line x1="52" y1="${topY}" x2="64" y2="${topY}" stroke="#059669" stroke-width="2.5"/>
+        <text x="54" y="${(topY + 270) / 2}" text-anchor="end" font-size="11.5" font-weight="900" fill="#047857">高${energySlope}cm</text>
+      `;
+
+      // 小车上的配重块
+      const wtEl = document.getElementById("energy-car-weights");
+      let wHtml = "";
+      if (energyMass >= 200) {
+        wHtml += `<rect x="-24" y="-40" width="20" height="14" rx="3" fill="#eab308" stroke="#a16207" stroke-width="1.5"/>`;
+      }
+      if (energyMass >= 300) {
+        wHtml += `<rect x="4" y="-40" width="20" height="14" rx="3" fill="#eab308" stroke="#a16207" stroke-width="1.5"/>`;
+      }
+      wtEl.innerHTML = wHtml;
+
+      // 将小车放在斜面顶端起点 (t=0.14 处), 木块复位在 0cm (x=370)
+      const angleDeg = (Math.atan2(botY - topY, botX - topX) * 180) / Math.PI;
+      const startX = topX + (botX - topX) * 0.16;
+      const startY = topY + (botY - topY) * 0.16;
+      document.getElementById("energy-car-group").setAttribute("transform", `translate(${startX.toFixed(1)}, ${startY.toFixed(1)}) rotate(${angleDeg.toFixed(1)})`);
+      document.getElementById("energy-block-group").setAttribute("transform", "translate(370, 236)");
+      document.getElementById("energy-bang-group").classList.add("hidden");
+      document.getElementById("energy-speed-hud").textContent = `⚡ 滑到底部速度：待释放（${cfg.label}）`;
+      document.getElementById("energy-dist-hud").textContent = "📏 木块被撞滑行距离：0 cm";
+      renderEnergyFlags();
+    }
+
+    function renderEnergyFlags() {
+      const flagsEl = document.getElementById("energy-flags-group");
+      // 展示最近 4 面对比旗帜，错开高度防止重叠
+      flagsEl.innerHTML = energyRuns.slice(0, 4).map((r, idx) => {
+        const fx = 370 + r.cm * 5;
+        const poleTop = 148 + (idx % 3) * 26;
+        return `
+          <g opacity="${idx === 0 ? "0.95" : "0.78"}">
+            <line x1="${fx}" y1="${poleTop}" x2="${fx}" y2="270" stroke="${r.color}" stroke-width="2.5" stroke-dasharray="4 2"/>
+            <rect x="${fx - 46}" y="${poleTop - 20}" width="92" height="20" rx="6" fill="${r.color}" />
+            <text x="${fx}" y="${poleTop - 6}" text-anchor="middle" font-size="10.5" font-weight="900" fill="#ffffff">
+              🚩${r.cm}cm (${r.slope}cm·${r.mass}g)
+            </text>
+          </g>
+        `;
+      }).join("");
+    }
+
+    function runEnergyTest() {
+      if (energyRunning) return;
+      renderEnergyStatic();
+      energyRunning = true;
+
+      const cfg = ENERGY_SLOPE_CFG[energySlope];
+      const targetCm = ENERGY_CM_TABLE[`${energySlope}_${energyMass}`];
+      const topX = 75, topY = cfg.topY, botX = 310, botY = 270;
+      const angleDeg = (Math.atan2(botY - topY, botX - topX) * 180) / Math.PI;
+      const startX = topX + (botX - topX) * 0.16;
+      const startY = topY + (botY - topY) * 0.16;
+
+      // 阶段1：沿斜面加速滑下并冲到 x=336 (车头碰到 x=370 的木块)
+      const rampMs = energySlope === 30 ? 520 : energySlope === 20 ? 680 : 860;
+      // 阶段2：碰撞木块并推动木块滑行 targetCm * 5 px
+      const slideMs = 750 + targetCm * 6;
+      const startTs = performance.now();
+
+      function step(now) {
+        const elapsed = now - startTs;
+        if (elapsed < rampMs) {
+          const p = elapsed / rampMs;
+          const eased = p * p; // 斜面匀加速
+          if (eased < 0.86) {
+            const sub = eased / 0.86;
+            const cx = startX + (botX - startX) * sub;
+            const cy = startY + (botY - startY) * sub;
+            document.getElementById("energy-car-group").setAttribute("transform", `translate(${cx.toFixed(1)}, ${cy.toFixed(1)}) rotate(${angleDeg.toFixed(1)})`);
+          } else {
+            const sub = (eased - 0.86) / 0.14;
+            const cx = botX + (336 - botX) * sub;
+            document.getElementById("energy-car-group").setAttribute("transform", `translate(${cx.toFixed(1)}, 270) rotate(0)`);
+            document.getElementById("energy-speed-hud").textContent = `⚡ 滑到底部速度：${cfg.speedText}`;
+          }
+          energyAnimId = requestAnimationFrame(step);
+        } else if (elapsed < rampMs + slideMs) {
+          const p2 = (elapsed - rampMs) / slideMs;
+          const bangEl = document.getElementById("energy-bang-group");
+          if (p2 < 0.24) bangEl.classList.remove("hidden");
+          else bangEl.classList.add("hidden");
+
+          const easedSlide = 1 - Math.pow(1 - p2, 2.4);
+          const blockPx = targetCm * 5 * easedSlide;
+          const carFollowPx = Math.min(blockPx * 0.45, 75);
+          document.getElementById("energy-block-group").setAttribute("transform", `translate(${(370 + blockPx).toFixed(1)}, 236)`);
+          document.getElementById("energy-car-group").setAttribute("transform", `translate(${(336 + carFollowPx).toFixed(1)}, 270) rotate(0)`);
+          document.getElementById("energy-dist-hud").textContent = `📏 木块被撞滑行距离：${Math.round(targetCm * easedSlide)} cm`;
+          energyAnimId = requestAnimationFrame(step);
+        } else {
+          energyRunning = false;
+          document.getElementById("energy-bang-group").classList.add("hidden");
+          document.getElementById("energy-block-group").setAttribute("transform", `translate(${370 + targetCm * 5}, 236)`);
+          document.getElementById("energy-dist-hud").textContent = `📏 木块最终滑行：${targetCm} cm`;
+
+          const color = FLAG_COLORS[energyRuns.length % FLAG_COLORS.length];
+          const prev = energyRuns[0];
+          energyRuns.unshift({
+            slope: energySlope,
+            speedText: cfg.speedText,
+            mass: energyMass,
+            cm: targetCm,
+            color
+          });
+          renderEnergyFlags();
+          renderEnergyLogTable();
+
+          // 生成智能两次对比点评
+          const sumEl = document.getElementById("energy-summary-text");
+          if (prev) {
+            if (prev.mass === energyMass && prev.slope !== energySlope) {
+              sumEl.className = "rounded-2xl p-3.5 bg-emerald-50 border-2 border-emerald-300 text-xs sm:text-sm font-extrabold text-emerald-950 animate-pop";
+              sumEl.innerHTML = `🎉 <strong>完美控制变量对比！</strong> 保持小车质量 <strong>${energyMass}g</strong> 不变：坡高从 ${prev.slope}cm 变为 ${energySlope}cm，木块滑行距离从 <strong>${prev.cm}cm 变为 ${targetCm}cm</strong>！证明：<strong>质量相同时，坡度越大 → 到底部速度越快 → 能量越大！</strong>`;
+            } else if (prev.slope === energySlope && prev.mass !== energyMass) {
+              sumEl.className = "rounded-2xl p-3.5 bg-sky-50 border-2 border-sky-300 text-xs sm:text-sm font-extrabold text-sky-950 animate-pop";
+              sumEl.innerHTML = `🎉 <strong>完美控制变量对比！</strong> 保持同一坡高 <strong>${energySlope}cm（到底部速度相同）</strong>：小车质量从 ${prev.mass}g 变为 ${energyMass}g，木块滑行从 <strong>${prev.cm}cm 变为 ${targetCm}cm</strong>！证明：<strong>速度相同时，质量越大 → 能量越大！</strong>`;
+            } else {
+              sumEl.className = "rounded-2xl p-3.5 bg-amber-50 border-2 border-amber-300 text-xs sm:text-sm font-bold text-amber-950 animate-pop";
+              sumEl.innerHTML = `🚩 已在 <strong>${targetCm} cm</strong> 处插上对比旗！注意：做科学对比实验时，建议每次<strong>只改变坡度或质量中的 1 个条件</strong>，对比更清晰哦！`;
+            }
+          } else {
+            sumEl.className = "rounded-2xl p-3.5 bg-emerald-50 border-2 border-emerald-200 text-xs sm:text-sm font-bold text-emerald-950";
+            sumEl.innerHTML = `🚩 第 1 面记录旗已插在 <strong>${targetCm} cm</strong> 处！现在只改变<strong>坡度</strong>（或只改变<strong>载重</strong>）再点一次“🚀 释放小车撞击木块”，直接对比两次远近吧！`;
+          }
+        }
+      }
+      energyAnimId = requestAnimationFrame(step);
+    }
+
+    function renderEnergyLogTable() {
+      const tbody = document.getElementById("energy-log-tbody");
+      if (energyRuns.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="5" class="py-4 text-center text-stone-400">释放小车后自动插上对比旗并记录距离！</td></tr>`;
+        return;
+      }
+      tbody.innerHTML = energyRuns.slice(0, 6).map((r, idx) => `
+        <tr class="${idx === 0 ? "bg-emerald-50/90 text-emerald-950" : ""}">
+          <td class="py-1.5"><span class="inline-block w-3 h-3 rounded-full mr-1 align-middle" style="background:${r.color}"></span>#${energyRuns.length - idx}</td>
+          <td class="py-1.5">高 ${r.slope}cm</td>
+          <td class="py-1.5">${r.speedText.split(" ")[0]}</td>
+          <td class="py-1.5">${r.mass}g</td>
+          <td class="py-1.5 text-right font-black text-emerald-700">${r.cm} cm</td>
+        </tr>
+      `).join("");
+    }
+
+    function clearEnergyFlags() {
+      if (energyAnimId) cancelAnimationFrame(energyAnimId);
+      energyRunning = false;
+      energyRuns.length = 0;
+      renderEnergyStatic();
+      renderEnergyLogTable();
+    }
+
+    // =========================================================================
+    // 5. TAB 4: 🏆 分级闯关道场（10 道四上《运动和力》高频真题）
+    // =========================================================================
+    const DOJO_QUESTIONS = [
+      {
+        id: 1,
+        level: "easy",
+        badge: "🟢 基础 1 · 重力方向与力的单位",
+        stem: "苹果熟了会掉向地面，悬空的铁垫圈能拉动小车，都是因为受到了<strong>重力</strong>。重力的方向是怎样的？科学上测量力的大小常用的单位是什么？",
+        options: [
+          { key: "A", text: "竖直向下；牛顿（简称“牛”，符号 N）" },
+          { key: "B", text: "垂直于斜面；千克（kg）" },
+          { key: "C", text: "四面八方；厘米（cm）" },
+          { key: "D", text: "竖直向上；克（g）" }
+        ],
+        answer: "A",
+        wrongDiag: {
+          B: "⚠️ 易错提醒：无论物体放在水平面还是斜面上，重力的方向始终是“竖直向下”（不是垂直于斜面）！而且千克（kg）是质量单位，力的单位是牛顿（N）哦！",
+          C: "🤔 厘米（cm）是长度单位；重力的方向始终竖直向下指向地心方向，不是四面八方哦！",
+          D: "🤔 如果重力竖直向上，熟透的苹果就会飞上天啦！克（g）是质量单位，力的单位是为了纪念科学家牛顿而命名的“牛顿（N）”。"
+        },
+        hints: [
+          "回想实验 A 里悬挂垫圈的拉绳：静止垂下时绳子永远指向哪个方向？",
+          "为了纪念伟大的物理学家艾萨克·牛顿，科学上把力的单位命名为“牛顿”，符号是 N（1N 大约等于拿起 2 个鸡蛋的力）。"
+        ],
+        explanation: "地球表面及附近所有物体都受到地球吸引力而产生重力，重力的方向总是【竖直向下】的；力的单位是【牛顿】，简称【牛】，用符号【N】表示。"
+      },
+      {
+        id: 2,
+        level: "easy",
+        badge: "🟢 基础 2 · 反冲力方向与生活实例",
+        stem: "用充气的气球驱动小车时，如果气球喷嘴朝向<strong>东方</strong>喷出气体，小车会向哪个方向运动？下面哪项也是利用<strong>反冲力</strong>工作的？",
+        options: [
+          { key: "A", text: "东方；帆船顺风航行" },
+          { key: "B", text: "西方；火箭发射升空" },
+          { key: "C", text: "西方；射箭运动员拉弓射箭" },
+          { key: "D", text: "北方；熟透的苹果落地" }
+        ],
+        answer: "B",
+        wrongDiag: {
+          A: "⚠️ 方向反啦！反冲力的方向与气体喷出的方向【相反】——向东方喷气，小车一定向西方运动！",
+          C: "🚨 精准诊断：方向选西方对啦，但注意区分弹力和反冲力！拉弓射箭利用的是弓变形产生的“弹力”，火箭向后喷气向上飞才是“反冲力”！",
+          D: "🤔 东方的相反方向是西方（不是北方），苹果落地是因为受到重力哦！"
+        },
+        hints: [
+          "气球里的气体喷出时，会产生一个和喷出方向【相反】的推力，东方的相反方向是哪边？",
+          "判断反冲力的秘诀：看它是不是靠“向一个方向高速喷出气体或液体”来推动自己向反方向前进！"
+        ],
+        explanation: "反冲力方向与喷气方向相反：喷嘴向东喷气 → 反冲力向西 → 小车向西方运动。长征火箭向下高速喷出燃气，利用向上的反冲力发射升空！"
+      },
+      {
+        id: 3,
+        level: "easy",
+        badge: "🟢 基础 3 · 弹簧测力计使用规范",
+        stem: "科学课上用弹簧测力计测量物体受到的重力大小，下面哪种操作是<strong>错误</strong>的？",
+        options: [
+          { key: "A", text: "测量前先检查指针是否指在“0”刻度线上，未指零先调零" },
+          { key: "B", text: "读数时视线要与指针保持相平（平视读数）" },
+          { key: "C", text: "被测量的力不能超过测力计标出的最大测量值（量程）" },
+          { key: "D", text: "为了省事，直接挂上重物仰着头向上斜看指针读数" }
+        ],
+        answer: "D",
+        wrongDiag: {
+          A: "💡 A 是完全正确的标准操作！题目问的是哪一项操作是【错误】的哦，再审审题！",
+          B: "💡 B 平视读数是完全正确的规范操作！题目要找的是【错误】的一项哦！",
+          C: "💡 C 不超量程是保护弹簧测力计的正确规范！题目要选的是【错误】的一项哦！"
+        },
+        hints: [
+          "看清题干关键词：选出操作【错误】的一项！",
+          "回想我们在“弹簧测力计特训台”里演示的视线角度：平视才准确，俯视会偏大，仰视会偏小！"
+        ],
+        explanation: "弹簧测力计使用三大铁律：① 先检查并调零；② 读数时视线与指针相平（平视），仰视会导致读数偏小、俯视会导致读数偏大；③ 不能超过最大测量值。因此 D 操作错误。"
+      },
+      {
+        id: 4,
+        level: "medium",
+        badge: "🟡 巩固 4 · 🔥 5N 弹簧测力计 0.2N 分度值必考陷阱！",
+        stem: "一个最大测量值为 <strong>5 N</strong> 的弹簧测力计，从 <code>0 N</code> 到 <code>1 N</code> 之间平均分成了 <strong>5 小格</strong>。挂上一个装满文具的笔袋静止后，指针指在 <strong>2 N 往下第 4 小格</strong> 的位置，这个笔袋受到的重力是多少牛？",
+        options: [
+          { key: "A", text: "2.4 N" },
+          { key: "B", text: "2.8 N" },
+          { key: "C", text: "2.04 N" },
+          { key: "D", text: "3.4 N" }
+        ],
+        answer: "B",
+        wrongDiag: {
+          A: "🚨 中了分度值陷阱啦！1 N ÷ 5 小格 = 0.2 N/小格（每小格是 0.2N 不是 0.1N），4 小格是 4 × 0.2 = 0.8 N，合起来是 2.8 N！",
+          C: "🤔 1 N 平均分成 5 小格，每小格是 1 ÷ 5 = 0.2 N（不是 0.01 N），所以 4 小格是 0.8 N 哦！",
+          D: "🤔 指针在 2 N 往下第 4 小格，还没有到 3 N 呢！2 N + 4 × 0.2 N = 2.8 N。"
+        },
+        hints: [
+          "先算一小格代表多少牛（分度值）：1 N 平均分成 5 小格 → 1 ÷ 5 = ? N。",
+          "每小格是 0.2 N，那么 4 小格就是 4 × 0.2 N = 0.8 N，再加上前面的 2 N！"
+        ],
+        explanation: "这是四年级上册期末头号高频易错题！5N 弹簧测力计 1 大格（1N）分成 5 小格，每小格代表 0.2N。2N + 4 × 0.2N = 2.8N！"
+      },
+      {
+        id: 5,
+        level: "medium",
+        badge: "🟡 巩固 5 · 滑动变滚动与古人搬巨石",
+        stem: "古人在没有现代起重机和卡车时，搬运巨大的石块会在石块底下垫许多圆木棍（滚木）。这样做的主要科学原理是什么？",
+        options: [
+          { key: "A", text: "减轻巨大石块受到的地球重力" },
+          { key: "B", text: "把滑动摩擦变成滚动摩擦，大大减小摩擦力" },
+          { key: "C", text: "增大巨石与地面之间的摩擦力" },
+          { key: "D", text: "让巨石向后喷气产生反冲力" }
+        ],
+        answer: "B",
+        wrongDiag: {
+          A: "⚠️ 易错陷阱：垫上圆木棍并不会改变石块的质量，石块受到的地球重力一点也没有变小！省力是因为摩擦力变小啦！",
+          C: "🤔 如果增大了摩擦力，巨石就更拉不动啦！垫圆木棍是为了减小摩擦省力搬运。",
+          D: "😄 石头可不会喷气哦！垫圆木棍就像我们在摩擦力沙盘里“垫圆铅笔”一样，把滑动变成了滚动。"
+        },
+        hints: [
+          "回想“摩擦力沙盘”里：在木盒底下垫上圆铅笔后，弹簧测力计的读数发生了什么变化？",
+          "石块本身的重量（重力）没变，但运动方式从“直接贴地滑动”变成了在圆木棍上“滚动”！"
+        ],
+        explanation: "同一重物在相同表面上，滚动摩擦力远小于滑动摩擦力（甚至只有几分之一到十几分之一）。古人垫滚木正是把滑动摩擦转化为滚动摩擦，从而轻松拉动巨石。"
+      },
+      {
+        id: 6,
+        level: "medium",
+        badge: "🟡 巩固 6 · 生活中增大摩擦 vs 减小摩擦辨析",
+        stem: "摩擦力有时有益、有时有害。下面四种生活设计中，目的是为了<strong>减小摩擦力</strong>的是哪一项？",
+        options: [
+          { key: "A", text: "运动鞋底刻有凹凸不平的深花纹" },
+          { key: "B", text: "雨雪结冰天给汽车轮胎装上防滑链" },
+          { key: "C", text: "给自行车链条滴加润滑油，并在车轴里安装滚珠轴承" },
+          { key: "D", text: "体操运动员上单杠前在手掌擦防滑镁粉" }
+        ],
+        answer: "C",
+        wrongDiag: {
+          A: "🤔 鞋底凹凸花纹让接触面更粗糙，是为了【增大摩擦】防止走路滑倒哦！题目问的是【减小摩擦力】。",
+          B: "🤔 防滑链大幅增加了轮胎表面的粗糙程度，是为了在冰面上【增大摩擦】保障安全哦！",
+          D: "🤔 防滑镁粉让手掌接触单杠更粗糙干爽，是为了【增大摩擦】防止脱手！再看看哪项让机器转动更顺滑？"
+        },
+        hints: [
+          "增大摩擦的常见方法：变粗糙、增大压力；减小摩擦的常见方法：变光滑（加润滑油）、变滑动为滚动（滚珠轴承）。",
+          "找一找四个选项里，哪一项是为了让机械零件转动得更轻快顺滑、不卡顿？"
+        ],
+        explanation: "A、B、D 都是通过增加接触面粗糙程度来【增大有益摩擦】防滑；C 中滴加润滑油使接触面更光滑，滚珠轴承变滑动为滚动，都是为了【减小有害摩擦】。"
+      },
+      {
+        id: 7,
+        level: "medium",
+        badge: "🟡 巩固 7 · 控制变量法测摩擦力",
+        stem: "小宇同学想研究<strong>“滑动摩擦力的大小与接触面粗糙程度有什么关系”</strong>，他在做对比实验时，应该怎样控制实验条件？",
+        options: [
+          { key: "A", text: "把光滑木板换成粗糙毛巾，同时往木盒里多加 2 个铁钩码" },
+          { key: "B", text: "保持木盒总重量和直接滑动方式不变，只把光滑木板表面换成粗糙毛巾表面" },
+          { key: "C", text: "保持都是在光滑木板表面滑动不变，只增加木盒里的钩码数量" },
+          { key: "D", text: "一组在木板上直接滑动，另一组在毛巾上装上车轮滚动" }
+        ],
+        answer: "B",
+        wrongDiag: {
+          A: "🚨 违反控制变量法啦！同时改变了“接触面粗糙度”和“物体重量”两个条件，就没法判断摩擦力变大到底是谁引起的了！",
+          C: "🤔 保持木板不变、只改钩码数量，研究的是摩擦力与【物体重量】的关系，不是题干问的【接触面粗糙程度】哦！",
+          D: "🚨 同时改变了“接触面”和“滑动/滚动方式”两个变量，实验就不公平啦！"
+        },
+        hints: [
+          "控制变量法的黄金口诀：研究谁，就【只改变谁】，其他所有条件统统保持一模一样！",
+          "题目要研究“接触面粗糙程度”，所以唯一能改变的就是接触面（木板换毛巾），木盒重量和滑动方式都不能变！"
+        ],
+        explanation: "科学对比实验必须遵循【控制变量法】：研究摩擦力与接触面粗糙程度的关系时，唯一改变的变量是接触面（光滑木板 vs 粗糙毛巾），物体重量、拉动方式（匀速滑动）必须保持不变。"
+      },
+      {
+        id: 8,
+        level: "hard",
+        badge: "🔴 挑战 8 · 垫圈拉小车最小启动力与受力分析",
+        stem: "做“垫圈拉小车”实验时，挂 1 个垫圈小车不动，挂 2 个垫圈小车刚好开始运动，挂 6 个垫圈小车飞快冲向终点。当小车<strong>被桌边的挡板挡住停下（此时垫圈还悬在半空没落地）</strong>、绳子依然绷紧时，小车还受到垫圈的拉力吗？",
+        options: [
+          { key: "A", text: "不受拉力了，因为小车已经停下来不动了" },
+          { key: "B", text: "仍然受到拉力，只要垫圈悬空拉紧绳子，重力产生的拉力就一直存在" },
+          { key: "C", text: "拉力消失，变成了反冲力" },
+          { key: "D", text: "垫圈停住后就失去了地球重力" }
+        ],
+        answer: "B",
+        wrongDiag: {
+          A: "🚨 经典思维误区！物体静止不代表不受力！小车停住是因为挡板向后的阻挡力平衡了向前的拉力，悬空垫圈依然把绳子拉得紧紧的，拉力一直存在！（一旦拿走挡板小车会立刻掉下去！）",
+          C: "🤔 这里没有喷气现象，不会产生反冲力哦！",
+          D: "🤔 地球上的物体无论运动还是静止，每时每刻都受到竖直向下的地球重力！"
+        },
+        hints: [
+          "想一想：如果这时候突然把桌边的挡板抽走，小车会立刻往前冲吗？为什么？",
+          "只要铁垫圈还悬在空中没有落到地面上，地球对垫圈的重力就会一直拉紧绳子，持续拉着小车！"
+        ],
+        explanation: "只要垫圈没有落地、绳子保持绷紧状态，垫圈受到的重力就会持续通过绳子拉着小车。小车停下是因为桌边挡板给了它一个反向的阻挡力，而不是拉力消失了（只有当垫圈落到地面绳子松弛后，拉力才会消失）。"
+      },
+      {
+        id: 9,
+        level: "hard",
+        badge: "🔴 挑战 9 · 斜面撞击木块能量实验分析",
+        stem: "让<strong>同一辆小车</strong>分别从<strong>坡度较缓的低斜面</strong>和<strong>坡度较陡的高斜面</strong>顶端自由滑下，撞击水平面上同一位置的木块。实验会观察到什么现象？说明了什么科学道理？",
+        options: [
+          { key: "A", text: "从高斜面滑下把木块撞得更远，说明小车滑到底部速度越快，具有的能量越大" },
+          { key: "B", text: "从低斜面滑下把木块撞得更远，说明速度越慢能量越大" },
+          { key: "C", text: "两次木块被撞滑行的距离完全一样，因为用的是同一辆小车" },
+          { key: "D", text: "从高斜面滑下到底部速度更慢，具有的能量更小" }
+        ],
+        answer: "A",
+        wrongDiag: {
+          B: "🤔 回想我们在 Tab 3 斜面实验室里的实测：低坡滑到底部速度慢，木块只滑行了一小段；高坡滑下才撞得远哦！",
+          C: "⚠️ 虽然是同一辆小车（质量相同），但从不同高度的斜坡滑下，到达底部的【速度】不同！运动物体的能量不仅跟质量有关，还跟速度密切相关！",
+          D: "🤔 斜面坡度越陡（越高），小车冲到底部时的速度会越【快】，能量越【大】！"
+        },
+        hints: [
+          "同一辆小车代表【质量相同】；高斜面坡度更陡，小车冲到斜面底部时的速度会更快还是更慢？",
+          "木块被撞滑行得越远，代表撞击它的小车具有的运动能量越大！"
+        ],
+        explanation: "同一辆小车质量相同，从更高、更陡的斜面顶端自由滑下时，到达底部的速度更快，把木块撞得更远。这证明：质量相同时，运动物体的速度越快，具有的能量越大！"
+      },
+      {
+        id: 10,
+        level: "hard",
+        badge: "🔴 挑战 10 · 改进气球小车跑得更远的工程综合题",
+        stem: "班级举办“气球小车行驶距离挑战赛”，下面哪种改进方案<strong>不能</strong>帮助气球小车行驶得更远？",
+        options: [
+          { key: "A", text: "换用更大容量的气球并充入更多空气" },
+          { key: "B", text: "减轻车身重量，并让车轴转动更灵活顺滑（减小有害摩擦）" },
+          { key: "C", text: "经过测试选用粗细合适的喷管（太细推力过小难启动，太粗气体瞬间喷完）" },
+          { key: "D", text: "把四个车轮全部拆掉，让车身底盘直接贴在粗糙毛巾跑道上滑行" }
+        ],
+        answer: "D",
+        wrongDiag: {
+          A: "💡 A 可以让反冲力更大、喷气时间更久，能让小车跑得更远！注意题目问的是哪项【不能】帮助跑得更远哦！",
+          B: "💡 B 减轻车身并减小车轴摩擦是让小车跑得远的绝佳工程妙招！题目问的是哪项【不能】哦！",
+          C: "💡 C 选择粗细适中的喷管也是课本提倡的科学优化方法！再看看 D 做了什么？"
+        },
+        hints: [
+          "要想让气球小车跑得远，一方面要【增大反冲动力/延长推力时间】，另一方面要【减小运动阻力（摩擦力）】！",
+          "看看选项 D：拆掉轮子（把滚动变回滑动）还放到粗糙毛巾上，摩擦力会发生什么惊人的变化？"
+        ],
+        explanation: "拆掉四个车轮把“滚动摩擦”变成了阻力极大的“滑动摩擦”，再加上粗糙毛巾表面进一步增大摩擦力，气球小车甚至可能一步都动不了！因此 D 方案绝对不能帮小车跑得更远。"
+      }
+    ];
+
+    let dojoFilter = "all";
+    const dojoSolved = new Set();
+    const dojoSelected = {};
+    const dojoHintStep = {};
+
+    function filterDojo(level) {
+      dojoFilter = level;
+      ["all", "easy", "medium", "hard"].forEach((lv) => {
+        const btn = document.getElementById("dojo-filter-" + lv);
+        btn.className = lv === level
+          ? "px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-extrabold border-2 transition bg-indigo-500 text-white border-indigo-500"
+          : "px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-extrabold border-2 transition bg-white text-stone-600 border-stone-200 hover:border-indigo-400";
+      });
+      renderDojoQuestions();
+    }
+
+    function renderDojoQuestions() {
+      const container = document.getElementById("dojo-questions-list");
+      const list = dojoFilter === "all"
+        ? DOJO_QUESTIONS
+        : DOJO_QUESTIONS.filter((q) => q.level === dojoFilter);
+
+      container.innerHTML = list.map((q) => {
+        const solved = dojoSolved.has(q.id);
+        const picked = dojoSelected[q.id] || null;
+        const hStep = dojoHintStep[q.id] || 0;
+
+        const levelBorder = q.level === "easy"
+          ? "border-emerald-200"
+          : q.level === "medium"
+          ? "border-amber-200"
+          : "border-rose-200";
+
+        const badgeStyle = q.level === "easy"
+          ? "bg-emerald-100 text-emerald-800 border-emerald-200"
+          : q.level === "medium"
+          ? "bg-amber-100 text-amber-900 border-amber-200"
+          : "bg-rose-100 text-rose-800 border-rose-200";
+
+        let feedbackHtml = "";
+        if (picked) {
+          if (picked === q.answer) {
+            feedbackHtml = `
+              <div class="mt-3 rounded-2xl p-3.5 bg-emerald-50 border-2 border-emerald-300 text-emerald-900 text-xs sm:text-sm font-extrabold animate-pop">
+                🎉 回答正确！太棒啦，成功拿下这颗科学之星 ⭐！<br/>
+                <span class="font-bold text-stone-700 mt-1 inline-block">📘 科学要点：${q.explanation}</span>
+              </div>
+            `;
+          } else {
+            const diag = q.wrongDiag[picked] || "🤔 再仔细想想实验里的现象，或者点下方“💡 阶梯提示”看看线索吧！";
+            feedbackHtml = `
+              <div class="mt-3 rounded-2xl p-3.5 bg-rose-50 border-2 border-rose-300 text-rose-900 text-xs sm:text-sm font-extrabold animate-pop">
+                ❌ 你选了 ${picked}：${diag}
+              </div>
+            `;
+          }
+        }
+
+        const hintsHtml = hStep > 0
+          ? `<div class="mt-3 rounded-2xl p-3.5 bg-amber-50/90 border border-amber-300 text-amber-950 text-xs sm:text-sm font-bold space-y-1.5">
+              ${q.hints.slice(0, hStep).map((h, idx) => `<div>💡 提示 ${idx + 1}：${h}</div>`).join("")}
+            </div>`
+          : "";
+
+        return `
+          <article class="bg-white rounded-3xl shadow-sm border-2 ${solved ? "border-emerald-400" : levelBorder} p-4 sm:p-6 transition">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+              <span class="px-3 py-1 rounded-full text-xs font-black border ${badgeStyle}">${q.badge}</span>
+              <span class="text-xs sm:text-sm font-black ${solved ? "text-emerald-600" : "text-stone-400"}">
+                ${solved ? "⭐ 已通关" : "🎯 待挑战"}
+              </span>
+            </div>
+
+            <div class="text-sm sm:text-base font-extrabold text-stone-800 leading-relaxed mb-4">
+              ${q.id}. ${q.stem}
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-2.5">
+              ${q.options.map((opt) => {
+                let optStyle = "bg-stone-50/80 hover:bg-sky-50 text-stone-700 border-stone-200 hover:border-sky-400";
+                if (picked === opt.key) {
+                  optStyle = opt.key === q.answer
+                    ? "bg-emerald-500 text-white border-emerald-500 shadow-sm"
+                    : "bg-rose-500 text-white border-rose-500 shadow-sm";
+                } else if (solved && opt.key === q.answer) {
+                  optStyle = "bg-emerald-50 text-emerald-900 border-emerald-400";
+                }
+                return `
+                  <button onclick="selectDojoOption(${q.id}, '${opt.key}')"
+                    class="p-3.5 rounded-2xl border-2 text-left text-xs sm:text-sm font-extrabold transition flex items-start gap-2.5 ${optStyle}">
+                    <span class="inline-flex items-center justify-center w-6 h-6 rounded-lg bg-white/90 text-stone-800 font-black text-xs shrink-0 border border-stone-200">${opt.key}</span>
+                    <span class="leading-snug">${opt.text}</span>
+                  </button>
+                `;
+              }).join("")}
+            </div>
+
+            <div class="flex flex-wrap items-center gap-2 mt-4 pt-3 border-t border-stone-100">
+              <button onclick="revealDojoHint(${q.id})"
+                class="px-3 py-1.5 rounded-xl bg-amber-50 hover:bg-amber-100 text-amber-800 font-extrabold text-xs border border-amber-200 transition">
+                💡 阶梯提示 (${hStep}/${q.hints.length})
+              </button>
+              <button onclick="toggleDojoExplain(${q.id})"
+                class="px-3 py-1.5 rounded-xl bg-sky-50 hover:bg-sky-100 text-sky-800 font-extrabold text-xs border border-sky-200 transition">
+                📖 查看科学解析
+              </button>
+            </div>
+
+            ${hintsHtml}
+            ${feedbackHtml}
+
+            <div id="dojo-exp-${q.id}" class="hidden mt-3 rounded-2xl p-3.5 bg-sky-50/80 border border-sky-200 text-xs sm:text-sm font-bold text-stone-700">
+              <span class="font-black text-sky-900">📖 正确答案：${q.answer}。</span> ${q.explanation}
+            </div>
+          </article>
+        `;
+      }).join("");
+    }
+
+    function selectDojoOption(qId, optKey) {
+      const q = DOJO_QUESTIONS.find((item) => item.id === qId);
+      if (!q) return;
+      dojoSelected[qId] = optKey;
+      if (optKey === q.answer && !dojoSolved.has(qId)) {
+        dojoSolved.add(qId);
+        updateDojoHeader();
+        launchConfetti();
+      }
+      renderDojoQuestions();
+    }
+
+    function revealDojoHint(qId) {
+      const q = DOJO_QUESTIONS.find((item) => item.id === qId);
+      if (!q) return;
+      const cur = dojoHintStep[qId] || 0;
+      dojoHintStep[qId] = Math.min(q.hints.length, cur + 1);
+      renderDojoQuestions();
+    }
+
+    function toggleDojoExplain(qId) {
+      const el = document.getElementById("dojo-exp-" + qId);
+      if (el) el.classList.toggle("hidden");
+    }
+
+    function updateDojoHeader() {
+      const cnt = dojoSolved.size;
+      document.getElementById("dojo-solved-count").textContent = String(cnt);
+      document.getElementById("dojo-star-count").textContent = String(cnt);
+      document.getElementById("dojo-progress-bar").style.width = `${(cnt / DOJO_QUESTIONS.length) * 100}%`;
+
+      const badge = document.getElementById("dojo-rank-badge");
+      if (cnt <= 2) badge.textContent = "🌱 见习实验员";
+      else if (cnt <= 6) badge.textContent = "🔧 力学小能手";
+      else if (cnt <= 9) badge.textContent = "🚀 物理工程师";
+      else badge.textContent = "👑 运动与力大宗师！";
+    }
+
+    // =========================================================================
+    // 6. 彩带庆祝动画 (#confetti-canvas)
+    // =========================================================================
+    function launchConfetti() {
+      const canvas = document.getElementById("confetti-canvas");
+      const ctx = canvas.getContext("2d");
+      canvas.classList.remove("hidden");
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+
+      const colors = ["#38bdf8", "#fb923c", "#34d399", "#818cf8", "#fbbf24", "#fb7185"];
+      const particles = Array.from({ length: 90 }, () => ({
+        x: Math.random() * canvas.width,
+        y: -20 - Math.random() * 160,
+        w: 8 + Math.random() * 6,
+        h: 6 + Math.random() * 6,
+        vx: (Math.random() - 0.5) * 4.5,
+        vy: 3 + Math.random() * 4.2,
+        rot: Math.random() * 360,
+        vrot: (Math.random() - 0.5) * 11,
+        color: colors[Math.floor(Math.random() * colors.length)]
+      }));
+
+      let frames = 0;
+      function draw() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        particles.forEach((p) => {
+          p.x += p.vx;
+          p.y += p.vy;
+          p.rot += p.vrot;
+          ctx.save();
+          ctx.translate(p.x, p.y);
+          ctx.rotate((p.rot * Math.PI) / 180);
+          ctx.fillStyle = p.color;
+          ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+          ctx.restore();
+        });
+        frames++;
+        if (frames < 115) {
+          requestAnimationFrame(draw);
+        } else {
+          canvas.classList.add("hidden");
+        }
+      }
+      draw();
+    }
+
+    // =========================================================================
+    // 7. 页面初始化
+    // =========================================================================
+    window.onload = function () {
+      selectWasherCount(1);
+      resetBalloonCar();
+      resetRubberCar();
+      renderScaleSVG();
+      renderFrictionWorkbench(0);
+      renderBikeCards();
+      renderEnergyStatic();
+      renderDojoQuestions();
+    };
+  </script>
+  <!-- Cloudflare Web Analytics --><script>(function(){var h=String(location&&location.hostname||'').toLowerCase();if(["luojinping.com","www.luojinping.com"].indexOf(h)===-1)return;try{var p=new URLSearchParams(location.search||'').get('debug_no_track');if(p==='1')localStorage.setItem("ai_daily_no_track",'1');else if(p==='0')localStorage.removeItem("ai_daily_no_track");if(localStorage.getItem("ai_daily_no_track")==='1'||localStorage.getItem("ai_daily_no_track")==='true')return;}catch(_){}var s=document.createElement('script');s.defer=true;s.src='https://static.cloudflareinsights.com/beacon.min.js';s.setAttribute('data-cf-beacon','{"token":"e8b65008306a4e0da3c280747b56211c"}');(document.body||document.head||document.documentElement).appendChild(s);})();</script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>
