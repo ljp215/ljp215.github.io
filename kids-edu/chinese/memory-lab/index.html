@@ -1,0 +1,2780 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta http-equiv="Content-Security-Policy" content="upgrade-insecure-requests; block-all-mixed-content" />
+  <title>🏮 四上语文 · 超级记忆魔法实验室 - 趣味探索乐园 Kids Edu</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    body {
+      font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Helvetica Neue", Arial, sans-serif;
+      background: linear-gradient(160deg, #fffdf5 0%, #fff5f5 45%, #fef7e6 100%);
+      min-height: 100vh;
+      color: #292524;
+    }
+
+    .kai-font {
+      font-family: "Kaiti SC", "STKaiti", "KaiTi", "DFKai-SB", "BiauKai", "PingFang SC", serif;
+    }
+
+    /* 米字格背景 */
+    .mizige {
+      position: relative;
+      background-color: #fffef9;
+      border: 2.5px solid #e11d48;
+      background-image:
+        linear-gradient(to right, transparent calc(50% - 0.5px), rgba(225, 29, 72, 0.25) calc(50% - 0.5px), rgba(225, 29, 72, 0.25) calc(50% + 0.5px), transparent calc(50% + 0.5px)),
+        linear-gradient(to bottom, transparent calc(50% - 0.5px), rgba(225, 29, 72, 0.25) calc(50% - 0.5px), rgba(225, 29, 72, 0.25) calc(50% + 0.5px), transparent calc(50% + 0.5px)),
+        linear-gradient(45deg, transparent calc(50% - 0.5px), rgba(225, 29, 72, 0.14) calc(50% - 0.5px), rgba(225, 29, 72, 0.14) calc(50% + 0.5px), transparent calc(50% + 0.5px)),
+        linear-gradient(-45deg, transparent calc(50% - 0.5px), rgba(225, 29, 72, 0.14) calc(50% - 0.5px), rgba(225, 29, 72, 0.14) calc(50% + 0.5px), transparent calc(50% + 0.5px));
+    }
+
+    .draw-canvas {
+      touch-action: none;
+      user-select: none;
+      -webkit-user-select: none;
+      cursor: crosshair;
+    }
+
+    @keyframes popIn {
+      0% { transform: scale(0.85); opacity: 0; }
+      65% { transform: scale(1.04); }
+      100% { transform: scale(1); opacity: 1; }
+    }
+    .animate-pop {
+      animation: popIn 0.28s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    #confetti-canvas {
+      pointer-events: none;
+    }
+
+    /* 自定义柔和滚动条 */
+    .soft-scroll::-webkit-scrollbar {
+      height: 6px;
+      width: 6px;
+    }
+    .soft-scroll::-webkit-scrollbar-thumb {
+      background: #fda4af;
+      border-radius: 999px;
+    }
+  </style>
+</head>
+<body class="pb-16">
+  <canvas id="confetti-canvas" class="fixed inset-0 z-50 w-full h-full hidden"></canvas>
+
+  <div class="max-w-6xl mx-auto px-3 sm:px-6 pt-4 sm:pt-6">
+    <!-- 面包屑导航 -->
+    <nav class="mb-3 text-xs sm:text-sm font-bold text-stone-500 flex flex-wrap items-center gap-1.5 sm:gap-2">
+      <a href="/kids-edu/" class="hover:text-rose-700 transition">🚀 趣味探索乐园</a>
+      <span>/</span>
+      <a href="/kids-edu/chinese/" class="hover:text-rose-700 transition">📖 语文记忆魔法屋</a>
+      <span>/</span>
+      <span class="text-stone-800">🏮 四上语文 · 超级记忆魔法实验室</span>
+    </nav>
+
+    <!-- 顶部横幅 -->
+    <header class="bg-white/95 backdrop-blur rounded-3xl shadow-md border-2 border-rose-200/80 p-4 sm:p-6 mb-5">
+      <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+        <div class="flex items-center gap-3.5">
+          <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-rose-400 via-amber-300 to-orange-400 flex items-center justify-center text-3xl shadow-sm shrink-0 border-2 border-white">
+            🏮
+          </div>
+          <div>
+            <h1 class="text-xl sm:text-3xl font-black text-stone-800 tracking-tight">
+              四上语文 · 超级记忆魔法实验室
+            </h1>
+            <p class="text-xs sm:text-sm text-rose-700 font-bold mt-0.5">
+              专为四年级上学期打造 · 拆零件记生字、进剧场学词语、四阶闯关背古诗、艾宾浩斯消错题！
+            </p>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2 self-start lg:self-auto">
+          <button onclick="toggleGuideModal(true)"
+            class="px-3.5 py-2 rounded-2xl bg-amber-100 hover:bg-amber-200 text-amber-900 border border-amber-300 text-xs sm:text-sm font-black transition flex items-center gap-1.5 shadow-sm">
+            <span>🧠</span><span>记忆法攻略</span>
+          </button>
+          <div class="flex items-center gap-2 bg-rose-50 px-3.5 py-2 rounded-2xl border border-rose-200 text-xs sm:text-sm font-extrabold">
+            <span class="text-rose-700">⭐ 能量 <strong id="stat-stars" class="text-base">0</strong></span>
+            <span class="text-rose-300">|</span>
+            <span class="text-amber-700">🔥 待复习 <strong id="stat-due" class="text-base">0</strong></span>
+            <span class="text-rose-300">|</span>
+            <span class="text-emerald-700">🏅 已牢记 <strong id="stat-mastered" class="text-base">0</strong></span>
+          </div>
+        </div>
+      </div>
+
+      <!-- 记忆四步诀条 -->
+      <div class="mt-4 pt-3 border-t border-rose-100 flex flex-wrap items-center gap-2 text-xs font-extrabold">
+        <span class="bg-rose-500 text-white px-2.5 py-0.5 rounded-full">科学记忆四步诀</span>
+        <span class="text-rose-700">① 拆偏旁懂字理（不盲抄）</span>
+        <span class="text-stone-300">·</span>
+        <span class="text-amber-700">② 连场景记词义（不混用）</span>
+        <span class="text-stone-300">·</span>
+        <span class="text-emerald-700">③ 挖空主动回忆（不漏字）</span>
+        <span class="text-stone-300">·</span>
+        <span class="text-sky-700">④ 睡前 5 分钟间隔回炉</span>
+      </div>
+    </header>
+
+    <!-- 4 大主导航标签页 -->
+    <nav class="grid grid-cols-2 lg:grid-cols-4 gap-2.5 sm:gap-3 mb-6" role="tablist">
+      <button onclick="switchMainTab('chars')" id="nav-chars"
+        class="nav-btn flex items-center justify-center gap-1.5 py-3.5 px-2.5 rounded-2xl font-extrabold text-xs sm:text-base transition-all shadow-md border-2 bg-rose-500 text-white border-rose-500">
+        <span>🔍</span><span>拆字密码局</span>
+      </button>
+      <button onclick="switchMainTab('words')" id="nav-words"
+        class="nav-btn flex items-center justify-center gap-1.5 py-3.5 px-2.5 rounded-2xl font-extrabold text-xs sm:text-base transition-all shadow-sm border-2 bg-white text-stone-600 border-amber-200 hover:border-amber-400">
+        <span>🎬</span><span>词语剧场 &amp; 听写</span>
+      </button>
+      <button onclick="switchMainTab('poems')" id="nav-poems"
+        class="nav-btn flex items-center justify-center gap-1.5 py-3.5 px-2.5 rounded-2xl font-extrabold text-xs sm:text-base transition-all shadow-sm border-2 bg-white text-stone-600 border-emerald-200 hover:border-emerald-400">
+        <span>🏮</span><span>古诗四阶背诵</span>
+      </button>
+      <button onclick="switchMainTab('ebbinghaus')" id="nav-ebbinghaus"
+        class="nav-btn flex items-center justify-center gap-1.5 py-3.5 px-2.5 rounded-2xl font-extrabold text-xs sm:text-base transition-all shadow-sm border-2 bg-white text-stone-600 border-sky-200 hover:border-sky-400 relative">
+        <span>🔁</span><span>艾宾浩斯错题罐</span>
+        <span id="nav-due-badge" class="hidden ml-1 bg-rose-500 text-white text-[11px] font-black px-1.5 py-0.5 rounded-full">0</span>
+      </button>
+    </nav>
+
+    <!-- ===================================================================== -->
+    <!-- 模块一：🔍 拆字密码局（字理拆解 + 米字格临摹 + 同音形近火眼金睛） -->
+    <!-- ===================================================================== -->
+    <section id="panel-chars" class="main-panel space-y-5">
+      <!-- 子模式切换 -->
+      <div class="bg-white rounded-3xl shadow-sm border-2 border-rose-100 p-3 sm:p-4 flex flex-wrap items-center justify-between gap-3">
+        <div class="flex flex-wrap gap-2">
+          <button onclick="switchCharSub('microscope')" id="sub-char-microscope"
+            class="px-4 py-2 rounded-xl text-xs sm:text-sm font-black bg-rose-500 text-white shadow-sm transition">
+            🔬 字理显微镜 &amp; 手写临摹
+          </button>
+          <button onclick="switchCharSub('detective')" id="sub-char-detective"
+            class="px-4 py-2 rounded-xl text-xs sm:text-sm font-black bg-rose-50 text-rose-700 hover:bg-rose-100 transition">
+            👀 火眼金睛辨析战（同音/形近）
+          </button>
+        </div>
+        <div id="char-group-filters" class="flex flex-wrap gap-1.5">
+          <button onclick="filterCharGroup('u1')" id="filter-char-u1"
+            class="px-3 py-1.5 rounded-full text-xs font-extrabold bg-rose-100 text-rose-800 border border-rose-300">
+            🔥 一单元高频错字急救（15字）
+          </button>
+          <button onclick="filterCharGroup('u28')" id="filter-char-u28"
+            class="px-3 py-1.5 rounded-full text-xs font-extrabold bg-stone-100 text-stone-600 border border-stone-200 hover:bg-amber-50">
+            📚 二~八单元必考易错字（10字）
+          </button>
+        </div>
+      </div>
+
+      <!-- 子模式 A：字理显微镜 -->
+      <div id="char-sub-microscope" class="space-y-4">
+        <!-- 选字条 -->
+        <div class="bg-white rounded-3xl shadow-sm border-2 border-rose-100 p-4">
+          <div class="flex items-center justify-between mb-2.5">
+            <span class="text-xs sm:text-sm font-black text-stone-700">点选汉字，看看它藏着什么“记忆密码”：</span>
+            <span id="char-progress-label" class="text-xs font-bold text-rose-600"></span>
+          </div>
+          <div id="char-picker-grid" class="flex flex-wrap gap-2"></div>
+        </div>
+
+        <!-- 主拆解区 + 米字格手写板 -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+          <!-- 左侧：字理拆解卡片 -->
+          <div class="lg:col-span-7 bg-white rounded-3xl shadow-md border-2 border-rose-200/80 p-5 sm:p-6 flex flex-col justify-between">
+            <div>
+              <div class="flex flex-wrap items-start justify-between gap-3 mb-4">
+                <div class="flex items-center gap-4">
+                  <div class="mizige w-24 h-24 sm:w-28 sm:h-28 rounded-2xl flex items-center justify-center shrink-0 shadow-sm">
+                    <span id="cd-char" class="kai-font text-6xl sm:text-7xl font-bold text-stone-800 leading-none select-none">怀</span>
+                  </div>
+                  <div>
+                    <div class="flex items-center gap-2 flex-wrap">
+                      <span id="cd-pinyin" class="text-xl sm:text-2xl font-black text-rose-600 tracking-wide">huái</span>
+                      <button onclick="speakCurrentChar()"
+                        class="px-3 py-1 rounded-full bg-rose-100 hover:bg-rose-200 text-rose-800 text-xs font-black transition active:scale-95">
+                        🔊 读给我听
+                      </button>
+                      <span id="cd-tag" class="text-xs font-extrabold bg-amber-100 text-amber-800 px-2.5 py-0.5 rounded-full">一单元高频错字</span>
+                    </div>
+                    <div id="cd-words" class="mt-2 flex flex-wrap gap-1.5"></div>
+                    <div id="cd-structure" class="mt-2 text-xs font-bold text-stone-500"></div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- 拆零件公式 -->
+              <div class="bg-amber-50/90 border-2 border-amber-200 rounded-2xl p-4 mb-3.5">
+                <div class="text-xs font-black text-amber-800 mb-2 flex items-center gap-1.5">
+                  <span>🧩</span><span>汉字拆零件公式（记住意思就忘不掉！）</span>
+                </div>
+                <div id="cd-parts" class="flex flex-wrap items-center gap-2"></div>
+              </div>
+
+              <!-- 易错红区警告 -->
+              <div class="bg-rose-50/90 border-2 border-rose-200 rounded-2xl p-4 mb-3.5">
+                <div class="text-xs font-black text-rose-700 mb-1 flex items-center gap-1.5">
+                  <span>🚨</span><span>易错红区警报（避坑必看）</span>
+                </div>
+                <p id="cd-trap" class="text-sm font-bold text-stone-700 leading-relaxed"></p>
+              </div>
+
+              <!-- 顺口溜记忆口诀 -->
+              <div class="bg-emerald-50/90 border-2 border-emerald-200 rounded-2xl p-4">
+                <div class="text-xs font-black text-emerald-700 mb-1 flex items-center gap-1.5">
+                  <span>🎵</span><span>萝卜专属记忆口诀</span>
+                </div>
+                <p id="cd-mnemonic" class="text-sm sm:text-base font-black text-emerald-900 leading-relaxed"></p>
+              </div>
+            </div>
+
+            <!-- 底部操作按钮 -->
+            <div class="mt-5 pt-4 border-t border-stone-100 flex flex-wrap items-center justify-between gap-2">
+              <div class="flex gap-2">
+                <button onclick="prevChar()" class="px-3.5 py-2 rounded-xl bg-stone-100 hover:bg-stone-200 text-stone-700 text-xs sm:text-sm font-extrabold transition">
+                  ← 上一个
+                </button>
+                <button onclick="nextChar()" class="px-3.5 py-2 rounded-xl bg-stone-100 hover:bg-stone-200 text-stone-700 text-xs sm:text-sm font-extrabold transition">
+                  下一个 →
+                </button>
+              </div>
+              <div class="flex flex-wrap gap-2">
+                <button onclick="addCurrentCharToMistakes()"
+                  class="px-3.5 py-2 rounded-xl bg-amber-100 hover:bg-amber-200 text-amber-900 text-xs sm:text-sm font-black transition active:scale-95">
+                  📌 加入错题罐
+                </button>
+                <button onclick="markCurrentCharMastered()"
+                  class="px-4 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-600 text-white text-xs sm:text-sm font-black shadow-sm transition active:scale-95">
+                  ✅ 我记住密码了 +1⭐
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- 右侧：米字格互动手写临摹板 -->
+          <div class="lg:col-span-5 bg-white rounded-3xl shadow-md border-2 border-amber-200/80 p-5 sm:p-6 flex flex-col items-center justify-between">
+            <div class="w-full flex items-center justify-between mb-3">
+              <div>
+                <h3 class="text-base font-black text-stone-800">✍️ 米字格手指/鼠标临摹板</h3>
+                <p class="text-xs text-stone-500 font-medium">先开描红写 1 遍，再关描红默写 1 遍！</p>
+              </div>
+              <label class="inline-flex items-center gap-1.5 text-xs font-extrabold text-rose-700 bg-rose-50 px-2.5 py-1.5 rounded-xl cursor-pointer select-none border border-rose-200">
+                <input type="checkbox" id="toggle-trace-guide" checked onchange="toggleTraceGuide()" class="accent-rose-500 w-4 h-4" />
+                <span>淡色描红</span>
+              </label>
+            </div>
+
+            <!-- 描红叠加层 + 画布 -->
+            <div class="mizige relative w-64 h-64 sm:w-72 sm:h-72 rounded-2xl overflow-hidden shadow-inner my-2">
+              <div id="char-trace-ghost"
+                class="kai-font absolute inset-0 flex items-center justify-center text-[190px] sm:text-[210px] leading-none text-rose-300/45 pointer-events-none select-none">
+                怀
+              </div>
+              <canvas id="char-draw-canvas" class="draw-canvas absolute inset-0 w-full h-full"></canvas>
+            </div>
+
+            <div class="w-full mt-3 space-y-2.5">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <div class="flex items-center gap-1.5">
+                  <button onclick="setCharPenColor('#1c1917')" class="w-7 h-7 rounded-full bg-stone-900 border-2 border-white shadow ring-2 ring-stone-400" title="墨黑"></button>
+                  <button onclick="setCharPenColor('#e11d48')" class="w-7 h-7 rounded-full bg-rose-600 border-2 border-white shadow" title="朱红（描易错笔画）"></button>
+                  <button onclick="setCharPenColor('#2563eb')" class="w-7 h-7 rounded-full bg-blue-600 border-2 border-white shadow" title="靛蓝"></button>
+                </div>
+                <div class="flex items-center gap-2">
+                  <button onclick="undoCharStroke()" class="px-3 py-1.5 rounded-xl bg-stone-100 hover:bg-stone-200 text-stone-700 text-xs font-extrabold">
+                    ↩ 撤销一笔
+                  </button>
+                  <button onclick="clearCharCanvas()" class="px-3 py-1.5 rounded-xl bg-rose-100 hover:bg-rose-200 text-rose-700 text-xs font-extrabold">
+                    🧹 重写
+                  </button>
+                </div>
+              </div>
+              <div class="bg-stone-50 rounded-xl p-2.5 text-xs text-stone-600 font-medium text-center">
+                💡 <strong>双色笔小技巧</strong>：先用<strong>黑色</strong>写普通部分，再用<strong>朱红色</strong>特意把易错偏旁/笔画写出来，大脑视觉印象翻 3 倍！
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 子模式 B：火眼金睛辨析战 -->
+      <div id="char-sub-detective" class="hidden space-y-4">
+        <div class="bg-white rounded-3xl shadow-md border-2 border-rose-200 p-5 sm:p-7 max-w-3xl mx-auto">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+            <div class="flex items-center gap-2">
+              <span class="bg-rose-500 text-white text-xs font-black px-3 py-1 rounded-full">火眼金睛辨析战</span>
+              <span id="det-counter" class="text-sm font-black text-stone-600">第 1 / 16 题</span>
+            </div>
+            <div class="flex items-center gap-3 text-xs sm:text-sm font-extrabold">
+              <span class="text-emerald-600">✅ 连对：<strong id="det-streak">0</strong></span>
+              <button onclick="resetDetectiveQuiz()" class="px-3 py-1 rounded-xl bg-stone-100 hover:bg-stone-200 text-stone-600 text-xs">
+                🔄 重新洗牌
+              </button>
+            </div>
+          </div>
+
+          <div class="bg-gradient-to-br from-rose-50 to-amber-50 rounded-2xl border-2 border-amber-200/80 p-5 sm:p-6 text-center mb-5">
+            <div id="det-badge" class="inline-block text-xs font-extrabold bg-white text-rose-700 px-3 py-1 rounded-full border border-rose-200 mb-3">同音字辨析</div>
+            <div id="det-prompt" class="text-2xl sm:text-3xl font-black text-stone-800 tracking-wide mb-2"></div>
+            <div id="det-hint" class="text-sm font-bold text-stone-500"></div>
+          </div>
+
+          <div id="det-options" class="grid grid-cols-2 sm:grid-cols-3 gap-3 mb-4"></div>
+
+          <div id="det-feedback" class="hidden rounded-2xl p-4 border-2 animate-pop"></div>
+
+          <div class="mt-4 flex justify-end">
+            <button id="det-next-btn" onclick="nextDetectiveQuestion()" class="hidden px-5 py-2.5 rounded-2xl bg-rose-500 hover:bg-rose-600 text-white font-black text-sm shadow-sm transition">
+              下一题 →
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- 模块二：🎬 词语场景剧场 & AI 语音自主听写机 -->
+    <!-- ===================================================================== -->
+    <section id="panel-words" class="main-panel hidden space-y-5">
+      <div class="bg-white rounded-3xl shadow-sm border-2 border-amber-200 p-3 sm:p-4 flex flex-wrap items-center justify-between gap-3">
+        <div class="flex flex-wrap gap-2">
+          <button onclick="switchWordSub('theater')" id="sub-word-theater"
+            class="px-4 py-2 rounded-xl text-xs sm:text-sm font-black bg-amber-500 text-white shadow-sm transition">
+            🎭 词语场景分类 &amp; 语境填空
+          </button>
+          <button onclick="switchWordSub('dictation')" id="sub-word-dictation"
+            class="px-4 py-2 rounded-xl text-xs sm:text-sm font-black bg-amber-50 text-amber-800 hover:bg-amber-100 transition">
+            🎧 AI 语音自主听写机
+          </button>
+        </div>
+        <span class="text-xs font-bold text-amber-700">💡 记词语别光背拼音，把词语放进画面里才不会填错！</span>
+      </div>
+
+      <!-- 子模式 A：词语场景剧场 -->
+      <div id="word-sub-theater" class="space-y-5">
+        <!-- 场景画面分组卡片 -->
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-4" id="word-clusters-container"></div>
+
+        <!-- 语境填空实战 -->
+        <div class="bg-white rounded-3xl shadow-md border-2 border-amber-200 p-5 sm:p-6">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+            <div>
+              <span class="bg-amber-500 text-white text-xs font-black px-2.5 py-1 rounded-full mr-2">语境归位实战</span>
+              <span class="text-base sm:text-lg font-black text-stone-800">给句子挑出最贴切的四字词语！</span>
+            </div>
+            <span id="ctx-counter" class="text-xs sm:text-sm font-extrabold text-amber-700">第 1 / 10 题</span>
+          </div>
+
+          <div class="bg-amber-50/70 rounded-2xl border-2 border-amber-200 p-5 mb-4">
+            <p id="ctx-sentence" class="text-base sm:text-xl font-black text-stone-800 leading-relaxed"></p>
+          </div>
+
+          <div id="ctx-options" class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 mb-4"></div>
+          <div id="ctx-feedback" class="hidden rounded-2xl p-4 border-2 animate-pop"></div>
+
+          <div class="mt-4 flex justify-between items-center">
+            <button onclick="prevContextQ()" class="px-3.5 py-2 rounded-xl bg-stone-100 hover:bg-stone-200 text-stone-700 text-xs sm:text-sm font-extrabold">← 上一题</button>
+            <button onclick="nextContextQ()" class="px-4 py-2 rounded-xl bg-amber-500 hover:bg-amber-600 text-white text-xs sm:text-sm font-black shadow-sm">下一题 →</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 子模式 B：语音自主听写机 -->
+      <div id="word-sub-dictation" class="hidden space-y-4">
+        <div class="bg-white rounded-3xl shadow-md border-2 border-amber-200 p-5 sm:p-6">
+          <!-- 题库与语速栏 -->
+          <div class="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-amber-100 mb-5">
+            <div class="flex flex-wrap items-center gap-2">
+              <label class="text-xs font-black text-stone-600">选择题包：</label>
+              <select id="dict-pack-select" onchange="loadDictationPack()"
+                class="bg-amber-50 border-2 border-amber-200 rounded-xl px-3 py-1.5 text-xs sm:text-sm font-extrabold text-stone-800 focus:outline-none focus:border-amber-400">
+                <option value="u1_fix">🔥 萝卜一单元错词急救包（14 词）</option>
+                <option value="u1_all">📘 一单元高频词语全集（22 词）</option>
+                <option value="u24">📗 二~四单元高频词语（16 词）</option>
+                <option value="u58">📙 五~八单元高频词语（16 词）</option>
+              </select>
+              <button onclick="shuffleDictation()" class="px-3 py-1.5 rounded-xl bg-stone-100 hover:bg-stone-200 text-xs font-extrabold text-stone-700">
+                🔀 打乱顺序
+              </button>
+            </div>
+            <div class="flex items-center gap-2 text-xs font-extrabold">
+              <span class="text-stone-500">语速：</span>
+              <button onclick="setSpeechRate(0.72)" id="rate-072" class="rate-btn px-2.5 py-1 rounded-lg bg-stone-100 text-stone-600">慢速</button>
+              <button onclick="setSpeechRate(0.88)" id="rate-088" class="rate-btn px-2.5 py-1 rounded-lg bg-amber-500 text-white">标准</button>
+              <button onclick="setSpeechRate(1.02)" id="rate-102" class="rate-btn px-2.5 py-1 rounded-lg bg-stone-100 text-stone-600">稍快</button>
+            </div>
+          </div>
+
+          <!-- 听写播报主面板 -->
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+            <div class="lg:col-span-5 space-y-4">
+              <div class="bg-gradient-to-br from-amber-50 to-orange-50 rounded-2xl border-2 border-amber-200 p-5 text-center">
+                <div class="flex items-center justify-between text-xs font-extrabold text-amber-800 mb-3">
+                  <span id="dict-progress">第 1 / 14 词</span>
+                  <span id="dict-score-label" class="text-emerald-700">本轮全对：0</span>
+                </div>
+
+                <!-- 拼音显示 -->
+                <div id="dict-pinyin-box" class="text-2xl sm:text-3xl font-black text-rose-600 tracking-wider mb-3 min-h-[40px]">
+                  huái bào
+                </div>
+
+                <!-- 播放按钮组 -->
+                <div class="flex flex-wrap justify-center gap-2 mb-3">
+                  <button onclick="speakDictationWord(2)"
+                    class="px-5 py-2.5 rounded-2xl bg-amber-500 hover:bg-amber-600 text-white font-black text-sm shadow-md transition active:scale-95 flex items-center gap-1.5">
+                    <span>🔊</span><span>听写播报（读两遍）</span>
+                  </button>
+                  <button onclick="speakDictationMeaning()"
+                    class="px-3.5 py-2.5 rounded-2xl bg-white hover:bg-amber-100 text-amber-900 border-2 border-amber-200 font-extrabold text-xs sm:text-sm transition">
+                    💡 听释义提示
+                  </button>
+                </div>
+
+                <div class="flex justify-center gap-3 text-xs font-bold text-stone-500">
+                  <label class="inline-flex items-center gap-1 cursor-pointer">
+                    <input type="checkbox" id="dict-show-pinyin" checked onchange="renderDictationCard()" class="accent-amber-500" />
+                    <span>显示拼音（看拼音写词语）</span>
+                  </label>
+                </div>
+
+                <div id="dict-meaning-box" class="mt-3 text-xs sm:text-sm font-bold text-stone-600 bg-white/80 rounded-xl p-2.5 border border-amber-100"></div>
+              </div>
+
+              <!-- 答案揭晓区 -->
+              <div id="dict-reveal-box" class="hidden bg-emerald-50 rounded-2xl border-2 border-emerald-300 p-4 animate-pop">
+                <div class="flex items-center justify-between mb-2">
+                  <span class="text-xs font-black text-emerald-700">✨ 标准答案 &amp; 自查核对</span>
+                  <span id="dict-tip-badge" class="text-xs font-bold bg-rose-100 text-rose-700 px-2 py-0.5 rounded-full">易错提醒</span>
+                </div>
+                <div id="dict-answer-text" class="kai-font text-4xl font-bold text-stone-900 tracking-widest text-center py-2"></div>
+                <p id="dict-answer-tip" class="text-xs sm:text-sm font-bold text-rose-700 bg-white rounded-xl p-2.5 border border-rose-200 mb-3"></p>
+                <div class="grid grid-cols-2 gap-2">
+                  <button onclick="gradeDictation(true)"
+                    class="py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-600 text-white font-black text-sm shadow-sm transition active:scale-95">
+                    ✅ 我写对了！
+                  </button>
+                  <button onclick="gradeDictation(false)"
+                    class="py-2.5 rounded-xl bg-rose-500 hover:bg-rose-600 text-white font-black text-sm shadow-sm transition active:scale-95">
+                    ❌ 写错了，收进错题罐
+                  </button>
+                </div>
+              </div>
+
+              <div class="flex gap-2">
+                <button onclick="revealDictationAnswer()" id="dict-reveal-btn"
+                  class="flex-1 py-3 rounded-2xl bg-stone-800 hover:bg-stone-900 text-white font-black text-sm shadow-sm transition">
+                  👁️ 写好了，揭晓答案并自批
+                </button>
+              </div>
+            </div>
+
+            <!-- 右侧：多格米字格手写板 -->
+            <div class="lg:col-span-7 bg-amber-50/40 rounded-2xl border-2 border-amber-200/80 p-4">
+              <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                <div>
+                  <h3 class="text-sm sm:text-base font-black text-stone-800">✍️ 屏幕听写米字格（也可在本子上写！）</h3>
+                  <p class="text-xs text-stone-500 font-medium">用手指、触控笔或鼠标在格子里一字一格写下来</p>
+                </div>
+                <button onclick="clearAllDictationCanvases()"
+                  class="px-3 py-1.5 rounded-xl bg-rose-100 hover:bg-rose-200 text-rose-700 text-xs font-black">
+                  🧹 全部清空
+                </button>
+              </div>
+              <div id="dict-canvas-grid" class="flex flex-wrap justify-center gap-3 py-2"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- 模块三：🏮 古诗词四阶过关斩将 & 课文名段背诵 -->
+    <!-- ===================================================================== -->
+    <section id="panel-poems" class="main-panel hidden space-y-5">
+      <!-- 选诗列表 -->
+      <div class="bg-white rounded-3xl shadow-sm border-2 border-emerald-200 p-4">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+          <span class="text-xs sm:text-sm font-black text-stone-700">📚 选一首古诗或课文名段（已收录试卷真题 + 四上全册必背 10 首）：</span>
+          <span class="text-xs font-bold text-emerald-700">建议按 ①→②→③→④ 四阶顺序闯关！</span>
+        </div>
+        <div id="poem-picker" class="flex flex-wrap gap-2"></div>
+      </div>
+
+      <!-- 四阶模式开关 -->
+      <div id="poem-workspace" class="bg-white rounded-3xl shadow-md border-2 border-emerald-200 p-5 sm:p-6 space-y-5">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-3 pb-4 border-b border-emerald-100">
+          <div>
+            <div class="flex items-center gap-2 flex-wrap">
+              <h2 id="poem-title" class="text-2xl sm:text-3xl font-black text-stone-800 kai-font">赠刘景文</h2>
+              <span id="poem-author" class="text-sm font-extrabold text-emerald-700 bg-emerald-50 px-3 py-0.5 rounded-full border border-emerald-200">[宋] 苏轼</span>
+              <span id="poem-badge" class="text-xs font-black bg-rose-100 text-rose-700 px-2.5 py-0.5 rounded-full"></span>
+            </div>
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <button onclick="speakCurrentPoem()"
+              class="px-3.5 py-2 rounded-xl bg-emerald-100 hover:bg-emerald-200 text-emerald-900 text-xs sm:text-sm font-black transition active:scale-95">
+              🔊 朗读全诗
+            </button>
+            <button onclick="addCurrentPoemTrapsToMistakes()"
+              class="px-3.5 py-2 rounded-xl bg-amber-100 hover:bg-amber-200 text-amber-900 text-xs sm:text-sm font-black transition">
+              📌 收藏易错句到错题罐
+            </button>
+          </div>
+        </div>
+
+        <!-- 4 阶步骤按钮 -->
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
+          <button onclick="setPoemStage(1)" id="pstage-1" class="pstage-btn py-2.5 px-3 rounded-2xl text-xs sm:text-sm font-black border-2 transition">
+            ① 读诗画意
+          </button>
+          <button onclick="setPoemStage(2)" id="pstage-2" class="pstage-btn py-2.5 px-3 rounded-2xl text-xs sm:text-sm font-black border-2 transition">
+            ② 易错挖空
+          </button>
+          <button onclick="setPoemStage(3)" id="pstage-3" class="pstage-btn py-2.5 px-3 rounded-2xl text-xs sm:text-sm font-black border-2 transition">
+            ③ 首字背诵（治漏字）
+          </button>
+          <button onclick="setPoemStage(4)" id="pstage-4" class="pstage-btn py-2.5 px-3 rounded-2xl text-xs sm:text-sm font-black border-2 transition">
+            ④ 理解性默写考场
+          </button>
+        </div>
+
+        <!-- 阶段动态内容区 -->
+        <div id="poem-stage-content"></div>
+      </div>
+
+      <!-- 课文必背名段专项（《观潮》等） -->
+      <div class="bg-white rounded-3xl shadow-md border-2 border-teal-200 p-5 sm:p-6">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+          <div>
+            <span class="bg-teal-500 text-white text-xs font-black px-2.5 py-1 rounded-full mr-2">课文必背名段</span>
+            <span class="text-base sm:text-lg font-black text-stone-800">《观潮》高潮片段 · 点击词块主动回忆</span>
+          </div>
+          <div class="flex gap-2">
+            <button onclick="togglePassageBlanks(true)" class="px-3 py-1.5 rounded-xl bg-teal-500 text-white text-xs font-black">🙈 全部挖空自背</button>
+            <button onclick="togglePassageBlanks(false)" class="px-3 py-1.5 rounded-xl bg-teal-50 text-teal-800 border border-teal-200 text-xs font-black">👁️ 全部显示</button>
+          </div>
+        </div>
+        <div id="passage-container" class="bg-teal-50/50 border-2 border-teal-100 rounded-2xl p-5 text-base sm:text-lg leading-loose font-bold text-stone-800"></div>
+        <p class="mt-3 text-xs font-bold text-stone-500">
+          💡 <strong>提示</strong>：点击任意彩色填空块即可单独“翻开/隐藏”检查自己背得准不准！特别留意 <strong>逐渐拉长</strong> 的“逐”、<strong>山崩地裂</strong> 的“裂”和 <strong>浩浩荡荡</strong>！
+        </p>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- 模块四：🔁 艾宾浩斯错题消灭本（5 级记忆罐 + 睡前 5 分钟抽查） -->
+    <!-- ===================================================================== -->
+    <section id="panel-ebbinghaus" class="main-panel hidden space-y-5">
+      <!-- 5 级记忆罐仪表盘 -->
+      <div class="bg-white rounded-3xl shadow-md border-2 border-sky-200 p-5 sm:p-6">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-3 mb-4">
+          <div>
+            <h2 class="text-lg sm:text-xl font-black text-stone-800 flex items-center gap-2">
+              <span>🧪</span><span>萝卜的艾宾浩斯 5 级记忆罐</span>
+            </h2>
+            <p class="text-xs sm:text-sm text-stone-500 font-medium mt-0.5">
+              每答对一次自动升罐并拉长复习间隔；一旦忘了就打回 1 号罐重点加固，直到全部进入 5 号金色毕业罐！
+            </p>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <button onclick="startFlashReview()"
+              class="px-4 py-2.5 rounded-2xl bg-gradient-to-r from-sky-500 to-indigo-500 hover:opacity-95 text-white font-black text-xs sm:text-sm shadow-md transition active:scale-95">
+              ⚡ 开始 5 分钟闪电抽查
+            </button>
+            <button onclick="toggleAddCardForm()"
+              class="px-3.5 py-2.5 rounded-2xl bg-amber-100 hover:bg-amber-200 text-amber-900 font-black text-xs sm:text-sm transition">
+              ➕ 录入新错题
+            </button>
+          </div>
+        </div>
+
+        <div id="ebb-jars-grid" class="grid grid-cols-2 sm:grid-cols-5 gap-2.5"></div>
+      </div>
+
+      <!-- 闪电抽查卡面板（默认隐藏，点击开始出现） -->
+      <div id="flash-review-panel" class="hidden bg-white rounded-3xl shadow-lg border-2 border-indigo-300 p-5 sm:p-7 max-w-2xl mx-auto animate-pop">
+        <div class="flex items-center justify-between mb-4">
+          <span class="bg-indigo-500 text-white text-xs font-black px-3 py-1 rounded-full">⚡ 睡前 5 分钟闪电抽查</span>
+          <div class="flex items-center gap-3">
+            <span id="flash-counter" class="text-xs sm:text-sm font-black text-indigo-700">剩余 0 张</span>
+            <button onclick="closeFlashReview()" class="text-xs font-bold text-stone-400 hover:text-stone-700">✕ 结束</button>
+          </div>
+        </div>
+
+        <div id="flash-card-body" class="bg-gradient-to-br from-sky-50 to-indigo-50 rounded-2xl border-2 border-sky-200 p-6 text-center">
+          <div id="flash-type-tag" class="inline-block text-xs font-extrabold bg-white text-sky-700 px-3 py-0.5 rounded-full border border-sky-200 mb-3"></div>
+          <div id="flash-front" class="text-xl sm:text-2xl font-black text-stone-800 mb-3 leading-relaxed"></div>
+          <button onclick="speakFlashFront()" class="px-3 py-1 rounded-full bg-white hover:bg-sky-100 border border-sky-200 text-sky-800 text-xs font-black mb-4">
+            🔊 语音报题
+          </button>
+
+          <div id="flash-back-area" class="hidden mt-4 pt-4 border-t-2 border-dashed border-sky-200 animate-pop">
+            <div id="flash-answer" class="kai-font text-3xl sm:text-4xl font-bold text-rose-600 mb-2"></div>
+            <p id="flash-tip" class="text-sm font-bold text-stone-700 bg-white rounded-xl p-3 border border-amber-200 mb-4"></p>
+            <div class="grid grid-cols-2 gap-3">
+              <button onclick="answerFlashCard(false)"
+                class="py-3 rounded-2xl bg-rose-500 hover:bg-rose-600 text-white font-black text-sm shadow-sm transition active:scale-95">
+                😅 没想起 / 写错了（回 Lv.1）
+              </button>
+              <button onclick="answerFlashCard(true)"
+                class="py-3 rounded-2xl bg-emerald-500 hover:bg-emerald-600 text-white font-black text-sm shadow-sm transition active:scale-95">
+                🎉 秒会写对！（升一级 +1⭐）
+              </button>
+            </div>
+          </div>
+
+          <button id="flash-reveal-btn" onclick="revealFlashCard()"
+            class="mt-2 w-full sm:w-auto px-8 py-3 rounded-2xl bg-stone-800 hover:bg-stone-900 text-white font-black text-sm shadow-sm transition">
+            👁️ 脑中想好/写好了，翻面核对
+          </button>
+        </div>
+      </div>
+
+      <!-- 录入新错题表单 -->
+      <div id="add-card-form" class="hidden bg-white rounded-3xl shadow-md border-2 border-amber-300 p-5 animate-pop">
+        <div class="flex items-center justify-between mb-3">
+          <h3 class="text-base font-black text-stone-800">➕ 把作业/听写里的新错题加进记忆罐</h3>
+          <button onclick="toggleAddCardForm()" class="text-xs font-bold text-stone-400 hover:text-stone-700">收起 ✕</button>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 mb-3">
+          <div>
+            <label class="block text-xs font-extrabold text-stone-600 mb-1">分类</label>
+            <select id="new-card-type" class="w-full rounded-xl border-2 border-stone-200 px-3 py-2 text-sm font-bold">
+              <option value="生字">生字</option>
+              <option value="词语">词语</option>
+              <option value="古诗/课文">古诗/课文</option>
+            </select>
+          </div>
+          <div class="sm:col-span-2">
+            <label class="block text-xs font-extrabold text-stone-600 mb-1">题面提示（如拼音 / 诗意问题）</label>
+            <input id="new-card-front" type="text" placeholder="例如：yì lì（像大山一样稳稳站立）"
+              class="w-full rounded-xl border-2 border-stone-200 px-3 py-2 text-sm font-bold focus:outline-none focus:border-amber-400" />
+          </div>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-4">
+          <div>
+            <label class="block text-xs font-extrabold text-stone-600 mb-1">正确答案</label>
+            <input id="new-card-answer" type="text" placeholder="例如：屹立"
+              class="w-full rounded-xl border-2 border-stone-200 px-3 py-2 text-sm font-bold focus:outline-none focus:border-amber-400" />
+          </div>
+          <div>
+            <label class="block text-xs font-extrabold text-stone-600 mb-1">避坑口诀 / 记忆钩子</label>
+            <input id="new-card-tip" type="text" placeholder="例如：山+乞=屹，像大山一样站立！"
+              class="w-full rounded-xl border-2 border-stone-200 px-3 py-2 text-sm font-bold focus:outline-none focus:border-amber-400" />
+          </div>
+        </div>
+        <div class="flex justify-end gap-2">
+          <button onclick="saveNewMistakeCard()" class="px-5 py-2 rounded-xl bg-amber-500 hover:bg-amber-600 text-white font-black text-sm shadow-sm">
+            保存进 Lv.1 记忆罐
+          </button>
+        </div>
+      </div>
+
+      <!-- 错题本列表 -->
+      <div class="bg-white rounded-3xl shadow-sm border-2 border-sky-100 p-5">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="text-sm font-black text-stone-800">📋 全部记忆卡片</span>
+            <button onclick="filterMistakeJar('all')" id="jar-filter-all" class="jar-fbtn px-2.5 py-1 rounded-full text-xs font-extrabold bg-sky-500 text-white">全部</button>
+            <button onclick="filterMistakeJar('due')" id="jar-filter-due" class="jar-fbtn px-2.5 py-1 rounded-full text-xs font-extrabold bg-rose-50 text-rose-700">🔥 今日待复习</button>
+            <button onclick="filterMistakeJar('5')" id="jar-filter-5" class="jar-fbtn px-2.5 py-1 rounded-full text-xs font-extrabold bg-emerald-50 text-emerald-700">🏅 已毕业</button>
+          </div>
+          <button onclick="restoreUnit1SeedCards()" class="text-xs font-extrabold text-sky-700 hover:text-sky-900 underline">
+            恢复萝卜一单元默认急救包
+          </button>
+        </div>
+        <div id="mistake-list-grid" class="grid grid-cols-1 md:grid-cols-2 gap-3"></div>
+      </div>
+    </section>
+  </div>
+
+  <!-- 科学记忆法弹窗 -->
+  <div id="guide-modal" class="hidden fixed inset-0 z-50 bg-stone-900/50 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-2xl w-full max-h-[85vh] overflow-y-auto p-6 shadow-2xl border-2 border-amber-200 animate-pop">
+      <div class="flex items-center justify-between pb-3 border-b border-stone-100 mb-4">
+        <h3 class="text-xl font-black text-stone-800">🧠 给萝卜和爸爸妈妈的「语文抗遗忘 5 大秘诀」</h3>
+        <button onclick="toggleGuideModal(false)" class="w-8 h-8 rounded-full bg-stone-100 hover:bg-stone-200 font-black text-stone-600">✕</button>
+      </div>
+      <div class="space-y-3.5 text-sm text-stone-700 leading-relaxed">
+        <div class="bg-rose-50 rounded-2xl p-3.5 border border-rose-200">
+          <div class="font-black text-rose-700 mb-1">1. 别抄 10 遍，改用“拆零件 + 红笔标雷区”</div>
+          <p>机械抄写只是手在动、脑子在走神。每个易错字只写 <strong>3 遍</strong>：第 1 遍说出偏旁意思（如 菠萝是植物→艹、怀抱在心里→忄、蜜蜂是昆虫→虫）；第 2 遍用<strong>红笔特意描出易错笔画</strong>（如“低”底下的点、“裂”下面的衣）；第 3 遍遮住默写。</p>
+        </div>
+        <div class="bg-amber-50 rounded-2xl p-3.5 border border-amber-200">
+          <div class="font-black text-amber-800 mb-1">2. 词语按“画面剧场”打包，不按课文顺序死背</div>
+          <p>大脑喜欢有联系的网络：把表示声音大的（锣鼓喧天、震耳欲聋、响彻云霄、人声鼎沸）和声音小的（鸦雀无声、悄无声息、低声细语、窃窃私语）对比着记，并各造一个生活中的小句子，考试选词填空绝不混。</p>
+        </div>
+        <div class="bg-emerald-50 rounded-2xl p-3.5 border border-emerald-200">
+          <div class="font-black text-emerald-700 mb-1">3. 背古诗用“四阶消字法”，绝不光靠反复通读</div>
+          <p>光反复读会产生“我觉得我会了”的假象，一落笔就漏字（比如漏掉“一”“最是”）、写错同音字（已→己）。正确顺序：<strong>先讲懂诗意和字义（如 犹=还/仍然） → 再填易错字空 → 再看每句首字背诵 → 最后回答理解性问题</strong>。</p>
+        </div>
+        <div class="bg-sky-50 rounded-2xl p-3.5 border border-sky-200">
+          <div class="font-black text-sky-700 mb-1">4. “输出”比“输入”记忆效果强 3 倍（主动提取）</div>
+          <p>听写和抽查才是真正的记忆开关！每天用本站的 <strong>AI 语音自主听写机</strong> 自测 5~8 个词，写错的立刻点“收进错题罐”，把精力 100% 花在不会的字上。</p>
+        </div>
+        <div class="bg-violet-50 rounded-2xl p-3.5 border border-violet-200">
+          <div class="font-black text-violet-700 mb-1">5. 黄金记忆窗口：睡前 5 分钟 + 隔天早起 2 分钟</div>
+          <p>大脑在睡眠时会把睡前刚看过的内容转存进长期记忆！每天睡前打开「艾宾浩斯错题罐」做一次 5 分钟闪电抽查，比周末突击抄 1 小时管用得多。</p>
+        </div>
+      </div>
+      <div class="mt-5 text-right">
+        <button onclick="toggleGuideModal(false)" class="px-5 py-2.5 rounded-2xl bg-rose-500 hover:bg-rose-600 text-white font-black text-sm">
+          太棒了，开始闯关！
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // 1. 数据仓库（精准覆盖萝卜四上第一单元错题 + 统编版四上核心字词与必背古诗）
+    // =========================================================================
+    const CHAR_DATA = [
+      // 一单元高频错字急救包
+      {
+        id: 'huai', group: 'u1', char: '怀', pinyin: 'huái', tag: '一单元急救 · 偏旁易混',
+        words: ['怀抱', '关怀', '怀念'], structure: '左右结构（左窄右宽）',
+        parts: [
+          { piece: '忄', role: '竖心旁 = 心里/胸口', color: 'rose' },
+          { piece: '不', role: '声旁部件', color: 'amber' }
+        ],
+        trap: '千万别写成木字旁的“杯”！怀抱是贴在胸口心里（忄），水杯才是木头/容器（木）。',
+        mnemonic: '心里暖暖入怀抱（忄），木头做成小水杯（木）！'
+      },
+      {
+        id: 'mi', group: 'u1', char: '蜜', pinyin: 'mì', tag: '一单元急救 · 同音字大坑',
+        words: ['蜜蜂', '蜂蜜', '甜蜜'], structure: '上中下结构',
+        parts: [
+          { piece: '宀+必', role: '表示藏在蜂巢里', color: 'amber' },
+          { piece: '虫', role: '虫字底 = 小昆虫', color: 'rose' }
+        ],
+        trap: '“蜜蜂”是昆虫，底下必须是“虫”！不要写成山字底的“茂密”，也不要混成禾字旁的“神秘”。',
+        mnemonic: '蜜蜂采蜜虫字底（虫），山林茂密山字底（山），神秘藏着禾和必（秘）！'
+      },
+      {
+        id: 'bo', group: 'u1', char: '菠', pinyin: 'bō', tag: '一单元急救 · 同音字大坑',
+        words: ['菠萝', '菠菜'], structure: '上下结构',
+        parts: [
+          { piece: '艹', role: '草字头 = 植物/蔬果', color: 'emerald' },
+          { piece: '波', role: '提示读音 bō', color: 'sky' }
+        ],
+        trap: '菠萝是植物水果，头上必须戴草字头“艹”！对比：水里“波动”（氵）、用手“播种”（扌）。',
+        mnemonic: '菠萝菠菜戴草帽（艹），水波波动三点水（氵），用手播种提手旁（扌）！'
+      },
+      {
+        id: 'yi_already', group: 'u1', char: '已', pinyin: 'yǐ', tag: '一单元急救 · 古诗超级易错',
+        words: ['已经', '荷尽已无', '早已'], structure: '独体字（半封口）',
+        parts: [
+          { piece: '己', role: '全开口 = 自己', color: 'sky' },
+          { piece: '已', role: '半封口 = 已经', color: 'rose' },
+          { piece: '巳', role: '全封口 = 巳时', color: 'amber' }
+        ],
+        trap: '《赠刘景文》“荷尽已无擎雨盖”的“已”竖弯钩出头一半！写成“己”就会丢分！',
+        mnemonic: '张大嘴巴叫自己（己），半掩小口是已经（已），闭紧嘴巴巳时蛇（巳）！'
+      },
+      {
+        id: 'yi_stand', group: 'u1', char: '屹', pinyin: 'yì', tag: '一单元急救 · 易忘生字',
+        words: ['屹立', '屹然'], structure: '左右结构',
+        parts: [
+          { piece: '山', role: '山字旁 = 高大稳固', color: 'emerald' },
+          { piece: '乞', role: '提示字形（共3画）', color: 'amber' }
+        ],
+        trap: '读 yì，不读 qǐ！右边是“乞”（撇、横、横折弯钩），只有一横，别多加一横写成“气”！',
+        mnemonic: '像高山（山）一样稳稳站着，就是屹（yì）立！'
+      },
+      {
+        id: 'lie', group: 'u1', char: '裂', pinyin: 'liè', tag: '一单元急救 · 部件易乱',
+        words: ['山崩地裂', '裂开', '分裂'], structure: '上下结构',
+        parts: [
+          { piece: '列', role: '提示读音 liè', color: 'sky' },
+          { piece: '衣', role: '衣字底 = 布料撕裂', color: 'rose' }
+        ],
+        trap: '上面是“列”（歹+刂），下面是完整的“衣”字！布和衣服才会“裂开”，千万别写乱底部。',
+        mnemonic: '排成一列（列）的衣服（衣），用力一扯就裂开！'
+      },
+      {
+        id: 'shui', group: 'u1', char: '睡', pinyin: 'shuì', tag: '一单元急救 · 笔画易漏',
+        words: ['沉睡', '睡觉', '午睡'], structure: '左右结构',
+        parts: [
+          { piece: '目', role: '目字旁 = 眼睛', color: 'sky' },
+          { piece: '垂', role: '眼皮往下垂', color: 'rose' }
+        ],
+        trap: '右边“垂”共有四横（撇、横、竖、长横、两短竖、横、底横），中间两短竖最容易漏！',
+        mnemonic: '眼睛（目）困了往下垂（垂），四横两竖安稳睡！'
+      },
+      {
+        id: 'zhen', group: 'u1', char: '震', pinyin: 'zhèn', tag: '一单元急救 · 上下易混',
+        words: ['震耳欲聋', '震动', '地震'], structure: '上下结构',
+        parts: [
+          { piece: '雨', role: '雨字头 = 打雷下雨', color: 'sky' },
+          { piece: '辰', role: '提示读音（星辰）', color: 'rose' }
+        ],
+        trap: '雷雨天轰隆打雷震耳欲聋，所以头顶是“雨”！下面是“辰”（厂里两横+竖提+撇+捺），别写成“衣”或“农”。',
+        mnemonic: '雷雨（雨）轰隆摇星辰（辰），响声巨大震（震）耳聋！'
+      },
+      {
+        id: 'di', group: 'u1', char: '低', pinyin: 'dī', tag: '一单元急救 · 漏点大王',
+        words: ['低声细语', '高低', '低头'], structure: '左右结构',
+        parts: [
+          { piece: '亻', role: '单人旁 = 人', color: 'sky' },
+          { piece: '氏', role: '右主体', color: 'amber' },
+          { piece: '丶', role: '底部灵魂一点！', color: 'rose' }
+        ],
+        trap: '最后那一“点”超级容易漏写！没有底下那一点就不是“低”了。',
+        mnemonic: '单人旁加氏，脚下藏着一颗小石头（丶），低头才能看得见！'
+      },
+      {
+        id: 'rou', group: 'u1', char: '柔', pinyin: 'róu', tag: '一单元急救 · 易写错上部',
+        words: ['柔和', '柔软', '温柔'], structure: '上下结构',
+        parts: [
+          { piece: '矛', role: '注意右下角有一撇！', color: 'rose' },
+          { piece: '木', role: '木字底', color: 'emerald' }
+        ],
+        trap: '上面是“矛”（横撇、点、横钩、竖钩、撇），不要漏了最后一撇写成“予”！',
+        mnemonic: '长矛（矛）配木头（木），磨平锋芒变柔和！'
+      },
+      {
+        id: 'zhu', group: 'u1', char: '逐', pinyin: 'zhú', tag: '一单元急救 · 课文默写高频',
+        words: ['逐渐', '追逐', '逐渐拉长'], structure: '半包围结构',
+        parts: [
+          { piece: '豕', role: 'shǐ = 小野猪', color: 'rose' },
+          { piece: '辶', role: '走之底 = 跑着追', color: 'emerald' }
+        ],
+        trap: '先写里面的“豕”（一横、撇、弯钩、两撇、一撇、捺），再写外面的走之底！别把“豕”写少笔画。',
+        mnemonic: '迈开步子（辶）追小猪（豕），越追越近叫逐渐！'
+      },
+      {
+        id: 'yu', group: 'u1', char: '余', pinyin: 'yú', tag: '一单元急救 · 字形易歪',
+        words: ['余波', '多余', '业余'], structure: '上下结构',
+        parts: [
+          { piece: '人', role: '人字头（撇捺舒展）', color: 'sky' },
+          { piece: '二+小(不出头)', role: '下面两横一竖钩两点', color: 'rose' }
+        ],
+        trap: '人字头下面是两横（上短下长）+ 竖钩（不出头）+ 左右两点，别写成“企”或“未”！',
+        mnemonic: '大屋顶（人）下藏二小，吃饱喝足还有余！'
+      },
+      {
+        id: 'men', group: 'u1', char: '闷', pinyin: 'mèn / mēn', tag: '一单元急救 · 多音字',
+        words: ['纳闷(mèn)', '闷热(mēn)', '闷雷'], structure: '半包围结构',
+        parts: [
+          { piece: '门', role: '紧闭的大门', color: 'amber' },
+          { piece: '心', role: '关在里面的一颗心', color: 'rose' }
+        ],
+        trap: '门字框里写“心”！心情烦闷/疑惑读 mèn（纳闷）；空气不流通读 mēn（闷热）。',
+        mnemonic: '大门（门）关住一颗心（心），心里发闷读四声（mèn），屋里不通读一声（mēn）！'
+      },
+      {
+        id: 'ju', group: 'u1', char: '据', pinyin: 'jù', tag: '一单元急救 · 同音词混淆',
+        words: ['据说', '根据', '证据'], structure: '左右结构',
+        parts: [
+          { piece: '扌', role: '提手旁 = 掌握/抓牢', color: 'rose' },
+          { piece: '居', role: '提示读音与字形', color: 'amber' }
+        ],
+        trap: '“据说”是有依据地听说，千万别写成“句首”！右边是“尸+古=居”。',
+        mnemonic: '用手（扌）抓牢住处（居），说话才算有根据（据说）！'
+      },
+      {
+        id: 'ni', group: 'u1', char: '拟', pinyin: 'nǐ', tag: '一单元急救 · 修辞易错字',
+        words: ['拟人', '模拟', '比拟'], structure: '左右结构',
+        parts: [
+          { piece: '扌', role: '提手旁 = 比划/模仿', color: 'rose' },
+          { piece: '以', role: '右部（竖提、点、撇、点）', color: 'sky' }
+        ],
+        trap: '修辞手法是“拟人”（提手旁），千万别写成“似人”（单人旁“似”是相似的意思）！',
+        mnemonic: '用手比划（扌）来模仿（以），把花草当人叫拟人！'
+      },
+      // 二~八单元高频必考易错字
+      {
+        id: 'wan', group: 'u28', char: '豌', pinyin: 'wān', tag: '二单元 · 形近易混',
+        words: ['豌豆', '青豌豆'], structure: '左右结构',
+        parts: [
+          { piece: '豆', role: '豆字旁 = 豆类植物', color: 'emerald' },
+          { piece: '宛', role: '提示读音 wān', color: 'amber' }
+        ],
+        trap: '豌豆是豆子，左边是“豆”！不要和虫字旁的“蜿蜒”混在一起。',
+        mnemonic: '能吃的豌豆用豆字旁（豆），弯弯爬行的蜿蜒用虫字旁（虫）！'
+      },
+      {
+        id: 'jiang', group: 'u28', char: '僵', pinyin: 'jiāng', tag: '二单元 · 笔画复杂',
+        words: ['僵硬', '冻僵'], structure: '左右结构',
+        parts: [
+          { piece: '亻', role: '单人旁 = 人的身体', color: 'sky' },
+          { piece: '畺', role: '三横夹两田', color: 'rose' }
+        ],
+        trap: '右边从上到下是：横—田—横—田—横，整整齐齐“三横夹两田”，最容易少写一横！',
+        mnemonic: '人（亻）冷得像冰块，右边三横夹两田，一动不动真僵硬！'
+      },
+      {
+        id: 'xi', group: 'u28', char: '隙', pinyin: 'xì', tag: '三单元 · 易漏部件',
+        words: ['空隙', '缝隙', '间隙'], structure: '左右结构',
+        parts: [
+          { piece: '阝', role: '左耳旁 = 山坡墙壁', color: 'amber' },
+          { piece: '小+日+小', role: '阳光从小小缝里照进来', color: 'rose' }
+        ],
+        trap: '右边上面是“小”的变形（竖、撇、点，不带钩），中间是“日”，下面是“小”！',
+        mnemonic: '墙壁（阝）裂开小小缝，太阳（日）夹在两“小”间，就是空隙！'
+      },
+      {
+        id: 'shen', group: 'u28', char: '慎', pinyin: 'shèn', tag: '三单元 · 易漏横',
+        words: ['慎重', '谨慎'], structure: '左右结构',
+        parts: [
+          { piece: '忄', role: '竖心旁 = 心里态度', color: 'rose' },
+          { piece: '真', role: '里面有 3 横！', color: 'amber' }
+        ],
+        trap: '右边“真”字框里面一定要写满三横！少写一横就不“真”啦。',
+        mnemonic: '心里（忄）装满十万分认“真”（三横），做事才叫慎重！'
+      },
+      {
+        id: 'bei', group: 'u28', char: '悲', pinyin: 'bēi', tag: '四单元 · 易写错笔顺',
+        words: ['悲惨', '悲伤', '慈悲'], structure: '上下结构',
+        parts: [
+          { piece: '非', role: '不是滋味', color: 'sky' },
+          { piece: '心', role: '心字底 = 情绪', color: 'rose' }
+        ],
+        trap: '上面“非”左右各有三横，先写左竖再三横，再右竖三横，稳稳坐在“心”字上。',
+        mnemonic: '心里（心）很不是滋味（非），就是悲伤又悲惨！'
+      },
+      {
+        id: 'bo_fight', group: 'u28', char: '搏', pinyin: 'bó', tag: '五单元 · 易漏右上点',
+        words: ['搏斗', '拼搏', '脉搏'], structure: '左右结构',
+        parts: [
+          { piece: '扌', role: '提手旁 = 动手较量', color: 'rose' },
+          { piece: '尃', role: '甫(带点)+寸', color: 'amber' }
+        ],
+        trap: '右边“甫”右上角那一点千万别漏！也别和“博士”的“博”（十）搞混。',
+        mnemonic: '伸出手（扌）去搏斗，右上角藏颗小汗珠（丶），寸步不让！'
+      },
+      {
+        id: 'chan', group: 'u28', char: '颤', pinyin: 'chàn', tag: '五单元 · 复杂字拆解',
+        words: ['颤抖', '颤动', '发颤'], structure: '左右结构',
+        parts: [
+          { piece: '亶', role: '亠+回+旦（像高塔）', color: 'amber' },
+          { piece: '页', role: '页字旁 = 脑袋/人', color: 'rose' }
+        ],
+        trap: '左边是“亠 + 回 + 旦”（不是“直”！），右边是“页”，读 chàn（颤抖）或 zhàn（颤栗）。',
+        mnemonic: '左边高楼（亠回旦）摇呀摇，右边脑袋（页）吓得直颤抖！'
+      },
+      {
+        id: 'yin', group: 'u28', char: '殷', pinyin: 'yīn', tag: '六单元 · 笔顺易错',
+        words: ['殷切', '殷勤'], structure: '左右结构',
+        parts: [
+          { piece: '左半', role: '撇、撇、横折、横、横', color: 'sky' },
+          { piece: '殳', role: '几 + 又', color: 'rose' }
+        ],
+        trap: '左边不是“舟”！右边是“殳”（上“几”下“又”），不要写成“没”或“段”。',
+        mnemonic: '右边几加又（殳），满怀热忱叫殷切！'
+      },
+      {
+        id: 'guan', group: 'u28', char: '灌', pinyin: 'guàn', tag: '八单元 · 易漏两小口',
+        words: ['灌溉', '浇灌'], structure: '左右结构',
+        parts: [
+          { piece: '氵', role: '三点水 = 引水浇田', color: 'sky' },
+          { piece: '艹+口口+隹', role: '草下两口四横隹', color: 'rose' }
+        ],
+        trap: '草字头下面有两个并排的“口”，下面是“隹”（四横！不是三横！）。别写成“罐头”的“罐”。',
+        mnemonic: '引来河水（氵）浇绿草（艹），两张小口（口口）喝饱水，就是灌溉！'
+      },
+      {
+        id: 'rao', group: 'u28', char: '饶', pinyin: 'ráo', tag: '八单元 · 多点大坑',
+        words: ['饶恕', '求饶', '富饶'], structure: '左右结构',
+        parts: [
+          { piece: '饣', role: '食字旁 = 丰足富余', color: 'amber' },
+          { piece: '尧', role: '右上角绝对没有点！', color: 'rose' }
+        ],
+        trap: '右边“尧”上面是“戈”去掉那一点！千万别顺手给“尧”多点一点！',
+        mnemonic: '尧字头顶光溜溜，多点一点就出错（烧、浇、绕、饶都无点）！'
+      }
+    ];
+
+    const DETECTIVE_QUESTIONS = [
+      { type: '同音字辨析 · 一单元真题', prompt: '辛勤采花酿蜜的小昆虫叫（　）蜂', hint: '提示：它是昆虫，想想应该用什么底？', options: ['蜜', '密', '秘'], answer: '蜜', explain: '“蜜蜂”是昆虫，底下必须是虫字底【蜜】！茂密用山字底【密】，神秘用禾字旁【秘】。' },
+      { type: '同音字辨析 · 一单元真题', prompt: '酸甜多汁的热带水果叫（　）萝', hint: '提示：菠萝是植物，头上要戴什么？', options: ['菠', '波', '播'], answer: '菠', explain: '菠萝是植物水果，必须戴草字头【菠】！波动用三点水【波】，播种用提手旁【播】。' },
+      { type: '形近字辨析 · 一单元真题', prompt: '妈妈张开温暖的（　）抱迎接我', hint: '提示：拥抱是贴在胸口心里的哦！', options: ['怀', '杯', '坏'], answer: '怀', explain: '“怀抱”跟心里情感有关，用竖心旁【怀】！木字旁【杯】是水杯，提土旁【坏】是坏掉。' },
+      { type: '形近字辨析 · 古诗真题', prompt: '荷尽（　）无擎雨盖，菊残犹有傲霜枝', hint: '提示：意思是“已经”没有了，选半封口！', options: ['已', '己', '巳'], answer: '已', explain: '开口【己】（自己），半口【已】（已经），闭口【巳】！这里表“已经”，必选【已】！' },
+      { type: '形近字辨析 · 古诗真题', prompt: '莫愁前路无知（　），天下谁人不识君', hint: '提示：了解“自己”的好朋友！', options: ['己', '已', '巳'], answer: '己', explain: '“知己”指了解自己的人，选全开口的【己】！和《赠刘景文》的“已无”正好对比记住！' },
+      { type: '同音词辨析 · 一单元真题', prompt: '（　）说钱塘江大潮自古以来被称为天下奇观', hint: '提示：有依据地听说，不是“句首”哦！', options: ['据', '句', '巨'], answer: '据', explain: '“据说”表示有根据地听说，选提手旁的【据】！' },
+      { type: '修辞易错字 · 一单元真题', prompt: '“星星在对我眨眼”运用了（　）人的修辞手法', hint: '提示：模拟人的动作，用提手旁！', options: ['拟', '似', '以'], answer: '拟', explain: '把事物当作人来写叫【拟人】（比拟、模拟），不是“似人”！' },
+      { type: '词语搭配 · 一单元真题', prompt: '遇到突发情况，我们要保持（　）定，不要慌张', hint: '提示：别和“填满”混在一起啦！', options: ['镇', '填', '慎'], answer: '镇', explain: '【镇定】表示冷静沉着；【填】是“填满、填空”；【慎】是“慎重”。' },
+      { type: '同音字辨析 · 一单元真题', prompt: '钱塘江大潮的声音响亮得（　）耳欲聋', hint: '提示：像打雷一样震动耳朵！', options: ['震', '振', '阵'], answer: '震', explain: '雷雨轰鸣让人震动，用雨字头的【震】！【振】多用于振奋、振兴。' },
+      { type: '古诗易错字 · 四上必考', prompt: '可怜九月初三夜，露似（　）珠月似弓', hint: '提示：统编版教材原文！非常容易写错！', options: ['真', '珍', '针'], answer: '真', explain: '注意！统编版四上《暮江吟》原文是【真珠】（古时“真珠”即珍珠），考试写“珍珠”会扣分！' },
+      { type: '古诗易错字 · 四上必考', prompt: '但使龙城飞将在，不教胡马（　）阴山', hint: '提示：越过、通过山脉，不是过河！', options: ['度', '渡', '镀'], answer: '度', explain: '阴山是山不是河，不能用三点水的“渡”，《出塞》原文是【度阴山】！' },
+      { type: '形近字辨析 · 二单元高频', prompt: '豆荚里住着五粒圆滚滚的小（　）豆', hint: '提示：它是豆子，选什么偏旁？', options: ['豌', '蜿', '碗'], answer: '豌', explain: '【豌豆】是豆类用豆字旁；【蜿蜒】像小虫曲折爬行用虫字旁；【饭碗】用石字旁。' },
+      { type: '形近字辨析 · 五单元高频', prompt: '老麻雀绝望地尖叫着，准备与猎狗（　）斗', hint: '提示：伸手较量，用提手旁！', options: ['搏', '博', '膊'], answer: '搏', explain: '【搏斗】需要用力动手，用提手旁【搏】！【博】是博学、博士；【膊】是胳膊。' },
+      { type: '形近字辨析 · 八单元高频', prompt: '西门豹带领百姓开凿渠道，（　）溉庄稼', hint: '提示：引水浇田，当然用三点水！', options: ['灌', '罐', '观'], answer: '灌', explain: '【灌溉】是用水浇田，选三点水的【灌】！缶字旁【罐】是瓦罐、罐头。' },
+      { type: '同音字辨析 · 一单元高频', prompt: '山林里草木长得十分茂（　）', hint: '提示：山上的树林茂密，选什么底？', options: ['密', '蜜', '秘'], answer: '密', explain: '山林【茂密】用山字底【密】！' },
+      { type: '易错字形 · 一单元高频', prompt: '大潮声音如同山崩地（　），大地都在颤动', hint: '提示：像衣服撕开一样裂开！', options: ['裂', '列', '烈'], answer: '裂', explain: '山崩地【裂】下面是“衣”字底；【烈】是四点底（热烈、烈火）。' }
+    ];
+
+    const WORD_CLUSTERS = [
+      {
+        title: '📢 声音震天剧场（声音极大）',
+        color: 'rose',
+        desc: '想象运动会、钱塘江大潮、过年放鞭炮的热闹震撼场面！',
+        words: [
+          { w: '人声鼎沸', py: 'rén shēng dǐng fèi', m: '人群吵闹声像锅里水烧开了一样沸腾（体育场/集市）' },
+          { w: '锣鼓喧天', py: 'luó gǔ xuān tiān', m: '敲锣打鼓的声音响彻天空（节庆/舞龙舞狮）' },
+          { w: '震耳欲聋', py: 'zhèn ěr yù lóng', m: '声音大得快把耳朵震聋了（瀑布/雷声/大潮）' },
+          { w: '响彻云霄', py: 'xiǎng chè yún xiāo', m: '声音穿过云层传得很远（欢呼声/呐喊声/歌声）' }
+        ]
+      },
+      {
+        title: '🤫 静谧无声剧场（声音极小或无声）',
+        color: 'sky',
+        desc: '区分“完全没声”（考场/深夜）与“小声说话”（说悄悄话）！',
+        words: [
+          { w: '鸦雀无声', py: 'yā què wú shēng', m: '连乌鸦麻雀的声音都没有，极其安静（考场/教室）' },
+          { w: '悄无声息', py: 'qiǎo wú shēng xī', m: '一点声音和气息都没有（悄悄到来/寂静考场）' },
+          { w: '低声细语', py: 'dī shēng xì yǔ', m: '放低声音轻轻地说话（注意：是在说话，不是完全无声！）' },
+          { w: '窃窃私语', py: 'qiè qiè sī yǔ', m: '背地里小声交头接耳地说悄悄话' }
+        ]
+      },
+      {
+        title: '🌊 钱塘江观潮三部曲（按时间变化）',
+        color: 'emerald',
+        desc: '切记别把“潮来前”和“潮来时”的词语写反啦！',
+        words: [
+          { w: '风平浪静', py: 'fēng píng làng jìng', m: '【潮来前】江面非常平静，没有风浪' },
+          { w: '齐头并进', py: 'qí tóu bìng jìn', m: '【潮来时】千万匹白色战马并排一起往前冲' },
+          { w: '浩浩荡荡', py: 'hào hào dàng dàng', m: '【潮来时】水势盛大壮阔地奔涌而来' },
+          { w: '山崩地裂', py: 'shān bēng dì liè', m: '【潮来时】声音极其巨大震撼，大地都在颤动' }
+        ]
+      }
+    ];
+
+    const CONTEXT_QUESTIONS = [
+      { sentence: '考试开始后，整个考场（　　　　），连一根针掉在地上都听得见。', options: ['鸦雀无声', '低声细语', '人声鼎沸', '窃窃私语'], answer: '鸦雀无声', explain: '考场里不能说话，是完全没有声音！“低声细语”指小声说话，不能用在安静考试的考场里（悄无声息也可以，这里选鸦雀无声）。' },
+      { sentence: '描写钱塘江大潮“潮来时”水势宏大气势的词语是（　　　　）。', options: ['浩浩荡荡', '风平浪静', '鸦雀无声', '悄无声息'], answer: '浩浩荡荡', explain: '“风平浪静”描写的是【潮来前】的平静江面；【潮来时】气势盛大要用“浩浩荡荡”或“山崩地裂”！' },
+      { sentence: '运动会比赛结束了，体育场里（　　　　），观众们激动地站起来鼓掌。', options: ['人声鼎沸', '悄无声息', '低声细语', '风平浪静'], answer: '人声鼎沸', explain: '形容人群非常热闹嘈杂，像烧开的水一样沸腾，最适合用【人声鼎沸】！' },
+      { sentence: '运动员冲过终点线的那一刻，全场欢呼声和呐喊声（　　　　）。', options: ['响彻云霄', '窃窃私语', '鸦雀无声', '低声细语'], answer: '响彻云霄', explain: '欢呼声、呐喊声直冲云天，用【响彻云霄】最贴切！' },
+      { sentence: '课间，两个好朋友凑在角落里（　　　　），好像在商量什么秘密。', options: ['窃窃私语', '震耳欲聋', '锣鼓喧天', '鸦雀无声'], answer: '窃窃私语', explain: '背地里小声说悄悄话，就是【窃窃私语】！' },
+      { sentence: '元宵节的街头舞龙舞狮，鞭炮齐鸣，（　　　　），热闹极了！', options: ['锣鼓喧天', '悄无声息', '风平浪静', '低声细语'], answer: '锣鼓喧天', explain: '舞龙舞狮敲锣打鼓，热闹非凡，选【锣鼓喧天】！' },
+      { sentence: '站在黄果树大瀑布下面，那飞流直下的水声真是（　　　　）！', options: ['震耳欲聋', '窃窃私语', '低声细语', '风平浪静'], answer: '震耳欲聋', explain: '形容自然界或巨大的声响快把耳朵震聋，用【震耳欲聋】！' },
+      { sentence: '蟋蟀从不肯（　　　　），总是自己慎重地选择住址，一点点挖掘住宅。', options: ['随遇而安', '人声鼎沸', '山崩地裂', '齐头并进'], answer: '随遇而安', explain: '《蟋蟀的住宅》核心词！【随遇而安】指能适应各种环境，在任何境遇中都能满足。' },
+      { sentence: '盘古撑天立地一万八千年，终于（　　　　），累得倒了下去。', options: ['精疲力竭', '锣鼓喧天', '低声细语', '鸦雀无声'], answer: '精疲力竭', explain: '《盘古开天地》高频词！【精疲力竭】形容精神非常疲劳，体力消耗殆尽。' },
+      { sentence: '虽然第一次比赛失败了，但他没有灰心，决定（　　　　），下次再来！', options: ['重整旗鼓', '悄无声息', '随遇而安', '窃窃私语'], answer: '重整旗鼓', explain: '【重整旗鼓】比喻失败后重新整理力量再出发！' }
+    ];
+
+    const DICTATION_PACKS = {
+      u1_fix: [
+        { word: '据说', py: 'jù shuō', meaning: '有依据地听说（不是“句首”）', tip: '提手旁“据”+“说”' },
+        { word: '余波', py: 'yú bō', meaning: '大浪过去后剩下的小波浪', tip: '“余”人字头下是二+小（不出头）' },
+        { word: '渐渐', py: 'jiàn jiàn', meaning: '表示程度或数量逐步增减', tip: '三点水+车+斤，注意两字都要写完整' },
+        { word: '屹立', py: 'yì lì', meaning: '像山峰一样高耸而稳固地立着', tip: '山字旁+乞=屹（别多加一横！）' },
+        { word: '柔和', py: 'róu hé', meaning: '温和而不强烈（柔和的月光）', tip: '“柔”上面是“矛”（有撇！），下面是“木”' },
+        { word: '怀抱', py: 'huái bào', meaning: '抱在胸前心里（温暖的怀抱）', tip: '竖心旁“怀”，不是木字旁“杯”！' },
+        { word: '沉睡', py: 'chén shuì', meaning: '睡得很熟很沉', tip: '“睡”=目+垂，右边垂有四横两短竖' },
+        { word: '山崩地裂', py: 'shān bēng dì liè', meaning: '山倒塌、地裂开，形容声响极大', tip: '“裂”=上列下衣（衣服撕裂！）' },
+        { word: '蜜蜂', py: 'mì fēng', meaning: '采花酿蜜的小昆虫', tip: '“蜜”下面是“虫”不是“山”！' },
+        { word: '菠萝', py: 'bō luó', meaning: '一种香甜的热带水果', tip: '两个字都是草字头“艹”！' },
+        { word: '低声细语', py: 'dī shēng xì yǔ', meaning: '放低声音轻轻地说话', tip: '“低”最下面那一点千万别漏！' },
+        { word: '震耳欲聋', py: 'zhèn ěr yù lóng', meaning: '声音大得快要把耳朵震聋', tip: '“震”=雨字头+辰；“聋”=龙+耳' },
+        { word: '镇定', py: 'zhèn dìng', meaning: '遇到紧急情况不慌乱', tip: '金字旁+真（三横！）=镇' },
+        { word: '逐渐', py: 'zhú jiàn', meaning: '一步一步地、慢慢地', tip: '“逐”=里面“豕”+走之底“辶”' }
+      ],
+      u1_all: [
+        { word: '奇观', py: 'qí guān', meaning: '雄伟美丽而又罕见的景象', tip: '大+可=奇，又+见=观' },
+        { word: '据说', py: 'jù shuō', meaning: '听别人说，有依据地听说', tip: '扌+居=据' },
+        { word: '顿时', py: 'dùn shí', meaning: '立刻，一下子', tip: '屯+页=顿' },
+        { word: '逐渐', py: 'zhú jiàn', meaning: '渐渐地，逐步', tip: '豕+辶=逐' },
+        { word: '余波', py: 'yú bō', meaning: '事件或大浪后留下的波动', tip: '人+二+小=余' },
+        { word: '繁星', py: 'fán xīng', meaning: '密密麻麻的星星', tip: '每+攵+系=繁' },
+        { word: '忘记', py: 'wàng jì', meaning: '不记得了', tip: '亡+心=忘' },
+        { word: '谈话', py: 'tán huà', meaning: '彼此交谈', tip: '讠+炎=谈' },
+        { word: '变化', py: 'biàn huà', meaning: '事物产生新的状况', tip: '亦字头+又=变' },
+        { word: '周围', py: 'zhōu wéi', meaning: '环绕着中心的部分', tip: '口字框+韦=围' },
+        { word: '屹立', py: 'yì lì', meaning: '像山一样高耸挺立', tip: '山+乞=屹' },
+        { word: '寂静', py: 'jì jìng', meaning: '没有声音，很静', tip: '宀+叔=寂' },
+        { word: '飞舞', py: 'fēi wǔ', meaning: '像跳舞似的在空中飞', tip: '“舞”中间有四竖！' },
+        { word: '柔和', py: 'róu hé', meaning: '温和柔软', tip: '矛+木=柔' },
+        { word: '怀抱', py: 'huái bào', meaning: '胸怀拥抱', tip: '忄+不=怀' },
+        { word: '沉睡', py: 'chén shuì', meaning: '熟睡', tip: '目+垂=睡' },
+        { word: '梦幻', py: 'mèng huàn', meaning: '如梦似幻', tip: '“幻”左边幺，右边横折钩（不是幼！）' },
+        { word: '人山人海', py: 'rén shān rén hǎi', meaning: '人群如山似海，形容人极多', tip: '注意“海”字里面两点' },
+        { word: '风平浪静', py: 'fēng píng làng jìng', meaning: '没有风浪，水面平静', tip: '潮来前的江面' },
+        { word: '齐头并进', py: 'qí tóu bìng jìn', meaning: '并排一起向前冲', tip: '“进”里面是井' },
+        { word: '浩浩荡荡', py: 'hào hào dàng dàng', meaning: '水势广大壮阔的样子', tip: '“荡”草字头下是汤' },
+        { word: '密密麻麻', py: 'mì mì má má', meaning: '又多又密', tip: '山字底“密”，广字头下两木“麻”' }
+      ],
+      u24: [
+        { word: '豌豆', py: 'wān dòu', meaning: '一种豆类植物', tip: '豆字旁“豌”' },
+        { word: '僵硬', py: 'jiāng yìng', meaning: '不能灵活活动', tip: '亻+三横两田=僵' },
+        { word: '舒适', py: 'shū shì', meaning: '舒服安适', tip: '舍+予=舒（无撇！）' },
+        { word: '研究', py: 'yán jiū', meaning: '钻研探索', tip: '穴宝盖+九=究' },
+        { word: '驾驶', py: 'jià shǐ', meaning: '操纵车船飞机行驶', tip: '加+马=驾，马+史=驶' },
+        { word: '奥秘', py: 'ào mì', meaning: '深奥的秘密', tip: '“秘”禾字旁+必' },
+        { word: '嫩红', py: 'nèn hóng', meaning: '浅淡娇嫩的红色', tip: '女+束+攵=嫩' },
+        { word: '重叠', py: 'chóng dié', meaning: '一层层堆叠在一起', tip: '“叠”上面三个“又”！' },
+        { word: '空隙', py: 'kòng xì', meaning: '中间空着的地方', tip: '阝+小+日+小=隙' },
+        { word: '慎重', py: 'shèn zhòng', meaning: '谨慎认真', tip: '忄+真（三横）=慎' },
+        { word: '隐蔽', py: 'yǐn bì', meaning: '借旁的事物来遮掩', tip: '“蔽”草字头+敝' },
+        { word: '随遇而安', py: 'suí yù ér ān', meaning: '在任何环境中都能满足安适', tip: '“遇”里面是禺' },
+        { word: '滋润', py: 'zī rùn', meaning: '湿润、增添水分', tip: '两个都是三点水！' },
+        { word: '悲惨', py: 'bēi cǎn', meaning: '处境极其痛苦令人伤心', tip: '非+心=悲，忄+参=惨' },
+        { word: '精疲力竭', py: 'jīng pí lì jié', meaning: '非常疲乏，力气用尽', tip: '立+曷=竭' },
+        { word: '违抗', py: 'wéi kàng', meaning: '违背反抗', tip: '韦+辶=违，扌+亢=抗' }
+      ],
+      u58: [
+        { word: '攀登', py: 'pān dēng', meaning: '抓住东西向上爬', tip: '“攀”上面木爻木+大+手' },
+        { word: '颤抖', py: 'chàn dǒu', meaning: '哆嗦发抖', tip: '亶+页=颤' },
+        { word: '搏斗', py: 'bó dòu', meaning: '激烈地对打较量', tip: '扌+尃（右上有点！）' },
+        { word: '庞大', py: 'páng dà', meaning: '体形或规模很大', tip: '广+龙=庞' },
+        { word: '无可奈何', py: 'wú kě nài hé', meaning: '没有办法，只好这样', tip: '“奈”大+示（不是禾！）' },
+        { word: '殷切', py: 'yīn qiè', meaning: '深厚而急切', tip: '右边是几+又=殳' },
+        { word: '溃败', py: 'kuì bài', meaning: '被打垮而逃散', tip: '氵+贵=溃' },
+        { word: '自豪', py: 'zì háo', meaning: '感到光荣骄傲', tip: '“豪”下面不是“家”，注意顶部高字头' },
+        { word: '重整旗鼓', py: 'chóng zhěng qí gǔ', meaning: '失败后重新振作再来', tip: '“整”=束+攵+正' },
+        { word: '清晰', py: 'qīng xī', meaning: '清楚明白', tip: '木+斤=析' },
+        { word: '胸怀', py: 'xiōng huái', meaning: '胸襟抱负', tip: '竖心旁“怀”' },
+        { word: '赞叹', py: 'zàn tàn', meaning: '称赞感叹', tip: '两个“先”+贝=赞' },
+        { word: '灌溉', py: 'guàn gài', meaning: '引水浇地', tip: '氵+艹+口口+隹=灌' },
+        { word: '饶恕', py: 'ráo shù', meaning: '宽恕原谅', tip: '“饶”右上无点！“恕”如+心' },
+        { word: '徒弟', py: 'tú dì', meaning: '跟师傅学本领的人', tip: '彳+走=徒' },
+        { word: '面如土色', py: 'miàn rú tǔ sè', meaning: '吓得脸色像泥土一样灰白', tip: '形容极度惊恐' }
+      ]
+    };
+
+    const POEMS_DATA = [
+      {
+        id: 'zeng_liujingwen',
+        title: '赠刘景文',
+        author: '[宋] 苏轼',
+        badge: '🔥 一单元练习单真错重练',
+        lines: [
+          { text: '荷尽已无擎雨盖', py: 'hé jìn yǐ wú qíng yǔ gài', trans: '荷花凋谢，连那擎雨的荷叶也已经枯萎没有了。' },
+          { text: '菊残犹有傲霜枝', py: 'jú cán yóu yǒu ào shuāng zhī', trans: '菊花虽然残败了，但还有不怕寒霜的枝干挺立着。' },
+          { text: '一年好景君须记', py: 'yī nián hǎo jǐng jūn xū jì', trans: '一年中最好的光景，您一定要牢牢记住啊！' },
+          { text: '最是橙黄橘绿时', py: 'zuì shì chéng huáng jú lǜ shí', trans: '那就是橙子金黄、橘子青绿的秋末冬初时节！' }
+        ],
+        scene: '🖼️ 画面电影：深秋初冬，池塘里荷花枯了，但菊枝依然挺立抗霜；果园里挂满金黄的橙子和青绿的橘子，满眼丰收！苏轼借这幅画鼓励好朋友刘景文：别为眼前的萧条低落，人生正值硕果累累的好时节！',
+        gloss: [
+          { k: '擎（qíng）', v: '举，向上托。“擎雨盖”指荷叶像撑起的雨伞。' },
+          { k: '犹（yóu）', v: '还，仍然！（千万别答成“有”！“犹有”=还有）' },
+          { k: '傲霜', v: '不怕霜冻，在寒霜中傲然挺立！（别只答“霜”）' },
+          { k: '君', v: '您，这里指苏轼的好朋友刘景文。' }
+        ],
+        blanks: [
+          { lineIdx: 0, charIdx: 2, ans: '已', distractors: ['己', '巳'], tip: '“已经”用半封口的【已】！不是“自己”的己！' },
+          { lineIdx: 0, charIdx: 4, ans: '擎', distractors: ['警', '敬'], tip: '向上托举用手，底下是“手”字的【擎】！' },
+          { lineIdx: 1, charIdx: 2, ans: '犹', distractors: ['由', '优'], tip: '【犹】=还、仍然！反犬旁+尤。' },
+          { lineIdx: 1, charIdx: 4, ans: '傲', distractors: ['熬', '敖'], tip: '【傲霜】单人旁+敖，不怕霜冻！' },
+          { lineIdx: 2, charIdx: 0, ans: '一', distractors: ['这', '全'], tip: '别漏掉句首的【一】！是“一年好景君须记”！' },
+          { lineIdx: 3, charIdx: 2, ans: '橙', distractors: ['澄', '登'], tip: '橙子是树木结的果子，用木字旁【橙】！' }
+        ],
+        quizzes: [
+          { q: '诗中勉励友人乐观向上、不要因一时困顿而意志消沉的两句是？', options: ['一年好景君须记，最是橙黄橘绿时。', '荷尽已无擎雨盖，菊残犹有傲霜枝。'], ans: 0, exp: '注意区分！前两句写秋末荷尽菊残的景象；后两句【一年好景君须记，最是橙黄橘绿时】才是直接勉励友人珍惜硕果、乐观向上的名句！' },
+          { q: '“菊残犹有傲霜枝”中，“犹”的意思是？', options: ['还、仍然', '拥有', '好像'], ans: 0, exp: '“犹”=“还、仍然”，“犹有”合起来才是“还有”！' },
+          { q: '“傲霜”的意思是？', options: ['不怕霜冻，傲然挺立', '寒冷的白霜', '骄傲自大'], ans: 0, exp: '“傲霜”赞美菊枝不怕霜冻、坚强不屈的品格！' }
+        ]
+      },
+      {
+        id: 'lu_chai',
+        title: '鹿柴',
+        author: '[唐] 王维',
+        badge: '一单元 · 日积月累',
+        lines: [
+          { text: '空山不见人', py: 'kōng shān bú jiàn rén', trans: '幽静的深山里看不见一个人影，' },
+          { text: '但闻人语响', py: 'dàn wén rén yǔ xiǎng', trans: '只听见远处传来有人说话的回声。' },
+          { text: '返景入深林', py: 'fǎn jǐng rù shēn lín', trans: '傍晚夕阳的余晖返照进幽深的树林，' },
+          { text: '复照青苔上', py: 'fù zhào qīng tái shàng', trans: '又洒落在林间绿油油的青苔上面。' }
+        ],
+        scene: '🖼️ 画面电影：傍晚空旷的树林静悄悄，远处隐约传来一两声说话声（以动衬静！），一束金色的夕阳光斜照在青苔上，更显得树林幽静。',
+        gloss: [
+          { k: '柴（zhài）', v: '同“寨”，用树枝围成的栅栏，这里指地名。注意读 zhài！' },
+          { k: '但闻', v: '只听见。“但”=只，“闻”=听见。' },
+          { k: '返景（jǐng）', v: '夕阳返照的光。“景”指日光。' }
+        ],
+        blanks: [
+          { lineIdx: 1, charIdx: 0, ans: '但', distractors: ['旦', '担'], tip: '【但】在这里是“只”的意思（但闻=只听见）。' },
+          { lineIdx: 2, charIdx: 0, ans: '返', distractors: ['反', '饭'], tip: '夕阳光折返照进树林，用走之底【返】！' },
+          { lineIdx: 2, charIdx: 1, ans: '景', distractors: ['影', '京'], tip: '【返景】指日光，不是“返影”！' },
+          { lineIdx: 3, charIdx: 3, ans: '苔', distractors: ['台', '抬'], tip: '青苔是植物，戴草字头【苔】！' }
+        ],
+        quizzes: [
+          { q: '诗中“以声衬静”，用人说话的声音反衬深山幽静的两句是？', options: ['空山不见人，但闻人语响。', '返景入深林，复照青苔上。'], ans: 0, exp: '听见远处一点人语声，反而更凸显深山无人、万籁俱寂！' },
+          { q: '“鹿柴”的“柴”在这里应该怎么读？', options: ['zhài', 'chái', 'cái'], ans: 0, exp: '“柴”同“寨”，读 zhài！' }
+        ]
+      },
+      {
+        id: 'mu_jiang_yin',
+        title: '暮江吟',
+        author: '[唐] 白居易',
+        badge: '三单元 · 必背古诗',
+        lines: [
+          { text: '一道残阳铺水中', py: 'yī dào cán yáng pū shuǐ zhōng', trans: '傍晚时分，一道夕阳斜斜地铺洒在江面上，' },
+          { text: '半江瑟瑟半江红', py: 'bàn jiāng sè sè bàn jiāng hóng', trans: '江水一半呈现青绿色，一半映成了鲜红色。' },
+          { text: '可怜九月初三夜', py: 'kě lián jiǔ yuè chū sān yè', trans: '九月初三的夜晚多么可爱迷人啊，' },
+          { text: '露似真珠月似弓', py: 'lù sì zhēn zhū yuè sì gōng', trans: '草叶上的露珠像圆润的珍珠，弯月像一张精致的小弓。' }
+        ],
+        scene: '🖼️ 画面电影：傍晚的江面被斜阳染成“一半碧绿、一半火红”；入夜后，草叶挂满晶莹露珠，天边挂着一弯初三新月。',
+        gloss: [
+          { k: '铺', v: '夕阳斜照，轻轻铺展在江面上，写出夕阳柔和。' },
+          { k: '瑟瑟', v: '形容未受残阳照射的江水所呈现的青绿色。' },
+          { k: '可怜', v: '可爱！（不是“值得同情”！）' },
+          { k: '真珠', v: '即珍珠，四上教材原文写作【真珠】！' }
+        ],
+        blanks: [
+          { lineIdx: 0, charIdx: 4, ans: '铺', distractors: ['照', '射'], tip: '夕阳柔和斜射，用【铺】字最精妙！' },
+          { lineIdx: 1, charIdx: 2, ans: '瑟', distractors: ['琴', '色'], tip: '【瑟瑟】两个王字头+必，表青绿色！' },
+          { lineIdx: 3, charIdx: 2, ans: '真', distractors: ['珍', '针'], tip: '超级大坑！课本原文是【真珠】，别写成珍珠！' }
+        ],
+        quizzes: [
+          { q: '“可怜九月初三夜”中，“可怜”的意思是？', options: ['可爱', '令人同情', '孤单冷清'], ans: 0, exp: '古诗中“可怜”常指“可爱”，表达诗人对秋江夜景的喜爱！' },
+          { q: '诗中运用了两个绝妙比喻，描绘秋夜露珠与弯月的诗句是？', options: ['露似真珠月似弓。', '半江瑟瑟半江红。'], ans: 0, exp: '把露珠比作真珠，把初三新月比作弯弓！' }
+        ]
+      },
+      {
+        id: 'ti_xilinbi',
+        title: '题西林壁',
+        author: '[宋] 苏轼',
+        badge: '三单元 · 必背哲理诗',
+        lines: [
+          { text: '横看成岭侧成峰', py: 'héng kàn chéng lǐng cè chéng fēng', trans: '从正面看庐山是连绵的山岭，从侧面看是高耸的山峰，' },
+          { text: '远近高低各不同', py: 'yuǎn jìn gāo dī gè bù tóng', trans: '从远处、近处、高处、低处看，庐山呈现出各种不同的样子。' },
+          { text: '不识庐山真面目', py: 'bù shí lú shān zhēn miàn mù', trans: '之所以认不清庐山真正的样子，' },
+          { text: '只缘身在此山中', py: 'zhǐ yuán shēn zài cǐ shān zhōng', trans: '只是因为我自己就身处在这座山里面啊！' }
+        ],
+        scene: '🖼️ 画面电影：游人站在庐山脚下、山腰、山顶绕着看，每换一个角度山就变一个形状——原来人站在局内，反而看不清全貌！',
+        gloss: [
+          { k: '题', v: '书写，题写（写在西林寺墙壁上）。' },
+          { k: '缘', v: '因为！（只缘 = 只因为）' },
+          { k: '真面目', v: '庐山的真实全貌。' }
+        ],
+        blanks: [
+          { lineIdx: 0, charIdx: 3, ans: '岭', distractors: ['领', '冷'], tip: '山岭用山字旁【岭】！' },
+          { lineIdx: 2, charIdx: 2, ans: '庐', distractors: ['炉', '芦'], tip: '【庐山】广字头+户，别写成火字旁“炉”！' },
+          { lineIdx: 3, charIdx: 1, ans: '缘', distractors: ['原', '源'], tip: '【只缘】=只因为，绞丝旁【缘】！' }
+        ],
+        quizzes: [
+          { q: '俗话说“当局者迷，旁观者清”，《题西林壁》中蕴含同样道理的诗句是？', options: ['不识庐山真面目，只缘身在此山中。', '横看成岭侧成峰，远近高低各不同。'], ans: 0, exp: '身在山中反而看不清全貌，这就是“当局者迷”的哲理！' },
+          { q: '“只缘身在此山中”的“缘”意思是？', options: ['因为', '缘分', '边缘'], ans: 0, exp: '“缘”=“因为”！' }
+        ]
+      },
+      {
+        id: 'xue_mei',
+        title: '雪梅',
+        author: '[宋] 卢钺',
+        badge: '三单元 · 必背古诗',
+        lines: [
+          { text: '梅雪争春未肯降', py: 'méi xuě zhēng chūn wèi kěn xiáng', trans: '梅花和白雪互相争着报春，谁也不肯服输，' },
+          { text: '骚人阁笔费评章', py: 'sāo rén gé bǐ fèi píng zhāng', trans: '诗人放下笔，绞尽脑汁也难评出谁更好。' },
+          { text: '梅须逊雪三分白', py: 'méi xū xùn xuě sān fēn bái', trans: '梅花确实比白雪差了三分洁白，' },
+          { text: '雪却输梅一段香', py: 'xuě què shū méi yī duàn xiāng', trans: '但白雪却输给了梅花一段沁人心脾的幽香！' }
+        ],
+        scene: '🖼️ 画面电影：冬末春初，雪花和梅花吵着谁最美，诗人想了半天笑道：雪更白，梅更香，各有各的长处呀！',
+        gloss: [
+          { k: '降（xiáng）', v: '服输！（注意读 xiáng，不读 jiàng！）' },
+          { k: '骚人', v: '诗人。' },
+          { k: '阁笔', v: '同“搁”，放下笔。注意课本写作【阁】！' },
+          { k: '逊', v: '不及，比不上。' }
+        ],
+        blanks: [
+          { lineIdx: 0, charIdx: 6, ans: '降', distractors: ['讲', '将'], tip: '【降】读 xiáng，服输！' },
+          { lineIdx: 1, charIdx: 2, ans: '阁', distractors: ['搁', '格'], tip: '课本原文是【阁笔】（门+各）！' },
+          { lineIdx: 2, charIdx: 2, ans: '逊', distractors: ['迅', '讯'], tip: '【逊】=比不上，孙+辶=逊！' }
+        ],
+        quizzes: [
+          { q: '《雪梅》中告诉我们“尺有所短，寸有所长，事物各有优缺点”的诗句是？', options: ['梅须逊雪三分白，雪却输梅一段香。', '梅雪争春未肯降，骚人阁笔费评章。'], ans: 0, exp: '雪胜在洁白，梅胜在清香，正说明人各有所长、各有所短！' },
+          { q: '“梅雪争春未肯降”中，“降”的正确读音和意思是？', options: ['xiáng，服输', 'jiàng，降落'], ans: 0, exp: '梅和雪争春谁都不肯服输，读 xiáng！' }
+        ]
+      },
+      {
+        id: 'chang_e',
+        title: '嫦娥',
+        author: '[唐] 李商隐',
+        badge: '四单元 · 日积月累',
+        lines: [
+          { text: '云母屏风烛影深', py: 'yún mǔ píng fēng zhú yǐng shēn', trans: '云母屏风上，烛光的影子越来越暗淡深沉，' },
+          { text: '长河渐落晓星沉', py: 'cháng hé jiàn luò xiǎo xīng chén', trans: '天上的银河渐渐西斜，晨星也快要沉落了。' },
+          { text: '嫦娥应悔偷灵药', py: 'cháng é yīng huǐ tōu líng yào', trans: '月宫里的嫦娥一定后悔当年偷吃了长生灵药，' },
+          { text: '碧海青天夜夜心', py: 'bì hǎi qīng tiān yè yè xīn', trans: '如今只能对着碧海青天，夜夜独自寂寞思念啊。' }
+        ],
+        scene: '🖼️ 画面电影：夜深了，银河西斜、晨星渐沉，望着清冷的月亮，想到广寒宫里孤单的嫦娥一定后悔偷吃灵药了。',
+        gloss: [
+          { k: '长河', v: '银河！' },
+          { k: '晓星', v: '拂晓时的星星（晨星）。' },
+          { k: '碧海青天', v: '指月宫外辽阔清冷的天空与大海，衬托孤独。' }
+        ],
+        blanks: [
+          { lineIdx: 0, charIdx: 2, ans: '屏', distractors: ['平', '瓶'], tip: '【屏风】尸+并=屏！' },
+          { lineIdx: 1, charIdx: 2, ans: '渐', distractors: ['见', '间'], tip: '慢慢落下是【渐落】！' },
+          { lineIdx: 2, charIdx: 3, ans: '悔', distractors: ['海', '每'], tip: '心里后悔用竖心旁【悔】！' },
+          { lineIdx: 3, charIdx: 0, ans: '碧', distractors: ['壁', '避'], tip: '【碧海】王+白+石=碧！' }
+        ],
+        quizzes: [
+          { q: '诗中写嫦娥在清冷月宫孤单寂寞、后悔不已的两句是？', options: ['嫦娥应悔偷灵药，碧海青天夜夜心。', '云母屏风烛影深，长河渐落晓星沉。'], ans: 0, exp: '后两句直抒嫦娥孤守月宫的悔恨与孤寂！' }
+        ]
+      },
+      {
+        id: 'chu_sai',
+        title: '出塞',
+        author: '[唐] 王昌龄',
+        badge: '七单元 · 必背边塞诗',
+        lines: [
+          { text: '秦时明月汉时关', py: 'qín shí míng yuè hàn shí guān', trans: '依旧是秦汉时期的明月照耀着古老的边关，' },
+          { text: '万里长征人未还', py: 'wàn lǐ cháng zhēng rén wèi huán', trans: '守边出征万里之外的将士们至今还没有平安归来。' },
+          { text: '但使龙城飞将在', py: 'dàn shǐ lóng chéng fēi jiàng zài', trans: '只要汉朝的飞将军李广如今还健在，' },
+          { text: '不教胡马度阴山', py: 'bù jiào hú mǎ dù yīn shān', trans: '就绝不会让敌人的战马越过阴山半步！' }
+        ],
+        scene: '🖼️ 画面电影：明月照耀千年边关，守边战士远离家乡；诗人豪情万丈地呼唤：要是有飞将军李广守边，绝不让敌人越过阴山！',
+        gloss: [
+          { k: '但使', v: '只要。' },
+          { k: '龙城飞将', v: '汉朝名将李广（也泛指英勇善战的名将）。' },
+          { k: '不教（jiào）', v: '不让！注意读 jiào！' },
+          { k: '度', v: '越过（不是三点水的“渡”！）。' }
+        ],
+        blanks: [
+          { lineIdx: 0, charIdx: 0, ans: '秦', distractors: ['泰', '春'], tip: '【秦】下面是“禾”！不是“水”（泰）也不是“日”（春）。' },
+          { lineIdx: 2, charIdx: 0, ans: '但', distractors: ['担', '单'], tip: '【但使】=只要。' },
+          { lineIdx: 3, charIdx: 1, ans: '教', distractors: ['叫', '交'], tip: '【不教】=不让，读 jiào！' },
+          { lineIdx: 3, charIdx: 4, ans: '度', distractors: ['渡', '镀'], tip: '越过阴山用【度】，山不是河不用三点水！' }
+        ],
+        quizzes: [
+          { q: '《出塞》中表达诗人渴望良将守边、平息战乱豪情的两句是？', options: ['但使龙城飞将在，不教胡马度阴山。', '秦时明月汉时关，万里长征人未还。'], ans: 0, exp: '后两句呼唤名将守卫边疆、保家卫国！' },
+          { q: '“不教胡马度阴山”中，“教”的意思是？', options: ['令、使、让', '教导', '宗教'], ans: 0, exp: '“不教”=“不让”，读 jiào！' }
+        ]
+      },
+      {
+        id: 'liangzhou_ci',
+        title: '凉州词',
+        author: '[唐] 王翰',
+        badge: '七单元 · 必背边塞诗',
+        lines: [
+          { text: '葡萄美酒夜光杯', py: 'pú táo měi jiǔ yè guāng bēi', trans: '精致的夜光杯里盛满了甘甜醇香的葡萄酒，' },
+          { text: '欲饮琵琶马上催', py: 'yù yǐn pí pá mǎ shàng cuī', trans: '正要举杯痛饮，马背上的琵琶声急促地催促出征。' },
+          { text: '醉卧沙场君莫笑', py: 'zuì wò shā chǎng jūn mò xiào', trans: '如果醉倒在战场上，请你千万不要笑话我，' },
+          { text: '古来征战几人回', py: 'gǔ lái zhēng zhàn jǐ rén huí', trans: '自古以来奔赴战场拼杀的人，有几个能活着回来呢？' }
+        ],
+        scene: '🖼️ 画面电影：大漠星空下，将士们端起夜光杯豪饮葡萄酒，战马琵琶声响起，他们笑着说：就算醉倒沙场也无所畏惧！',
+        gloss: [
+          { k: '欲饮', v: '正要举杯喝酒。' },
+          { k: '沙场', v: '战场！' },
+          { k: '君莫笑', v: '你不要笑话。' }
+        ],
+        blanks: [
+          { lineIdx: 0, charIdx: 0, ans: '葡', distractors: ['蒲', '铺'], tip: '【葡萄】都是草字头！' },
+          { lineIdx: 1, charIdx: 6, ans: '催', distractors: ['摧', '崔'], tip: '催促出征用单人旁【催】！' },
+          { lineIdx: 2, charIdx: 0, ans: '醉', distractors: ['碎', '翠'], tip: '喝醉酒用酉字旁【醉】！' }
+        ],
+        quizzes: [
+          { q: '体现边关将士看淡生死、豪迈悲壮气概的两句是？', options: ['醉卧沙场君莫笑，古来征战几人回？', '葡萄美酒夜光杯，欲饮琵琶马上催。'], ans: 0, exp: '反问“古来征战几人回”，尽显将士视死如归的豪情！' }
+        ]
+      },
+      {
+        id: 'xiari_jueju',
+        title: '夏日绝句',
+        author: '[宋] 李清照',
+        badge: '七单元 · 必背爱国诗',
+        lines: [
+          { text: '生当作人杰', py: 'shēng dāng zuò rén jié', trans: '活着就要当人中的豪杰，' },
+          { text: '死亦为鬼雄', py: 'sǐ yì wéi guǐ xióng', trans: '死了也要做鬼中的英雄！' },
+          { text: '至今思项羽', py: 'zhì jīn sī xiàng yǔ', trans: '直到今天人们仍然怀念西楚霸王项羽，' },
+          { text: '不肯过江东', py: 'bù kěn guò jiāng dōng', trans: '只因他宁死也不肯偷生逃回江东。' }
+        ],
+        scene: '🖼️ 画面电影：女词人李清照掷地有声地宣告自己的人生信条——生为人杰，死为鬼雄，歌颂宁折不弯的英雄气节！',
+        gloss: [
+          { k: '人杰', v: '人中的豪杰。' },
+          { k: '亦', v: '也！（死亦为鬼雄 = 死了也要做鬼雄）' },
+          { k: '项羽', v: '秦末西楚霸王，兵败乌江不肯苟活。' }
+        ],
+        blanks: [
+          { lineIdx: 0, charIdx: 4, ans: '杰', distractors: ['节', '结'], tip: '人中豪杰用四点底【杰】！' },
+          { lineIdx: 1, charIdx: 1, ans: '亦', distractors: ['以', '意'], tip: '【亦】=也！' },
+          { lineIdx: 1, charIdx: 4, ans: '雄', distractors: ['熊', '胸'], tip: '英雄的【雄】右边是四横的“隹”！' }
+        ],
+        quizzes: [
+          { q: '《夏日绝句》中写明正确人生观、展现浩然正气的千古名句是？', options: ['生当作人杰，死亦为鬼雄。', '至今思项羽，不肯过江东。'], ans: 0, exp: '“生当作人杰，死亦为鬼雄”短短十个字，气吞山河！' }
+        ]
+      },
+      {
+        id: 'bie_dongda',
+        title: '别董大',
+        author: '[唐] 高适',
+        badge: '七单元 · 日积月累',
+        lines: [
+          { text: '千里黄云白日曛', py: 'qiān lǐ huáng yún bái rì xūn', trans: '千里黄沙漫天云暗，太阳变得昏黄暗淡，' },
+          { text: '北风吹雁雪纷纷', py: 'běi fēng chuī yàn xuě fēn fēn', trans: '呼啸的北风吹着南飞的大雁，大雪纷纷扬扬。' },
+          { text: '莫愁前路无知己', py: 'mò chóu qián lù wú zhī jǐ', trans: '不要发愁前面的路上没有了解你的知心朋友，' },
+          { text: '天下谁人不识君', py: 'tiān xià shuí rén bù shí jūn', trans: '天下哪个人不认识您这位大音乐家呢！' }
+        ],
+        scene: '🖼️ 画面电影：北风大雪中送别老友董大，天气虽冷，但高适拍着朋友的肩膀豪迈安慰：别愁前路没知己，天下谁不认识你！',
+        gloss: [
+          { k: '曛（xūn）', v: '昏暗（太阳被黄沙遮得昏黄）。' },
+          { k: '知己', v: '了解自己、彼此知心的朋友。注意是全开口【己】！' },
+          { k: '君', v: '您，指董大（董庭兰）。' }
+        ],
+        blanks: [
+          { lineIdx: 0, charIdx: 6, ans: '曛', distractors: ['熏', '勋'], tip: '太阳变得昏暗，有日字旁【曛】！' },
+          { lineIdx: 1, charIdx: 3, ans: '雁', distractors: ['燕', '厌'], tip: '北风吹南飞的大【雁】（厂+亻+隹）！' },
+          { lineIdx: 2, charIdx: 6, ans: '己', distractors: ['已', '巳'], tip: '【知己】是了解“自己”的人，用全开口【己】！' }
+        ],
+        quizzes: [
+          { q: '朋友要转学去新城市有些担心孤单，你可以用哪两句诗鼓励他？', options: ['莫愁前路无知己，天下谁人不识君？', '千里黄云白日曛，北风吹雁雪纷纷。'], ans: 0, exp: '送别慰勉名句，豪迈乐观，充满力量！' }
+        ]
+      }
+    ];
+
+    const PASSAGE_SEGMENTS = [
+      { text: '那条白线很快地向我们移来，', blank: false },
+      { text: '逐渐拉长', blank: true },
+      { text: '，变粗，', blank: false },
+      { text: '横贯江面', blank: true },
+      { text: '。再近些，只见', blank: false },
+      { text: '白浪翻滚', blank: true },
+      { text: '，形成一堵', blank: false },
+      { text: '两丈多高的水墙', blank: true },
+      { text: '。浪潮越来越近，', blank: false },
+      { text: '犹如千万匹白色战马齐头并进', blank: true },
+      { text: '，', blank: false },
+      { text: '浩浩荡荡', blank: true },
+      { text: '地飞奔而来；那声音如同', blank: false },
+      { text: '山崩地裂', blank: true },
+      { text: '，好像大地都被震得', blank: false },
+      { text: '颤动起来', blank: true },
+      { text: '。', blank: false }
+    ];
+
+    // 艾宾浩斯 5 级间隔（毫秒）：Lv1=10分钟, Lv2=1天, Lv3=3天, Lv4=7天, Lv5=毕业
+    const EBB_LEVELS = [
+      { lv: 1, name: 'Lv.1 新错题', label: '10分钟后复查', ms: 10 * 60 * 1000, bg: 'bg-rose-50', border: 'border-rose-300', text: 'text-rose-700', emoji: '🔴' },
+      { lv: 2, name: 'Lv.2 有印象', label: '1 天后复查', ms: 24 * 60 * 60 * 1000, bg: 'bg-orange-50', border: 'border-orange-300', text: 'text-orange-700', emoji: '🟠' },
+      { lv: 3, name: 'Lv.3 较熟悉', label: '3 天后复查', ms: 3 * 24 * 60 * 60 * 1000, bg: 'bg-amber-50', border: 'border-amber-300', text: 'text-amber-700', emoji: '🟡' },
+      { lv: 4, name: 'Lv.4 很稳固', label: '7 天后复查', ms: 7 * 24 * 60 * 60 * 1000, bg: 'bg-sky-50', border: 'border-sky-300', text: 'text-sky-700', emoji: '🔵' },
+      { lv: 5, name: 'Lv.5 已牢记', label: '毕业勋章🏅', ms: Infinity, bg: 'bg-emerald-50', border: 'border-emerald-300', text: 'text-emerald-700', emoji: '🏅' }
+    ];
+
+    const DEFAULT_MISTAKE_SEEDS = [
+      { id: 'seed_huai', type: '词语', front: 'huái bào（妈妈温暖的___）', answer: '怀抱', tip: '竖心旁【怀】（心里温暖），别写成木字旁“杯”！', lv: 1, nextReview: 0 },
+      { id: 'seed_mi', type: '词语', front: 'mì fēng（采花酿蜜的小昆虫）', answer: '蜜蜂', tip: '【蜜】下面是“虫”不是“山”！茂密才用山字底。', lv: 1, nextReview: 0 },
+      { id: 'seed_bo', type: '词语', front: 'bō luó（酸甜多汁的水果）', answer: '菠萝', tip: '植物水果戴草帽，【菠】【萝】都是草字头“艹”！', lv: 1, nextReview: 0 },
+      { id: 'seed_ju', type: '词语', front: 'jù shuō（有依据地听说）', answer: '据说', tip: '提手旁【据】+说，别写成“句首”！', lv: 1, nextReview: 0 },
+      { id: 'seed_yi', type: '词语', front: 'yì lì（像大山一样高耸稳固站立）', answer: '屹立', tip: '山字旁+乞=【屹】（读 yì，右边只有一横）。', lv: 1, nextReview: 0 },
+      { id: 'seed_rou', type: '词语', front: 'róu hé（温暖___的月光）', answer: '柔和', tip: '【柔】=上“矛”（带撇！）+下“木”。', lv: 1, nextReview: 0 },
+      { id: 'seed_shui', type: '词语', front: 'chén shuì（睡得很熟）', answer: '沉睡', tip: '【睡】=目+垂（四横两短竖，眼皮往下垂）。', lv: 1, nextReview: 0 },
+      { id: 'seed_lie', type: '词语', front: 'shān bēng dì liè（声音极大，大地颤动）', answer: '山崩地裂', tip: '【裂】=上“列”+下“衣”（布和衣服撕裂开！）。', lv: 1, nextReview: 0 },
+      { id: 'seed_di', type: '词语', front: 'dī shēng xì yǔ（放低声音轻轻说话）', answer: '低声细语', tip: '【低】最下面藏着一颗小石头（点），千万别漏！', lv: 1, nextReview: 0 },
+      { id: 'seed_zhen', type: '词语', front: 'zhèn ěr yù lóng（声音大得快把耳朵震聋）', answer: '震耳欲聋', tip: '【震】=雨字头+辰（打雷震动）。', lv: 1, nextReview: 0 },
+      { id: 'seed_ni', type: '词语', front: '把星星写得会眨眼，叫什么修辞手法？', answer: '拟人', tip: '提手旁【拟】（模仿比拟），不是单人旁“似人”！', lv: 1, nextReview: 0 },
+      { id: 'seed_poem1', type: '古诗/课文', front: '《赠刘景文》第一句：荷尽（ ）无擎雨盖', answer: '已（荷尽已无擎雨盖）', tip: '半封口【已】=已经；全开口【己】=自己！', lv: 1, nextReview: 0 },
+      { id: 'seed_poem2', type: '古诗/课文', front: '《赠刘景文》中勉励友人乐观向上、不要意志消沉的两句是？', answer: '一年好景君须记，最是橙黄橘绿时。', tip: '是后两句！别漏掉开头的【一】和【最是】！', lv: 1, nextReview: 0 },
+      { id: 'seed_poem3', type: '古诗/课文', front: '“菊残犹有傲霜枝”中，“犹”和“傲霜”分别是什么意思？', answer: '犹=还、仍然；傲霜=不怕霜冻', tip: '“犹有”=还有，别把“犹”答成“有”！', lv: 1, nextReview: 0 }
+    ];
+
+    // =========================================================================
+    // 2. 全局状态 & LocalStorage 持久化
+    // =========================================================================
+    const STORAGE_KEY = 'kids_edu_chinese_g4_memory_v1';
+    let appState = loadState();
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (Array.isArray(parsed.mistakes)) {
+            return {
+              stars: Number(parsed.stars) || 0,
+              masteredChars: Array.isArray(parsed.masteredChars) ? parsed.masteredChars : [],
+              mistakes: parsed.mistakes
+            };
+          }
+        }
+      } catch (e) {}
+      return {
+        stars: 0,
+        masteredChars: [],
+        mistakes: DEFAULT_MISTAKE_SEEDS.map(x => ({ ...x }))
+      };
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
+      } catch (e) {}
+      updateHeaderStats();
+    }
+
+    function addStars(n = 1) {
+      appState.stars += n;
+      saveState();
+    }
+
+    function updateHeaderStats() {
+      const now = Date.now();
+      const dueCount = appState.mistakes.filter(c => c.lv < 5 && (c.nextReview || 0) <= now).length;
+      const masteredCount = appState.mistakes.filter(c => c.lv >= 5).length + appState.masteredChars.length;
+      document.getElementById('stat-stars').textContent = appState.stars;
+      document.getElementById('stat-due').textContent = dueCount;
+      document.getElementById('stat-mastered').textContent = masteredCount;
+
+      const badge = document.getElementById('nav-due-badge');
+      if (dueCount > 0) {
+        badge.textContent = dueCount;
+        badge.classList.remove('hidden');
+      } else {
+        badge.classList.add('hidden');
+      }
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    // =========================================================================
+    // 3. 语音朗读（Web Speech API zh-CN） & 庆祝彩带
+    // =========================================================================
+    let speechRate = 0.88;
+    function speakText(text, times = 1) {
+      if (!('speechSynthesis' in window)) {
+        showToast('当前浏览器不支持语音播报，请看拼音提示练习哦～');
+        return;
+      }
+      window.speechSynthesis.cancel();
+      let count = 0;
+      const speakOnce = () => {
+        const u = new SpeechSynthesisUtterance(text);
+        u.lang = 'zh-CN';
+        u.rate = speechRate;
+        u.pitch = 1.02;
+        u.onend = () => {
+          count++;
+          if (count < times) {
+            setTimeout(speakOnce, 650);
+          }
+        };
+        window.speechSynthesis.speak(u);
+      };
+      speakOnce();
+    }
+
+    function showToast(msg) {
+      let el = document.getElementById('global-toast');
+      if (!el) {
+        el = document.createElement('div');
+        el.id = 'global-toast';
+        el.className = 'fixed bottom-6 left-1/2 -translate-x-1/2 z-50 bg-stone-800 text-white text-xs sm:text-sm font-black px-5 py-2.5 rounded-full shadow-lg transition-opacity duration-300';
+        document.body.appendChild(el);
+      }
+      el.textContent = msg;
+      el.style.opacity = '1';
+      clearTimeout(el._timer);
+      el._timer = setTimeout(() => { el.style.opacity = '0'; }, 2200);
+    }
+
+    function launchConfetti() {
+      const canvas = document.getElementById('confetti-canvas');
+      canvas.classList.remove('hidden');
+      const ctx = canvas.getContext('2d');
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+      const colors = ['#f43f5e', '#f59e0b', '#10b981', '#0ea5e9', '#8b5cf6'];
+      const pieces = Array.from({ length: 70 }, () => ({
+        x: Math.random() * canvas.width,
+        y: -20 - Math.random() * 140,
+        w: 8 + Math.random() * 6,
+        h: 5 + Math.random() * 4,
+        vx: (Math.random() - 0.5) * 4,
+        vy: 3 + Math.random() * 4,
+        rot: Math.random() * Math.PI * 2,
+        vrot: (Math.random() - 0.5) * 0.25,
+        color: colors[Math.floor(Math.random() * colors.length)]
+      }));
+      let frame = 0;
+      function tick() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        pieces.forEach(p => {
+          p.x += p.vx;
+          p.y += p.vy;
+          p.rot += p.vrot;
+          ctx.save();
+          ctx.translate(p.x, p.y);
+          ctx.rotate(p.rot);
+          ctx.fillStyle = p.color;
+          ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+          ctx.restore();
+        });
+        frame++;
+        if (frame < 85) {
+          requestAnimationFrame(tick);
+        } else {
+          canvas.classList.add('hidden');
+        }
+      }
+      tick();
+    }
+
+    function toggleGuideModal(show) {
+      document.getElementById('guide-modal').classList.toggle('hidden', !show);
+    }
+
+    // =========================================================================
+    // 4. 主导航切换
+    // =========================================================================
+    const TAB_THEMES = {
+      chars: 'bg-rose-500 text-white border-rose-500',
+      words: 'bg-amber-500 text-white border-amber-500',
+      poems: 'bg-emerald-500 text-white border-emerald-500',
+      ebbinghaus: 'bg-sky-500 text-white border-sky-500'
+    };
+
+    function switchMainTab(tab) {
+      ['chars', 'words', 'poems', 'ebbinghaus'].forEach(t => {
+        document.getElementById(`panel-${t}`).classList.toggle('hidden', t !== tab);
+        const btn = document.getElementById(`nav-${t}`);
+        btn.className = 'nav-btn flex items-center justify-center gap-1.5 py-3.5 px-2.5 rounded-2xl font-extrabold text-xs sm:text-base transition-all border-2 relative ' +
+          (t === tab ? `shadow-md ${TAB_THEMES[t]}` : 'shadow-sm bg-white text-stone-600 border-stone-200 hover:border-stone-400');
+      });
+      if (tab === 'chars') {
+        requestAnimationFrame(() => resizeCharCanvas());
+      } else if (tab === 'words' && !document.getElementById('word-sub-dictation').classList.contains('hidden')) {
+        requestAnimationFrame(() => buildDictationCanvases());
+      } else if (tab === 'ebbinghaus') {
+        renderEbbinghausDashboard();
+      }
+    }
+
+    // =========================================================================
+    // 5. 模块一：拆字密码局 + 米字格画板 + 火眼金睛
+    // =========================================================================
+    let currentCharGroup = 'u1';
+    let currentCharList = CHAR_DATA.filter(c => c.group === 'u1');
+    let currentCharIdx = 0;
+
+    function switchCharSub(sub) {
+      document.getElementById('char-sub-microscope').classList.toggle('hidden', sub !== 'microscope');
+      document.getElementById('char-sub-detective').classList.toggle('hidden', sub !== 'detective');
+      document.getElementById('char-group-filters').classList.toggle('hidden', sub !== 'microscope');
+
+      const btnM = document.getElementById('sub-char-microscope');
+      const btnD = document.getElementById('sub-char-detective');
+      btnM.className = sub === 'microscope'
+        ? 'px-4 py-2 rounded-xl text-xs sm:text-sm font-black bg-rose-500 text-white shadow-sm transition'
+        : 'px-4 py-2 rounded-xl text-xs sm:text-sm font-black bg-rose-50 text-rose-700 hover:bg-rose-100 transition';
+      btnD.className = sub === 'detective'
+        ? 'px-4 py-2 rounded-xl text-xs sm:text-sm font-black bg-rose-500 text-white shadow-sm transition'
+        : 'px-4 py-2 rounded-xl text-xs sm:text-sm font-black bg-rose-50 text-rose-700 hover:bg-rose-100 transition';
+
+      if (sub === 'microscope') requestAnimationFrame(() => resizeCharCanvas());
+    }
+
+    function filterCharGroup(grp) {
+      currentCharGroup = grp;
+      currentCharList = CHAR_DATA.filter(c => c.group === grp);
+      currentCharIdx = 0;
+      ['u1', 'u28'].forEach(g => {
+        const el = document.getElementById(`filter-char-${g}`);
+        el.className = g === grp
+          ? 'px-3 py-1.5 rounded-full text-xs font-extrabold bg-rose-100 text-rose-800 border border-rose-300'
+          : 'px-3 py-1.5 rounded-full text-xs font-extrabold bg-stone-100 text-stone-600 border border-stone-200 hover:bg-amber-50';
+      });
+      renderCharPicker();
+      renderCurrentChar();
+    }
+
+    function renderCharPicker() {
+      const grid = document.getElementById('char-picker-grid');
+      const masteredSet = new Set(appState.masteredChars);
+      const doneInGroup = currentCharList.filter(c => masteredSet.has(c.id)).length;
+      document.getElementById('char-progress-label').textContent = `已点亮 ${doneInGroup} / ${currentCharList.length} 字`;
+
+      grid.innerHTML = currentCharList.map((item, idx) => {
+        const active = idx === currentCharIdx;
+        const done = masteredSet.has(item.id);
+        return `
+          <button onclick="selectChar(${idx})"
+            class="relative w-11 h-11 sm:w-12 sm:h-12 rounded-2xl font-bold text-xl kai-font border-2 transition flex items-center justify-center ${
+              active
+                ? 'bg-rose-500 text-white border-rose-600 shadow-md scale-105'
+                : done
+                  ? 'bg-emerald-50 text-emerald-800 border-emerald-300 hover:border-emerald-500'
+                  : 'bg-stone-50 text-stone-700 border-stone-200 hover:border-rose-300'
+            }">
+            ${escapeHtml(item.char)}
+            ${done ? '<span class="absolute -top-1 -right-1 text-[10px]">✅</span>' : ''}
+          </button>
+        `;
+      }).join('');
+    }
+
+    function selectChar(idx) {
+      currentCharIdx = idx;
+      renderCharPicker();
+      renderCurrentChar();
+      clearCharCanvas();
+    }
+
+    function prevChar() {
+      selectChar((currentCharIdx - 1 + currentCharList.length) % currentCharList.length);
+    }
+
+    function nextChar() {
+      selectChar((currentCharIdx + 1) % currentCharList.length);
+    }
+
+    function renderCurrentChar() {
+      const item = currentCharList[currentCharIdx];
+      document.getElementById('cd-char').textContent = item.char;
+      document.getElementById('cd-pinyin').textContent = item.pinyin;
+      document.getElementById('cd-tag').textContent = item.tag;
+      document.getElementById('cd-structure').textContent = `字形结构：${item.structure}`;
+      document.getElementById('cd-words').innerHTML = item.words.map(w =>
+        `<span class="bg-stone-100 text-stone-700 text-xs font-extrabold px-2.5 py-1 rounded-lg">${escapeHtml(w)}</span>`
+      ).join('');
+
+      const colorMap = {
+        rose: 'bg-rose-100 text-rose-800 border-rose-300',
+        amber: 'bg-amber-100 text-amber-900 border-amber-300',
+        emerald: 'bg-emerald-100 text-emerald-800 border-emerald-300',
+        sky: 'bg-sky-100 text-sky-800 border-sky-300'
+      };
+      document.getElementById('cd-parts').innerHTML = item.parts.map((p, i) => `
+        ${i > 0 ? '<span class="font-black text-amber-500 text-lg">+</span>' : ''}
+        <div class="px-3 py-1.5 rounded-xl border ${colorMap[p.color] || colorMap.amber} flex items-center gap-2">
+          <span class="kai-font text-xl font-bold">${escapeHtml(p.piece)}</span>
+          <span class="text-xs font-bold">${escapeHtml(p.role)}</span>
+        </div>
+      `).join('');
+
+      document.getElementById('cd-trap').textContent = item.trap;
+      document.getElementById('cd-mnemonic').textContent = `“${item.mnemonic}”`;
+      document.getElementById('char-trace-ghost').textContent = item.char;
+    }
+
+    function speakCurrentChar() {
+      const item = currentCharList[currentCharIdx];
+      speakText(`${item.char}，${item.words.join('，')}`);
+    }
+
+    function markCurrentCharMastered() {
+      const item = currentCharList[currentCharIdx];
+      if (!appState.masteredChars.includes(item.id)) {
+        appState.masteredChars.push(item.id);
+        addStars(1);
+        launchConfetti();
+        showToast(`太棒了！点亮了「${item.char}」字的记忆密码 +1⭐`);
+      } else {
+        showToast(`「${item.char}」字已经点亮过啦，继续加油！`);
+      }
+      renderCharPicker();
+    }
+
+    function addCurrentCharToMistakes() {
+      const item = currentCharList[currentCharIdx];
+      addOrResetMistake({
+        id: `char_${item.id}`,
+        type: '生字',
+        front: `${item.pinyin}（组词：${item.words.slice(0, 2).join(' / ')}）`,
+        answer: `${item.char}（${item.words[0]}）`,
+        tip: item.mnemonic
+      });
+      showToast(`已将「${item.char}」收入 Lv.1 艾宾浩斯错题罐！`);
+    }
+
+    // --- 通用手写画板绑定工具 ---
+    function createDrawController(canvasEl) {
+      const ctx = canvasEl.getContext('2d');
+      let drawing = false;
+      let penColor = '#1c1917';
+      let penWidth = 7;
+      let strokes = [];
+      let currentStroke = null;
+
+      function resize() {
+        const rect = canvasEl.getBoundingClientRect();
+        if (!rect.width || !rect.height) return;
+        const dpr = window.devicePixelRatio || 1;
+        canvasEl.width = Math.round(rect.width * dpr);
+        canvasEl.height = Math.round(rect.height * dpr);
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        redraw();
+      }
+
+      function redraw() {
+        const rect = canvasEl.getBoundingClientRect();
+        ctx.clearRect(0, 0, rect.width, rect.height);
+        ctx.lineCap = 'round';
+        ctx.lineJoin = 'round';
+        strokes.forEach(s => {
+          if (s.points.length === 0) return;
+          ctx.strokeStyle = s.color;
+          ctx.lineWidth = s.width;
+          ctx.beginPath();
+          ctx.moveTo(s.points[0].x, s.points[0].y);
+          for (let i = 1; i < s.points.length; i++) {
+            ctx.lineTo(s.points[i].x, s.points[i].y);
+          }
+          if (s.points.length === 1) {
+            ctx.lineTo(s.points[0].x + 0.1, s.points[0].y + 0.1);
+          }
+          ctx.stroke();
+        });
+      }
+
+      function getPos(e) {
+        const rect = canvasEl.getBoundingClientRect();
+        return { x: e.clientX - rect.left, y: e.clientY - rect.top };
+      }
+
+      canvasEl.addEventListener('pointerdown', e => {
+        e.preventDefault();
+        canvasEl.setPointerCapture(e.pointerId);
+        drawing = true;
+        const pos = getPos(e);
+        currentStroke = { color: penColor, width: penWidth, points: [pos] };
+        strokes.push(currentStroke);
+        redraw();
+      });
+
+      canvasEl.addEventListener('pointermove', e => {
+        if (!drawing || !currentStroke) return;
+        e.preventDefault();
+        currentStroke.points.push(getPos(e));
+        redraw();
+      });
+
+      const stop = () => {
+        drawing = false;
+        currentStroke = null;
+      };
+      canvasEl.addEventListener('pointerup', stop);
+      canvasEl.addEventListener('pointercancel', stop);
+
+      return {
+        resize,
+        clear() { strokes = []; redraw(); },
+        undo() { strokes.pop(); redraw(); },
+        setColor(c) { penColor = c; },
+        setWidth(w) { penWidth = w; }
+      };
+    }
+
+    let charPad = null;
+    function resizeCharCanvas() {
+      if (charPad) charPad.resize();
+    }
+    function setCharPenColor(c) { if (charPad) charPad.setColor(c); }
+    function clearCharCanvas() { if (charPad) charPad.clear(); }
+    function undoCharStroke() { if (charPad) charPad.undo(); }
+    function toggleTraceGuide() {
+      const checked = document.getElementById('toggle-trace-guide').checked;
+      document.getElementById('char-trace-ghost').classList.toggle('hidden', !checked);
+    }
+
+    // --- 火眼金睛辨析战 ---
+    let detQuestions = [];
+    let detIdx = 0;
+    let detStreak = 0;
+    let detAnswered = false;
+
+    function resetDetectiveQuiz() {
+      detQuestions = [...DETECTIVE_QUESTIONS].sort(() => Math.random() - 0.5);
+      detIdx = 0;
+      detStreak = 0;
+      renderDetectiveQuestion();
+    }
+
+    function renderDetectiveQuestion() {
+      detAnswered = false;
+      const q = detQuestions[detIdx];
+      document.getElementById('det-counter').textContent = `第 ${detIdx + 1} / ${detQuestions.length} 题`;
+      document.getElementById('det-streak').textContent = detStreak;
+      document.getElementById('det-badge').textContent = q.type;
+      document.getElementById('det-prompt').textContent = q.prompt;
+      document.getElementById('det-hint').textContent = q.hint;
+
+      const shuffledOpts = [...q.options].sort(() => Math.random() - 0.5);
+      document.getElementById('det-options').innerHTML = shuffledOpts.map(opt => `
+        <button onclick="answerDetective('${escapeHtml(opt)}', this)"
+          class="det-opt-btn py-4 rounded-2xl bg-white hover:bg-rose-50 border-2 border-stone-200 hover:border-rose-400 kai-font text-4xl font-bold text-stone-800 shadow-sm transition active:scale-95">
+          ${escapeHtml(opt)}
+        </button>
+      `).join('');
+
+      document.getElementById('det-feedback').classList.add('hidden');
+      document.getElementById('det-next-btn').classList.add('hidden');
+    }
+
+    function answerDetective(choice, btn) {
+      if (detAnswered) return;
+      detAnswered = true;
+      const q = detQuestions[detIdx];
+      const ok = choice === q.answer;
+      const fb = document.getElementById('det-feedback');
+      fb.classList.remove('hidden');
+
+      document.querySelectorAll('.det-opt-btn').forEach(b => {
+        b.disabled = true;
+        const txt = b.textContent.trim();
+        if (txt === q.answer) {
+          b.className = 'det-opt-btn py-4 rounded-2xl bg-emerald-500 text-white border-2 border-emerald-600 kai-font text-4xl font-bold shadow-md';
+        } else if (b === btn && !ok) {
+          b.className = 'det-opt-btn py-4 rounded-2xl bg-rose-500 text-white border-2 border-rose-600 kai-font text-4xl font-bold';
+        }
+      });
+
+      if (ok) {
+        detStreak++;
+        addStars(1);
+        fb.className = 'rounded-2xl p-4 border-2 bg-emerald-50 border-emerald-300 text-emerald-900 animate-pop';
+        fb.innerHTML = `<div class="font-black text-base mb-1">🎉 火眼金睛！答对了 +1⭐</div><p class="text-sm font-bold">${escapeHtml(q.explain)}</p>`;
+        if (detStreak > 0 && detStreak % 5 === 0) launchConfetti();
+      } else {
+        detStreak = 0;
+        addOrResetMistake({
+          id: `det_${q.prompt.slice(0, 10)}`,
+          type: '生字',
+          front: q.prompt,
+          answer: q.answer,
+          tip: q.explain
+        });
+        fb.className = 'rounded-2xl p-4 border-2 bg-rose-50 border-rose-300 text-rose-900 animate-pop';
+        fb.innerHTML = `<div class="font-black text-base mb-1">🚨 掉进陷阱啦！正确答案是【${escapeHtml(q.answer)}】（已自动收入错题罐）</div><p class="text-sm font-bold">${escapeHtml(q.explain)}</p>`;
+      }
+      document.getElementById('det-streak').textContent = detStreak;
+      document.getElementById('det-next-btn').classList.remove('hidden');
+    }
+
+    function nextDetectiveQuestion() {
+      detIdx = (detIdx + 1) % detQuestions.length;
+      renderDetectiveQuestion();
+    }
+
+    // =========================================================================
+    // 6. 模块二：词语场景剧场 & AI 语音自主听写机
+    // =========================================================================
+    function switchWordSub(sub) {
+      document.getElementById('word-sub-theater').classList.toggle('hidden', sub !== 'theater');
+      document.getElementById('word-sub-dictation').classList.toggle('hidden', sub !== 'dictation');
+      document.getElementById('sub-word-theater').className = sub === 'theater'
+        ? 'px-4 py-2 rounded-xl text-xs sm:text-sm font-black bg-amber-500 text-white shadow-sm transition'
+        : 'px-4 py-2 rounded-xl text-xs sm:text-sm font-black bg-amber-50 text-amber-800 hover:bg-amber-100 transition';
+      document.getElementById('sub-word-dictation').className = sub === 'dictation'
+        ? 'px-4 py-2 rounded-xl text-xs sm:text-sm font-black bg-amber-500 text-white shadow-sm transition'
+        : 'px-4 py-2 rounded-xl text-xs sm:text-sm font-black bg-amber-50 text-amber-800 hover:bg-amber-100 transition';
+
+      if (sub === 'dictation') {
+        requestAnimationFrame(() => buildDictationCanvases());
+      }
+    }
+
+    function renderWordClusters() {
+      const colorStyle = {
+        rose: { border: 'border-rose-200', bg: 'bg-rose-50/70', badge: 'bg-rose-500', text: 'text-rose-800' },
+        sky: { border: 'border-sky-200', bg: 'bg-sky-50/70', badge: 'bg-sky-500', text: 'text-sky-800' },
+        emerald: { border: 'border-emerald-200', bg: 'bg-emerald-50/70', badge: 'bg-emerald-500', text: 'text-emerald-800' }
+      };
+      document.getElementById('word-clusters-container').innerHTML = WORD_CLUSTERS.map(cl => {
+        const st = colorStyle[cl.color];
+        return `
+          <div class="bg-white rounded-3xl shadow-sm border-2 ${st.border} p-4 flex flex-col justify-between">
+            <div>
+              <h3 class="text-base font-black ${st.text} mb-1">${escapeHtml(cl.title)}</h3>
+              <p class="text-xs text-stone-500 font-medium mb-3">${escapeHtml(cl.desc)}</p>
+              <div class="space-y-2">
+                ${cl.words.map(item => `
+                  <button onclick="speakText('${escapeHtml(item.w)}')"
+                    class="w-full text-left ${st.bg} hover:opacity-90 rounded-2xl p-2.5 border ${st.border} transition">
+                    <div class="flex items-center justify-between">
+                      <span class="font-black text-stone-800 text-sm sm:text-base">${escapeHtml(item.w)}</span>
+                      <span class="text-[11px] font-bold text-stone-500">🔊 ${escapeHtml(item.py)}</span>
+                    </div>
+                    <div class="text-xs text-stone-600 font-medium mt-0.5">${escapeHtml(item.m)}</div>
+                  </button>
+                `).join('')}
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    let ctxIdx = 0;
+    let ctxAnswered = false;
+    function renderContextQuestion() {
+      ctxAnswered = false;
+      const q = CONTEXT_QUESTIONS[ctxIdx];
+      document.getElementById('ctx-counter').textContent = `第 ${ctxIdx + 1} / ${CONTEXT_QUESTIONS.length} 题`;
+      document.getElementById('ctx-sentence').textContent = q.sentence;
+      const opts = [...q.options].sort(() => Math.random() - 0.5);
+      document.getElementById('ctx-options').innerHTML = opts.map(o => `
+        <button onclick="answerContextQ('${escapeHtml(o)}', this)"
+          class="ctx-opt-btn py-3 px-3 rounded-2xl bg-white hover:bg-amber-50 border-2 border-amber-200 hover:border-amber-400 font-black text-sm sm:text-base text-stone-800 transition active:scale-95">
+          ${escapeHtml(o)}
+        </button>
+      `).join('');
+      document.getElementById('ctx-feedback').classList.add('hidden');
+    }
+
+    function answerContextQ(choice, btn) {
+      if (ctxAnswered) return;
+      ctxAnswered = true;
+      const q = CONTEXT_QUESTIONS[ctxIdx];
+      const ok = choice === q.answer;
+      const fb = document.getElementById('ctx-feedback');
+      fb.classList.remove('hidden');
+
+      document.querySelectorAll('.ctx-opt-btn').forEach(b => {
+        b.disabled = true;
+        if (b.textContent.trim() === q.answer) {
+          b.className = 'ctx-opt-btn py-3 px-3 rounded-2xl bg-emerald-500 text-white border-2 border-emerald-600 font-black text-sm sm:text-base';
+        } else if (b === btn && !ok) {
+          b.className = 'ctx-opt-btn py-3 px-3 rounded-2xl bg-rose-500 text-white border-2 border-rose-600 font-black text-sm sm:text-base';
+        }
+      });
+
+      if (ok) {
+        addStars(1);
+        fb.className = 'rounded-2xl p-4 border-2 bg-emerald-50 border-emerald-300 text-emerald-900 animate-pop';
+        fb.innerHTML = `<div class="font-black text-sm sm:text-base mb-1">✅ 选得太准啦！+1⭐</div><p class="text-xs sm:text-sm font-bold">${escapeHtml(q.explain)}</p>`;
+      } else {
+        fb.className = 'rounded-2xl p-4 border-2 bg-rose-50 border-rose-300 text-rose-900 animate-pop';
+        fb.innerHTML = `<div class="font-black text-sm sm:text-base mb-1">💡 应该填【${escapeHtml(q.answer)}】</div><p class="text-xs sm:text-sm font-bold">${escapeHtml(q.explain)}</p>`;
+      }
+    }
+
+    function prevContextQ() {
+      ctxIdx = (ctxIdx - 1 + CONTEXT_QUESTIONS.length) % CONTEXT_QUESTIONS.length;
+      renderContextQuestion();
+    }
+    function nextContextQ() {
+      ctxIdx = (ctxIdx + 1) % CONTEXT_QUESTIONS.length;
+      renderContextQuestion();
+    }
+
+    // --- AI 语音听写机 ---
+    let dictList = [];
+    let dictIdx = 0;
+    let dictCorrectCount = 0;
+    let dictPads = [];
+
+    function setSpeechRate(r) {
+      speechRate = r;
+      document.querySelectorAll('.rate-btn').forEach(b => {
+        b.className = 'rate-btn px-2.5 py-1 rounded-lg bg-stone-100 text-stone-600';
+      });
+      const id = r < 0.8 ? 'rate-072' : r < 0.95 ? 'rate-088' : 'rate-102';
+      document.getElementById(id).className = 'rate-btn px-2.5 py-1 rounded-lg bg-amber-500 text-white';
+    }
+
+    function loadDictationPack() {
+      const packKey = document.getElementById('dict-pack-select').value;
+      dictList = DICTATION_PACKS[packKey].map(x => ({ ...x }));
+      dictIdx = 0;
+      dictCorrectCount = 0;
+      renderDictationCard();
+    }
+
+    function shuffleDictation() {
+      dictList.sort(() => Math.random() - 0.5);
+      dictIdx = 0;
+      renderDictationCard();
+      showToast('已打乱听写顺序！');
+    }
+
+    function renderDictationCard() {
+      const item = dictList[dictIdx];
+      document.getElementById('dict-progress').textContent = `第 ${dictIdx + 1} / ${dictList.length} 词`;
+      document.getElementById('dict-score-label').textContent = `本轮写对：${dictCorrectCount}`;
+
+      const showPy = document.getElementById('dict-show-pinyin').checked;
+      document.getElementById('dict-pinyin-box').textContent = showPy ? item.py : '🎧 请点击下方“听写播报”盲听';
+      document.getElementById('dict-meaning-box').textContent = `释义提示：${item.meaning}`;
+
+      document.getElementById('dict-reveal-box').classList.add('hidden');
+      document.getElementById('dict-reveal-btn').classList.remove('hidden');
+      buildDictationCanvases();
+    }
+
+    function buildDictationCanvases() {
+      const item = dictList[dictIdx];
+      const count = item.word.length;
+      const grid = document.getElementById('dict-canvas-grid');
+      const sizeClass = count <= 2 ? 'w-40 h-40 sm:w-44 sm:h-44' : 'w-32 h-32 sm:w-36 sm:h-36';
+      grid.innerHTML = Array.from({ length: count }, (_, i) => `
+        <div class="flex flex-col items-center gap-1.5">
+          <div class="mizige ${sizeClass} rounded-2xl overflow-hidden shadow-inner">
+            <canvas id="dict-canvas-${i}" class="draw-canvas w-full h-full"></canvas>
+          </div>
+          <button onclick="clearSingleDictCanvas(${i})" class="text-[11px] font-bold text-stone-400 hover:text-rose-600">清空第 ${i + 1} 字</button>
+        </div>
+      `).join('');
+
+      dictPads = Array.from({ length: count }, (_, i) => {
+        const c = document.getElementById(`dict-canvas-${i}`);
+        const ctrl = createDrawController(c);
+        ctrl.setWidth(count <= 2 ? 6 : 5);
+        ctrl.resize();
+        return ctrl;
+      });
+    }
+
+    function clearSingleDictCanvas(i) { if (dictPads[i]) dictPads[i].clear(); }
+    function clearAllDictationCanvases() { dictPads.forEach(p => p.clear()); }
+
+    function speakDictationWord(times = 2) {
+      speakText(dictList[dictIdx].word, times);
+    }
+    function speakDictationMeaning() {
+      const item = dictList[dictIdx];
+      speakText(`${item.word}，意思是：${item.meaning}`, 1);
+    }
+
+    function revealDictationAnswer() {
+      const item = dictList[dictIdx];
+      document.getElementById('dict-answer-text').textContent = item.word;
+      document.getElementById('dict-answer-tip').textContent = `🚨 自查重点：${item.tip}`;
+      document.getElementById('dict-reveal-box').classList.remove('hidden');
+      document.getElementById('dict-reveal-btn').classList.add('hidden');
+    }
+
+    function gradeDictation(isRight) {
+      const item = dictList[dictIdx];
+      if (isRight) {
+        dictCorrectCount++;
+        addStars(1);
+        showToast(`太棒了！「${item.word}」写对 +1⭐`);
+      } else {
+        addOrResetMistake({
+          id: `dict_${item.word}`,
+          type: '词语',
+          front: `${item.py}（${item.meaning}）`,
+          answer: item.word,
+          tip: item.tip
+        });
+        showToast(`已将「${item.word}」收入艾宾浩斯错题罐！`);
+      }
+      if (dictIdx + 1 >= dictList.length) {
+        launchConfetti();
+        showToast(`🎉 本轮听写完成！共写对 ${dictCorrectCount} / ${dictList.length} 词！`);
+        dictIdx = 0;
+        dictCorrectCount = 0;
+      } else {
+        dictIdx++;
+      }
+      renderDictationCard();
+    }
+
+    // =========================================================================
+    // 7. 模块三：古诗词四阶过关斩将 & 课文名段背诵
+    // =========================================================================
+    let currentPoemIdx = 0;
+    let currentPoemStage = 1;
+    let poemBlankAnswers = {};
+    let poemActiveBlankKey = null;
+    let stage3Revealed = {};
+
+    function renderPoemPicker() {
+      document.getElementById('poem-picker').innerHTML = POEMS_DATA.map((p, idx) => `
+        <button onclick="selectPoem(${idx})"
+          class="px-3.5 py-2 rounded-2xl text-xs sm:text-sm font-black border-2 transition ${
+            idx === currentPoemIdx
+              ? 'bg-emerald-500 text-white border-emerald-600 shadow-sm'
+              : idx === 0
+                ? 'bg-rose-50 text-rose-700 border-rose-200 hover:border-rose-400'
+                : 'bg-stone-50 text-stone-700 border-stone-200 hover:border-emerald-300'
+          }">
+          ${idx === 0 ? '🔥 ' : ''}${escapeHtml(p.title)}
+        </button>
+      `).join('');
+    }
+
+    function selectPoem(idx) {
+      currentPoemIdx = idx;
+      currentPoemStage = 1;
+      poemBlankAnswers = {};
+      stage3Revealed = {};
+      renderPoemPicker();
+      renderPoemHeader();
+      setPoemStage(1);
+    }
+
+    function renderPoemHeader() {
+      const p = POEMS_DATA[currentPoemIdx];
+      document.getElementById('poem-title').textContent = p.title;
+      document.getElementById('poem-author').textContent = p.author;
+      document.getElementById('poem-badge').textContent = p.badge;
+    }
+
+    function speakCurrentPoem() {
+      const p = POEMS_DATA[currentPoemIdx];
+      speakText(`${p.title}，${p.author.replace(/[\[\]]/g, '')}。${p.lines.map(l => l.text).join('，')}。`, 1);
+    }
+
+    function addCurrentPoemTrapsToMistakes() {
+      const p = POEMS_DATA[currentPoemIdx];
+      p.blanks.forEach(b => {
+        const line = p.lines[b.lineIdx].text;
+        const masked = line.slice(0, b.charIdx) + '（ ）' + line.slice(b.charIdx + 1);
+        addOrResetMistake({
+          id: `poem_${p.id}_${b.lineIdx}_${b.charIdx}`,
+          type: '古诗/课文',
+          front: `《${p.title}》填空：${masked}`,
+          answer: `${b.ans}（${line}）`,
+          tip: b.tip
+        });
+      });
+      showToast(`已将《${p.title}》的 ${p.blanks.length} 个易错字全部收入错题罐！`);
+    }
+
+    function setPoemStage(stage) {
+      currentPoemStage = stage;
+      [1, 2, 3, 4].forEach(s => {
+        const btn = document.getElementById(`pstage-${s}`);
+        btn.className = s === stage
+          ? 'pstage-btn py-2.5 px-3 rounded-2xl text-xs sm:text-sm font-black border-2 bg-emerald-500 text-white border-emerald-600 shadow-sm transition'
+          : 'pstage-btn py-2.5 px-3 rounded-2xl text-xs sm:text-sm font-black border-2 bg-emerald-50/60 text-emerald-800 border-emerald-200 hover:border-emerald-400 transition';
+      });
+      renderPoemStageContent();
+    }
+
+    function renderPoemStageContent() {
+      const p = POEMS_DATA[currentPoemIdx];
+      const box = document.getElementById('poem-stage-content');
+
+      // 第 1 阶：读诗画意
+      if (currentPoemStage === 1) {
+        const blankMap = new Set(p.blanks.map(b => `${b.lineIdx}-${b.charIdx}`));
+        box.innerHTML = `
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+            <div class="lg:col-span-7 bg-gradient-to-br from-emerald-50/70 to-amber-50/60 rounded-2xl border-2 border-emerald-100 p-5 space-y-4">
+              <div class="text-xs font-black text-emerald-700 flex items-center justify-between">
+                <span>🎨 逐句读诗 + 画面翻译（红框标出易错字！）</span>
+              </div>
+              <div class="space-y-3.5">
+                ${p.lines.map((line, li) => `
+                  <div class="bg-white/90 rounded-2xl p-3.5 border border-emerald-100 shadow-sm">
+                    <div class="text-xs font-bold text-stone-400 tracking-wider mb-1">${escapeHtml(line.py)}</div>
+                    <div class="kai-font text-2xl sm:text-3xl font-bold text-stone-800 tracking-widest mb-1.5">
+                      ${Array.from(line.text).map((ch, ci) =>
+                        blankMap.has(`${li}-${ci}`)
+                          ? `<span class="inline-block bg-rose-100 text-rose-700 border-b-2 border-rose-500 px-1 rounded-md mx-0.5">${escapeHtml(ch)}</span>`
+                          : escapeHtml(ch)
+                      ).join('')}
+                    </div>
+                    <div class="text-xs sm:text-sm text-stone-600 font-medium">👉 ${escapeHtml(line.trans)}</div>
+                  </div>
+                `).join('')}
+              </div>
+            </div>
+
+            <div class="lg:col-span-5 space-y-4">
+              <div class="bg-amber-50/90 rounded-2xl border-2 border-amber-200 p-4">
+                <div class="text-xs font-black text-amber-800 mb-1.5">🎬 大脑小电影（先想画面再背诵）</div>
+                <p class="text-sm font-bold text-stone-700 leading-relaxed">${escapeHtml(p.scene)}</p>
+              </div>
+
+              <div class="bg-white rounded-2xl border-2 border-emerald-200 p-4">
+                <div class="text-xs font-black text-emerald-800 mb-2">🔑 必考诗眼字义卡片（考试最爱考！）</div>
+                <div class="space-y-2">
+                  ${p.gloss.map(g => `
+                    <div class="bg-emerald-50/70 rounded-xl p-2.5 border border-emerald-100 text-xs sm:text-sm">
+                      <span class="font-black text-rose-700">${escapeHtml(g.k)}：</span>
+                      <span class="font-bold text-stone-700">${escapeHtml(g.v)}</span>
+                    </div>
+                  `).join('')}
+                </div>
+              </div>
+
+              <button onclick="setPoemStage(2)" class="w-full py-3 rounded-2xl bg-emerald-500 hover:bg-emerald-600 text-white font-black text-sm shadow-sm transition">
+                看懂画面了！进入 ② 易错字挖空 →
+              </button>
+            </div>
+          </div>
+        `;
+        return;
+      }
+
+      // 第 2 阶：易错字挖空
+      if (currentPoemStage === 2) {
+        const blankLookup = {};
+        p.blanks.forEach(b => { blankLookup[`${b.lineIdx}-${b.charIdx}`] = b; });
+        const keys = p.blanks.map(b => `${b.lineIdx}-${b.charIdx}`);
+        if (!poemActiveBlankKey || !blankLookup[poemActiveBlankKey]) {
+          poemActiveBlankKey = keys.find(k => !poemBlankAnswers[k]) || keys[0];
+        }
+        const activeBlank = blankLookup[poemActiveBlankKey];
+        const allSolved = keys.every(k => poemBlankAnswers[k] === blankLookup[k].ans);
+
+        const pool = activeBlank ? [activeBlank.ans, ...activeBlank.distractors].sort((a, b) => a.localeCompare(b)) : [];
+
+        box.innerHTML = `
+          <div class="max-w-3xl mx-auto space-y-5">
+            <div class="bg-emerald-50/60 rounded-2xl border-2 border-emerald-200 p-5 sm:p-6 text-center space-y-3">
+              <div class="text-xs font-black text-emerald-700">点击红色虚线空格，从下方选出正确的汉字（小心干扰陷阱字！）</div>
+              ${p.lines.map((line, li) => `
+                <div class="kai-font text-2xl sm:text-3xl font-bold text-stone-800 tracking-wider flex flex-wrap justify-center items-center gap-1">
+                  ${Array.from(line.text).map((ch, ci) => {
+                    const key = `${li}-${ci}`;
+                    const b = blankLookup[key];
+                    if (!b) return `<span>${escapeHtml(ch)}</span>`;
+                    const filled = poemBlankAnswers[key];
+                    const isAct = key === poemActiveBlankKey;
+                    return `<button onclick="selectPoemBlank('${key}')"
+                      class="w-10 h-10 sm:w-12 sm:h-12 rounded-xl border-2 inline-flex items-center justify-center transition ${
+                        filled
+                          ? 'bg-emerald-500 text-white border-emerald-600'
+                          : isAct
+                            ? 'bg-rose-100 border-rose-500 border-dashed text-rose-600 scale-105 ring-2 ring-rose-300'
+                            : 'bg-white border-amber-400 border-dashed text-amber-600 hover:bg-amber-50'
+                      }">
+                      ${filled ? escapeHtml(filled) : '?'}
+                    </button>`;
+                  }).join('')}
+                </div>
+              `).join('')}
+            </div>
+
+            ${allSolved ? `
+              <div class="bg-emerald-50 border-2 border-emerald-300 rounded-2xl p-5 text-center animate-pop">
+                <div class="text-lg font-black text-emerald-800 mb-2">🎉 太厉害了！本诗所有易错字全部填对！</div>
+                <button onclick="setPoemStage(3)" class="px-6 py-2.5 rounded-2xl bg-emerald-500 hover:bg-emerald-600 text-white font-black text-sm shadow-sm">
+                  进入 ③ 首字提示背诵（专治漏字） →
+                </button>
+              </div>
+            ` : `
+              <div class="bg-white rounded-2xl border-2 border-amber-200 p-5 text-center">
+                <div class="text-xs font-black text-stone-500 mb-3">请为当前高亮红格选出正确的字：</div>
+                <div class="flex justify-center gap-3 mb-3">
+                  ${pool.map(ch => `
+                    <button onclick="pickPoemBlankOption('${escapeHtml(ch)}')"
+                      class="w-16 h-16 rounded-2xl bg-amber-50 hover:bg-amber-100 border-2 border-amber-300 hover:border-rose-400 kai-font text-3xl font-bold text-stone-800 shadow-sm transition active:scale-95">
+                      ${escapeHtml(ch)}
+                    </button>
+                  `).join('')}
+                </div>
+                <div id="poem-blank-feedback" class="text-xs sm:text-sm font-bold text-rose-600 min-h-[20px]"></div>
+              </div>
+            `}
+          </div>
+        `;
+        return;
+      }
+
+      // 第 3 阶：首字提示背诵（治漏字）
+      if (currentPoemStage === 3) {
+        box.innerHTML = `
+          <div class="max-w-3xl mx-auto space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-2 bg-amber-50 rounded-2xl p-3.5 border border-amber-200">
+              <span class="text-xs sm:text-sm font-black text-amber-900">🎯 看着每句第 1 个字，大声背出整句！哪个字卡壳了就点开那个格子偷看～</span>
+              <div class="flex gap-2">
+                <button onclick="revealAllStage3(false)" class="px-3 py-1 rounded-xl bg-stone-800 text-white text-xs font-black">🙈 重新隐藏</button>
+                <button onclick="revealAllStage3(true)" class="px-3 py-1 rounded-xl bg-emerald-500 text-white text-xs font-black">👁️ 全部揭晓核对</button>
+              </div>
+            </div>
+
+            <div class="bg-gradient-to-br from-emerald-50/60 to-sky-50/60 rounded-2xl border-2 border-emerald-200 p-5 sm:p-6 space-y-3.5">
+              ${p.lines.map((line, li) => `
+                <div class="flex flex-wrap justify-center gap-1.5 sm:gap-2">
+                  ${Array.from(line.text).map((ch, ci) => {
+                    const key = `${li}-${ci}`;
+                    const shown = ci === 0 || !!stage3Revealed[key];
+                    return `
+                      <button onclick="toggleStage3Char('${key}')"
+                        class="w-10 h-10 sm:w-12 sm:h-12 rounded-xl border-2 kai-font text-2xl sm:text-3xl font-bold flex items-center justify-center transition ${
+                          ci === 0
+                            ? 'bg-emerald-500 text-white border-emerald-600 shadow-sm'
+                            : shown
+                              ? 'bg-white text-stone-800 border-emerald-300 shadow-sm'
+                              : 'bg-white/80 text-stone-300 border-dashed border-stone-300 hover:border-emerald-400 hover:text-emerald-500'
+                        }">
+                        ${shown ? escapeHtml(ch) : '？'}
+                      </button>
+                    `;
+                  }).join('')}
+                </div>
+              `).join('')}
+            </div>
+
+            <div class="text-center">
+              <button onclick="setPoemStage(4)" class="px-6 py-3 rounded-2xl bg-emerald-500 hover:bg-emerald-600 text-white font-black text-sm shadow-sm">
+                一字不漏背下来了！进入 ④ 理解性默写考场 →
+              </button>
+            </div>
+          </div>
+        `;
+        return;
+      }
+
+      // 第 4 阶：理解性默写 & 诗意问答
+      if (currentPoemStage === 4) {
+        box.innerHTML = `
+          <div class="max-w-3xl mx-auto space-y-4">
+            <div class="bg-rose-50 rounded-2xl p-3.5 border border-rose-200 text-xs sm:text-sm font-black text-rose-800">
+              📝 考场最容易失分的就是“理解性默写”和“字词意思”！来做做《${escapeHtml(p.title)}》的实战真题吧：
+            </div>
+            ${p.quizzes.map((qz, qi) => `
+              <div class="bg-white rounded-2xl border-2 border-emerald-200 p-4 sm:p-5 space-y-3" id="pq-card-${qi}">
+                <div class="font-black text-stone-800 text-sm sm:text-base">${qi + 1}. ${escapeHtml(qz.q)}</div>
+                <div class="grid grid-cols-1 gap-2">
+                  ${qz.options.map((opt, oi) => `
+                    <button onclick="answerPoemQuiz(${qi}, ${oi}, this)"
+                      class="pq-opt-${qi} text-left px-4 py-3 rounded-xl bg-stone-50 hover:bg-emerald-50 border-2 border-stone-200 hover:border-emerald-400 font-bold text-sm sm:text-base text-stone-800 transition">
+                      ${String.fromCharCode(65 + oi)}. ${escapeHtml(opt)}
+                    </button>
+                  `).join('')}
+                </div>
+                <div id="pq-fb-${qi}" class="hidden rounded-xl p-3 text-xs sm:text-sm font-bold border"></div>
+              </div>
+            `).join('')}
+          </div>
+        `;
+      }
+    }
+
+    function selectPoemBlank(key) {
+      poemActiveBlankKey = key;
+      renderPoemStageContent();
+    }
+
+    function pickPoemBlankOption(ch) {
+      const p = POEMS_DATA[currentPoemIdx];
+      const b = p.blanks.find(x => `${x.lineIdx}-${x.charIdx}` === poemActiveBlankKey);
+      if (!b) return;
+      if (ch === b.ans) {
+        poemBlankAnswers[poemActiveBlankKey] = ch;
+        addStars(1);
+        const nextKey = p.blanks.map(x => `${x.lineIdx}-${x.charIdx}`).find(k => !poemBlankAnswers[k]);
+        poemActiveBlankKey = nextKey || null;
+        if (!nextKey) launchConfetti();
+        renderPoemStageContent();
+      } else {
+        const fb = document.getElementById('poem-blank-feedback');
+        if (fb) fb.textContent = `❌ 不对哦！提示：${b.tip}`;
+      }
+    }
+
+    function toggleStage3Char(key) {
+      stage3Revealed[key] = !stage3Revealed[key];
+      renderPoemStageContent();
+    }
+
+    function revealAllStage3(show) {
+      const p = POEMS_DATA[currentPoemIdx];
+      stage3Revealed = {};
+      if (show) {
+        p.lines.forEach((l, li) => {
+          Array.from(l.text).forEach((_, ci) => { stage3Revealed[`${li}-${ci}`] = true; });
+        });
+      }
+      renderPoemStageContent();
+    }
+
+    function answerPoemQuiz(qi, oi, btn) {
+      const p = POEMS_DATA[currentPoemIdx];
+      const qz = p.quizzes[qi];
+      const ok = oi === qz.ans;
+      document.querySelectorAll(`.pq-opt-${qi}`).forEach((b, idx) => {
+        b.disabled = true;
+        if (idx === qz.ans) {
+          b.className = `pq-opt-${qi} text-left px-4 py-3 rounded-xl bg-emerald-500 text-white border-2 border-emerald-600 font-black text-sm sm:text-base`;
+        } else if (b === btn && !ok) {
+          b.className = `pq-opt-${qi} text-left px-4 py-3 rounded-xl bg-rose-500 text-white border-2 border-rose-600 font-black text-sm sm:text-base`;
+        }
+      });
+      const fb = document.getElementById(`pq-fb-${qi}`);
+      fb.classList.remove('hidden');
+      if (ok) {
+        addStars(1);
+        fb.className = 'rounded-xl p-3 text-xs sm:text-sm font-bold border bg-emerald-50 border-emerald-300 text-emerald-900 animate-pop';
+        fb.textContent = `🎉 答对啦 +1⭐！${qz.exp}`;
+      } else {
+        addOrResetMistake({
+          id: `pq_${p.id}_${qi}`,
+          type: '古诗/课文',
+          front: `《${p.title}》${qz.q}`,
+          answer: qz.options[qz.ans],
+          tip: qz.exp
+        });
+        fb.className = 'rounded-xl p-3 text-xs sm:text-sm font-bold border bg-rose-50 border-rose-300 text-rose-900 animate-pop';
+        fb.textContent = `🚨 记住啦（已收进错题罐）：${qz.exp}`;
+      }
+    }
+
+    // --- 课文名段背诵 ---
+    let passageHidden = {};
+    function renderPassage() {
+      document.getElementById('passage-container').innerHTML = PASSAGE_SEGMENTS.map((seg, idx) => {
+        if (!seg.blank) return `<span>${escapeHtml(seg.text)}</span>`;
+        const hidden = !!passageHidden[idx];
+        return `
+          <button onclick="toggleSinglePassage(${idx})"
+            class="inline-block px-2.5 py-0.5 mx-0.5 my-1 rounded-xl border-2 font-black transition ${
+              hidden
+                ? 'bg-teal-600 text-teal-600 border-teal-700 hover:bg-teal-500 select-none'
+                : 'bg-amber-100 text-rose-700 border-amber-300 hover:bg-amber-200'
+            }" title="点击翻开或隐藏">
+            ${escapeHtml(seg.text)}
+          </button>
+        `;
+      }).join('');
+    }
+    function toggleSinglePassage(idx) {
+      passageHidden[idx] = !passageHidden[idx];
+      renderPassage();
+    }
+    function togglePassageBlanks(hideAll) {
+      PASSAGE_SEGMENTS.forEach((seg, idx) => {
+        if (seg.blank) passageHidden[idx] = hideAll;
+      });
+      renderPassage();
+    }
+
+    // =========================================================================
+    // 8. 模块四：艾宾浩斯 5 级错题罐 & 闪电抽查
+    // =========================================================================
+    let mistakeFilter = 'all';
+    let flashQueue = [];
+    let currentFlashCard = null;
+
+    function addOrResetMistake(card) {
+      const idx = appState.mistakes.findIndex(c => c.id === card.id || (c.answer === card.answer && c.type === card.type));
+      if (idx >= 0) {
+        appState.mistakes[idx].lv = 1;
+        appState.mistakes[idx].nextReview = 0;
+        appState.mistakes[idx].tip = card.tip || appState.mistakes[idx].tip;
+      } else {
+        appState.mistakes.unshift({
+          id: card.id || `custom_${Date.now()}`,
+          type: card.type || '词语',
+          front: card.front,
+          answer: card.answer,
+          tip: card.tip || '',
+          lv: 1,
+          nextReview: 0
+        });
+      }
+      saveState();
+      renderEbbinghausDashboard();
+    }
+
+    function renderEbbinghausDashboard() {
+      const now = Date.now();
+      // 5 个记忆罐
+      document.getElementById('ebb-jars-grid').innerHTML = EBB_LEVELS.map(cfg => {
+        const count = appState.mistakes.filter(c => c.lv === cfg.lv).length;
+        const due = cfg.lv < 5 ? appState.mistakes.filter(c => c.lv === cfg.lv && (c.nextReview || 0) <= now).length : 0;
+        return `
+          <div class="${cfg.bg} border-2 ${cfg.border} rounded-2xl p-3.5 text-center">
+            <div class="text-xl mb-1">${cfg.emoji}</div>
+            <div class="text-xs font-black ${cfg.text}">${cfg.name}</div>
+            <div class="text-2xl font-black text-stone-800 my-1">${count} <span class="text-xs font-bold text-stone-500">张</span></div>
+            <div class="text-[11px] font-bold text-stone-500">${cfg.label}</div>
+            ${due > 0 ? `<div class="mt-1 inline-block bg-rose-500 text-white text-[10px] font-black px-2 py-0.5 rounded-full">待查 ${due}</div>` : ''}
+          </div>
+        `;
+      }).join('');
+
+      // 列表渲染
+      let list = appState.mistakes;
+      if (mistakeFilter === 'due') {
+        list = list.filter(c => c.lv < 5 && (c.nextReview || 0) <= now);
+      } else if (mistakeFilter === '5') {
+        list = list.filter(c => c.lv >= 5);
+      }
+
+      const container = document.getElementById('mistake-list-grid');
+      if (list.length === 0) {
+        container.innerHTML = `<div class="md:col-span-2 text-center py-8 text-stone-400 font-bold text-sm">这里空空如也～说明都消灭干净啦！🎉</div>`;
+        return;
+      }
+
+      container.innerHTML = list.map(c => {
+        const cfg = EBB_LEVELS[Math.min(Math.max(c.lv, 1), 5) - 1];
+        const isDue = c.lv < 5 && (c.nextReview || 0) <= now;
+        const dueLabel = c.lv >= 5 ? '🏅 已永久牢记' : isDue ? '🔥 现在可复查' : `⏰ 约 ${formatRemain(c.nextReview - now)} 后复查`;
+        return `
+          <div class="rounded-2xl border-2 ${cfg.border} ${cfg.bg} p-4 flex flex-col justify-between gap-2">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-1.5">
+                <div class="flex items-center gap-1.5">
+                  <span class="text-[11px] font-black bg-white px-2 py-0.5 rounded-full border ${cfg.border} ${cfg.text}">${cfg.name}</span>
+                  <span class="text-[11px] font-bold text-stone-500">${escapeHtml(c.type)}</span>
+                </div>
+                <span class="text-[11px] font-extrabold ${isDue ? 'text-rose-600' : 'text-stone-500'}">${dueLabel}</span>
+              </div>
+              <div class="text-xs font-bold text-stone-600 mb-1">题面：${escapeHtml(c.front)}</div>
+              <div class="text-base font-black text-stone-900 mb-1">正解：${escapeHtml(c.answer)}</div>
+              ${c.tip ? `<div class="text-xs font-bold text-rose-700 bg-white/80 rounded-xl p-2 border border-rose-100">💡 ${escapeHtml(c.tip)}</div>` : ''}
+            </div>
+            <div class="flex justify-end gap-2 pt-1">
+              <button onclick="speakText('${escapeHtml(c.answer)}')" class="text-xs font-bold text-sky-700 hover:underline">🔊 朗读</button>
+              <button onclick="deleteMistakeCard('${escapeHtml(c.id)}')" class="text-xs font-bold text-stone-400 hover:text-rose-600">🗑 删除</button>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function formatRemain(ms) {
+      if (ms <= 0) return '马上';
+      const mins = Math.round(ms / 60000);
+      if (mins < 60) return `${mins} 分钟`;
+      const hrs = Math.round(mins / 60);
+      if (hrs < 24) return `${hrs} 小时`;
+      return `${Math.round(hrs / 24)} 天`;
+    }
+
+    function filterMistakeJar(f) {
+      mistakeFilter = f;
+      ['all', 'due', '5'].forEach(k => {
+        const el = document.getElementById(`jar-filter-${k}`);
+        el.className = k === f
+          ? 'jar-fbtn px-2.5 py-1 rounded-full text-xs font-extrabold bg-sky-500 text-white'
+          : 'jar-fbtn px-2.5 py-1 rounded-full text-xs font-extrabold bg-stone-100 text-stone-600 hover:bg-sky-50';
+      });
+      renderEbbinghausDashboard();
+    }
+
+    function toggleAddCardForm() {
+      document.getElementById('add-card-form').classList.toggle('hidden');
+    }
+
+    function saveNewMistakeCard() {
+      const type = document.getElementById('new-card-type').value;
+      const front = document.getElementById('new-card-front').value.trim();
+      const answer = document.getElementById('new-card-answer').value.trim();
+      const tip = document.getElementById('new-card-tip').value.trim();
+      if (!front || !answer) {
+        showToast('请先填写“题面提示”和“正确答案”哦～');
+        return;
+      }
+      addOrResetMistake({ id: `custom_${Date.now()}`, type, front, answer, tip });
+      document.getElementById('new-card-front').value = '';
+      document.getElementById('new-card-answer').value = '';
+      document.getElementById('new-card-tip').value = '';
+      toggleAddCardForm();
+      showToast('🎉 新错题已加入 Lv.1 记忆罐！');
+    }
+
+    function deleteMistakeCard(id) {
+      appState.mistakes = appState.mistakes.filter(c => c.id !== id);
+      saveState();
+      renderEbbinghausDashboard();
+    }
+
+    function restoreUnit1SeedCards() {
+      DEFAULT_MISTAKE_SEEDS.forEach(s => {
+        if (!appState.mistakes.some(c => c.id === s.id)) {
+          appState.mistakes.push({ ...s });
+        }
+      });
+      saveState();
+      renderEbbinghausDashboard();
+      showToast('已补回萝卜一单元高频错题包！');
+    }
+
+    // --- 5 分钟闪电抽查 ---
+    function startFlashReview() {
+      const now = Date.now();
+      let candidates = appState.mistakes.filter(c => c.lv < 5 && (c.nextReview || 0) <= now);
+      if (candidates.length === 0) {
+        candidates = appState.mistakes.filter(c => c.lv < 5);
+      }
+      if (candidates.length === 0) {
+        launchConfetti();
+        showToast('🏅 太牛了！所有错题都已经进入 Lv.5 毕业罐啦！');
+        return;
+      }
+      flashQueue = [...candidates].sort(() => Math.random() - 0.5).slice(0, 10);
+      document.getElementById('flash-review-panel').classList.remove('hidden');
+      loadNextFlashCard();
+      document.getElementById('flash-review-panel').scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+
+    function loadNextFlashCard() {
+      if (flashQueue.length === 0) {
+        document.getElementById('flash-review-panel').classList.add('hidden');
+        launchConfetti();
+        showToast('🎉 睡前 5 分钟闪电抽查圆满完成！大脑记忆力 +100%！');
+        renderEbbinghausDashboard();
+        return;
+      }
+      currentFlashCard = flashQueue[0];
+      const cfg = EBB_LEVELS[Math.min(currentFlashCard.lv, 5) - 1];
+      document.getElementById('flash-counter').textContent = `剩余 ${flashQueue.length} 张`;
+      document.getElementById('flash-type-tag').textContent = `${cfg.emoji} ${cfg.name} · ${currentFlashCard.type}`;
+      document.getElementById('flash-front').textContent = currentFlashCard.front;
+      document.getElementById('flash-answer').textContent = currentFlashCard.answer;
+      document.getElementById('flash-tip').textContent = currentFlashCard.tip ? `💡 记忆口诀：${currentFlashCard.tip}` : '💡 再默写一遍加深印象！';
+      document.getElementById('flash-back-area').classList.add('hidden');
+      document.getElementById('flash-reveal-btn').classList.remove('hidden');
+    }
+
+    function speakFlashFront() {
+      if (!currentFlashCard) return;
+      const startsWithPinyin = /^[a-zA-Zāáǎàēéěèīíǐìōóǒòūúǔùǖǘǚǜ]/.test(currentFlashCard.front.trim());
+      if (startsWithPinyin) {
+        const cleanWord = currentFlashCard.answer.split(/[（(]/)[0].trim();
+        speakText(cleanWord, 2);
+      } else {
+        speakText(currentFlashCard.front.replace(/[（(]\s*[）)]/g, '，什么，'), 1);
+      }
+    }
+
+    function revealFlashCard() {
+      document.getElementById('flash-back-area').classList.remove('hidden');
+      document.getElementById('flash-reveal-btn').classList.add('hidden');
+    }
+
+    function answerFlashCard(knewIt) {
+      if (!currentFlashCard) return;
+      const target = appState.mistakes.find(c => c.id === currentFlashCard.id);
+      if (target) {
+        if (knewIt) {
+          target.lv = Math.min(5, target.lv + 1);
+          const cfg = EBB_LEVELS[target.lv - 1];
+          target.nextReview = cfg.ms === Infinity ? Number.MAX_SAFE_INTEGER : Date.now() + cfg.ms;
+          addStars(1);
+        } else {
+          target.lv = 1;
+          target.nextReview = 0;
+        }
+        saveState();
+      }
+      flashQueue.shift();
+      if (!knewIt) {
+        // 忘了就顺延到本轮末尾再抽一次，形成即时强化！
+        flashQueue.push(currentFlashCard);
+        showToast('没关系！等会儿本轮末尾再考你一次，肯定记住！');
+      }
+      renderEbbinghausDashboard();
+      loadNextFlashCard();
+    }
+
+    function closeFlashReview() {
+      document.getElementById('flash-review-panel').classList.add('hidden');
+    }
+
+    // =========================================================================
+    // 9. 初始化启动
+    // =========================================================================
+    window.addEventListener('DOMContentLoaded', () => {
+      charPad = createDrawController(document.getElementById('char-draw-canvas'));
+      updateHeaderStats();
+      renderCharPicker();
+      renderCurrentChar();
+      resetDetectiveQuiz();
+      renderWordClusters();
+      renderContextQuestion();
+      loadDictationPack();
+      renderPoemPicker();
+      renderPoemHeader();
+      setPoemStage(1);
+      renderPassage();
+      renderEbbinghausDashboard();
+      requestAnimationFrame(() => resizeCharCanvas());
+    });
+
+    window.addEventListener('resize', () => {
+      resizeCharCanvas();
+    });
+  </script>
+  <!-- Cloudflare Web Analytics --><script>(function(){var h=String(location&&location.hostname||'').toLowerCase();if(["luojinping.com","www.luojinping.com"].indexOf(h)===-1)return;try{var p=new URLSearchParams(location.search||'').get('debug_no_track');if(p==='1')localStorage.setItem("ai_daily_no_track",'1');else if(p==='0')localStorage.removeItem("ai_daily_no_track");if(localStorage.getItem("ai_daily_no_track")==='1'||localStorage.getItem("ai_daily_no_track")==='true')return;}catch(_){}var s=document.createElement('script');s.defer=true;s.src='https://static.cloudflareinsights.com/beacon.min.js';s.setAttribute('data-cf-beacon','{"token":"e8b65008306a4e0da3c280747b56211c"}');(document.body||document.head||document.documentElement).appendChild(s);})();</script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>
